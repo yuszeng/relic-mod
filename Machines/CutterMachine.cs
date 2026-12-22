@@ -1,0 +1,301 @@
+using System;
+using System.Collections.Generic;
+using RelicArchive.Core;
+using RelicArchive.Domain;
+using RelicArchive.Items;
+
+namespace RelicArchive.Machines
+{
+    /// <summary>
+    /// 切开机（Phase 3）：
+    /// 将封存冰块/土块切开，按 MOD_PLAN 第 5/6/7.1 章规则判定空块、档次、种类、品质与损坏率。
+    /// 面板顺序（发布后不可变更）：电源(0) / 模块(1) / 材料(2) / 输出(3) / 状态(4) / 便签(5)。
+    /// </summary>
+    internal static class CutterMachine
+    {
+        public const int Price = 400;
+        private const int PowerDraw = 4;
+        private const int GridW = 9;
+        private const int GridH = 6;
+
+        public static GameItem Create()
+        {
+            GameSlotInventory batterySlot = new GameSlotInventory();
+            GameGridInventory moduleGrid = new GameGridInventory(
+                MachineHelper.DEFAULT_MODULE_BAY_CONFIG, MachineHelper.DEFAULT_MODULE_BAY_WIDTH);
+            GameGridInventory materialGrid = new GameGridInventory(GridW, GridH);
+            GameGridInventory outputGrid = new GameGridInventory(GridW, GridH);
+            GameSlotInventory noteSlot = new GameSlotInventory();
+            MachineryText statusText = new MachineryText();
+
+            PixelWindow window = MachineHelper.CreateMachineryWindow(true,
+                MachineHelper.PowerPanel(batterySlot),
+                MachineHelper.Panel(LocUtil.Get("mech_label_module", "模块"), moduleGrid, "module"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_material", "封存物"), materialGrid, "material"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_output", "输出"), outputGrid, "output"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"), statusText, "status"),
+                MachineHelper.NotePanel(noteSlot));
+
+            GameItem machine = RelicMachineCommon.CreateShell(
+                RelicItemIds.CutterMachine,
+                "Items/items_furniture",
+                "dna_manipulator",
+                3,
+                3,
+                Price,
+                window);
+
+            RelicMachineCommon.InitProcessing(machine, batterySlot, moduleGrid, PowerDraw);
+
+            ContainerHelper.AllowOnlyOwnedItemsExcludeContainers(materialGrid);
+            Func<GameItem, GameInventory, bool> prevMatRule = materialGrid.mayInventoryAddItemFunc;
+            materialGrid.mayInventoryAddItemFunc = (item, inv) =>
+                item != null
+                && item.IsTag(RelicItemIds.TagSealedBlock)
+                && (prevMatRule == null || prevMatRule(item, inv));
+            RelicMachineCommon.RefuseTurboBoosters(materialGrid);
+
+            outputGrid.mayInventoryAddItemFunc = (item, _) => item != null && item.IsTag(RelicItemIds.TagRelic);
+            RelicMachineCommon.SetupGuideNote(machine, noteSlot, "mech_note_cutter_name", "mech_note_cutter_body");
+
+            CutterEngine engine = new CutterEngine(machine, batterySlot, moduleGrid, materialGrid, outputGrid, statusText);
+            RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, materialGrid, outputGrid);
+            ModHook.OnGameLoadedLate += engine.RefreshStatus;
+            window.AddInventoryStateChangeAction(engine.RefreshStatus);
+            machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
+            engine.RefreshStatus();
+            return machine;
+        }
+    }
+
+    internal sealed class CutterEngine
+    {
+        private const string BatchBlockIdTag = "RELIC_CUTTER_BATCH_BLOCK_ID";
+        private const string StateReady = "STATE_READY";
+        private const string StateWorking = "STATE_WORKING";
+
+        private readonly GameItem machine;
+        private readonly GameSlotInventory batterySlot;
+        private readonly GameGridInventory moduleGrid;
+        private readonly GameGridInventory materialGrid;
+        private readonly GameGridInventory outputGrid;
+        private readonly MachineryText statusText;
+
+        public CutterEngine(
+            GameItem machine,
+            GameSlotInventory batterySlot,
+            GameGridInventory moduleGrid,
+            GameGridInventory materialGrid,
+            GameGridInventory outputGrid,
+            MachineryText statusText)
+        {
+            this.machine = machine;
+            this.batterySlot = batterySlot;
+            this.moduleGrid = moduleGrid;
+            this.materialGrid = materialGrid;
+            this.outputGrid = outputGrid;
+            this.statusText = statusText;
+
+            CutterUpgrade.Upgraded += OnUpgraded;
+        }
+
+        private void OnUpgraded(GameItem upgraded)
+        {
+            if (upgraded == machine)
+            {
+                RefreshStatus();
+            }
+        }
+
+        public void RunCycle()
+        {
+            try
+            {
+                if (machine == null)
+                {
+                    return;
+                }
+
+                ModuleHelper.ApplyBasicModuleEffect(moduleGrid, machine, machine);
+
+                string state = MachineProgressHelper.GetMachineState(machine);
+                if (state == StateReady)
+                {
+                    GameItem nextBlock = FindFirstSealedBlock();
+                    if (nextBlock == null)
+                    {
+                        RefreshStatus();
+                        return;
+                    }
+
+                    if (!RelicCatalog.TryGetSealedBlock(nextBlock.identifier, out SealedBlockDefinition def))
+                    {
+                        RefreshStatus();
+                        return;
+                    }
+
+                    int workload = def.Grade == SealedGrade.Grade4
+                        ? RelicBalance.CutterWorkGrade4
+                        : RelicBalance.CutterWorkNormal;
+
+                    SetBatchBlockId(def.Id);
+                    MachineProgressHelper.StartProgressTypeMachine(machine, workload);
+                }
+
+                if (MachineProgressHelper.GetMachineState(machine) == StateWorking)
+                {
+                    if (!RelicMachineCommon.TryDrawCyclePower(machine, batterySlot))
+                    {
+                        RefreshStatus();
+                        return;
+                    }
+
+                    MachineProgressHelper.ContinueProgressTypeMachine(machine);
+                    MachineHelper.OnMachineActioned(machine, moduleGrid);
+                    if (MachineProgressHelper.IsProgressTypeMachineFinished(machine))
+                    {
+                        CompleteBatch();
+                    }
+                }
+
+                RefreshStatus();
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("CutterEngine RunCycle failed: " + ex);
+            }
+        }
+
+        private void CompleteBatch()
+        {
+            string batchBlockId = GetBatchBlockId();
+            GameItem blockItem = FindSealedBlockById(batchBlockId) ?? FindFirstSealedBlock();
+            if (blockItem != null && RelicCatalog.TryGetSealedBlock(blockItem.identifier, out SealedBlockDefinition blockDef))
+            {
+                blockItem.Destroy();
+
+                int level = CutterUpgrade.GetLevel(machine);
+                if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged))
+                {
+                    GameItem relic = ItemSpawner.Spawn(relicDef.Id);
+                    if (relic != null)
+                    {
+                        RelicStateHelper.ApplyState(relic, relicDef, quality, 0);
+                        RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
+                    }
+                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}).");
+                }
+                else
+                {
+                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> empty block.");
+                }
+            }
+
+            SetBatchBlockId(string.Empty);
+            MachineProgressHelper.FinishProgressTypeMachine(machine);
+        }
+
+        public void RefreshStatus()
+        {
+            if (statusText == null || machine == null)
+            {
+                return;
+            }
+
+            ModuleHelper.ApplyBasicModuleEffect(moduleGrid, machine, machine);
+            int speed = machine.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt();
+            if (speed <= 0)
+            {
+                speed = RelicMachineCommon.BaseProcessingSpeed;
+            }
+
+            int level = CutterUpgrade.GetLevel(machine);
+            int damagePct = RelicDropTable.GetDamageChancePercent(level);
+            string levelLine = $"Lv.{level}/{CutterUpgrade.MaxLevel} (损坏率 {damagePct}%)";
+            if (level < CutterUpgrade.MaxLevel)
+            {
+                int pts = CutterUpgrade.GetPoints(machine);
+                int req = CutterUpgrade.GetNextLevelRequirement(level);
+                levelLine += $" [{pts}/{req}]";
+            }
+
+            string speedLine = $"工作速度: {speed}/天 (1~3号需12 / 4号需24)";
+            string state = MachineProgressHelper.GetMachineState(machine);
+            string workLine;
+            if (state == StateWorking)
+            {
+                (int cur, int target) = MachineProgressHelper.GetProgress(machine);
+                workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
+                    ? $"切开中: {cur}/{target}"
+                    : $"缺少电力 ({cur}/{target})";
+            }
+            else
+            {
+                GameItem next = FindFirstSealedBlock();
+                if (next != null)
+                {
+                    int reqWork = RelicCatalog.TryGetSealedBlock(next.identifier, out SealedBlockDefinition def) && def.Grade == SealedGrade.Grade4
+                        ? RelicBalance.CutterWorkGrade4
+                        : RelicBalance.CutterWorkNormal;
+                    workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
+                        ? $"就绪: 待切(需工作量 {reqWork})"
+                        : $"缺少电力 (需工作量 {reqWork})";
+                }
+                else
+                {
+                    workLine = "待机: 请放入封存冰块或土块";
+                }
+            }
+
+            statusText.SetText(levelLine + "\n" + speedLine + "\n" + workLine);
+        }
+
+        private GameItem FindFirstSealedBlock()
+        {
+            List<GameItem> items = materialGrid?.childItems;
+            if (items == null)
+            {
+                return null;
+            }
+            foreach (GameItem item in items)
+            {
+                if (item != null && item.IsTag(RelicItemIds.TagSealedBlock))
+                {
+                    return item;
+                }
+            }
+            return null;
+        }
+
+        private GameItem FindSealedBlockById(string id)
+        {
+            if (string.IsNullOrEmpty(id) || materialGrid?.childItems == null)
+            {
+                return null;
+            }
+            foreach (GameItem item in materialGrid.childItems)
+            {
+                if (item != null && item.identifier == id)
+                {
+                    return item;
+                }
+            }
+            return null;
+        }
+
+        private string GetBatchBlockId()
+        {
+            return machine.GetTagReadonly(BatchBlockIdTag)?.valueString ?? string.Empty;
+        }
+
+        private void SetBatchBlockId(string id)
+        {
+            machine.ModifyTag(BatchBlockIdTag, s =>
+            {
+                s.Enable();
+                s.valueString = id ?? string.Empty;
+            }, skipValidate: true);
+            machine.SyncModifiedState();
+        }
+    }
+}

@@ -1,0 +1,178 @@
+# 旧时代遗物 - 简体中文
+# 配置标签
+cfg_supply_scav_price_1,拾荒客 1号封存块价格
+cfg_supply_scav_price_2,拾荒客 2号封存块价格
+cfg_supply_scav_price_3,拾荒客 3号封存块价格
+cfg_supply_scav_price_4,拾荒客 4号封存块价格
+cfg_supply_excavator_price_1,挖掘师 1号封存块价格
+cfg_supply_excavator_price_2,挖掘师 2号封存块价格
+cfg_supply_excavator_price_3,挖掘师 3号封存块价格
+cfg_supply_excavator_price_4,挖掘师 4号封存块价格
+cfg_supply_miner_unlock_cost,王尔德矿工解锁费用
+cfg_supply_miner_hire_cost,单次雇佣矿工费用
+cfg_quality_mult_damaged_pct,残缺品质倍率(%)
+cfg_quality_mult_counterfeit_pct,仿制品质倍率(%)
+cfg_quality_mult_normal_pct,普通品质倍率(%)
+cfg_quality_mult_perfect_pct,完美品质倍率(%)
+cfg_quality_aging_per_night,做旧每晚增值
+cfg_machine_cutter_work_normal,切开机 1-3号工作量
+cfg_machine_cutter_work_grade4,切开机 4号工作量
+cfg_machine_refurbish_work,翻新机工作量
+cfg_machine_printer_power_per_24,制作机每24工作量耗电(kJ)
+cfg_trade_commission_reward_pct,收藏委托报酬倍率(%)
+
+# 通用提示词
+cat_tech_ice,冰块科技遗物
+cat_history_earth,土块历史收藏
+tier_low,低档
+tier_mid,中档
+tier_high,高档
+tier_top,顶级
+quality_damaged,残缺
+quality_counterfeit,仿制
+quality_normal,普通
+quality_perfect,完美
+tt_sealed_info,封存类型：{0} | 外观 {1} 号
+tt_relic_meta,分类：{0} | 档次：{1}
+tt_relic_quality,品质：{0}
+tt_relic_aging,做旧：{0} 晚 (+{1})
+
+# 8 种封存物品
+item_relic_ice_block_1_name,封存冰块（1号）
+item_relic_ice_block_1_desc,表面布满冰霜的普通冻块，隐约透出金属反光。
+item_relic_ice_block_1_flavor,在切开机上切开或许能发现低价值科技零件。
+item_relic_ice_block_2_name,封存冰块（2号）
+item_relic_ice_block_2_desc,半透明的高密度冰块，内部封存着规整的工业结构。
+item_relic_ice_block_2_flavor,比普通冰块更致密，值得用切开机仔细剖开。
+item_relic_ice_block_3_name,封存冰块（3号）
+item_relic_ice_block_3_desc,泛着幽蓝冷光的深层冻块，封存着旧时代精密设备。
+item_relic_ice_block_3_flavor,内含遗物的概率很高，偶尔能开出高价值核心。
+item_relic_ice_block_4_name,封存冰块（4号）
+item_relic_ice_block_4_desc,极其罕见的深层极寒晶块，天然冰层深处隐约可见高能核心轮廓。
+item_relic_ice_block_4_flavor,需要双倍工作量才能切开，极有可能藏有顶级科技遗物。
+
+item_relic_earth_block_1_name,封存土块（1号）
+item_relic_earth_block_1_desc,松散的古代沉积土块，夹杂着零星碎屑。
+item_relic_earth_block_1_flavor,常见于浅层废墟，切开后多为低档历史杂物。
+item_relic_earth_block_2_name,封存土块（2号）
+item_relic_earth_block_2_desc,压实度较高的深色古土块，夹杂着碎陶片与砂砾。
+item_relic_earth_block_2_flavor,比松散表土更致密，可能封存着保存较好的器物或文献。
+item_relic_earth_block_3_name,封存土块（3号）
+item_relic_earth_block_3_desc,厚重的深层古遗址土块，土缝间隐约露出青铜与黄金光泽。
+item_relic_earth_block_3_flavor,发掘自核心遗址区，高档收藏品常出于此。
+item_relic_earth_block_4_name,封存土块（4号）
+item_relic_earth_block_4_desc,带有古代雕刻纹样残片的深层古土块，土层中嵌着华丽的金色浮雕。
+item_relic_earth_block_4_flavor,切开耗时更长，但极高概率藏有罕见的顶级历史藏品。
+
+# 10 种冰块科技遗物
+item_relic_ice_elec_comp_name,古代电子组件
+item_relic_ice_elec_comp_desc,旧时代通用电路模组。
+item_relic_ice_elec_comp_flavor,虽然年代久远，但焊点与芯片封装依然清晰可辨。
+item_relic_ice_energy_cell_name,古代能源电池
+item_relic_ice_energy_cell_desc,高密度旧时代储能单元。
+item_relic_ice_energy_cell_flavor,外壳仍有微弱的工业编号，是科技收藏的入门藏品。
+item_relic_ice_data_disk_name,古代数据存储盘
+item_relic_ice_data_disk_desc,封存有旧时代只读数据的磁光盘片。
+item_relic_ice_data_disk_flavor,表面镀层在低温下保存良好。
+item_relic_ice_metal_part_name,古代精密金属零件
+item_relic_ice_metal_part_desc,公差极小的旧时代机械轴承与齿轮组件。
+item_relic_ice_metal_part_flavor,加工精度远超如今的废土作坊。
+item_relic_ice_comm_chip_name,古代通讯芯片
+item_relic_ice_comm_chip_desc,用于旧时代广域加密通讯的核心芯片。
+item_relic_ice_comm_chip_flavor,上层区技术爱好者与研究家都很关注这类遗物。
+item_relic_ice_tech_core_name,古代尖端科技核心
+item_relic_ice_tech_core_desc,高度集成的旧时代运算核心。
+item_relic_ice_tech_core_flavor,即便无法直接通电运行，其架构本身也具有极高研究价值。
+item_relic_ice_high_energy_core_name,古代高能量核心
+item_relic_ice_high_energy_core_desc,封装严密的旧时代微型反应堆芯。
+item_relic_ice_high_energy_core_flavor,外壳隔热层完好，市场估价不菲。
+item_relic_ice_quantum_data_core_name,古代量子数据核心
+item_relic_ice_quantum_data_core_desc,封存着海量加密档案的量子存储核心。
+item_relic_ice_quantum_data_core_flavor,在黑市与上层区收藏圈中备受追捧。
+item_relic_ice_central_core_name,古代文明中枢核心
+item_relic_ice_central_core_desc,旧时代城市级控制系统的中枢处理单元。
+item_relic_ice_central_core_flavor,极为罕见的顶级科技遗物，象征着失落的黄金纪元。
+item_relic_ice_quantum_starmap_name,古代量子星图矩阵
+item_relic_ice_quantum_starmap_desc,记录着完整旧时代星际航道的量子矩阵。
+item_relic_ice_quantum_starmap_flavor,传说中最珍贵的科技瑰宝之一。
+
+# 10 种土块历史收藏品
+item_relic_earth_coin_name,古代文明货币
+item_relic_earth_coin_desc,旧时代流通的金属硬币。
+item_relic_earth_coin_flavor,币面铭文虽已磨损，仍可辨认出昔日城邦的徽记。
+item_relic_earth_glass_ornament_name,古代玻璃饰片
+item_relic_earth_glass_ornament_desc,色彩温润的古代手工琉璃饰品。
+item_relic_earth_glass_ornament_flavor,在阳光下会折射出独特的旧时代工艺光泽。
+item_relic_earth_supply_voucher_name,古代物资兑换凭证
+item_relic_earth_supply_voucher_desc,旧时代灾变前夕印制的金属配给凭证。
+item_relic_earth_supply_voucher_flavor,见证了大崩溃前最后的秩序。
+item_relic_earth_hist_doc_name,古代历史文书
+item_relic_earth_hist_doc_desc,密封保存的古代纸质档案与手稿。
+item_relic_earth_hist_doc_flavor,记录着旧时代普通人的生活与历史片段。
+item_relic_earth_music_disc_name,古代音乐记录盘
+item_relic_earth_music_disc_desc,刻录着旧时代交响乐的耐用黑胶金盘。
+item_relic_earth_music_disc_flavor,上层区顾客非常喜欢将其作为客厅陈设。
+item_relic_earth_royal_gold_coin_name,古代王室金币
+item_relic_earth_royal_gold_coin_desc,纯金铸造的旧时代王室纪念金币。
+item_relic_earth_royal_gold_coin_flavor,品相越完整，在收藏家眼中越值钱。
+item_relic_earth_bronze_vessel_name,古代青铜祭器
+item_relic_earth_bronze_vessel_desc,铸有繁复几何纹样的古代青铜礼器。
+item_relic_earth_bronze_vessel_flavor,厚重的绿锈反而印证了它漫长的历史。
+item_relic_earth_gold_statue_name,古代黄金雕像
+item_relic_earth_gold_statue_desc,工艺精湛的纯金微缩神像。
+item_relic_earth_gold_statue_flavor,任何一家高端当铺都梦寐以求的镇店之宝。
+item_relic_earth_imperial_seal_name,古代王朝传国圣印
+item_relic_earth_imperial_seal_desc,象征旧时代最高权柄的玉石与黄金印玺。
+item_relic_earth_imperial_seal_flavor,顶级收藏家愿意为此付出高昂的委托报酬。
+item_relic_earth_lost_crown_name,古代失落文明王冠
+item_relic_earth_lost_crown_desc,镶嵌着罕见宝石的失落文明王冠。
+item_relic_earth_lost_crown_flavor,历史价值无可估量的传世孤品。
+
+npc_relic_excavator_name,遗物挖掘师
+npc_relic_excavator_greet,周三准时开摊！刚从旧时代遗迹层撬出来几块好货，自己挑吧。
+npc_relic_excavator_offer,不用全包，看上哪块拿哪块，价格公道。
+network_relic_group_title,遗物开采
+network_miner_unlock_title,雇佣矿工渠道（电话 8842）
+network_miner_unlock_desc,向王尔德打通旧时代矿工队联络线。解锁后拨打 8842 即可支付 100 雇人外出挖矿，1 天后派人带货上门出售。
+npc_relic_miner_crew_name,遗物矿工队
+phone_miner_cooldown,兄弟，人手还在遗迹深层挖着呢，再等 {0} 天就有结果。
+phone_miner_pending,这趟活已经在路上了，明早清点完就给你送店里去。
+phone_miner_greet,喂？王尔德介绍的老板吧，我们随时能下井，单趟劳务费 {0}。
+phone_miner_choice_hire,雇人挖矿（支付 {0}）
+phone_miner_choice_hangup,先挂了
+phone_miner_no_cash,老板，你手头现金不够 {0} 啊，凑齐了再打来。
+phone_miner_hired_ok,钱收到了！我们这就带家伙下井，1 天后派人把挖到的货送到你柜台挑。
+phone_miner_bye,行，需要下井随时拨 8842。
+item_relic_cutter_machine_name,遗物切开机
+item_relic_cutter_machine_desc,用于切开封存冰块与土块，取出内部封存的旧时代遗物。可拖入电子元件或电线升级，降低切开损坏率。
+item_relic_cutter_machine_flavor,精密激光与低温震荡结合的考古工具。
+mech_label_module,模块
+mech_label_material,封存物
+mech_label_output,输出
+mech_label_status,状态
+mech_note_cutter_name,切开机使用说明
+mech_note_cutter_body,放入封存冰块或土块并通电即可自动切开。\n1号/2号/3号封存块工作量：12\n4号封存块工作量：24\n基础速度：12/天（可装性能模块提速）。\n初始损坏率25%，拖入电子元件/电线可升级至Lv.3（损坏率0%）。空块不触发损坏。
+courier_miner_empty,老板抱歉，这趟矿道塌了，一块像样的封存物都没挖出来！
+courier_miner_deliver,老板，矿工队这趟挖到 {0} 件封存货，全摆柜台上了，你挑着买吧！
+item_relic_refurbish_machine_name,遗物修复机
+item_relic_refurbish_machine_desc,选择目标品质并点击按钮即时修复遗物（100%成功）。普通配方：废金属×2+金属线×1；完美配方：废金属×3+金属线×2+普通电子元件×1。仿制品不可修复。
+item_relic_refurbish_machine_flavor,精密修复与表层补全合一的考古修复台。
+item_relic_aging_machine_name,遗物做旧机
+item_relic_aging_machine_desc,每晚为仓内所有遗物增加 1 晚做旧（最终售价固定 +5），不改变品质与真伪，无上限且中途取出保留累计值。
+item_relic_aging_machine_flavor,模拟百年温湿度循环的古董陈化箱。
+mech_label_relic_in,遗物
+mech_label_material_parts,材料
+mech_label_aging_chamber,做旧仓
+mech_note_refurbish_name,修复机使用说明
+mech_note_refurbish_body,放入残缺或普通品质遗物，在状态栏选择目标品质后点击「开始修复」（100%成功，无需模组）：\n1. 修复至普通：废金属×2 + 金属线×1（仅残缺可用）。\n2. 修复至完美：废金属×3 + 金属线×2 + 普通电子元件×1（残缺/普通可用）。\n仿制品与完美品质不可修复。
+mech_label_control,操作
+mech_btn_restore,开始修复
+tt_relic_quality_damaged,品质: 残缺
+tt_relic_quality_counterfeit,品质: 仿制
+tt_relic_quality_normal,品质: 普通
+tt_relic_quality_perfect,品质: 完美
+mech_note_aging_name,做旧机使用说明
+mech_note_aging_body,放入任意遗物并通电，每晚固定增加 5 信用点最终售价（不乘品质倍率）。\n不改变品质与真伪，无累计上限，中途取出保留累计晚数，放回继续累计。不可安装加速模组。
+type_relic_display,旧时代遗物
+restore_target_normal,修复至普通
+restore_target_perfect,修复至完美

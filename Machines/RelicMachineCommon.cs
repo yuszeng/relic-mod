@@ -1,0 +1,155 @@
+using System;
+using RelicArchive.Core;
+
+namespace RelicArchive.Machines
+{
+    /// <summary>
+    /// 模组机器共用外壳、槽位规则与状态辅助工具，供 4 台机器复用。
+    /// </summary>
+    internal static class RelicMachineCommon
+    {
+        public const string TagRelicMachine = "RELIC_MACHINE_TAG";
+        private const string UniversalModuleType = "MODULE_TYPE_UNIVERSAL";
+        public const int BaseProcessingSpeed = 12;
+
+        public static GameItem CreateShell(
+            string itemId,
+            string fallbackAtlas,
+            string fallbackSprite,
+            int gridW,
+            int gridH,
+            int price,
+            PixelWindow window)
+        {
+            GameItem machine = ItemDirectory.CreateEmptyItem()
+                .SetName(LocUtil.Get($"item_{itemId}_name", itemId));
+
+            ModContext.ApplySpriteWithFallback(machine, itemId, fallbackAtlas, fallbackSprite, gridW, gridH);
+            machine.SetShape(new GridShapeBuilder(gridW, gridH).SetDataFill(gridW, gridH, 1));
+
+            machine.shortDescription = LocUtil.Get($"item_{itemId}_desc", string.Empty);
+            machine.flavorText = LocUtil.Get($"item_{itemId}_flavor", string.Empty);
+            machine.unitValue = price;
+            machine.SetGameItemType(TypeHelper.MACHINE);
+
+            if (window != null)
+            {
+                machine.SetContentWindow(window);
+            }
+
+            machine.EnableTag("CONTAINER_TAG");
+            machine.EnableTag("manufacture");
+            machine.EnableTag(TagRelicMachine);
+            return machine;
+        }
+
+        public static void InitProcessing(GameItem machine, GameSlotInventory batterySlot, GameGridInventory moduleGrid, int powerDraw)
+        {
+            MachineryHelper.InitMachinery(machine, powerDraw);
+            MachineHelper.SetupBatterySlot(batterySlot, machine);
+            MachineHelper.SetupModuleBay(moduleGrid, machine, null, new[] { UniversalModuleType });
+
+            MachineProgressHelper.InitProgressTypeMachine(machine, BaseProcessingSpeed);
+            machine.ModifyTag(MachineHelper.MACHINE_PERFORMANCE_RATIO_INT, state => state.Enable().SetInt(1));
+            machine.ModifyTag(MachineHelper.MACHIME_QUALITY_RATIO_INT, state => state.Enable().SetInt(2));
+            machine.EnableTag(MachineHelper.STANDARD_MACHINE_TAG);
+            machine.EnableTag("TURBO_BOOST_ELIGIBLE_TAG");
+            machine.ModifyTag(MachineHelper.MODULE_UPGRADE_STAGE_INT, state => state.Enable().SetInt(0));
+        }
+
+        public static void SetupGuideNote(GameItem machine, GameSlotInventory noteSlot, string titleKey, string bodyKey)
+        {
+            MachineHelper.SetupManualSlot(noteSlot);
+            noteSlot.mayInventoryAddItemFunc = (item, _) =>
+                item != null && (item.identifier == "postit" || item.IsTag("GUIDE_PAPER_TAG"));
+
+            bool synced = false;
+            machine.onOneSecondItemFunc += (item, _, __) =>
+            {
+                if (synced)
+                {
+                    return;
+                }
+                synced = true;
+
+                string title = LocUtil.Get(titleKey, string.Empty);
+                string body = LocUtil.Get(bodyKey, string.Empty).Replace("\\n", "\n");
+                GameItem existing = noteSlot.childItem;
+                if (existing == null)
+                {
+                    GameItem note = DirectoryMaster.Item("postit");
+                    if (note != null)
+                    {
+                        note.name = title;
+                        note.flavorText = body;
+                        note.SetGameItemType("DOCUMENT");
+                        note.EnableTag("IMPORTANT_TAG");
+                        note.EnableTag("MACHINE_MANUAL_TAG");
+                        note.unitValue = 0;
+                        GraphUtils.TryAcceptAllOrDestroy(noteSlot, note, "machine note");
+                    }
+                    return;
+                }
+
+                if (existing.identifier == "postit" && existing.name == title
+                    && existing.IsTag("MACHINE_MANUAL_TAG") && existing.flavorText != body)
+                {
+                    existing.flavorText = body;
+                }
+            };
+        }
+
+        public static void RefuseTurboBoosters(GameGridInventory grid)
+        {
+            Func<GameItem, GameInventory, bool> prev = grid.mayInventoryAddItemFunc;
+            grid.mayInventoryAddItemFunc = (item, inv) =>
+                item != null
+                && !item.IsTag("TURBO_BOOSTER_TAG")
+                && (prev == null || prev(item, inv));
+        }
+
+        public static void BindStatusRefresh(Action refresh, params GameInventory[] inventories)
+        {
+            if (refresh == null || inventories == null)
+            {
+                return;
+            }
+            foreach (GameInventory inv in inventories)
+            {
+                if (inv == null)
+                {
+                    continue;
+                }
+                inv.onSlotAddItemEndFunc += (_, __, ___) => refresh();
+                inv.onSlotRemoveItemEndFunc += (_, __, ___) => refresh();
+                inv.onSlotChangeAmountItemFunc += (_, __, ___) => refresh();
+            }
+        }
+
+        public static bool IsPowered(GameItem machine, GameSlotInventory batterySlot)
+        {
+            return MachineHelper.CanPower(machine, batterySlot);
+        }
+
+        public static bool TryDrawCyclePower(GameItem machine, GameSlotInventory batterySlot)
+        {
+            return MachineHelper.TryDrawCyclePower(machine, batterySlot);
+        }
+
+        public static void PlaceInOutputOrInventory(GameGridInventory outputGrid, GameItem item)
+        {
+            if (item == null)
+            {
+                return;
+            }
+            if (outputGrid != null)
+            {
+                GraphUtils.TryAcceptAll(outputGrid, item);
+            }
+            if (item.parentInventory == null)
+            {
+                GraphUtils.EmporiumTryAdd(item);
+            }
+        }
+    }
+}

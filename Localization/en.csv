@@ -1,0 +1,173 @@
+# Relic Archive - English
+cfg_supply_scav_price_1,Scavenger Block Price (Grade 1)
+cfg_supply_scav_price_2,Scavenger Block Price (Grade 2)
+cfg_supply_scav_price_3,Scavenger Block Price (Grade 3)
+cfg_supply_scav_price_4,Scavenger Block Price (Grade 4)
+cfg_supply_excavator_price_1,Excavator Block Price (Grade 1)
+cfg_supply_excavator_price_2,Excavator Block Price (Grade 2)
+cfg_supply_excavator_price_3,Excavator Block Price (Grade 3)
+cfg_supply_excavator_price_4,Excavator Block Price (Grade 4)
+cfg_supply_miner_unlock_cost,Wilde Miner Unlock Cost
+cfg_supply_miner_hire_cost,Miner Hire Cost
+cfg_quality_mult_damaged_pct,Damaged Quality Multiplier (%)
+cfg_quality_mult_counterfeit_pct,Counterfeit Quality Multiplier (%)
+cfg_quality_mult_normal_pct,Normal Quality Multiplier (%)
+cfg_quality_mult_perfect_pct,Perfect Quality Multiplier (%)
+cfg_quality_aging_per_night,Aging Value Bonus per Night
+cfg_machine_cutter_work_normal,Cutter Work (Grade 1-3)
+cfg_machine_cutter_work_grade4,Cutter Work (Grade 4)
+cfg_machine_refurbish_work,Refurbisher Work
+cfg_machine_printer_power_per_24,Fabricator Power per 24 Work (kJ)
+cfg_trade_commission_reward_pct,Collector Commission Reward (%)
+
+cat_tech_ice,Ice Tech Relic
+cat_history_earth,Earth History Relic
+tier_low,Low Tier
+tier_mid,Mid Tier
+tier_high,High Tier
+tier_top,Top Tier
+quality_damaged,Damaged
+quality_counterfeit,Counterfeit
+quality_normal,Normal
+quality_perfect,Perfect
+tt_sealed_info,Sealed Type: {0} | Grade {1}
+tt_relic_meta,Category: {0} | Tier: {1}
+tt_relic_quality,Quality: {0}
+tt_relic_aging,Aged: {0} nights (+{1})
+
+item_relic_ice_block_1_name,Sealed Ice Block (Grade 1)
+item_relic_ice_block_1_desc,A frosty block with faint metallic reflections inside.
+item_relic_ice_block_1_flavor,Cut it open to potentially recover low-tier tech relics.
+item_relic_ice_block_2_name,Sealed Ice Block (Grade 2)
+item_relic_ice_block_2_desc,Dense translucent ice enclosing an orderly industrial shape.
+item_relic_ice_block_2_flavor,Denser than Grade 1 and worth cutting carefully.
+item_relic_ice_block_3_name,Sealed Ice Block (Grade 3)
+item_relic_ice_block_3_desc,Deep blue permafrost containing precision old-world hardware.
+item_relic_ice_block_3_flavor,High chance of containing mid or high-tier tech relics.
+item_relic_ice_block_4_name,Sealed Ice Block (Grade 4)
+item_relic_ice_block_4_desc,Rare deep-glacier cryo-crystal block faintly revealing an energy core silhouette.
+item_relic_ice_block_4_flavor,Takes double work to cut, with a high chance of top-tier relics.
+
+item_relic_earth_block_1_name,Sealed Earth Block (Grade 1)
+item_relic_earth_block_1_desc,Loose ancient sediment mixed with scattered debris.
+item_relic_earth_block_1_flavor,Commonly found in shallow ruins.
+item_relic_earth_block_2_name,Sealed Earth Block (Grade 2)
+item_relic_earth_block_2_desc,Compacted dark ancient soil mixed with broken pottery shards and grit.
+item_relic_earth_block_2_flavor,May preserve intact artifacts or documents.
+item_relic_earth_block_3_name,Sealed Earth Block (Grade 3)
+item_relic_earth_block_3_desc,Heavy deep-ruin earth block with bronze and gold glints peeking from the soil.
+item_relic_earth_block_3_flavor,Excavated from core ruin sites.
+item_relic_earth_block_4_name,Sealed Earth Block (Grade 4)
+item_relic_earth_block_4_desc,Deep ancient earth block embedding weathered carved stone reliefs and golden motifs.
+item_relic_earth_block_4_flavor,Requires extra work to cut, likely hiding top-tier relics.
+
+item_relic_ice_elec_comp_name,Ancient Electronic Component
+item_relic_ice_elec_comp_desc,Old-world general-purpose circuit module.
+item_relic_ice_elec_comp_flavor,Solder joints remain remarkably intact.
+item_relic_ice_energy_cell_name,Ancient Energy Cell
+item_relic_ice_energy_cell_desc,High-density old-world power storage cell.
+item_relic_ice_energy_cell_flavor,An entry-level piece for tech collectors.
+item_relic_ice_data_disk_name,Ancient Data Storage Disk
+item_relic_ice_data_disk_desc,Magneto-optical disc preserving old-world read-only data.
+item_relic_ice_data_disk_flavor,Well preserved under permafrost.
+item_relic_ice_metal_part_name,Ancient Precision Metal Part
+item_relic_ice_metal_part_desc,High-tolerance old-world bearing and gear assembly.
+item_relic_ice_metal_part_flavor,Far exceeds modern wasteland machining.
+item_relic_ice_comm_chip_name,Ancient Communication Chip
+item_relic_ice_comm_chip_desc,Encrypted wide-band communication chip from the old era.
+item_relic_ice_comm_chip_flavor,Sought after by upper-district tech enthusiasts.
+item_relic_ice_tech_core_name,Ancient Cutting-Edge Tech Core
+item_relic_ice_tech_core_desc,Highly integrated old-world computing core.
+item_relic_ice_tech_core_flavor,Valuable for its architecture alone.
+item_relic_ice_high_energy_core_name,Ancient High-Energy Core
+item_relic_ice_high_energy_core_desc,Hermetically sealed old-world micro-reactor core.
+item_relic_ice_high_energy_core_flavor,Commands a high market price.
+item_relic_ice_quantum_data_core_name,Ancient Quantum Data Core
+item_relic_ice_quantum_data_core_desc,Quantum storage core holding vast encrypted archives.
+item_relic_ice_quantum_data_core_flavor,Prized by collectors and researchers alike.
+item_relic_ice_central_core_name,Ancient Civilization Central Core
+item_relic_ice_central_core_desc,City-scale old-world central processing unit.
+item_relic_ice_central_core_flavor,A symbol of the lost golden age.
+item_relic_ice_quantum_starmap_name,Ancient Quantum Starmap Matrix
+item_relic_ice_quantum_starmap_desc,Quantum matrix charting complete old-world starlanes.
+item_relic_ice_quantum_starmap_flavor,One of the rarest technological treasures known.
+
+item_relic_earth_coin_name,Ancient Civilization Coin
+item_relic_earth_coin_desc,Metal currency from the old world.
+item_relic_earth_coin_flavor,Worn inscriptions still show city-state emblems.
+item_relic_earth_glass_ornament_name,Ancient Glass Ornament
+item_relic_earth_glass_ornament_desc,Handcrafted ancient colored glass piece.
+item_relic_earth_glass_ornament_flavor,Catches the light with a timeless sheen.
+item_relic_earth_supply_voucher_name,Ancient Supply Voucher
+item_relic_earth_supply_voucher_desc,Metal ration token minted before the collapse.
+item_relic_earth_supply_voucher_flavor,A relic of the last days of old-world order.
+item_relic_earth_hist_doc_name,Ancient Historical Document
+item_relic_earth_hist_doc_desc,Sealed paper archive and handwritten manuscript.
+item_relic_earth_hist_doc_flavor,Chronicles daily life in the old era.
+item_relic_earth_music_disc_name,Ancient Music Record Disc
+item_relic_earth_music_disc_desc,Durable gold-plated disc of old-world symphonies.
+item_relic_earth_music_disc_flavor,Popular among upper-district buyers.
+item_relic_earth_royal_gold_coin_name,Ancient Royal Gold Coin
+item_relic_earth_royal_gold_coin_desc,Pure gold commemorative coin of an ancient dynasty.
+item_relic_earth_royal_gold_coin_flavor,Condition greatly affects its collector value.
+item_relic_earth_bronze_vessel_name,Ancient Bronze Ritual Vessel
+item_relic_earth_bronze_vessel_desc,Ceremonial bronze vessel with intricate geometric motifs.
+item_relic_earth_bronze_vessel_flavor,Its heavy patina attests to its age.
+item_relic_earth_gold_statue_name,Ancient Gold Statue
+item_relic_earth_gold_statue_desc,Exquisitely crafted miniature solid-gold idol.
+item_relic_earth_gold_statue_flavor,A centerpiece for any high-end pawnshop.
+item_relic_earth_imperial_seal_name,Ancient Dynasty Imperial Seal
+item_relic_earth_imperial_seal_desc,Jade and gold seal symbolizing supreme ancient authority.
+item_relic_earth_imperial_seal_flavor,Top collectors pay handsomely for genuine seals.
+item_relic_earth_lost_crown_name,Ancient Lost Civilization Crown
+item_relic_earth_lost_crown_desc,Jeweled crown of a vanished civilization.
+item_relic_earth_lost_crown_flavor,An irreplaceable historical masterpiece.
+
+npc_relic_excavator_name,Relic Excavator
+npc_relic_excavator_greet,Right on schedule for Wednesday! Just pried a few sealed blocks out of the old-world strata.
+npc_relic_excavator_offer,No need to buy the whole lot—pick whichever blocks you like.
+network_relic_group_title,Relic Mining
+network_miner_unlock_title,Miner Crew Contact (Call 8842)
+network_miner_unlock_desc,Establish contact with Wilde's old-world mining crew. Once unlocked, dial 8842 to pay 100 for a 1-day expedition delivering 0-3 sealed blocks for sale.
+npc_relic_miner_crew_name,Relic Miner Crew
+phone_miner_cooldown,Still digging down in the old strata, boss. Check back in {0} day(s).
+phone_miner_pending,This haul is already on its way—we'll drop it off first thing tomorrow morning.
+phone_miner_greet,Yeah? Wilde sent you, right? We're ready to head down anytime for {0} cash.
+phone_miner_choice_hire,Hire Miners (Pay {0})
+phone_miner_choice_hangup,Hang up
+phone_miner_no_cash,You don't have {0} cash on hand, boss. Call back when you've got it.
+phone_miner_hired_ok,Got the cash! We're heading down now—a courier will bring the haul to your counter in 1 day.
+phone_miner_bye,Alright, dial 8842 whenever you need a dig.
+item_relic_cutter_machine_name,Relic Cutter
+item_relic_cutter_machine_desc,Cuts open sealed ice and earth blocks to extract old-world relics. Drag electronic parts or wire onto it to upgrade and reduce damage chance.
+item_relic_cutter_machine_flavor,An archaeological rig combining precision lasers and cryo-vibration.
+mech_label_module,Module
+mech_label_material,Input
+mech_label_output,Output
+mech_label_status,Status
+mech_note_cutter_name,Relic Cutter Manual
+mech_note_cutter_body,Insert sealed ice or earth blocks and power the machine to cut them open. Grades 1-3 take 12 work; Grade 4 takes 24 work. Base damage chance is 25%; drag electronics/wire to upgrade up to Lv.3 (0% damage).
+courier_miner_empty,Sorry boss, the tunnel collapsed this run—not a single decent sealed block came out!
+courier_miner_deliver,Boss, the crew dug up {0} sealed block(s) this run. They're on the counter for you to pick!
+item_relic_refurbish_machine_name,Relic Restorer
+item_relic_refurbish_machine_desc,Select target quality and click Restore to repair relics immediately (100% success). Normal: Scrap Metal x2 + Wire x1; Perfect: Scrap Metal x3 + Wire x2 + Common Electronic x1. Counterfeits cannot be restored.
+item_relic_refurbish_machine_flavor,A precision archaeological restoration bench.
+item_relic_aging_machine_name,Relic Aging Chamber
+item_relic_aging_machine_desc,Adds 1 aging night (+5 flat final value) per night to all relics inside. Does not alter quality or authenticity; no cap, and progress is kept if removed.
+item_relic_aging_machine_flavor,A controlled climate chamber simulating centuries of patina.
+mech_label_relic_in,Relic
+mech_label_material_parts,Materials
+mech_label_aging_chamber,Chamber
+mech_note_refurbish_name,Restorer Manual
+mech_note_refurbish_body,Insert a Damaged or Normal relic, select target quality in Status, then click Restore (100% success, no modules):\n1. Normal: Scrap Metal x2 + Wire x1 (Damaged only).\n2. Perfect: Scrap Metal x3 + Wire x2 + Common Electronic x1 (Damaged or Normal).\nCounterfeit and Perfect relics cannot be restored.
+mech_label_control,Control
+mech_btn_restore,Restore
+tt_relic_quality_damaged,Quality: Damaged
+tt_relic_quality_counterfeit,Quality: Counterfeit
+tt_relic_quality_normal,Quality: Normal
+tt_relic_quality_perfect,Quality: Perfect
+mech_note_aging_name,Aging Chamber Manual
+mech_note_aging_body,Insert any relic and power the machine to add +5 flat final value per night (not multiplied by quality).\nDoes not alter quality or authenticity. Progress persists if removed. No speed modules.
+type_relic_display,Old-World Relic
+restore_target_normal,Restore to Normal
+restore_target_perfect,Restore to Perfect

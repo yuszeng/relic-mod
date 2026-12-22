@@ -1,0 +1,83 @@
+using System;
+using RelicArchive.Domain;
+using RelicArchive.Items;
+
+namespace RelicArchive.Supply
+{
+    /// <summary>
+    /// 封存物供应共享抽取与生成工具：
+    /// 统一处理冰块/土块 50/50 抽取、1~4 号档次权重（35%/30%/25%/10%）及矿工产量分布。
+    /// </summary>
+    internal static class RelicLootPicker
+    {
+        private static readonly Random Rng = new Random();
+
+        public static RelicCategory PickCategory()
+        {
+            return Rng.Next(2) == 0 ? RelicCategory.TechIce : RelicCategory.HistoryEarth;
+        }
+
+        public static SealedGrade PickGrade()
+        {
+            int roll = Rng.Next(100);
+            if (roll < 35) return SealedGrade.Grade1;
+            if (roll < 65) return SealedGrade.Grade2;
+            if (roll < 90) return SealedGrade.Grade3;
+            return SealedGrade.Grade4;
+        }
+
+        public static int PickMinerYieldCount()
+        {
+            int roll = Rng.Next(100);
+            if (roll < 20) return 0;
+            if (roll < 55) return 1;
+            if (roll < 85) return 2;
+            return 3;
+        }
+
+        public static bool RollPercent(int percent)
+        {
+            if (percent <= 0) return false;
+            if (percent >= 100) return true;
+            return Rng.Next(100) < percent;
+        }
+
+        public static string GetSealedBlockId(RelicCategory category, SealedGrade grade)
+        {
+            if (category == RelicCategory.TechIce)
+            {
+                switch (grade)
+                {
+                    case SealedGrade.Grade1: return RelicItemIds.IceBlock1;
+                    case SealedGrade.Grade2: return RelicItemIds.IceBlock2;
+                    case SealedGrade.Grade3: return RelicItemIds.IceBlock3;
+                    default: return RelicItemIds.IceBlock4;
+                }
+            }
+
+            switch (grade)
+            {
+                case SealedGrade.Grade1: return RelicItemIds.EarthBlock1;
+                case SealedGrade.Grade2: return RelicItemIds.EarthBlock2;
+                case SealedGrade.Grade3: return RelicItemIds.EarthBlock3;
+                default: return RelicItemIds.EarthBlock4;
+            }
+        }
+
+        public static GameItem SpawnRandomSealedBlock(int? overrideUnitValue = null)
+        {
+            return SpawnSealedBlock(PickCategory(), PickGrade(), overrideUnitValue);
+        }
+
+        public static GameItem SpawnSealedBlock(RelicCategory category, SealedGrade grade, int? overrideUnitValue = null)
+        {
+            string itemId = GetSealedBlockId(category, grade);
+            GameItem item = ItemSpawner.Spawn(itemId);
+            if (item != null && overrideUnitValue.HasValue)
+            {
+                item.unitValue = overrideUnitValue.Value;
+            }
+            return item;
+        }
+    }
+}

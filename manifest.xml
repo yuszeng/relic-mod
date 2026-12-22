@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>relic_archive</ID>
+  <Name>旧时代遗物</Name>
+  <Author>yuszeng</Author>
+  <ModVersion>0.1.0</ModVersion>
+  <Description>从冰块与土块中发掘旧时代遗物，经过切开、翻新、做旧、仿制与鉴定交易，构建独立于日常经营的收藏与研究线。</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>RelicArchive.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

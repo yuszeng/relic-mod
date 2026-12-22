@@ -1,0 +1,87 @@
+using System.Collections.Generic;
+using RelicArchive.Core;
+using RelicArchive.Items;
+using RelicArchive.Machines;
+using RelicArchive.Supply;
+
+namespace RelicArchive
+{
+    /// <summary>
+    /// 模组主入口：只负责组装各分层模块（IRelicModule）与分发生命周期事件，
+    /// 不包含任何具体玩法逻辑。后续阶段新增功能只需在此追加模块实例。
+    /// </summary>
+    public class ModEntry : IMod
+    {
+        public static ModEntry Instance { get; private set; }
+
+        private readonly List<IRelicModule> modules = new List<IRelicModule>
+        {
+            new RelicItemModule(),
+            new RelicSupplyModule(),
+            new RelicMachineModule(),
+        };
+
+        public void Init(ModManifest manifest)
+        {
+            Instance = this;
+            var log = new ModLog(manifest);
+            ModContext.Initialize(manifest, log);
+            RelicBalance.Define(manifest);
+            log.Log($"{manifest.Name} v{manifest.ModVersion} initialized.");
+        }
+
+        public void OnEnable()
+        {
+            ModHook.OnModItemDirectoryInit += OnItemDirectoryInit;
+            ModHook.OnGameLoadedNormal += OnGameLoadedNormal;
+            ModHook.OnNewGameStarted += OnNewGameStarted;
+
+            foreach (IRelicModule module in modules)
+            {
+                module.OnEnable();
+            }
+
+            ModContext.Log?.Log("RelicArchive enabled.");
+        }
+
+        public void OnDisable()
+        {
+            ModHook.OnModItemDirectoryInit -= OnItemDirectoryInit;
+            ModHook.OnGameLoadedNormal -= OnGameLoadedNormal;
+            ModHook.OnNewGameStarted -= OnNewGameStarted;
+
+            for (int i = modules.Count - 1; i >= 0; i--)
+            {
+                modules[i].OnDisable();
+            }
+
+            ModContext.Log?.Log("RelicArchive disabled.");
+        }
+
+        private void OnItemDirectoryInit(ModItemDirectory directory)
+        {
+            foreach (IRelicModule module in modules)
+            {
+                module.RegisterItems(directory);
+            }
+        }
+
+        private void OnGameLoadedNormal()
+        {
+            NotifyGameReady();
+        }
+
+        private void OnNewGameStarted(string scenarioId)
+        {
+            NotifyGameReady();
+        }
+
+        private void NotifyGameReady()
+        {
+            foreach (IRelicModule module in modules)
+            {
+                module.OnGameReady();
+            }
+        }
+    }
+}
