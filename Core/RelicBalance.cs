@@ -40,9 +40,15 @@ namespace RelicArchive.Core
         private static ConfigEntry<int> cutterWorkGrade4;
         private static ConfigEntry<int> refurbishWork;
         private static ConfigEntry<int> printerPowerPer24Work;
+        private static ConfigEntry<int> restorationUnlockCost;
+        private static ConfigEntry<int> fabricatorUnlockCost;
 
         // ---- 交易与委托 ----
         private static ConfigEntry<int> commissionRewardPct;
+        private static ConfigEntry<int> normalBuyerBudget;
+        private static ConfigEntry<int> researcherBudget;
+        private static ConfigEntry<int> collectorBudget;
+        private static ConfigEntry<int> topCollectorBudget;
 
         public static void Define(ModManifest manifest)
         {
@@ -50,13 +56,13 @@ namespace RelicArchive.Core
             ModConfig config = ModHelper.GetConfig(modId);
 
             scavPrice1 = DefineInt(config, "supply.scav_price_1", 25, 1, 2000, SectionSupply, requiresRestart: true);
-            scavPrice2 = DefineInt(config, "supply.scav_price_2", 65, 1, 2000, SectionSupply, requiresRestart: true);
-            scavPrice3 = DefineInt(config, "supply.scav_price_3", 65, 1, 2000, SectionSupply, requiresRestart: true);
+            scavPrice2 = DefineInt(config, "supply.scav_price_2", 40, 1, 2000, SectionSupply, requiresRestart: true);
+            scavPrice3 = DefineInt(config, "supply.scav_price_3", 130, 1, 2000, SectionSupply, requiresRestart: true);
             scavPrice4 = DefineInt(config, "supply.scav_price_4", 250, 1, 5000, SectionSupply, requiresRestart: true);
 
             excavatorPrice1 = DefineInt(config, "supply.excavator_price_1", 30, 1, 2000, SectionSupply);
-            excavatorPrice2 = DefineInt(config, "supply.excavator_price_2", 78, 1, 2000, SectionSupply);
-            excavatorPrice3 = DefineInt(config, "supply.excavator_price_3", 78, 1, 2000, SectionSupply);
+            excavatorPrice2 = DefineInt(config, "supply.excavator_price_2", 48, 1, 2000, SectionSupply);
+            excavatorPrice3 = DefineInt(config, "supply.excavator_price_3", 156, 1, 2000, SectionSupply);
             excavatorPrice4 = DefineInt(config, "supply.excavator_price_4", 300, 1, 5000, SectionSupply);
 
             minerUnlockCost = DefineInt(config, "supply.miner_unlock_cost", 500, 0, 10000, SectionSupply);
@@ -66,14 +72,20 @@ namespace RelicArchive.Core
             multCounterfeitPct = DefineInt(config, "quality.mult_counterfeit_pct", 80, 10, 200, SectionQuality);
             multNormalPct = DefineInt(config, "quality.mult_normal_pct", 100, 10, 300, SectionQuality);
             multPerfectPct = DefineInt(config, "quality.mult_perfect_pct", 150, 50, 500, SectionQuality);
-            agingValuePerNight = DefineInt(config, "quality.aging_per_night", 5, 1, 100, SectionQuality);
+            agingValuePerNight = DefineInt(config, "quality.aging_per_night", 20, 1, 100, SectionQuality);
 
             cutterWorkNormal = DefineInt(config, "machine.cutter_work_normal", 12, 1, 200, SectionMachine);
             cutterWorkGrade4 = DefineInt(config, "machine.cutter_work_grade4", 24, 1, 200, SectionMachine);
             refurbishWork = DefineInt(config, "machine.refurbish_work", 12, 1, 200, SectionMachine);
             printerPowerPer24Work = DefineInt(config, "machine.printer_power_per_24", 8, 1, 100, SectionMachine);
+            restorationUnlockCost = DefineInt(config, "machine.restoration_unlock_cost", 1500, 0, 20000, SectionMachine);
+            fabricatorUnlockCost = DefineInt(config, "machine.fabricator_unlock_cost", 1000, 0, 20000, SectionMachine);
 
             commissionRewardPct = DefineInt(config, "trade.commission_reward_pct", 125, 100, 300, SectionTrade);
+            normalBuyerBudget = DefineInt(config, "trade.normal_buyer_budget", 300, 50, 5000, SectionTrade);
+            researcherBudget = DefineInt(config, "trade.researcher_budget", 800, 100, 10000, SectionTrade);
+            collectorBudget = DefineInt(config, "trade.collector_budget", 2500, 200, 20000, SectionTrade);
+            topCollectorBudget = DefineInt(config, "trade.top_collector_budget", 4000, 500, 50000, SectionTrade);
         }
 
         public static int GetScavengerPrice(SealedGrade grade)
@@ -118,7 +130,13 @@ namespace RelicArchive.Core
         public static int CutterWorkGrade4 => cutterWorkGrade4.Value;
         public static int RefurbishWork => refurbishWork.Value;
         public static int PrinterPowerPer24Work => printerPowerPer24Work.Value;
+        public static int RestorationUnlockCost => restorationUnlockCost.Value;
+        public static int FabricatorUnlockCost => fabricatorUnlockCost.Value;
         public static int CommissionRewardPercent => commissionRewardPct.Value;
+        public static int NormalBuyerBudget => normalBuyerBudget.Value;
+        public static int ResearcherBudget => researcherBudget.Value;
+        public static int CollectorBudget => collectorBudget.Value;
+        public static int TopCollectorBudget => topCollectorBudget.Value;
 
         private static Func<string> BuildLabel(string key)
         {

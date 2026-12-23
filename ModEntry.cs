@@ -2,7 +2,10 @@ using System.Collections.Generic;
 using RelicArchive.Core;
 using RelicArchive.Items;
 using RelicArchive.Machines;
+using RelicArchive.Showcase;
+using RelicArchive.Story;
 using RelicArchive.Supply;
+using RelicArchive.Trade;
 
 namespace RelicArchive
 {
@@ -19,6 +22,9 @@ namespace RelicArchive
             new RelicItemModule(),
             new RelicSupplyModule(),
             new RelicMachineModule(),
+            new RelicTradeModule(),
+            new RelicShowcaseModule(),
+            new RelicStoryModule(),
         };
 
         public void Init(ModManifest manifest)
@@ -32,6 +38,7 @@ namespace RelicArchive
 
         public void OnEnable()
         {
+            RelicGuideShapeFix.Hook();
             ModHook.OnModItemDirectoryInit += OnItemDirectoryInit;
             ModHook.OnGameLoadedNormal += OnGameLoadedNormal;
             ModHook.OnNewGameStarted += OnNewGameStarted;
@@ -46,6 +53,7 @@ namespace RelicArchive
 
         public void OnDisable()
         {
+            RelicGuideShapeFix.Unhook();
             ModHook.OnModItemDirectoryInit -= OnItemDirectoryInit;
             ModHook.OnGameLoadedNormal -= OnGameLoadedNormal;
             ModHook.OnNewGameStarted -= OnNewGameStarted;
@@ -60,6 +68,7 @@ namespace RelicArchive
 
         private void OnItemDirectoryInit(ModItemDirectory directory)
         {
+            RelicGuideShapeFix.OnDirectoryInit(directory);
             foreach (IRelicModule module in modules)
             {
                 module.RegisterItems(directory);

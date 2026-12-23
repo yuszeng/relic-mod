@@ -108,7 +108,7 @@ namespace RelicArchive.Supply
                         () => LocUtil.Get("network_miner_unlock_desc", "向王尔德打通旧时代矿工队联络线。解锁后拨打 8842 即可支付 100 雇人外出挖矿，2 天后派人带货上门出售。"),
                         onUnlock: EnsurePhoneClientRegistered,
                         tab: null,
-                        iconKey: modId + ":" + RelicItemIds.IceBlock2,
+                        iconKey: modId + ":relic_network_miner",
                         prerequisites: null,
                         cooldownDays: 0,
                         subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),

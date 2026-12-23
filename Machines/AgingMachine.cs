@@ -127,16 +127,19 @@ namespace RelicArchive.Machines
             }
 
             List<GameItem> relics = GetRelicsInChamber();
-            string header = $"做旧收益: +{RelicBalance.AgingValuePerNight}/晚 (无上限 / 不改品质真伪)";
+            string header = LocUtil.Format(RelicTextKeys.MachineAgingHeader, "做旧收益: +{0}/晚 (无上限 / 不改品质真伪)", RelicBalance.AgingValuePerNight);
             if (relics.Count == 0)
             {
-                statusText.SetText(header + "\n待机: 请放入任意遗物");
+                machine.ModifyTag(RelicMachineAnimator.AgingActiveTag, s => s.Enable().SetInt(0));
+                statusText.SetText(header + "\n" + LocUtil.Get(RelicTextKeys.MachineAgingIdle, "待机: 请放入任意遗物"));
                 return;
             }
 
-            string powerLine = RelicMachineCommon.IsPowered(machine, batterySlot)
-                ? $"运行中: 仓内 {relics.Count} 件遗物将在今晚做旧"
-                : $"缺少电力: 仓内 {relics.Count} 件遗物暂停做旧";
+            bool powered = RelicMachineCommon.IsPowered(machine, batterySlot);
+            machine.ModifyTag(RelicMachineAnimator.AgingActiveTag, s => s.Enable().SetInt(powered ? 1 : 0));
+            string powerLine = powered
+                ? LocUtil.Format(RelicTextKeys.MachineAgingRunning, "运行中: 仓内 {0} 件遗物将在今晚做旧", relics.Count)
+                : LocUtil.Format(RelicTextKeys.MachineAgingNoPower, "缺少电力: 仓内 {0} 件遗物暂停做旧", relics.Count);
             statusText.SetText(header + "\n" + powerLine);
         }
 

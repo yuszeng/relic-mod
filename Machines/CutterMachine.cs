@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
+using RelicArchive.Story;
 
 namespace RelicArchive.Machines
 {
@@ -175,7 +176,10 @@ namespace RelicArchive.Machines
                 blockItem.Destroy();
 
                 int level = CutterUpgrade.GetLevel(machine);
-                if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged))
+                if (TrySpawnUniqueSpecialRelic(blockDef))
+                {
+                }
+                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged))
                 {
                     GameItem relic = ItemSpawner.Spawn(relicDef.Id);
                     if (relic != null)
@@ -195,6 +199,51 @@ namespace RelicArchive.Machines
             MachineProgressHelper.FinishProgressTypeMachine(machine);
         }
 
+        private bool TrySpawnUniqueSpecialRelic(SealedBlockDefinition blockDef)
+        {
+            if (blockDef.Id == RelicItemIds.EarthBlock4)
+            {
+                if (StubbornNobleQuest.GetStage() == 1 &&
+                    !RelicSaveData.GetBool("ancient_dream_dust_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 35)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.AncientDreamDust, "ancient_dream_dust_dropped", blockDef.Id);
+                }
+                if (!RelicSaveData.GetBool("ancient_soul_dice_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 20)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.AncientSoulDice, "ancient_soul_dice_dropped", blockDef.Id);
+                }
+            }
+            else if (blockDef.Id == RelicItemIds.IceBlock4)
+            {
+                if (!RelicSaveData.GetBool("ancient_eternal_strain_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 20)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.AncientEternalStrain, "ancient_eternal_strain_dropped", blockDef.Id);
+                }
+                if (!RelicSaveData.GetBool("ancient_ark_reactor_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 20)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.AncientArkReactor, "ancient_ark_reactor_dropped", blockDef.Id);
+                }
+            }
+            return false;
+        }
+
+        private bool GrantUniqueSpecialRelic(string itemId, string saveKey, string blockId)
+        {
+            GameItem special = ItemSpawner.Spawn(itemId);
+            if (special == null)
+            {
+                return false;
+            }
+            RelicSaveData.SetBool(saveKey, true);
+            RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, special);
+            ModContext.Log?.Log($"Cutter opened {blockId} -> {itemId} (unique).");
+            return true;
+        }
+
         public void RefreshStatus()
         {
             if (statusText == null || machine == null)
@@ -211,7 +260,7 @@ namespace RelicArchive.Machines
 
             int level = CutterUpgrade.GetLevel(machine);
             int damagePct = RelicDropTable.GetDamageChancePercent(level);
-            string levelLine = $"Lv.{level}/{CutterUpgrade.MaxLevel} (损坏率 {damagePct}%)";
+            string levelLine = LocUtil.Format(RelicTextKeys.MachineCutterLevel, "Lv.{0}/{1} (损坏率 {2}%)", level, CutterUpgrade.MaxLevel, damagePct);
             if (level < CutterUpgrade.MaxLevel)
             {
                 int pts = CutterUpgrade.GetPoints(machine);
@@ -219,15 +268,15 @@ namespace RelicArchive.Machines
                 levelLine += $" [{pts}/{req}]";
             }
 
-            string speedLine = $"工作速度: {speed}/天 (1~3号需12 / 4号需24)";
+            string speedLine = LocUtil.Format(RelicTextKeys.MachineCutterSpeed, "工作速度: {0}/天 (普通块需12 / 极寒·古雕需24)", speed);
             string state = MachineProgressHelper.GetMachineState(machine);
             string workLine;
             if (state == StateWorking)
             {
                 (int cur, int target) = MachineProgressHelper.GetProgress(machine);
                 workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
-                    ? $"切开中: {cur}/{target}"
-                    : $"缺少电力 ({cur}/{target})";
+                    ? LocUtil.Format(RelicTextKeys.MachineCutterCutting, "切开中: {0}/{1}", cur, target)
+                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerProg, "缺少电力 ({0}/{1})", cur, target);
             }
             else
             {
@@ -238,12 +287,12 @@ namespace RelicArchive.Machines
                         ? RelicBalance.CutterWorkGrade4
                         : RelicBalance.CutterWorkNormal;
                     workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
-                        ? $"就绪: 待切(需工作量 {reqWork})"
-                        : $"缺少电力 (需工作量 {reqWork})";
+                        ? LocUtil.Format(RelicTextKeys.MachineCutterReady, "就绪: 待切(需工作量 {0})", reqWork)
+                        : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerWork, "缺少电力 (需工作量 {0})", reqWork);
                 }
                 else
                 {
-                    workLine = "待机: 请放入封存冰块或土块";
+                    workLine = LocUtil.Get(RelicTextKeys.MachineCutterIdle, "待机: 请放入封存冰块或土块");
                 }
             }
 

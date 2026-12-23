@@ -204,15 +204,17 @@ namespace RelicArchive.Machines
             }
 
             string recipeLine = targetIndex == 1
-                ? "目标完美配方: 废金属×3 + 金属线×2 + 普通电子元件×1"
-                : "目标普通配方: 废金属×2 + 金属线×1";
+                ? LocUtil.Get(RelicTextKeys.MachineRefurbRecipePerfect, "目标完美配方: 废金属×3 + 金属线×2 + 普通电子元件×1")
+                : LocUtil.Get(RelicTextKeys.MachineRefurbRecipeNormal, "目标普通配方: 废金属×2 + 金属线×1");
 
             if (CanStartNextBatch(out _))
             {
-                string qualityLabel = TargetQuality == RelicQuality.Perfect ? "完美" : "普通";
+                string qualityLabel = TargetQuality == RelicQuality.Perfect
+                    ? LocUtil.Get(RelicTextKeys.QualityPerfect, "完美")
+                    : LocUtil.Get(RelicTextKeys.QualityNormal, "普通");
                 string readyText = RelicMachineCommon.IsPowered(machine, batterySlot)
-                    ? $"就绪: 点击右侧按钮修复至 {qualityLabel}"
-                    : "就绪: 缺少电力";
+                    ? LocUtil.Format(RelicTextKeys.MachineRefurbReady, "就绪: 点击右侧按钮修复至 {0}", qualityLabel)
+                    : LocUtil.Get(RelicTextKeys.MachineRefurbNoPower, "就绪: 缺少电力");
                 statusText.SetText(recipeLine + "\n" + readyText);
                 return;
             }
@@ -225,21 +227,21 @@ namespace RelicArchive.Machines
             GameItem relic = FindFirstRelic();
             if (relic == null)
             {
-                return "待机: 请放入待修复遗物";
+                return LocUtil.Get(RelicTextKeys.MachineRefurbIdle, "待机: 请放入待修复遗物");
             }
 
             RelicQuality q = RelicStateHelper.GetQuality(relic);
             if (q == RelicQuality.Counterfeit)
             {
-                return "不可修复: 仿制品无法修复";
+                return LocUtil.Get(RelicTextKeys.MachineRefurbErrCounterfeit, "不可修复: 仿制品无法修复");
             }
             if (q == RelicQuality.Perfect)
             {
-                return "不可修复: 已达完美品质";
+                return LocUtil.Get(RelicTextKeys.MachineRefurbErrPerfect, "不可修复: 已达完美品质");
             }
             if (q == RelicQuality.Normal && TargetQuality == RelicQuality.Normal)
             {
-                return "不可修复: 已是普通品质，请切换目标为「完美」";
+                return LocUtil.Get(RelicTextKeys.MachineRefurbErrAlreadyNormal, "不可修复: 已是普通品质，请切换目标为「完美」");
             }
 
             int scrap = CountMaterial("scrap_metal");
@@ -248,11 +250,11 @@ namespace RelicArchive.Machines
             if (scrap < ReqScrap || wire < ReqWire || elec < ReqElec)
             {
                 return targetIndex == 1
-                    ? $"缺少材料: 废金属 {scrap}/{ReqScrap}, 金属线 {wire}/{ReqWire}, 电子元件 {elec}/{ReqElec}"
-                    : $"缺少材料: 废金属 {scrap}/{ReqScrap}, 金属线 {wire}/{ReqWire}";
+                    ? LocUtil.Format(RelicTextKeys.MachineRefurbMissing3, "缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}, 电子元件 {4}/{5}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec)
+                    : LocUtil.Format(RelicTextKeys.MachineRefurbMissing2, "缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}", scrap, ReqScrap, wire, ReqWire);
             }
 
-            return "待机";
+            return LocUtil.Get("machine_idle_short", "待机");
         }
 
         private bool CanStartNextBatch(out GameItem relic)

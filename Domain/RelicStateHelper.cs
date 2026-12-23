@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RelicArchive.Core;
 using RelicArchive.Items;
 
@@ -13,6 +14,28 @@ namespace RelicArchive.Domain
     /// </summary>
     public static class RelicStateHelper
     {
+        public const string QualityFeatureCategory = "CATEGORY_RELIC_QUALITY";
+        public const string AuthFeatureCategory = "CATEGORY_RELIC_AUTHENTICITY";
+
+        public static List<ItemCondition> BuildQualityConditions()
+        {
+            return new List<ItemCondition>
+            {
+                GetQualityCondition(RelicQuality.Damaged),
+                GetQualityCondition(RelicQuality.Counterfeit),
+                GetQualityCondition(RelicQuality.Normal),
+                GetQualityCondition(RelicQuality.Perfect),
+            };
+        }
+
+        public static void RegisterLabelerConditions()
+        {
+            if (ItemConditionList.conditionLookup != null)
+            {
+                ItemConditionList.conditionLookup[QualityFeatureCategory] = BuildQualityConditions();
+            }
+        }
+
         public static bool IsRelic(GameItem item)
         {
             return item != null && item.IsTag(RelicItemIds.TagRelic);
@@ -74,6 +97,7 @@ namespace RelicArchive.Domain
             item.lateUnitValue = (long)clampedNights * RelicBalance.AgingValuePerNight;
 
             SyncQualityFeature(item, quality);
+            SyncAuthenticityFeature(item, quality);
             item.SyncModifiedState();
         }
 
@@ -81,7 +105,6 @@ namespace RelicArchive.Domain
         {
             string qualityText = GetQualityDisplay(quality);
             ItemCondition cond = GetQualityCondition(quality);
-            int valueModPct = RelicBalance.GetQualityMultiplierPercent(quality) - 100;
 
             ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
             if (feature == null)
@@ -99,8 +122,41 @@ namespace RelicArchive.Domain
             feature.useCondition = true;
             feature.fakeCondition = cond;
             feature.realCondition = cond;
-            feature.SetPreExposedValueMod(valueModPct);
-            feature.SetValueModifier(valueModPct);
+            // unitValue 已包含品质倍率，此处固定为 0 以防 GetCurrentValue 二次叠乘
+            feature.SetPreExposedValueMod(0);
+            feature.SetValueModifier(0);
+        }
+
+        private static void SyncAuthenticityFeature(GameItem item, RelicQuality quality)
+        {
+            const string AuthFeatureId = "relic_authenticity";
+            const string AuthCategory = "CATEGORY_RELIC_AUTHENTICITY";
+
+            ItemFeature auth = item.FindItemFeatureByID(AuthFeatureId);
+            if (quality != RelicQuality.Counterfeit)
+            {
+                if (auth != null)
+                {
+                    auth.isDisabled = true;
+                }
+                return;
+            }
+
+            if (auth == null)
+            {
+                auth = new ItemFeature(AuthCategory);
+                auth.identifier = AuthFeatureId;
+                item.AddItemFeature(auth);
+            }
+
+            auth.isDisabled = false;
+            auth.isExposable = true;
+            auth.useCondition = true;
+            auth.isFeatureMatch = false;
+            auth.fakeCondition = ItemConditionList.CreateNonReplica();
+            auth.realCondition = ItemConditionList.CreateReplica();
+            auth.SetPreExposedValueMod(0);
+            auth.SetValueModifier(0);
         }
 
         private static string GetQualityDisplay(RelicQuality quality)
@@ -116,13 +172,35 @@ namespace RelicArchive.Domain
 
         private static ItemCondition GetQualityCondition(RelicQuality quality)
         {
+            int modVal;
+            string id;
             switch (quality)
             {
-                case RelicQuality.Perfect: return ItemConditionList.CreatePerfectQualityIngot();
-                case RelicQuality.Normal: return ItemConditionList.CreateFairQualityIngot();
-                case RelicQuality.Damaged: return ItemConditionList.CreateLowQualityIngot();
-                default: return ItemConditionList.CreateVeryLowQualityIngot();
+                case RelicQuality.Damaged:
+                    id = "relic_quality_damaged";
+                    modVal = 60;
+                    break;
+                case RelicQuality.Counterfeit:
+                    id = "relic_quality_counterfeit";
+                    modVal = 80;
+                    break;
+                case RelicQuality.Normal:
+                    id = "relic_quality_normal";
+                    modVal = 100;
+                    break;
+                default:
+                    id = "relic_quality_perfect";
+                    modVal = 150;
+                    break;
             }
+
+            return new ItemCondition
+            {
+                category = QualityFeatureCategory,
+                identifier = id,
+                display = GetQualityDisplay(quality),
+                modValue = modVal,
+            };
         }
 
         public static void SetQuality(GameItem item, RelicQuality quality)

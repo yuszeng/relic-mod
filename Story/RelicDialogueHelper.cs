@@ -1,0 +1,101 @@
+using System;
+
+namespace RelicArchive.Story
+{
+    /// <summary>
+    /// 剧情与 NPC 对话通用工具：集中处理物品检索消耗、分支挂载、店铺开张/离店等复用逻辑。
+    /// </summary>
+    internal static class RelicDialogueHelper
+    {
+        public static GameItem FindEmporiumItem(Func<GameItem, bool> predicate)
+        {
+            if (EmporiumEntry.Instance == null || predicate == null)
+            {
+                return null;
+            }
+            var inventories = new[]
+            {
+                EmporiumEntry.Instance.backInvinvElement,
+                EmporiumEntry.Instance.frontInvinvElement,
+                EmporiumEntry.Instance.backInvinvElementCounter,
+            };
+            foreach (var inv in inventories)
+            {
+                if (inv?.childItems == null)
+                {
+                    continue;
+                }
+                foreach (GameItem item in inv.childItems)
+                {
+                    if (item != null && predicate(item))
+                    {
+                        return item;
+                    }
+                }
+            }
+            return null;
+        }
+
+        public static bool HasCash(int amount)
+        {
+            return PlayerStore.Instance != null && PlayerStore.Instance.GetCash() >= amount;
+        }
+
+        public static void SpendCash(int amount)
+        {
+            PlayerStore.Instance?.PayMoney(amount, playRegisterSound: true);
+        }
+
+        public static void GrantCash(int amount)
+        {
+            PlayerStore.Instance?.PayMoney(-amount, playRegisterSound: true);
+        }
+
+        public static Dialogue CreatePlayerNode(string text)
+        {
+            return new Dialogue().SetText("PLAYER", text);
+        }
+
+        public static void AddBranch(
+            Dialogue parent,
+            string iconItemId,
+            string choiceLabel,
+            string playerSpeech,
+            Action<Dialogue> onChosen)
+        {
+            Dialogue replyNode = CreatePlayerNode(playerSpeech);
+            GameItem icon = string.IsNullOrEmpty(iconItemId) ? null : DirectoryMaster.Item(iconItemId);
+            parent.AddChoice(icon, choiceLabel, string.Empty, replyNode, () => onChosen?.Invoke(replyNode));
+        }
+
+        public static void EndWithShop(Dialogue node, StoreClient client, Action beforeIntroduce = null)
+        {
+            node.SetEndAction(delegate
+            {
+                beforeIntroduce?.Invoke();
+                client.OnIntroduced();
+            });
+        }
+
+        public static void EndWithLeave(Dialogue node)
+        {
+            node.SetEndAction(delegate
+            {
+                DialogUIManager.Instance?.CurrentClientLeave();
+            });
+        }
+
+        public static void GiveDirectItemOrEmporium(string itemId)
+        {
+            if (PlayerStore.Instance == null)
+            {
+                return;
+            }
+            GameItem item = DirectoryMaster.Item(itemId);
+            if (item != null)
+            {
+                GraphUtils.EmporiumTryAdd(item);
+            }
+        }
+    }
+}

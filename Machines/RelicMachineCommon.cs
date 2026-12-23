@@ -40,6 +40,7 @@ namespace RelicArchive.Machines
             machine.EnableTag("CONTAINER_TAG");
             machine.EnableTag("manufacture");
             machine.EnableTag(TagRelicMachine);
+            RelicMachineAnimator.Register(machine);
             return machine;
         }
 

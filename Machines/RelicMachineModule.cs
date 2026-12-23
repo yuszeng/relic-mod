@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RelicArchive.Core;
+using RelicArchive.Domain;
 using RelicArchive.Items;
+using RelicArchive.Story;
 
 namespace RelicArchive.Machines
 {
@@ -11,14 +13,22 @@ namespace RelicArchive.Machines
     /// </summary>
     public sealed class RelicMachineModule : IRelicModule
     {
-        private static readonly string[] ShopMachineIds =
+        private const string CardSubtitle = "RelicMining";
+
+        private static readonly string[] AlwaysShopIds =
         {
             RelicItemIds.CutterMachine,
+            RelicItemIds.RelicGuide,
+        };
+
+        private static readonly string[] RestorationShopIds =
+        {
             RelicItemIds.RefurbishMachine,
             RelicItemIds.AgingMachine,
         };
 
         private Harmony harmony;
+        private bool networkRegistered;
 
         public string ModuleName => "Machines";
 
@@ -31,6 +41,7 @@ namespace RelicArchive.Machines
 
         public void OnDisable()
         {
+            networkRegistered = false;
             ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItems;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
@@ -40,11 +51,75 @@ namespace RelicArchive.Machines
         {
             directory.Add(RelicItemIds.CutterMachine, CutterMachine.Create);
             directory.Add(RelicItemIds.RefurbishMachine, RefurbishMachine.Create);
+            directory.Add(RelicItemIds.FabricatorMachine, FabricatorMachine.Create);
             directory.Add(RelicItemIds.AgingMachine, AgingMachine.Create);
         }
 
         public void OnGameReady()
         {
+            RelicMachineAnimator.EnsureAttached();
+            RegisterRestorationUpgrade();
+        }
+
+        private void RegisterRestorationUpgrade()
+        {
+            string modId = ModContext.ModId;
+            if (networkRegistered || string.IsNullOrEmpty(modId))
+            {
+                return;
+            }
+
+            try
+            {
+                ModHelper.AddNetworkUpgrade(
+                    modId,
+                    RelicQuestState.RestorationUnlockUpgradeId,
+                    RelicBalance.RestorationUnlockCost,
+                    CardSubtitle,
+                    () => LocUtil.Get("network_restoration_unlock_title", "遗物修复与做旧渠道"),
+                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发修复机与做旧机；若机器丢失，后续可在博士处重新购回。"),
+                    onUnlock: GrantRestorationMachinesIfMissing,
+                    tab: null,
+                    iconKey: modId + ":relic_network_restoration",
+                    prerequisites: null,
+                    cooldownDays: 0,
+                    subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                    alreadyBought: null,
+                    recommended: true);
+                networkRegistered = true;
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicMachineModule RegisterRestorationUpgrade failed: " + ex);
+            }
+        }
+
+        private static void GrantRestorationMachinesIfMissing()
+        {
+            try
+            {
+                if (PlayerStore.Instance == null)
+                {
+                    return;
+                }
+                foreach (string machineId in RestorationShopIds)
+                {
+                    if (PlayerStore.Instance.IsPlayerOwnThisItem(machineId))
+                    {
+                        continue;
+                    }
+                    GameItem item = DirectoryMaster.Item(machineId);
+                    if (item != null)
+                    {
+                        GraphUtils.EmporiumTryAdd(item);
+                    }
+                }
+                ModContext.Log?.Log("Granted RefurbishMachine & AgingMachine on Wilde restoration unlock.");
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("GrantRestorationMachinesIfMissing failed: " + ex);
+            }
         }
 
         private static void OnPlaceInventorItems(List<GameItem> playerOwnedItems)
@@ -68,13 +143,25 @@ namespace RelicArchive.Machines
                     }
                 }
 
-                foreach (string machineId in ShopMachineIds)
+                foreach (string machineId in AlwaysShopIds)
                 {
                     if (ownedIds.Contains(machineId) || PlayerStore.Instance.IsPlayerOwnThisItem(machineId))
                     {
                         continue;
                     }
                     PlayerStore.Instance.AddDirectSellingItemToTable(machineId);
+                }
+
+                if (RelicQuestState.IsRestorationUnlocked())
+                {
+                    foreach (string machineId in RestorationShopIds)
+                    {
+                        if (ownedIds.Contains(machineId) || PlayerStore.Instance.IsPlayerOwnThisItem(machineId))
+                        {
+                            continue;
+                        }
+                        PlayerStore.Instance.AddDirectSellingItemToTable(machineId);
+                    }
                 }
             }
             catch (Exception ex)

@@ -12,6 +12,8 @@ namespace RelicArchive.Items
         // ---- 通用 Tag ----
         public const string TagRelic = "RELIC_ITEM_TAG";
         public const string TagSealedBlock = "RELIC_SEALED_BLOCK_TAG";
+        public const string TagRelicChip = "RELIC_CHIP_TAG";
+        public const string TagChipTargetRelic = "RELIC_CHIP_TARGET_ID_STRING";
         public const string TagIceCategory = "RELIC_CAT_ICE_TAG";
         public const string TagEarthCategory = "RELIC_CAT_EARTH_TAG";
         public const string TagQuality = "RELIC_QUALITY_INT";
@@ -33,7 +35,22 @@ namespace RelicArchive.Items
         // ---- 机器（4 台） ----
         public const string CutterMachine = "relic_cutter_machine";
         public const string RefurbishMachine = "relic_refurbish_machine";
+        public const string FabricatorMachine = "relic_fabricator_machine";
         public const string AgingMachine = "relic_aging_machine";
+
+        // ---- 展示柜与灯牌 ----
+        public const string RelicShowcase = "relic_showcase";
+        public const string RelicSign = "relic_sign";
+        public const string RelicGuide = "relic_guide";
+
+        // ---- 研究解锁配方芯片 ----
+        public const string HydroreedFilterChip = "relic_chip_hydroreed_filter";
+
+        // ---- 特殊任务遗物 ----
+        public const string AncientDreamDust = "relic_ancient_dream_dust";
+        public const string AncientSoulDice = "relic_ancient_soul_dice";
+        public const string AncientEternalStrain = "relic_ancient_eternal_strain";
+        public const string AncientArkReactor = "relic_ancient_ark_reactor";
 
         // ---- 10 种冰块科技遗物 ----
         public const string IceElecComp = "relic_ice_elec_comp";

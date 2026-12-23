@@ -35,29 +35,29 @@ tt_relic_meta,Category: {0} | Tier: {1}
 tt_relic_quality,Quality: {0}
 tt_relic_aging,Aged: {0} nights (+{1})
 
-item_relic_ice_block_1_name,Sealed Ice Block (Grade 1)
+item_relic_ice_block_1_name,Shallow Sealed Ice Block
 item_relic_ice_block_1_desc,A frosty block with faint metallic reflections inside.
 item_relic_ice_block_1_flavor,Cut it open to potentially recover low-tier tech relics.
-item_relic_ice_block_2_name,Sealed Ice Block (Grade 2)
+item_relic_ice_block_2_name,Dense Sealed Ice Block
 item_relic_ice_block_2_desc,Dense translucent ice enclosing an orderly industrial shape.
-item_relic_ice_block_2_flavor,Denser than Grade 1 and worth cutting carefully.
-item_relic_ice_block_3_name,Sealed Ice Block (Grade 3)
+item_relic_ice_block_2_flavor,Denser than shallow ice and worth cutting carefully.
+item_relic_ice_block_3_name,Deep Azure Ice Block
 item_relic_ice_block_3_desc,Deep blue permafrost containing precision old-world hardware.
 item_relic_ice_block_3_flavor,High chance of containing mid or high-tier tech relics.
-item_relic_ice_block_4_name,Sealed Ice Block (Grade 4)
+item_relic_ice_block_4_name,Cryo-Core Ice Block
 item_relic_ice_block_4_desc,Rare deep-glacier cryo-crystal block faintly revealing an energy core silhouette.
 item_relic_ice_block_4_flavor,Takes double work to cut, with a high chance of top-tier relics.
 
-item_relic_earth_block_1_name,Sealed Earth Block (Grade 1)
+item_relic_earth_block_1_name,Shallow Silt Earth Block
 item_relic_earth_block_1_desc,Loose ancient sediment mixed with scattered debris.
 item_relic_earth_block_1_flavor,Commonly found in shallow ruins.
-item_relic_earth_block_2_name,Sealed Earth Block (Grade 2)
+item_relic_earth_block_2_name,Compacted Ancient Earth Block
 item_relic_earth_block_2_desc,Compacted dark ancient soil mixed with broken pottery shards and grit.
 item_relic_earth_block_2_flavor,May preserve intact artifacts or documents.
-item_relic_earth_block_3_name,Sealed Earth Block (Grade 3)
+item_relic_earth_block_3_name,Deep Ruin Earth Block
 item_relic_earth_block_3_desc,Heavy deep-ruin earth block with bronze and gold glints peeking from the soil.
 item_relic_earth_block_3_flavor,Excavated from core ruin sites.
-item_relic_earth_block_4_name,Sealed Earth Block (Grade 4)
+item_relic_earth_block_4_name,Gilded Relief Earth Block
 item_relic_earth_block_4_desc,Deep ancient earth block embedding weathered carved stone reliefs and golden motifs.
 item_relic_earth_block_4_flavor,Requires extra work to cut, likely hiding top-tier relics.
 
@@ -146,14 +146,14 @@ mech_label_material,Input
 mech_label_output,Output
 mech_label_status,Status
 mech_note_cutter_name,Relic Cutter Manual
-mech_note_cutter_body,Insert sealed ice or earth blocks and power the machine to cut them open. Grades 1-3 take 12 work; Grade 4 takes 24 work. Base damage chance is 25%; drag electronics/wire to upgrade up to Lv.3 (0% damage).
+mech_note_cutter_body,Insert sealed ice or earth blocks and power the machine to cut them open. Normal blocks take 12 work; Cryo-Core/Gilded Relief take 24 work.\nBase speed: 12/day; base damage chance 25% (drag electronics/wire to upgrade to Lv.3, 0%).\nModules: Performance = speed, Efficiency = power reduction, Quality = no effect. Empty blocks never trigger damage.
 courier_miner_empty,Sorry boss, the tunnel collapsed this run—not a single decent sealed block came out!
 courier_miner_deliver,Boss, the crew dug up {0} sealed block(s) this run. They're on the counter for you to pick!
 item_relic_refurbish_machine_name,Relic Restorer
 item_relic_refurbish_machine_desc,Select target quality and click Restore to repair relics immediately (100% success). Normal: Scrap Metal x2 + Wire x1; Perfect: Scrap Metal x3 + Wire x2 + Common Electronic x1. Counterfeits cannot be restored.
 item_relic_refurbish_machine_flavor,A precision archaeological restoration bench.
 item_relic_aging_machine_name,Relic Aging Chamber
-item_relic_aging_machine_desc,Adds 1 aging night (+5 flat final value) per night to all relics inside. Does not alter quality or authenticity; no cap, and progress is kept if removed.
+item_relic_aging_machine_desc,Adds 1 aging night (+20 flat final value) per night to all relics inside. Does not alter quality or authenticity; no cap, and progress is kept if removed.
 item_relic_aging_machine_flavor,A controlled climate chamber simulating centuries of patina.
 mech_label_relic_in,Relic
 mech_label_material_parts,Materials
@@ -167,7 +167,204 @@ tt_relic_quality_counterfeit,Quality: Counterfeit
 tt_relic_quality_normal,Quality: Normal
 tt_relic_quality_perfect,Quality: Perfect
 mech_note_aging_name,Aging Chamber Manual
-mech_note_aging_body,Insert any relic and power the machine to add +5 flat final value per night (not multiplied by quality).\nDoes not alter quality or authenticity. Progress persists if removed. No speed modules.
+mech_note_aging_body,Insert any relic and power the machine to add +20 flat final value per night (not multiplied by quality).\nDoes not alter quality or authenticity. Progress persists if removed. No speed modules.
 type_relic_display,Old-World Relic
 restore_target_normal,Restore to Normal
 restore_target_perfect,Restore to Perfect
+item_relic_fabricator_machine_name,Relic Fabricator
+item_relic_fabricator_machine_desc,Insert a relic chip and matching materials to fabricate counterfeit relics. Chips are reusable; queues automatically when materials suffice. Performance modules +25% speed, Efficiency modules -25% power.
+item_relic_fabricator_machine_flavor,A reverse-engineered precision replicator tuned for old-world artifacts.
+mech_label_chip,Chip
+mech_note_fabricator_name,Fabricator Manual
+mech_note_fabricator_body,Insert a relic chip and required materials, then power the machine to fabricate Counterfeit relics.\nBase speed: 24/night (Low 1 / Mid 2 / High 3 / Top 4 nights); Power: 8kJ per 24 work.\nModules: Performance = speed, Efficiency = power reduction, Quality = no effect.\nChips are never consumed and auto-queue while materials last.
+mech_fabricator_cancel_confirm,Cancel current fabrication? Consumed materials will not be refunded.
+item_relic_chip_fmt,Relic Chip ({0})
+item_relic_chip_desc,Insert into the Relic Fabricator to produce a counterfeit relic. Reusable and never consumed.
+tt_chip_meta,Target: {0} | {1}
+tt_chip_sam_blocked,Current story route blocks Top-tier fabrication
+npc_relic_buyer_normal_name,Relic Browser
+npc_relic_buyer_normal_greet,Heard you carry old-world curios? I didn't bring an appraiser—just looking for affordable Low-tier relics.
+npc_relic_buyer_upper_name,Upper-Level Patron
+npc_relic_buyer_upper_greet_appraiser,I'm looking for decent Mid-tier relics. I brought my appraiser today, so don't try passing off counterfeits.
+npc_relic_buyer_upper_greet_plain,I'm interested in Mid-tier old-world relics. Forgot my appraiser at home today, so anything that catches my eye works.
+npc_relic_collector_name,Evelyn
+npc_relic_collector_greet,I collect Mid-tier and higher old-world relics. I carry a precision appraiser and only buy genuine pieces.
+npc_relic_researcher_name,Elena
+npc_relic_researcher_greet,I'm acquiring ice-sealed tech relics. I brought an appraiser—I need authentic samples for reverse-engineering.
+npc_relic_sam_name,Sam Gao
+npc_relic_officer_name,Upper-Level Officer
+item_relic_showcase_name,Relic Display Case
+item_relic_showcase_desc,Occupies 3x3 in the showcase and provides a 5x5 inner space for relics. No appraisal or price changes; contents count toward showcase stats.
+item_relic_showcase_flavor,A dust-sealed glass case with soft display lighting.
+relic_showcase_panel,Display Space (5x5)
+item_relic_sign_name,Relic Sign
+item_relic_sign_desc,Place in the showcase to attract relic buyers (shared by Ice and Earth relics). Does not alter prices or appraise items.
+item_relic_chip_hydroreed_filter_name,3D Printer Chip (Hydroreed Filter)
+item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. Insert into the 3D Printer to print a Hydroreed Filter.
+net_story_group,Relic Contacts & Quests
+net_collector_title,Upper-Level Collector (Tel 8843)
+net_collector_desc,3-stage collection commissions (authentic relics only, 1.25x payout, refreshable anytime).
+net_researcher_title,Old-World Researcher (Tel 8844)
+net_researcher_desc,3-stage tech relic research quest. Completing Stage 3 unlocks Moisture Farm limit removal and Hydroreed Filter 3D Printer Chip.
+net_sam_title,Sam Gao (Tel 8845)
+net_sam_desc,Underground relic tech broker. Protecting or betraying Sam Gao determines access to Top-tier fabrication chips.
+note_normal_fab_title,Standard Relic Fabrication Notes
+note_normal_fab_body,Documents standard assembly protocols for relic fabrication chips.
+cfg_trade_normal_buyer_budget,Normal Relic Buyer Budget
+cfg_trade_researcher_budget,Researcher Buyer Budget
+cfg_trade_collector_budget,Collector Buyer Budget
+cfg_trade_top_collector_budget,Top Collector Budget
+item_relic_ancient_dream_dust_name,Ancient Special Dream Dust
+item_relic_ancient_dream_dust_desc,A mysterious crystalline powder from an old-world vault. Rumored to bring pure euphoria—and unknown mutagenic properties.
+item_relic_ancient_dream_dust_flavor,A legendary relic whisper-traded in upper-level back alleys.
+npc_stubborn_male_name,Roland
+item_relic_guide_name,Relic Archive Guide
+item_relic_guide_desc,A handbook for the relic workshop, from sealed blocks to upper-level collections.
+npc_stubborn_girl_name,Roland?
+npc_stubborn_scav_name,Roland
+npc_stubborn_courtesan_name,Roland
+npc_stubborn_tycoon_name,Roland
+
+cfg_machine_restoration_unlock_cost,Wilde Restoration Unlock Cost
+cfg_machine_fabricator_unlock_cost,Sam Fabricator Unlock Cost
+network_restoration_unlock_title,Relic Restoration & Aging Channel
+network_restoration_unlock_desc,Unlock the relic restoration line. Grants the Refurbish and Aging machines on unlock; lost machines can be rebought from the Inventor.
+
+item_relic_ancient_soul_dice_name,Ancient Swap Dice
+item_relic_ancient_soul_dice_desc,A mysterious die engraved with swap runes, paired with an ancient stone shaker cup. An illicit old-world lab toy that triggers bizarre reactions with whoever is nearby.
+item_relic_ancient_soul_dice_flavor,The swap runes feel warm to the touch, and faint scorch marks linger inside the stone cup.
+item_relic_ancient_eternal_strain_name,Ancient Eternal Strain
+item_relic_ancient_eternal_strain_desc,A bioluminescent blue plant sealed inside a glass dome. A tiny whiff of its pollen is lethal, yet continuing to inhale it while poisoned triggers rapid cellular regeneration—capable of becoming either a miracle cure or a deadly toxin.
+item_relic_ancient_eternal_strain_flavor,Fine blue spores cling to the glass dome, separating life and death by a thin crystal wall.
+item_relic_ancient_ark_reactor_name,Ancient Ark Reactor
+item_relic_ancient_ark_reactor_desc,A compact chest-mounted power core rumored to be the prototype for the entire space station's energy grid. Frozen too long and heavily damaged—perhaps there is a way to repair it.
+item_relic_ancient_ark_reactor_flavor,A faint blue pulse still flickers within its ring coils, waiting to reignite.
+# Auto-synced keys (ZH placeholder pending EN translation)
+machine_aging_header,做旧收益: +{0}/晚 (无上限 / 不改品质真伪)
+machine_aging_idle,待机: 请放入任意遗物
+machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
+machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
+machine_cutter_level,Lv.{0}/{1} (损坏率 {2}%)
+machine_cutter_speed,工作速度: {0}/天 (普通块需12 / 极寒·古雕需24)
+machine_cutter_cutting,切开中: {0}/{1}
+machine_cutter_nopower_prog,缺少电力 ({0}/{1})
+machine_cutter_ready,就绪: 待切(需工作量 {0})
+machine_cutter_nopower_work,缺少电力 (需工作量 {0})
+machine_cutter_idle,待机: 请放入封存冰块或土块
+machine_fab_running,制造中（仿制）: {0}\n进度: {1}/{2} ({3}%) | 速度: {4}/晚 | 耗电: {5}kJ\n材料可续造队列: {6} 件
+machine_fab_idle,待机 | 速度: {0}/晚 | 耗电: {1}kJ\n请放入遗物制作芯片与对应材料（芯片不消耗）。
+machine_fab_top_blocked,目标: {0}（仿制）\n当前剧情路线禁止制造顶级遗物。
+machine_fab_nopower,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n电力不足，请接入电源或充电电池。
+machine_fab_missing_mat,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n材料不足，请参考芯片说明放入材料。
+machine_fab_ready,就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ | 可连续制造: {3} 件
+machine_refurb_recipe_perfect,目标完美配方: 废金属×3 + 金属线×2 + 普通电子元件×1
+machine_refurb_recipe_normal,目标普通配方: 废金属×2 + 金属线×1
+machine_refurb_ready,就绪: 点击右侧按钮修复至 {0}
+machine_refurb_nopower,就绪: 缺少电力
+machine_refurb_idle,待机: 请放入待修复遗物
+machine_refurb_err_counterfeit,不可修复: 仿制品无法修复
+machine_refurb_err_perfect,不可修复: 已达完美品质
+machine_refurb_err_already_normal,不可修复: 已是普通品质，请切换目标为「完美」
+machine_refurb_missing_3,"缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}, 电子元件 {4}/{5}"
+machine_refurb_missing_2,"缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}"
+machine_idle_short,待机
+collector_stage_label_0,初级收藏
+collector_stage_label_1,稀有收藏
+collector_stage_label_2,顶级收藏
+collector_stage0_greet,哼，要不是听说你这间下层区小店居然能淘到像样的古董真品，本小姐才懒得踩着高跟鞋下来吹风呢。
+collector_stage0_task,先说好，我对那些冰冷的铁疙瘩没兴趣——本小姐只收藏从土块里挖出来的旧时代艺术与生活遗物，越有年代感越合我胃口。\n【{0}委托】帮我寻一件真品「{1}」过来。别让我等太久，我可没多少耐心哦？
+collector_stage1_greet,哎呀，又见面了，小店主。可别露出那种自以为是的眼神啊——我才不是特意来看你的，只是上层区那帮土老帽的藏品实在俗气透顶。
+collector_stage1_task,上次从你这儿带回去的土块遗物摆在客厅里意外地耐看，连我闺蜜都偷偷打听是从哪儿淘来的呢。\n【{0}委托】这次本小姐点名想要真品「{1}」，你应该不会让本小姐失望吧？
+collector_stage2_greet,啧，每周六都准时往你这小破店跑，搞得像是在约会一样……喂，不许偷笑，笨蛋！
+collector_stage2_task,不过说真的，只有你这儿的泥土遗物还保留着一点老时代的体温，跟上层区那些冷冰冰的复制品完全不一样。\n【{0}委托】把真品「{1}」送到我面前吧——要是办妥了，晚上请本小姐喝一杯也不是不行？
+collector_choice_submit,交付委托「{0}」（真品）
+collector_missing,噗，柜台后面空空如也嘛。真品「{0}」还没弄到手？仿制品可糊弄不了我的眼睛哦。算了，我先在店里逛逛，看看有没有别的土块真货。
+collector_choice_refresh_btn,刷新委托目标
+collector_choice_refresh,换一个委托目标
+collector_refresh_reply,真拿你没办法，那就顺着你的意思换成「{0}」（真品）好了。别想偷懒，我先看看你店里的土块遗物。
+collector_choice_note,购买普通制作技术笔记（{0}）
+collector_note_no_cash,你手头现金不足 {0}。我先看看店里的货。
+collector_note_success,笔记已经放你柜台上了，顺便看看你店里还有什么好货。
+collector_choice_browse,先看看店里的货吧
+researcher_stage_label_0,初步研究
+researcher_stage_label_1,深入研究
+researcher_stage_label_2,古代技术
+researcher_stage0_greet,（她推了推鼻梁上的黑框眼镜，神情紧绷地打量着四周。）\n抱歉，我是周三例行过来采集旧时代科技样本的研究员。我随身带着高精度鉴定机，店里如果有冰块里切出来的科技遗物，只要是真品我都会按研究预算收下。
+researcher_stage0,研究所那边的老设备太缺乏有效对照组了，只有封存在极寒冰层里的旧时代零件才足够完整。\n【{0}任务】目前急需真品「{1}」作为对照样本，拜托你帮我留意一下。
+researcher_stage1_greet,（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，露出的眉眼比上次柔和好看得多。）\n周三好，店主。上次你提供的样本数据比研究所预期的还要干净，让我少熬了好几个通宵呢。
+researcher_stage1,说起来，每次来你这儿挑样本，总比在研究所里被一帮老学究盯着写报告自在多了。\n【{0}任务】这周我需要真品「{1}」，要是柜台上有其他冰块科技遗物我也会一并看看。
+researcher_stage2_greet,（她轻笑着走进店里，早已没了初见时那种生人勿近的学者架子，神态舒展又动人。）\n又是周三了，老实说，每周来你这里挑样本是我整周最轻松的时候——连实验室的咖啡喝起来都没你店里的空气顺口。
+researcher_stage2,我的集水与过滤课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的冰块遗物。\n【{0}任务】只要再拿到真品「{1}」，这项技术就能彻底突破瓶颈了。
+researcher_sam_concern,对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？
+researcher_choice_submit_btn,提交「{0}」（真品）
+researcher_choice_submit,提交研究样本「{0}」（真品）
+researcher_missing,唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。
+researcher_tech_unlock_msg,\n【技术解锁】已解除多台集水器共享空气限制，并开放古代九头蛇过滤器 3D 打印芯片购买！
+researcher_choice_refresh,更换研究样本
+researcher_refresh_reply,好的，我重新调整下实验清单，那就改找真品「{0}」吧。我先看看你店里的其他冰块科技遗物。
+researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。\n我会继承山姆·高的意志——其实最近我自己也在破解那 4 种「顶级旧时代遗物」的加密芯片。这批芯片我只在这里出售这一次，一共 {0} 信用点，你要接手吗？
+researcher_buy_top_btn,买下全部顶级芯片（{0}）
+researcher_choice_buy_top_chips,买下 4 种顶级加密芯片（{0} 信用点，仅此一次）
+researcher_buy_top_no_cash,你手头现金不够 {0} 信用点。没关系，我先看看你店里的货。
+researcher_buy_top_chips_reply,4 种顶级加密芯片已经放进你的仓库了。这是我唯一一次出手这批芯片，替我们好好保存它们吧。
+researcher_buy_top_skip,暂时先不买
+researcher_ask_sam_top,询问山姆·高与顶级芯片
+researcher_rebuy_btn,补购遗物制作机（{0} 信用点）
+researcher_unlock_fab_btn,解锁并购买遗物制作机（{0} 信用点）
+researcher_rebuy_no_cash,你手头现金不足 {0} 信用点，等凑够了周三再找我拿制作机吧。我先看看柜台上的冰块遗物。
+researcher_rebuy_success,我把山姆·高留下的那台遗物制作机整理好放到你仓库里了。虽然是仿制设备，但请妥善保管，别再弄丢了。
+sam_betrayed_line,……（山姆·高已在拾荒场被警官带走。）
+sam_stage0_line1,老板，初次见面，我叫山姆·高！听说每周三都有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
+sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我平时带些封存土块和冰块过来卖，手里还留着当年实验室流出来的遗物制作机和低、中、高档仿制芯片——只要付解锁费，我就能把制作机和全套芯片货源都给你摆上！
+sam_stage1_line1,又到周五啦，老板！我这周照例带了些封存土块和冰块过来。
+sam_stage1_line2,跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走，大概还记着我当年偷偷把她的研究数据拿去换宵夜的事吧。说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。
+sam_stage1_line3,坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，下周风声要是更紧，我可能得避一避。
+sam_stage2_line1,老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。
+sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！
+sam_choice_unlock_btn,解锁遗物制作机（{0} 信用点）
+sam_choice_unlock_player,花 {0} 信用点解锁「遗物制作机」与芯片渠道
+sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。不花这笔钱我这边就只摆土块和冰块，先挑几块吧！
+sam_unlock_success,痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，周五来我这儿都能再补买。芯片和土块冰块我也一并给你摆柜台上了，慢慢挑！
+sam_choice_skip,先不解锁
+sam_skip_reply,行吧，那给你看看我最近收购的遗物块
+officer_greet,例行盘查。我们正在追查一批流出的旧时代加密芯片，有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？
+officer_choice_seen_btn,见过（告诉警官他去了拾荒场）
+officer_choice_seen_player,见过，他刚往拾荒场那边去了
+officer_seen_reply,干得好，配合执法。我们这就带队去拾荒场逮捕山姆·高！这 500 信用点线人赏金归你了。
+officer_choice_unseen_btn,没见过（替山姆·高打掩护）
+officer_choice_unseen_player,没见过，我这里只做正经古董生意
+officer_unseen_reply,……哼，最好是这样。要是让我们查出你包庇非法芯片贩子，后果自负。
+noble_stage0_line1,啧，下层区这地方真是又破又小，连空气里都是一股穷酸寒碜味。要不是顺路，我才懒得踏进这种寒酸店铺。
+noble_stage0_line2,你这破店肯定也没什么拿得出手的好货。少废话，把烟酒和梦尘拿出来，勉强挑点凑合用。
+noble_stage1_greet,咳……店主，我最近打听到一件独特遗物叫「古代特殊幻尘」，听说吸一口就能爽翻天！\n你帮我留意收购一份，成了我直接给你 {0} 信用点丰厚报酬！
+noble_stage1_choice_submit,交付「古代特殊幻尘」
+noble_stage1_missing,你这儿还没有「古代特殊幻尘」啊……行吧，我先随便挑点别的。
+noble_stage1_success,好家伙，居然真让你弄到了！这是 {0} 信用点，谢谢你，店主！\n……老实说，之前我不该怀疑你的能力，向你道个歉。我这就回去试试这玩意儿！
+noble_stage1_wait_btn,还没找到，再等等
+noble_stage1_choice_wait,还没收到，先看看店里的货
+noble_stage2_greet,店主……是我啊！救救我……我已经饿了好几天了！\n这到底是怎么回事？！我吸了那包古代特殊幻尘后，整个人居然变成了女生……\n我爸妈根本不认得我，直接把我赶出家门了！这身宽松的男装还是我逃出来时穿的……求你给口吃的吧……
+noble_stage2_choice_food_btn,赠与食物
+noble_stage2_choice_food,赠与一份食物
+noble_stage2_no_food,你店里好像也没有吃的……我先在附近再找找看。
+noble_stage2_food_success,呜……谢谢你，店主！这口吃的救了我一命。我不能一直这样颓废下去，我去拾荒场找点活干……
+noble_stage2_pass_btn,爱莫能助
+noble_stage2_choice_pass,店里暂时腾不出食物
+noble_stage2_pass_reply,……好吧，不强求你了。我先去拾荒场碰碰运气，自己找点吃的吧。
+noble_stage3_line1,店主，我在拾荒场捡了套衣服先穿着……真没想到自己这辈子还会有穿女装的一天。
+noble_stage3_line2,日子太难了，拾荒场那帮拾荒者整天都用色眯眯的眼光盯着我看，让人浑身难受……昨晚还差点被一个拾荒者侮辱，我拼命推开他的时候，他的头重重撞到了石头上，不知道现在是生是死……
+noble_stage3_line3,不过我不能坐以待毙，还是得努力生活！我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。
+noble_stage4_greet,店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。\n我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？
+noble_stage4_choice_a,1、换个职业试试吧
+noble_stage4_reply_a,换个职业吗……也许你是对的。凭我现在的模样，说不定在上层区能找到一条新路子……谢谢你，店主。
+noble_stage4_choice_b,2、继续奋斗下试试呢
+noble_stage4_reply_b,……你说得对，都熬到这一步了，不能半途而废！我回去重新学养殖和冷链渠道，总有一天能东山再起！
+noble_stage5_intro1,嗨，店主～好久不见。那天之后，我认识了一个中层区的人，他把我睡了……那感觉和吸梦尘有的比啊，做女生太爽了，男生这辈子都体验不到的感觉，我不想变回去了！
+noble_stage5_intro2,我现在在中层区做妓女，偶尔还会去上层区的高档场所，万一遇到哪个上层区的人看上我了，我就回到上层区了。现在的日子好爽，腿张开钱就来了，比养老鼠来钱快多了！
+noble_stage5_intro3,（她揉着胸，露出一副高潮脸）这东西还是挺有用的，上层区的人看到都走不动道了～\n对了店主，你以前帮过我那么多……要不要也和我来一发？先把上好的烟酒和梦尘拿出来吧！
+noble_stage5_repeat,老规矩，店主，给我挑点上好的烟酒和梦尘，今晚还有几位上层区熟客要应付呢。
+noble_stage6_intro1,店主，我来报恩了！多亏当初你鼓励我继续奋斗，后来我遇到了一位恩人——他夸我养的老鼠又大又多肉，直接收购了一大批肉类！我靠那笔钱白手起家，把事业一步步做大，现在已经是下层区最大的肉类经销商了！
+noble_stage6_intro2,不过老实说，我还是没找到变回男生的方法，但我不会放弃的——拜托店主，如果以后有幸再遇到「古代特殊幻尘」的消息，一定帮我留一下。
+noble_stage6_intro3,话说回来……平时谈生意的时候，对面那帮家伙都用色眯眯的眼神盯着我看，虽然说让人很不舒服，但是他们和我交易都很爽快，估计是被我的美色迷倒了！\n不过做女生还是有好处的，我自己夜里也悄咪咪地偷偷自慰，体验着做女生的快感……那感觉太爽了，店主你要不要也试试啊？你改天如果有机会变成女生的话一定要试试，太爽了！我现在连梦尘都不想要了，彻底沉迷这个感觉了～
+noble_stage6_intro4,对了店主，你以前帮过我那么大忙，给你一次也不是不行哦～想给你揉揉胸部，或者想睡我一次也是没问题的哦！\n正事要紧：以后每周二我都会回来给你出售我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！
+noble_stage6_repeat,店主，周二准时来报恩了！这批 8 折大肉全摆你柜台上了，需要多少拿多少～
+buyer_normal_greet,听说店里有旧时代小玩意儿？我没带鉴定机，主要图个新鲜，只看便宜的低档货。

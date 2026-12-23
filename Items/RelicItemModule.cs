@@ -27,11 +27,13 @@ namespace RelicArchive.Items
             {
                 RelicDefinition captured = relic;
                 directory.Add(captured.Id, () => CreateRelic(captured));
+                directory.Add(captured.ChipId, () => RelicChipFactory.CreateChip(captured));
             }
         }
 
         public void OnEnable()
         {
+            RelicStateHelper.RegisterLabelerConditions();
             ModHook.OnCreateTooltipLate += AppendTooltip;
             try
             {
@@ -134,7 +136,7 @@ namespace RelicArchive.Items
                 RelicCatalog.TryGetSealedBlock(item.identifier, out SealedBlockDefinition block))
             {
                 string catText = GetCategoryLabel(block.Category);
-                builder.Add(LocUtil.Format("tt_sealed_info", "封存类型: {0} | 外观 {1} 号", catText, (int)block.Grade));
+                builder.Add(LocUtil.Format("tt_sealed_info", "封存类型: {0} | {1} 阶封存", catText, (int)block.Grade));
                 return;
             }
 
@@ -158,6 +160,22 @@ namespace RelicArchive.Items
                 {
                     long bonus = (long)agingNights * RelicBalance.AgingValuePerNight;
                     builder.AddLine(LocUtil.Format("tt_relic_aging", "做旧: {0} 晚 (+{1})", agingNights, bonus), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                }
+                return;
+            }
+
+            if (item.IsTag(RelicItemIds.TagRelicChip))
+            {
+                string targetId = item.GetTagReadonly(RelicItemIds.TagChipTargetRelic).GetString();
+                if (RelicCatalog.TryGetRelic(targetId, out RelicDefinition targetRelic))
+                {
+                    string catText = GetCategoryLabel(targetRelic.Category);
+                    string tierText = GetTierLabel(targetRelic.Tier);
+                    builder.AddLine(LocUtil.Format("tt_chip_meta", "仿制目标: {0} | {1}", catText, tierText), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                    if (targetRelic.Tier == RelicTier.Top && !SamRouteState.CanFabricate(targetRelic.Tier))
+                    {
+                        builder.AddLine(LocUtil.Get("tt_chip_sam_blocked", "当前剧情路线禁止制造顶级遗物"), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
+                    }
                 }
             }
         }

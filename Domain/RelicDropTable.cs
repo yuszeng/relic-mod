@@ -32,7 +32,7 @@ namespace RelicArchive.Domain
             switch (grade)
             {
                 case SealedGrade.Grade1: emptyPct = 60; break;
-                case SealedGrade.Grade2: emptyPct = 55; break;
+                case SealedGrade.Grade2: emptyPct = 45; break;
                 case SealedGrade.Grade3: emptyPct = 25; break;
                 default: emptyPct = 10; break;
             }
