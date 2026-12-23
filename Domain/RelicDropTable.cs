@@ -26,8 +26,13 @@ namespace RelicArchive.Domain
             }
         }
 
-        public static bool IsEmptyBlock(SealedGrade grade)
+        public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0)
         {
+            if (machineLevel >= 3)
+            {
+                return false;
+            }
+
             int emptyPct;
             switch (grade)
             {
@@ -101,7 +106,7 @@ namespace RelicArchive.Domain
             finalQuality = RelicQuality.Normal;
             wasDamaged = false;
 
-            if (blockDef == null || IsEmptyBlock(blockDef.Grade))
+            if (blockDef == null || IsEmptyBlock(blockDef.Grade, machineLevel))
             {
                 return false;
             }

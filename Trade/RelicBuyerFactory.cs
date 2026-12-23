@@ -35,7 +35,7 @@ namespace RelicArchive.Trade
         public static StoreClient CreateNormalBuyer()
         {
             string name = LocUtil.Get(RelicTextKeys.NpcBuyerNormalName, "古玩散客");
-            string greet = LocUtil.Get(RelicTextKeys.BuyerNormalGreet, "听说店里有旧时代小玩意儿？我没带鉴定机，主要图个新鲜，只看便宜的低档货。");
+            string greet = LocUtil.Get(RelicTextKeys.BuyerNormalGreet, "听说店里有旧时代小玩意儿？拿出来让我挑挑看。");
 
             return BuildSimpleRelicBuyer(
                 NormalBuyerId,
@@ -45,7 +45,7 @@ namespace RelicArchive.Trade
                 isUpper: false,
                 budget: RelicBalance.NormalBuyerBudget,
                 hasAppraiser: false,
-                item => MatchesTier(item, RelicTier.Low));
+                item => RelicStateHelper.IsRelic(item));
         }
 
         public static StoreClient CreateUpperBuyer()
@@ -53,18 +53,19 @@ namespace RelicArchive.Trade
             bool hasAppraiser = UnityEngine.Random.Range(0, 100) < 25;
             string name = LocUtil.Get(RelicTextKeys.NpcBuyerUpperName, "上层区雅客");
             string greet = hasAppraiser
-                ? LocUtil.Get("npc_relic_buyer_upper_greet_appraiser", "我在找品相不错的中档旧时代藏品。今天随身带了鉴定机，可别拿仿制品糊弄我。")
-                : LocUtil.Get("npc_relic_buyer_upper_greet_plain", "我对中档旧时代遗物很有兴趣。今天出门匆忙没带鉴定机，只要合眼缘就行。");
+                ? LocUtil.Get("npc_relic_buyer_upper_greet_appraiser", "我对旧时代遗物很有兴趣。今天随身带了鉴定机，可别拿仿制品糊弄我。")
+                : LocUtil.Get("npc_relic_buyer_upper_greet", "我对旧时代遗物很有兴趣，看看你店里今天有什么好藏品。");
 
+            int budget = RelicBalance.ResearcherBudget > 800 ? RelicBalance.ResearcherBudget : 1500;
             return BuildSimpleRelicBuyer(
                 UpperBuyerId,
                 name,
                 greet,
                 "FACTION_UPPER_LEVEL",
                 isUpper: true,
-                budget: RelicBalance.ResearcherBudget,
+                budget: budget,
                 hasAppraiser: hasAppraiser,
-                item => MatchesTier(item, RelicTier.Mid));
+                item => RelicStateHelper.IsRelic(item));
         }
 
         public static StoreClient CreateCollectorBuyer() => CollectorStory.CreateCollectorBuyer();

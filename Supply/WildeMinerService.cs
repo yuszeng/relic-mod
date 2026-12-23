@@ -105,8 +105,8 @@ namespace RelicArchive.Supply
                         RelicBalance.MinerUnlockCost,
                         CardSubtitle,
                         () => LocUtil.Get("network_miner_unlock_title", "雇佣矿工渠道（电话 8842）"),
-                        () => LocUtil.Get("network_miner_unlock_desc", "向王尔德打通旧时代矿工队联络线。解锁后拨打 8842 即可支付 100 雇人外出挖矿，2 天后派人带货上门出售。"),
-                        onUnlock: EnsurePhoneClientRegistered,
+                        () => LocUtil.Get("network_miner_unlock_desc", "向王尔德打通旧时代矿工队联络线。解锁后立即配发切开机，拨打 8842 即可支付 100 雇人外出挖矿，2 天后派人带货上门出售。"),
+                        onUnlock: OnMinerNetworkUnlocked,
                         tab: null,
                         iconKey: modId + ":relic_network_miner",
                         prerequisites: null,
@@ -126,6 +126,26 @@ namespace RelicArchive.Supply
             if (ModHelper.IsNetworkUpgradeUnlocked(MinerUnlockUpgradeId))
             {
                 EnsurePhoneClientRegistered();
+            }
+        }
+
+        private static void OnMinerNetworkUnlocked()
+        {
+            EnsurePhoneClientRegistered();
+            try
+            {
+                if (PlayerStore.Instance != null && !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine))
+                {
+                    GameItem cutter = DirectoryMaster.Item(RelicItemIds.CutterMachine);
+                    if (cutter != null)
+                    {
+                        GraphUtils.EmporiumTryAdd(cutter);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("OnMinerNetworkUnlocked grant cutter failed: " + ex);
             }
         }
 

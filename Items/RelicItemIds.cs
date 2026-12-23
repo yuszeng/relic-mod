@@ -42,6 +42,7 @@ namespace RelicArchive.Items
         public const string RelicShowcase = "relic_showcase";
         public const string RelicSign = "relic_sign";
         public const string RelicGuide = "relic_guide";
+        public const string StoryPager = "relic_story_pager";
 
         // ---- 研究解锁配方芯片 ----
         public const string HydroreedFilterChip = "relic_chip_hydroreed_filter";

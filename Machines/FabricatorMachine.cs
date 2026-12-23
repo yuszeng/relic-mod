@@ -69,7 +69,7 @@ namespace RelicArchive.Machines
                 && (prevMatRule == null || prevMatRule(item, inv));
             RelicMachineCommon.RefuseTurboBoosters(materialGrid);
 
-            outputGrid.mayInventoryAddItemFunc = (item, _) => item != null && item.IsTag(RelicItemIds.TagRelic);
+            outputGrid.mayInventoryAddItemFunc = (_, __) => false;
             RelicMachineCommon.SetupGuideNote(machine, noteSlot, "mech_note_fabricator_name", "mech_note_fabricator_body");
 
             FabricatorEngine engine = new FabricatorEngine(
@@ -87,6 +87,10 @@ namespace RelicArchive.Machines
                 () => LocUtil.Get("mech_fabricator_cancel_confirm", "确定要取消当前制造吗？已消耗的材料不会退还。"));
 
             engine.RefreshStatus();
+            RelicMachineAnimator.SetActiveChecker(machine, () =>
+                chipSlot.childItem != null
+                || (materialGrid.childItems != null && materialGrid.childItems.Count > 0)
+                || (outputGrid.childItems != null && outputGrid.childItems.Count > 0));
             return machine;
         }
 

@@ -145,7 +145,16 @@ namespace RelicArchive.Machines
             }
             if (outputGrid != null)
             {
-                GraphUtils.TryAcceptAll(outputGrid, item);
+                Func<GameItem, GameInventory, bool> prevRule = outputGrid.mayInventoryAddItemFunc;
+                outputGrid.mayInventoryAddItemFunc = null;
+                try
+                {
+                    GraphUtils.TryAcceptAll(outputGrid, item);
+                }
+                finally
+                {
+                    outputGrid.mayInventoryAddItemFunc = prevRule;
+                }
             }
             if (item.parentInventory == null)
             {

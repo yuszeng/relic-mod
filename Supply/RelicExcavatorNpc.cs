@@ -1,5 +1,6 @@
 using System;
 using RelicArchive.Core;
+using RelicArchive.Items;
 
 namespace RelicArchive.Supply
 {
@@ -53,15 +54,20 @@ namespace RelicArchive.Supply
                 }
 
                 int day = StoreStation.Instance.dayCounter;
-                // StoreCalendar.cs: dayCounter % 7 == 3 为周三
-                if (day % 7 != 3)
+                if (RelicSaveData.GetInt(LastVisitDayKey, -1) == day)
                 {
                     return;
                 }
 
-                if (RelicSaveData.GetInt(LastVisitDayKey, -1) == day)
+                // 周三固定来访；其他日子若橱窗放置了遗物灯牌，则按 75% 概率吸引挖掘师上门供货
+                bool isWednesday = day % 7 == 3;
+                bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
+                if (!isWednesday)
                 {
-                    return;
+                    if (!hasSign || UnityEngine.Random.Range(0, 100) >= 75)
+                    {
+                        return;
+                    }
                 }
 
                 RelicSaveData.SetInt(LastVisitDayKey, day);
@@ -76,7 +82,10 @@ namespace RelicArchive.Supply
         public static StoreClient CreateClient()
         {
             string displayName = LocUtil.Get("npc_relic_excavator_name", "遗物挖掘师");
-            string greeting = LocUtil.Get("npc_relic_excavator_greet", "周三准时开摊！刚从旧时代遗迹层撬出来几块好货，自己挑吧。");
+            bool isWednesday = StoreStation.Instance != null && (StoreStation.Instance.dayCounter % 7 == 3);
+            string greeting = isWednesday
+                ? LocUtil.Get("npc_relic_excavator_greet", "周三准时开摊！刚从旧时代遗迹层撬出来几块好货，自己挑吧。")
+                : LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，刚从遗迹层撬出来几块封存土块和冰块，自己挑吧。");
             string offer = LocUtil.Get("npc_relic_excavator_offer", "不用全包，看上哪块拿哪块，价格公道。");
 
             StoreClient client = new StoreClient();

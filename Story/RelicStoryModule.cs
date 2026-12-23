@@ -29,6 +29,7 @@ namespace RelicArchive.Story
             directory.Add(RelicItemIds.AncientSoulDice, SpecialRelicItems.CreateSoulDice);
             directory.Add(RelicItemIds.AncientEternalStrain, SpecialRelicItems.CreateEternalStrain);
             directory.Add(RelicItemIds.AncientArkReactor, SpecialRelicItems.CreateArkReactor);
+            directory.Add(RelicItemIds.StoryPager, StoryPagerItem.Create);
         }
 
         public void OnEnable()
@@ -106,33 +107,43 @@ namespace RelicArchive.Story
         {
             try
             {
-                if (PlayerStore.Instance == null || !RelicQuestState.IsHydroreedChipUnlocked())
+                if (PlayerStore.Instance == null)
                 {
                     return;
                 }
 
-                if (PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.HydroreedFilterChip))
-                {
-                    return;
-                }
+                TryStockItem(playerOwnedItems, RelicItemIds.StoryPager);
 
-                if (playerOwnedItems != null)
+                if (RelicQuestState.IsHydroreedChipUnlocked())
                 {
-                    foreach (GameItem item in playerOwnedItems)
-                    {
-                        if (item != null && item.identifier == RelicItemIds.HydroreedFilterChip)
-                        {
-                            return;
-                        }
-                    }
+                    TryStockItem(playerOwnedItems, RelicItemIds.HydroreedFilterChip);
                 }
-
-                PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.HydroreedFilterChip);
             }
             catch (Exception ex)
             {
                 ModContext.Log?.Error("RelicStoryModule OnPlaceInventorItems failed: " + ex);
             }
+        }
+
+        private static void TryStockItem(List<GameItem> playerOwnedItems, string itemId)
+        {
+            if (PlayerStore.Instance.IsPlayerOwnThisItem(itemId))
+            {
+                return;
+            }
+
+            if (playerOwnedItems != null)
+            {
+                foreach (GameItem item in playerOwnedItems)
+                {
+                    if (item != null && item.identifier == itemId)
+                    {
+                        return;
+                    }
+                }
+            }
+
+            PlayerStore.Instance.AddDirectSellingItemToTable(itemId);
         }
     }
 }

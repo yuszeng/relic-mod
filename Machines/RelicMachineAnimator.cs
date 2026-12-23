@@ -6,26 +6,50 @@ using UnityEngine;
 namespace RelicArchive.Machines
 {
     /// <summary>
-    /// 机器运行帧动画驱动器：
-    /// 空闲时显示基础贴图（{id}），运行中按 1..7 帧循环播放（{id}_1 ~ {id}_7）。
+    /// 机器静态状态贴图切换器：
+    /// 不再循环播放帧动画；当机器运行中或内部放有物品时切换为工作态贴图（{id}_1），否则显示基础贴图（{id}）。
     /// </summary>
     internal sealed class RelicMachineAnimator : MonoBehaviour
     {
         public const string AgingActiveTag = "RELIC_AGING_ACTIVE";
-        private const int FrameCount = 7;
-        private const float FrameInterval = 0.22f;
+        private const float CheckInterval = 0.25f;
 
-        private static readonly List<WeakReference<GameItem>> TrackedMachines = new List<WeakReference<GameItem>>();
+        private sealed class MachineEntry
+        {
+            public WeakReference<GameItem> MachineRef;
+            public Func<bool> HasItemChecker;
+        }
+
+        private static readonly List<MachineEntry> TrackedMachines = new List<MachineEntry>();
         private float timer;
-        private int frameIndex = 1;
 
-        public static void Register(GameItem machine)
+        public static void Register(GameItem machine, Func<bool> hasItemChecker = null)
         {
             if (machine == null)
             {
                 return;
             }
-            TrackedMachines.Add(new WeakReference<GameItem>(machine));
+            for (int i = 0; i < TrackedMachines.Count; i++)
+            {
+                if (TrackedMachines[i].MachineRef.TryGetTarget(out GameItem existing) && ReferenceEquals(existing, machine))
+                {
+                    if (hasItemChecker != null)
+                    {
+                        TrackedMachines[i].HasItemChecker = hasItemChecker;
+                    }
+                    return;
+                }
+            }
+            TrackedMachines.Add(new MachineEntry
+            {
+                MachineRef = new WeakReference<GameItem>(machine),
+                HasItemChecker = hasItemChecker,
+            });
+        }
+
+        public static void SetActiveChecker(GameItem machine, Func<bool> hasItemChecker)
+        {
+            Register(machine, hasItemChecker);
         }
 
         private static RelicMachineAnimator instance;
@@ -44,12 +68,11 @@ namespace RelicArchive.Machines
         private void Update()
         {
             timer += Time.unscaledDeltaTime;
-            if (timer < FrameInterval)
+            if (timer < CheckInterval)
             {
                 return;
             }
             timer = 0f;
-            frameIndex = (frameIndex % FrameCount) + 1;
 
             string modId = ModContext.ModId;
             if (string.IsNullOrEmpty(modId))
@@ -59,20 +82,22 @@ namespace RelicArchive.Machines
 
             for (int i = TrackedMachines.Count - 1; i >= 0; i--)
             {
-                if (!TrackedMachines[i].TryGetTarget(out GameItem machine) || machine == null)
+                MachineEntry entry = TrackedMachines[i];
+                if (!entry.MachineRef.TryGetTarget(out GameItem machine) || machine == null)
                 {
                     TrackedMachines.RemoveAt(i);
                     continue;
                 }
 
-                bool working = IsWorking(machine);
-                string targetKey = working
-                    ? $"{machine.identifier}_{frameIndex}"
+                bool active = IsWorking(machine) || (entry.HasItemChecker != null && entry.HasItemChecker());
+                string targetKey = active
+                    ? $"{machine.identifier}_1"
                     : machine.identifier;
 
                 if (!string.Equals(machine.spritePath, targetKey, StringComparison.Ordinal))
                 {
                     machine.SetSpriteAndShapeFromMod(modId, targetKey);
+                    machine.SetShape(new GridShapeBuilder(3, 3).SetDataFill(3, 3, 1));
                 }
             }
         }

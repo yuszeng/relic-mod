@@ -69,6 +69,7 @@ namespace RelicArchive.Items
 
         public void OnGameReady()
         {
+            RelicStateHelper.RegisterLabelerConditions();
         }
 
         private static GameItem CreateSealedBlock(SealedBlockDefinition def)
@@ -136,7 +137,7 @@ namespace RelicArchive.Items
                 RelicCatalog.TryGetSealedBlock(item.identifier, out SealedBlockDefinition block))
             {
                 string catText = GetCategoryLabel(block.Category);
-                builder.Add(LocUtil.Format("tt_sealed_info", "封存类型: {0} | {1} 阶封存", catText, (int)block.Grade));
+                builder.AddLine(LocUtil.Format("tt_sealed_info", "封存类型: {0} | {1} 阶封存", catText, (int)block.Grade), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
                 return;
             }
 

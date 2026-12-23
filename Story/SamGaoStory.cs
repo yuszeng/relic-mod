@@ -76,21 +76,40 @@ namespace RelicArchive.Story
             client.clientIntent = StoreClient.ClientIntent.SELL;
             client.isOfferWholesale = false;
             client.isBargainAvailable = false;
-            client.isRegularSellDisable = true;
+            client.isRegularSellDisable = false;
             client.acceptRetailMarkup = false;
             client.tradeReputationMultiplier = 0.0;
 
             if (route == SamRouteStatus.Protected)
             {
-                string[] gossipKeys = { RelicTextKeys.SamGossip1, RelicTextKeys.SamGossip2, RelicTextKeys.SamGossip3 };
-                string[] gossipFallbacks =
+                const string SamEscapedExplainedKey = "sam_protected_explained";
+                Dialogue tail;
+                if (!RelicSaveData.GetBool(SamEscapedExplainedKey, false))
                 {
-                    "周五照常来报到啦，老板！多亏你上次替我挡下警官，这回风头彻底过去了。制作机和全套 20 种芯片我都直接摆你柜台上了，需要啥自己挑。对了，听说周三来的那位大研究家当年在研究所熬夜写报告写到崩溃，把咖啡全泼在了封存档案上，吓得差点连夜辞职呢哈哈！",
-                    "嘿，老板，周五现货上门！制作机和包括 4 种顶级芯片在内的全系列仿制芯片都摆这儿了。悄悄跟你说个乐子，别看那位研究家平时戴着眼镜一本正经的，她以前在实验室其实超怕黑，一停电就抱着仪器不敢动——要是被她知道我还在跟你八卦，她非拿游标卡尺追我三条街不可。",
-                    "周五例行来晃一圈～制作机和所有芯片都给你带齐了。话说周三那位前同事最近心情是不是变好了？以前在研究所她整天板着脸，现在居然会常来你这小店逛，看来老板你比那帮老学究会哄人开心多了嘛。"
-                };
-                int dayIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % gossipKeys.Length);
-                Dialogue tail = client.mainDialogue.SetText(name, LocUtil.Get(gossipKeys[dayIdx], gossipFallbacks[dayIdx]));
+                    RelicSaveData.SetBool(SamEscapedExplainedKey, true);
+                    tail = RelicDialogueHelper.ChainLines(
+                        client.mainDialogue,
+                        name,
+                        "老板！我回来啦！多亏你上次替我挡下那位警官。",
+                        "我在拾荒场把那批带老研究所序列号的芯片全拆了熔掉，又托关系把登记记录抹干净。",
+                        "现在风头彻底过去了，稽查队已经结案撤人啦！",
+                        "制作机和全套 20 种芯片我都直接摆你柜台上了，需要啥自己挑！");
+                }
+                else
+                {
+                    string[] gossipKeys = { RelicTextKeys.SamGossip1, RelicTextKeys.SamGossip2, RelicTextKeys.SamGossip3 };
+                    string[] gossipFallbacks =
+                    {
+                        "老板，照常来报到啦！制作机和全套芯片都摆你柜台上了。\n对了，听说周三来的那位大研究家当年在研究所熬夜写报告写到崩溃，把咖啡全泼在了档案上，差点连夜辞职呢哈哈！",
+                        "嘿，老板，现货上门！制作机和全系列芯片都摆这儿了。\n悄悄跟你说个乐子，别看那位研究家平时戴着眼镜一本正经的，她以前其实超怕黑，一停电就抱着仪器不敢动。",
+                        "例行来晃一圈～制作机和所有芯片都给你带齐了。\n话说周三那位前同事最近心情是不是变好了？以前她整天板着脸，现在居然常来你这小店逛。"
+                    };
+                    int dayIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % gossipKeys.Length);
+                    tail = RelicDialogueHelper.ChainLines(
+                        client.mainDialogue,
+                        name,
+                        LocUtil.Get(gossipKeys[dayIdx], gossipFallbacks[dayIdx]).Split('\n'));
+                }
                 AttachSamPostDialogue(client, tail, name, () =>
                 {
                     if (!RelicSaveData.GetBool(SamFreeNoteGivenKey, false))
@@ -133,10 +152,13 @@ namespace RelicArchive.Story
 
         private static void BuildSamStage0Intro(StoreClient client, string name)
         {
-            Dialogue tail = client.mainDialogue
-                .SetText(name, LocUtil.Get(RelicTextKeys.SamStage0Line1, "老板，初次见面，我叫山姆·高！听说每周三都有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？"))
-                .NextDialogue()
-                .SetText(name, LocUtil.Get(RelicTextKeys.SamStage0Line2, "哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我平时带些封存土块和冰块过来卖，手里还留着当年实验室流出来的遗物制作机和低、中、高档仿制芯片——只要付解锁费，我就能把制作机和全套芯片货源都给你摆上！"));
+            Dialogue tail = RelicDialogueHelper.ChainLines(
+                client.mainDialogue,
+                name,
+                LocUtil.Get(RelicTextKeys.SamStage0Line1, "老板，初次见面，我叫山姆·高！听说每周三都有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？"),
+                "哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。",
+                "我平时带些封存土块和冰块过来卖，手里还留着当年实验室流出来的遗物制作机和仿制芯片。",
+                "只要付一次解锁费，我就把货源全给你摆上！");
             AttachSamPostDialogue(client, tail, name, () =>
             {
                 RelicSaveData.SetInt(SamStoryStageKey, 1);
@@ -146,12 +168,13 @@ namespace RelicArchive.Story
 
         private static void BuildSamStage1Coop(StoreClient client, string name)
         {
-            Dialogue tail = client.mainDialogue
-                .SetText(name, LocUtil.Get(RelicTextKeys.SamStage1Line1, "又到周五啦，老板！我这周照例带了些封存土块和冰块过来。"))
-                .NextDialogue()
-                .SetText(name, LocUtil.Get(RelicTextKeys.SamStage1Line2, "跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走，大概还记着我当年偷偷把她的研究数据拿去换宵夜的事吧。说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。"))
-                .NextDialogue()
-                .SetText(name, LocUtil.Get(RelicTextKeys.SamStage1Line3, "坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，下周风声要是更紧，我可能得避一避。"));
+            Dialogue tail = RelicDialogueHelper.ChainLines(
+                client.mainDialogue,
+                name,
+                "又到周五啦，老板！我这周照例带了些封存土块和冰块过来。",
+                "跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走。",
+                "说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。",
+                "坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，下周风声要是更紧，我可能得避一避。");
             AttachSamPostDialogue(client, tail, name, () =>
             {
                 RelicSaveData.SetInt(SamStoryStageKey, 2);
@@ -161,10 +184,12 @@ namespace RelicArchive.Story
 
         private static void BuildSamStage2Crisis(StoreClient client, string name)
         {
-            Dialogue tail = client.mainDialogue
-                .SetText(name, LocUtil.Get(RelicTextKeys.SamStage2Line1, "老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。"))
-                .NextDialogue()
-                .SetText(name, LocUtil.Get(RelicTextKeys.SamStage2Line2, "我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！"));
+            Dialogue tail = RelicDialogueHelper.ChainLines(
+                client.mainDialogue,
+                name,
+                LocUtil.Get(RelicTextKeys.SamStage2Line1, "老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。"),
+                LocUtil.Get(RelicTextKeys.SamStage2Line2, "我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！"),
+                "要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！");
             AttachSamPostDialogue(client, tail, name, () =>
             {
                 int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
@@ -206,7 +231,11 @@ namespace RelicArchive.Story
                         RelicDialogueHelper.GiveDirectItemOrEmporium(RelicItemIds.FabricatorMachine);
                     }
                     RelicDialogueHelper.EndWithShop(
-                        unlockNode.NextDialogue().SetText(name, LocUtil.Get(RelicTextKeys.SamUnlockSuccess, "痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，周五来我这儿都能再补买。芯片和土块冰块我也一并给你摆柜台上了，慢慢挑！")),
+                        RelicDialogueHelper.ChainLines(
+                            unlockNode.NextDialogue(),
+                            name,
+                            LocUtil.Get(RelicTextKeys.SamUnlockSuccess, "痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，周五来我这儿都能再补买。"),
+                            "芯片和土块冰块我也一并给你摆柜台上了，慢慢挑！"),
                         client,
                         onEnterShop);
                 });
@@ -227,18 +256,20 @@ namespace RelicArchive.Story
             StoreClient client = new StoreClient();
             client.identifier = OfficerClientId;
             client.displayName = name;
-            client.spriteName = SpriteDict.GetRandomSecOffMaleSpriteName();
+            client.spriteName = SpriteDict.GetRandomSecSpriteName();
             StoreClientFactionSetup.InitSecurity(client);
             client.clientIntent = StoreClient.ClientIntent.BUY;
             client.SetBudget(0);
             client.clientBuyingTagList.Clear();
 
-            client.mainDialogue.SetText(
+            Dialogue officerTail = RelicDialogueHelper.ChainLines(
+                client.mainDialogue,
                 name,
-                LocUtil.Get(RelicTextKeys.OfficerGreet, "例行盘查。我们正在追查一批流出的旧时代加密芯片，有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？"));
+                "例行盘查。我们正在追查一批流出的旧时代加密芯片。",
+                "有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？");
 
             RelicDialogueHelper.AddBranch(
-                client.mainDialogue,
+                officerTail,
                 "$",
                 LocUtil.Get(RelicTextKeys.OfficerChoiceSeenBtn, "见过（告诉警官他去了拾荒场）"),
                 LocUtil.Get(RelicTextKeys.OfficerChoiceSeenPlayer, "见过，他刚往拾荒场那边去了"),
@@ -252,7 +283,7 @@ namespace RelicArchive.Story
                 });
 
             RelicDialogueHelper.AddBranch(
-                client.mainDialogue,
+                officerTail,
                 null,
                 LocUtil.Get(RelicTextKeys.OfficerChoiceUnseenBtn, "没见过（替山姆·高打掩护）"),
                 LocUtil.Get(RelicTextKeys.OfficerChoiceUnseenPlayer, "没见过，我这里只做正经古董生意"),

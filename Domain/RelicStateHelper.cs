@@ -34,6 +34,11 @@ namespace RelicArchive.Domain
             {
                 ItemConditionList.conditionLookup[QualityFeatureCategory] = BuildQualityConditions();
             }
+            if (ItemFeatureList.CategoryNames != null)
+            {
+                ItemFeatureList.CategoryNames[QualityFeatureCategory] =
+                    LocUtil.Get("labeler_category_relic_quality", "遗物品质");
+            }
         }
 
         public static bool IsRelic(GameItem item)
@@ -170,6 +175,17 @@ namespace RelicArchive.Domain
             }
         }
 
+        private static string GetQualityConditionDisplay(RelicQuality quality)
+        {
+            switch (quality)
+            {
+                case RelicQuality.Damaged: return LocUtil.Get("labeler_relic_quality_damaged", "残缺");
+                case RelicQuality.Counterfeit: return LocUtil.Get("labeler_relic_quality_counterfeit", "仿制");
+                case RelicQuality.Normal: return LocUtil.Get("labeler_relic_quality_normal", "普通");
+                default: return LocUtil.Get("labeler_relic_quality_perfect", "完美");
+            }
+        }
+
         private static ItemCondition GetQualityCondition(RelicQuality quality)
         {
             int modVal;
@@ -178,19 +194,19 @@ namespace RelicArchive.Domain
             {
                 case RelicQuality.Damaged:
                     id = "relic_quality_damaged";
-                    modVal = 60;
+                    modVal = -40;
                     break;
                 case RelicQuality.Counterfeit:
                     id = "relic_quality_counterfeit";
-                    modVal = 80;
+                    modVal = -20;
                     break;
                 case RelicQuality.Normal:
                     id = "relic_quality_normal";
-                    modVal = 100;
+                    modVal = 0;
                     break;
                 default:
                     id = "relic_quality_perfect";
-                    modVal = 150;
+                    modVal = 50;
                     break;
             }
 
@@ -198,7 +214,7 @@ namespace RelicArchive.Domain
             {
                 category = QualityFeatureCategory,
                 identifier = id,
-                display = GetQualityDisplay(quality),
+                display = GetQualityConditionDisplay(quality),
                 modValue = modVal,
             };
         }

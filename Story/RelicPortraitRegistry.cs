@@ -99,39 +99,19 @@ namespace RelicArchive.Story
             try
             {
                 Sprite sample = SampleVanillaClient();
-                int dstH = sample != null ? Mathf.RoundToInt(sample.rect.height) : 96;
-                float ppu = sample != null ? sample.pixelsPerUnit : 1f;
-                Vector2 pivot = sample != null ? sample.pivot / sample.rect.size : new Vector2(0.5f, 0f);
-                if (dstH < 32)
-                {
-                    dstH = 96;
-                }
-
-                Color[] pixels = ReadSpritePixels(source, out int srcW, out int srcH);
-                if (pixels == null || srcH <= 0)
+                if (sample == null || sample.rect.height <= 0f || sample.pixelsPerUnit <= 0f)
                 {
                     return source;
                 }
 
-                int charH = Math.Max(1, Mathf.RoundToInt(dstH * 0.74f));
-                int dstW = Math.Max(1, srcW * charH / srcH);
-                Texture2D scaled = new Texture2D(dstW, dstH, TextureFormat.RGBA32, false);
-                scaled.filterMode = FilterMode.Point;
-                Color[] clear = new Color[dstW * dstH];
-                scaled.SetPixels(clear);
-
-                for (int y = 0; y < charH; y++)
+                float targetWorldH = sample.rect.height / sample.pixelsPerUnit;
+                float ppu = source.rect.height / targetWorldH;
+                Vector2 pivot = sample.pivot / sample.rect.size;
+                if (source.texture != null)
                 {
-                    int sy = y * srcH / charH;
-                    for (int x = 0; x < dstW; x++)
-                    {
-                        int sx = x * srcW / dstW;
-                        scaled.SetPixel(x, y, pixels[sy * srcW + sx]);
-                    }
+                    source.texture.filterMode = FilterMode.Point;
                 }
-
-                scaled.Apply();
-                return Sprite.Create(scaled, new Rect(0, 0, dstW, dstH), pivot, ppu);
+                return Sprite.Create(source.texture, source.rect, pivot, ppu);
             }
             catch (Exception ex)
             {
@@ -145,6 +125,13 @@ namespace RelicArchive.Story
             if (SpriteDict.Instance?.spriteDictionary == null)
             {
                 return null;
+            }
+            string sampleKey = SpriteDict.GetRandomLowerLevelSpriteName();
+            if (!string.IsNullOrEmpty(sampleKey) &&
+                SpriteDict.Instance.spriteDictionary.TryGetValue(sampleKey, out Sprite clientSprite) &&
+                clientSprite != null)
+            {
+                return clientSprite;
             }
             foreach (Sprite sprite in SpriteDict.Instance.spriteDictionary.Values)
             {

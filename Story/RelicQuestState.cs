@@ -23,11 +23,11 @@ namespace RelicArchive.Story
         private const string ResearcherSoldTopChipsKey = "researcher_sold_top_chips_once";
         private const string FabricatorUnlockedKey = "fabricator_unlocked";
 
-        public static int GetCollectorStage() => Math.Clamp(RelicSaveData.GetInt(CollectorStageKey, 0), 0, 2);
-        public static void SetCollectorStage(int stage) => RelicSaveData.SetInt(CollectorStageKey, Math.Clamp(stage, 0, 2));
+        public static int GetCollectorStage() => Math.Clamp(RelicSaveData.GetInt(CollectorStageKey, 0), 0, 3);
+        public static void SetCollectorStage(int stage) => RelicSaveData.SetInt(CollectorStageKey, Math.Clamp(stage, 0, 3));
 
-        public static int GetResearcherStage() => Math.Clamp(RelicSaveData.GetInt(ResearcherStageKey, 0), 0, 2);
-        public static void SetResearcherStage(int stage) => RelicSaveData.SetInt(ResearcherStageKey, Math.Clamp(stage, 0, 2));
+        public static int GetResearcherStage() => Math.Clamp(RelicSaveData.GetInt(ResearcherStageKey, 0), 0, 3);
+        public static void SetResearcherStage(int stage) => RelicSaveData.SetInt(ResearcherStageKey, Math.Clamp(stage, 0, 3));
 
         public static bool IsMoistureLimitUnlocked() => RelicSaveData.GetBool(MoistureUnlockedKey, false);
         public static void UnlockMoistureLimit() => RelicSaveData.SetBool(MoistureUnlockedKey, true);

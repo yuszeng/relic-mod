@@ -77,7 +77,7 @@ namespace RelicArchive.Machines
                     RelicBalance.RestorationUnlockCost,
                     CardSubtitle,
                     () => LocUtil.Get("network_restoration_unlock_title", "遗物修复与做旧渠道"),
-                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发修复机与做旧机；若机器丢失，后续可在博士处重新购回。"),
+                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发切开机、修复机与做旧机；若机器丢失，后续可在博士处重新购回。"),
                     onUnlock: GrantRestorationMachinesIfMissing,
                     tab: null,
                     iconKey: modId + ":relic_network_restoration",
@@ -102,7 +102,13 @@ namespace RelicArchive.Machines
                 {
                     return;
                 }
-                foreach (string machineId in RestorationShopIds)
+                string[] grantIds =
+                {
+                    RelicItemIds.CutterMachine,
+                    RelicItemIds.RefurbishMachine,
+                    RelicItemIds.AgingMachine,
+                };
+                foreach (string machineId in grantIds)
                 {
                     if (PlayerStore.Instance.IsPlayerOwnThisItem(machineId))
                     {
@@ -114,7 +120,7 @@ namespace RelicArchive.Machines
                         GraphUtils.EmporiumTryAdd(item);
                     }
                 }
-                ModContext.Log?.Log("Granted RefurbishMachine & AgingMachine on Wilde restoration unlock.");
+                ModContext.Log?.Log("Granted CutterMachine, RefurbishMachine & AgingMachine on Wilde restoration unlock.");
             }
             catch (Exception ex)
             {

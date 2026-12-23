@@ -56,15 +56,19 @@ namespace RelicArchive.Machines
                 && (prevMatRule == null || prevMatRule(item, inv));
             RelicMachineCommon.RefuseTurboBoosters(materialGrid);
 
-            outputGrid.mayInventoryAddItemFunc = (item, _) => item != null && item.IsTag(RelicItemIds.TagRelic);
+            outputGrid.mayInventoryAddItemFunc = (_, __) => false;
             RelicMachineCommon.SetupGuideNote(machine, noteSlot, "mech_note_cutter_name", "mech_note_cutter_body");
 
             CutterEngine engine = new CutterEngine(machine, batterySlot, moduleGrid, materialGrid, outputGrid, statusText);
+            materialGrid.mayInventoryRemoveItemFunc = (item, _) => !engine.IsLockedWorkingBlock(item);
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, materialGrid, outputGrid);
             ModHook.OnGameLoadedLate += engine.RefreshStatus;
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
+            RelicMachineAnimator.SetActiveChecker(machine, () =>
+                (materialGrid.childItems != null && materialGrid.childItems.Count > 0)
+                || (outputGrid.childItems != null && outputGrid.childItems.Count > 0));
             return machine;
         }
     }
@@ -118,44 +122,69 @@ namespace RelicArchive.Machines
                 }
 
                 ModuleHelper.ApplyBasicModuleEffect(moduleGrid, machine, machine);
-
-                string state = MachineProgressHelper.GetMachineState(machine);
-                if (state == StateReady)
+                int speed = machine.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt();
+                if (speed <= 0)
                 {
-                    GameItem nextBlock = FindFirstSealedBlock();
-                    if (nextBlock == null)
-                    {
-                        RefreshStatus();
-                        return;
-                    }
-
-                    if (!RelicCatalog.TryGetSealedBlock(nextBlock.identifier, out SealedBlockDefinition def))
-                    {
-                        RefreshStatus();
-                        return;
-                    }
-
-                    int workload = def.Grade == SealedGrade.Grade4
-                        ? RelicBalance.CutterWorkGrade4
-                        : RelicBalance.CutterWorkNormal;
-
-                    SetBatchBlockId(def.Id);
-                    MachineProgressHelper.StartProgressTypeMachine(machine, workload);
+                    speed = RelicMachineCommon.BaseProcessingSpeed;
                 }
 
-                if (MachineProgressHelper.GetMachineState(machine) == StateWorking)
+                int remainingWork = speed;
+                bool powerDrawn = false;
+                bool actioned = false;
+                int safety = 0;
+
+                while (remainingWork > 0 && safety++ < 32)
                 {
-                    if (!RelicMachineCommon.TryDrawCyclePower(machine, batterySlot))
+                    string state = MachineProgressHelper.GetMachineState(machine);
+                    if (state == StateReady)
                     {
-                        RefreshStatus();
-                        return;
+                        GameItem nextBlock = FindFirstSealedBlock();
+                        if (nextBlock == null || !RelicCatalog.TryGetSealedBlock(nextBlock.identifier, out SealedBlockDefinition def))
+                        {
+                            break;
+                        }
+
+                        int workload = def.Grade == SealedGrade.Grade4
+                            ? RelicBalance.CutterWorkGrade4
+                            : RelicBalance.CutterWorkNormal;
+
+                        SetBatchBlockId(def.Id);
+                        MachineProgressHelper.StartProgressTypeMachine(machine, workload);
                     }
 
-                    MachineProgressHelper.ContinueProgressTypeMachine(machine);
-                    MachineHelper.OnMachineActioned(machine, moduleGrid);
-                    if (MachineProgressHelper.IsProgressTypeMachineFinished(machine))
+                    if (MachineProgressHelper.GetMachineState(machine) != StateWorking)
                     {
+                        break;
+                    }
+
+                    if (!powerDrawn)
+                    {
+                        if (!RelicMachineCommon.TryDrawCyclePower(machine, batterySlot))
+                        {
+                            break;
+                        }
+                        powerDrawn = true;
+                    }
+
+                    if (!actioned)
+                    {
+                        MachineHelper.OnMachineActioned(machine, moduleGrid);
+                        actioned = true;
+                    }
+
+                    (int cur, int target) = MachineProgressHelper.GetProgress(machine);
+                    int need = Math.Max(1, target - cur);
+                    if (remainingWork >= need)
+                    {
+                        remainingWork -= need;
+                        machine.ModifyTag(MachineProgressHelper.MACHINE_PROGRESS_CURRENT_TAG, t => t.Enable().SetInt(target));
                         CompleteBatch();
+                    }
+                    else
+                    {
+                        int nextCur = cur + remainingWork;
+                        machine.ModifyTag(MachineProgressHelper.MACHINE_PROGRESS_CURRENT_TAG, t => t.Enable().SetInt(nextCur));
+                        remainingWork = 0;
                     }
                 }
 
@@ -165,6 +194,20 @@ namespace RelicArchive.Machines
             {
                 ModContext.Log?.Error("CutterEngine RunCycle failed: " + ex);
             }
+        }
+
+        public bool IsLockedWorkingBlock(GameItem item)
+        {
+            if (item == null || machine == null)
+            {
+                return false;
+            }
+            if (MachineProgressHelper.GetMachineState(machine) != StateWorking)
+            {
+                return false;
+            }
+            GameItem active = FindSealedBlockById(GetBatchBlockId()) ?? FindFirstSealedBlock();
+            return item == active;
         }
 
         private void CompleteBatch()

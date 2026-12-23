@@ -56,6 +56,27 @@ namespace RelicArchive.Story
             return new Dialogue().SetText("PLAYER", text);
         }
 
+        public static Dialogue ChainLines(Dialogue start, string speaker, params string[] lines)
+        {
+            if (start == null || lines == null || lines.Length == 0)
+            {
+                return start;
+            }
+            Dialogue current = start;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (i == 0)
+                {
+                    current.SetText(speaker, lines[i]);
+                }
+                else
+                {
+                    current = current.NextDialogue().SetText(speaker, lines[i]);
+                }
+            }
+            return current;
+        }
+
         public static void AddBranch(
             Dialogue parent,
             string iconItemId,
@@ -63,8 +84,16 @@ namespace RelicArchive.Story
             string playerSpeech,
             Action<Dialogue> onChosen)
         {
+            if (parent == null)
+            {
+                return;
+            }
             Dialogue replyNode = CreatePlayerNode(playerSpeech);
-            GameItem icon = string.IsNullOrEmpty(iconItemId) ? null : DirectoryMaster.Item(iconItemId);
+            GameItem icon = !string.IsNullOrEmpty(iconItemId) ? DirectoryMaster.Item(iconItemId) : null;
+            if (icon == null)
+            {
+                icon = DirectoryMaster.Item("postit");
+            }
             parent.AddChoice(icon, choiceLabel, string.Empty, replyNode, () => onChosen?.Invoke(replyNode));
         }
 

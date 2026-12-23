@@ -9,8 +9,8 @@ namespace RelicArchive.Machines
     /// <summary>
     /// 遗物修复机（Phase 4，不允许安装模组）：
     /// - 玩家在状态栏选择目标品质：
-    ///   0: 修复至普通（废金属×2 + 金属线×1，残缺可用）
-    ///   1: 修复至完美（废金属×3 + 金属线×2 + 普通电子元件×1，残缺/普通可用）
+    ///   0: 修复至普通（废金属×2 + 线缆×1，残缺可用）
+    ///   1: 修复至完美（废金属×3 + 线缆×2 + 普通电子元件×1，残缺/普通可用）
     /// - 点击右侧「开始修复」按钮即时完成，100% 成功；仿制品不可修复。
     /// 面板顺序（发布后不可变更）：电源(0) / 遗物(1) / 材料(2) / 输出(3) / 状态与目标选择(4) / 便签(5) / 操作按钮(6)。
     /// </summary>
@@ -63,6 +63,7 @@ namespace RelicArchive.Machines
             relicGrid.mayInventoryAddItemFunc = (item, inv) =>
                 item != null
                 && item.IsTag(RelicItemIds.TagRelic)
+                && (relicGrid.childItems == null || relicGrid.childItems.Count == 0 || relicGrid.childItems.Contains(item))
                 && (prevRelicRule == null || prevRelicRule(item, inv));
             RelicMachineCommon.RefuseTurboBoosters(relicGrid);
 
@@ -74,7 +75,7 @@ namespace RelicArchive.Machines
                 && (prevMatRule == null || prevMatRule(item, inv));
             RelicMachineCommon.RefuseTurboBoosters(materialGrid);
 
-            outputGrid.mayInventoryAddItemFunc = (item, _) => item != null && item.IsTag(RelicItemIds.TagRelic);
+            outputGrid.mayInventoryAddItemFunc = (_, __) => false;
             RelicMachineCommon.SetupGuideNote(machine, noteSlot, "mech_note_refurbish_name", "mech_note_refurbish_body");
 
             RefurbishEngine engine = new RefurbishEngine(machine, batterySlot, relicGrid, materialGrid, outputGrid, statusText);
@@ -84,6 +85,10 @@ namespace RelicArchive.Machines
             ModHook.OnGameLoadedLate += engine.RefreshStatus;
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             engine.RefreshStatus();
+            RelicMachineAnimator.SetActiveChecker(machine, () =>
+                (relicGrid.childItems != null && relicGrid.childItems.Count > 0)
+                || (materialGrid.childItems != null && materialGrid.childItems.Count > 0)
+                || (outputGrid.childItems != null && outputGrid.childItems.Count > 0));
             return machine;
         }
 
@@ -99,16 +104,6 @@ namespace RelicArchive.Machines
                 int clamped = Math.Clamp(index, 0, 1);
                 machine.ModifyTag(TargetTag, s => s.Enable().SetInt(clamped), skipValidate: true);
                 engine.SetTargetIndex(clamped);
-            };
-
-            machine.onOneSecondItemFunc += (_, __, ___) =>
-            {
-                int current = Math.Clamp(machine.GetTagReadonly(TargetTag).GetInt(), 0, 1);
-                if (current != targetList.selected)
-                {
-                    targetList.Select(current);
-                    engine.SetTargetIndex(current);
-                }
             };
         }
     }
@@ -180,7 +175,7 @@ namespace RelicArchive.Machines
 
                 RelicQuality nextQuality = TargetQuality;
                 RelicStateHelper.SetQuality(relic, nextQuality);
-                GraphUtils.TryAcceptAll(outputGrid, relic);
+                RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
                 if (relic.parentInventory == relicGrid)
                 {
                     GraphUtils.EmporiumTryAdd(relic);
@@ -204,8 +199,8 @@ namespace RelicArchive.Machines
             }
 
             string recipeLine = targetIndex == 1
-                ? LocUtil.Get(RelicTextKeys.MachineRefurbRecipePerfect, "目标完美配方: 废金属×3 + 金属线×2 + 普通电子元件×1")
-                : LocUtil.Get(RelicTextKeys.MachineRefurbRecipeNormal, "目标普通配方: 废金属×2 + 金属线×1");
+                ? LocUtil.Get(RelicTextKeys.MachineRefurbRecipePerfect, "目标完美配方: 废金属×3 + 线缆×2 + 普通电子元件×1")
+                : LocUtil.Get(RelicTextKeys.MachineRefurbRecipeNormal, "目标普通配方: 废金属×2 + 线缆×1");
 
             if (CanStartNextBatch(out _))
             {
@@ -243,6 +238,10 @@ namespace RelicArchive.Machines
             {
                 return LocUtil.Get(RelicTextKeys.MachineRefurbErrAlreadyNormal, "不可修复: 已是普通品质，请切换目标为「完美」");
             }
+            if (q == RelicQuality.Damaged && TargetQuality == RelicQuality.Perfect)
+            {
+                return LocUtil.Get("mech_refurb_err_skip_level", "不可跳级修复: 残缺遗物请先修复至「普通」");
+            }
 
             int scrap = CountMaterial("scrap_metal");
             int wire = CountMaterial("wire");
@@ -250,8 +249,8 @@ namespace RelicArchive.Machines
             if (scrap < ReqScrap || wire < ReqWire || elec < ReqElec)
             {
                 return targetIndex == 1
-                    ? LocUtil.Format(RelicTextKeys.MachineRefurbMissing3, "缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}, 电子元件 {4}/{5}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec)
-                    : LocUtil.Format(RelicTextKeys.MachineRefurbMissing2, "缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}", scrap, ReqScrap, wire, ReqWire);
+                    ? LocUtil.Format(RelicTextKeys.MachineRefurbMissing3, "缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}, 电子元件 {4}/{5}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec)
+                    : LocUtil.Format(RelicTextKeys.MachineRefurbMissing2, "缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}", scrap, ReqScrap, wire, ReqWire);
             }
 
             return LocUtil.Get("machine_idle_short", "待机");
@@ -271,6 +270,10 @@ namespace RelicArchive.Machines
                 return false;
             }
             if (current == RelicQuality.Normal && TargetQuality == RelicQuality.Normal)
+            {
+                return false;
+            }
+            if (current == RelicQuality.Damaged && TargetQuality == RelicQuality.Perfect)
             {
                 return false;
             }

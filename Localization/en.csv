@@ -146,7 +146,7 @@ mech_label_material,Input
 mech_label_output,Output
 mech_label_status,Status
 mech_note_cutter_name,Relic Cutter Manual
-mech_note_cutter_body,Insert sealed ice or earth blocks and power the machine to cut them open. Normal blocks take 12 work; Cryo-Core/Gilded Relief take 24 work.\nBase speed: 12/day; base damage chance 25% (drag electronics/wire to upgrade to Lv.3, 0%).\nModules: Performance = speed, Efficiency = power reduction, Quality = no effect. Empty blocks never trigger damage.
+mech_note_cutter_body,切开机可将封存冰块或土块切开，取出内部封存的旧时代遗物。普通封存块工作量为12，极寒晶核与鎏金浮雕封存块为24。拖入电子元件或线缆可升级至Lv.3，将损坏率降为0%并消除切空概率。需要能量充足的电源。此机器可通过模组进行升级。\\n<i>[模组影响]:\\n效率: 功耗\\n性能: 每晚工作量（可跨块连切）\\n质量: 无影响</i>
 courier_miner_empty,Sorry boss, the tunnel collapsed this run—not a single decent sealed block came out!
 courier_miner_deliver,Boss, the crew dug up {0} sealed block(s) this run. They're on the counter for you to pick!
 item_relic_refurbish_machine_name,Relic Restorer
@@ -159,7 +159,7 @@ mech_label_relic_in,Relic
 mech_label_material_parts,Materials
 mech_label_aging_chamber,Chamber
 mech_note_refurbish_name,Restorer Manual
-mech_note_refurbish_body,Insert a Damaged or Normal relic, select target quality in Status, then click Restore (100% success, no modules):\n1. Normal: Scrap Metal x2 + Wire x1 (Damaged only).\n2. Perfect: Scrap Metal x3 + Wire x2 + Common Electronic x1 (Damaged or Normal).\nCounterfeit and Perfect relics cannot be restored.
+mech_note_refurbish_body,修复机可将残缺或普通品质的遗物即时修复至普通或完美品质（100%成功，仿制品与完美品质不可修复）。需要废金属、线缆与电子元件作为耗材，在状态栏选择目标品质后点击开始修复。需要能量充足的电源。此机器无法通过模组进行升级。
 mech_label_control,Control
 mech_btn_restore,Restore
 tt_relic_quality_damaged,Quality: Damaged
@@ -167,7 +167,7 @@ tt_relic_quality_counterfeit,Quality: Counterfeit
 tt_relic_quality_normal,Quality: Normal
 tt_relic_quality_perfect,Quality: Perfect
 mech_note_aging_name,Aging Chamber Manual
-mech_note_aging_body,Insert any relic and power the machine to add +20 flat final value per night (not multiplied by quality).\nDoes not alter quality or authenticity. Progress persists if removed. No speed modules.
+mech_note_aging_body,做旧机可对任意遗物进行做旧处理，每晚固定增加20信用点最终售价（不改变品质与真伪，无累计上限，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
 type_relic_display,Old-World Relic
 restore_target_normal,Restore to Normal
 restore_target_perfect,Restore to Perfect
@@ -176,7 +176,7 @@ item_relic_fabricator_machine_desc,Insert a relic chip and matching materials to
 item_relic_fabricator_machine_flavor,A reverse-engineered precision replicator tuned for old-world artifacts.
 mech_label_chip,Chip
 mech_note_fabricator_name,Fabricator Manual
-mech_note_fabricator_body,Insert a relic chip and required materials, then power the machine to fabricate Counterfeit relics.\nBase speed: 24/night (Low 1 / Mid 2 / High 3 / Top 4 nights); Power: 8kJ per 24 work.\nModules: Performance = speed, Efficiency = power reduction, Quality = no effect.\nChips are never consumed and auto-queue while materials last.
+mech_note_fabricator_body,制作机可根据放入的遗物制作芯片与通用材料，自动制造对应的仿制遗物（芯片不会消耗）。工作量为24至96，需要能量充足的电源。此机器可通过模组进行升级。\\n<i>[模组影响]:\\n效率: 功耗\\n性能: 每晚制造进度\\n质量: 无影响</i>
 mech_fabricator_cancel_confirm,Cancel current fabrication? Consumed materials will not be refunded.
 item_relic_chip_fmt,Relic Chip ({0})
 item_relic_chip_desc,Insert into the Relic Fabricator to produce a counterfeit relic. Reusable and never consumed.
@@ -198,7 +198,7 @@ item_relic_showcase_desc,Occupies 3x3 in the showcase and provides a 5x5 inner s
 item_relic_showcase_flavor,A dust-sealed glass case with soft display lighting.
 relic_showcase_panel,Display Space (5x5)
 item_relic_sign_name,Relic Sign
-item_relic_sign_desc,Place in the showcase to attract relic buyers (shared by Ice and Earth relics). Does not alter prices or appraise items.
+item_relic_sign_desc,放入橱窗可吸引出售封存土块与冰块的遗物挖掘师到店供货。
 item_relic_chip_hydroreed_filter_name,3D Printer Chip (Hydroreed Filter)
 item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. Insert into the 3D Printer to print a Hydroreed Filter.
 net_story_group,Relic Contacts & Quests
@@ -257,16 +257,16 @@ machine_fab_top_blocked,目标: {0}（仿制）\n当前剧情路线禁止制造�
 machine_fab_nopower,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n电力不足，请接入电源或充电电池。
 machine_fab_missing_mat,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n材料不足，请参考芯片说明放入材料。
 machine_fab_ready,就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ | 可连续制造: {3} 件
-machine_refurb_recipe_perfect,目标完美配方: 废金属×3 + 金属线×2 + 普通电子元件×1
-machine_refurb_recipe_normal,目标普通配方: 废金属×2 + 金属线×1
+machine_refurb_recipe_perfect,目标完美配方: 废金属×3 + 线缆×2 + 普通电子元件×1
+machine_refurb_recipe_normal,目标普通配方: 废金属×2 + 线缆×1
 machine_refurb_ready,就绪: 点击右侧按钮修复至 {0}
 machine_refurb_nopower,就绪: 缺少电力
 machine_refurb_idle,待机: 请放入待修复遗物
 machine_refurb_err_counterfeit,不可修复: 仿制品无法修复
 machine_refurb_err_perfect,不可修复: 已达完美品质
 machine_refurb_err_already_normal,不可修复: 已是普通品质，请切换目标为「完美」
-machine_refurb_missing_3,"缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}, 电子元件 {4}/{5}"
-machine_refurb_missing_2,"缺少材料: 废金属 {0}/{1}, 金属线 {2}/{3}"
+machine_refurb_missing_3,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}, 电子元件 {4}/{5}"
+machine_refurb_missing_2,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}"
 machine_idle_short,待机
 collector_stage_label_0,初级收藏
 collector_stage_label_1,稀有收藏
@@ -368,3 +368,19 @@ noble_stage6_intro3,话说回来……平时谈生意的时候，对面那帮家
 noble_stage6_intro4,对了店主，你以前帮过我那么大忙，给你一次也不是不行哦～想给你揉揉胸部，或者想睡我一次也是没问题的哦！\n正事要紧：以后每周二我都会回来给你出售我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！
 noble_stage6_repeat,店主，周二准时来报恩了！这批 8 折大肉全摆你柜台上了，需要多少拿多少～
 buyer_normal_greet,听说店里有旧时代小玩意儿？我没带鉴定机，主要图个新鲜，只看便宜的低档货。
+labeler_category_relic_quality,Relic Quality
+labeler_relic_quality_damaged,Damaged
+labeler_relic_quality_counterfeit,Counterfeit
+labeler_relic_quality_normal,Normal
+labeler_relic_quality_perfect,Perfect
+item_relic_story_pager_name,Story Test Pager
+item_relic_story_pager_desc,Testing pager. Activate to immediately queue a story NPC as the next customer.
+item_relic_story_pager_flavor,All channels open—press a button to summon anyone.
+pager_ui_title,Story NPC Pager
+pager_ui_status,Sam:{0} | Researcher:{1} | Collector:{2} | Noble:{3}
+pager_ui_hint,Click to insert the NPC at the front of the customer queue:
+pager_btn_researcher,Call: Old-Era Researcher
+pager_btn_sam,Call: Sam Gao
+pager_btn_officer,Call: Crisis Officer
+pager_btn_collector,Call: Upper-District Collector
+pager_btn_noble,Call: Stubborn Noble / Roland

@@ -48,21 +48,20 @@ namespace RelicArchive.Trade
                 }
 
                 int relicCount = ShowcaseHelper.GetTypeCount(RelicItemIds.TypeRelic);
-                bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
-
-                if (relicCount <= 0 && !hasSign)
+                if (relicCount <= 0)
                 {
                     return;
                 }
 
-                int chance = hasSign ? 65 : 35;
+                int chance = Math.Min(70, 35 + relicCount * 10);
                 if (UnityEngine.Random.Range(0, 100) >= chance)
                 {
                     return;
                 }
 
+                // 橱窗放有遗物时，优先吸引上层区原版立绘顾客（65% 上层区 / 35% 普通散客）
                 int roll = UnityEngine.Random.Range(0, 100);
-                StoreClient buyer = roll < 60
+                StoreClient buyer = roll < 35
                     ? RelicBuyerFactory.CreateNormalBuyer()
                     : RelicBuyerFactory.CreateUpperBuyer();
 

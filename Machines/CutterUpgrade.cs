@@ -9,7 +9,7 @@ namespace RelicArchive.Machines
     /// <summary>
     /// 切开机电子元件拖拽升级：
     /// 等级 0(初始 25%) -> 1(15%) -> 2(5%) -> 3(最高级 0%)。
-    /// 将普通电子元件/电线(1点)或高科技电子元件(2点)拖到切开机上即可累积升级点数（2 / 3 / 4 点）。
+    /// 将普通电子元件/线缆(1点)或高科技电子元件(2点)拖到切开机上即可累积升级点数（2 / 3 / 4 点）。
     /// </summary>
     internal static class CutterUpgrade
     {
@@ -128,9 +128,12 @@ namespace RelicArchive.Machines
                 return true;
             }
 
+            int oldLevel = GetLevel(targetItem);
             if (TryAddPoints(targetItem, pts))
             {
                 ConsumePart(__instance);
+                int newLevel = GetLevel(targetItem);
+                AudioManager.Instance?.Play3(newLevel > oldLevel ? "scanner_activate" : "module_insert");
                 return false;
             }
 

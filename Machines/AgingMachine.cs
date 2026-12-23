@@ -60,6 +60,8 @@ namespace RelicArchive.Machines
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
+            RelicMachineAnimator.SetActiveChecker(machine, () =>
+                chamberGrid.childItems != null && chamberGrid.childItems.Count > 0);
             return machine;
         }
     }

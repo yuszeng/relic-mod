@@ -54,7 +54,7 @@ namespace RelicArchive.Showcase
             sign.SetShape(new GridShapeBuilder(2, 2).SetDataFill(2, 2, 1));
             sign.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.RelicSign}_desc",
-                "放入橱窗可吸引对旧时代遗物感兴趣的买家（冰块与土块遗物共用）。不改变售价，不提供鉴定。");
+                "放入橱窗可吸引出售封存土块与冰块的遗物挖掘师到店供货。");
             sign.unitValue = SignPrice;
             sign.EnableTag("IMPORTANT_TAG");
             ShowcaseHelper.InitShowcaseSpecialItem(sign, RelicItemIds.TypeRelic);
