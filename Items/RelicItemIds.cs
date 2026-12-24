@@ -32,11 +32,12 @@ namespace RelicArchive.Items
         public const string EarthBlock3 = "relic_earth_block_3";
         public const string EarthBlock4 = "relic_earth_block_4";
 
-        // ---- 机器（4 台） ----
+        // ---- 机器（5 台） ----
         public const string CutterMachine = "relic_cutter_machine";
         public const string RefurbishMachine = "relic_refurbish_machine";
         public const string FabricatorMachine = "relic_fabricator_machine";
         public const string AgingMachine = "relic_aging_machine";
+        public const string ChargerMachine = "relic_charger_machine";
 
         // ---- 展示柜与灯牌 ----
         public const string RelicShowcase = "relic_showcase";
@@ -47,33 +48,45 @@ namespace RelicArchive.Items
         // ---- 研究解锁配方芯片 ----
         public const string HydroreedFilterChip = "relic_chip_hydroreed_filter";
 
+        // ---- 修复后的可用旧时代设备 ----
+        public const string RepairedEnergyCell = "relic_repaired_energy_cell";
+        public const string RepairedNeuralModule = "relic_repaired_neural_module";
+
         // ---- 特殊任务遗物 ----
         public const string AncientDreamDust = "relic_ancient_dream_dust";
         public const string AncientSoulDice = "relic_ancient_soul_dice";
         public const string AncientEternalStrain = "relic_ancient_eternal_strain";
         public const string AncientArkReactor = "relic_ancient_ark_reactor";
 
-        // ---- 10 种冰块科技遗物 ----
+        // ---- 14 种冰块科技遗物（4 低 / 4 中 / 4 高 / 2 顶） ----
         public const string IceElecComp = "relic_ice_elec_comp";
         public const string IceEnergyCell = "relic_ice_energy_cell";
-        public const string IceDataDisk = "relic_ice_data_disk";
         public const string IceMetalPart = "relic_ice_metal_part";
-        public const string IceCommChip = "relic_ice_comm_chip";
-        public const string IceTechCore = "relic_ice_tech_core";
+        public const string IceAlloyIngot = "relic_ice_alloy_ingot";
+        public const string IceMechHand = "relic_ice_mech_hand";
+        public const string IceBionicEye = "relic_ice_bionic_eye";
+        public const string IceMemoryChip = "relic_ice_memory_chip";
+        public const string IceExoBracer = "relic_ice_exo_bracer";
+        public const string IceFrozenFruit = "relic_ice_frozen_fruit";
+        public const string IceNeuralLink = "relic_ice_neural_link";
+        public const string IceMechHeart = "relic_ice_mech_heart";
         public const string IceHighEnergyCore = "relic_ice_high_energy_core";
+        public const string IceZeroGenePlant = "relic_ice_zero_gene_plant";
         public const string IceQuantumDataCore = "relic_ice_quantum_data_core";
-        public const string IceCentralCore = "relic_ice_central_core";
-        public const string IceQuantumStarmap = "relic_ice_quantum_starmap";
 
-        // ---- 10 种土块历史收藏品 ----
+        // ---- 14 种土块历史收藏品（4 低 / 4 中 / 4 高 / 2 顶） ----
         public const string EarthCoin = "relic_earth_coin";
-        public const string EarthGlassOrnament = "relic_earth_glass_ornament";
         public const string EarthSupplyVoucher = "relic_earth_supply_voucher";
         public const string EarthHistDoc = "relic_earth_hist_doc";
-        public const string EarthMusicDisc = "relic_earth_music_disc";
+        public const string EarthOreLantern = "relic_earth_ore_lantern";
+        public const string EarthPocketWatch = "relic_earth_pocket_watch";
+        public const string EarthLeylineCompass = "relic_earth_leyline_compass";
+        public const string EarthAstroCrystal = "relic_earth_astro_crystal";
+        public const string EarthMinePact = "relic_earth_mine_pact";
         public const string EarthRoyalGoldCoin = "relic_earth_royal_gold_coin";
         public const string EarthBronzeVessel = "relic_earth_bronze_vessel";
         public const string EarthGoldStatue = "relic_earth_gold_statue";
+        public const string EarthEternalFire = "relic_earth_eternal_fire";
         public const string EarthImperialSeal = "relic_earth_imperial_seal";
         public const string EarthLostCrown = "relic_earth_lost_crown";
     }

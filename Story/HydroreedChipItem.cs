@@ -15,12 +15,12 @@ namespace RelicArchive.Story
         public static GameItem Create()
         {
             GameItem chip = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.HydroreedFilterChip}_name", "3D打印芯片 (九头蛇过滤器)"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.HydroreedFilterChip}_name", "3D打印芯片 (海德拉净水器)"));
 
             ModContext.ApplySpriteWithFallback(chip, RelicItemIds.HydroreedFilterChip, "Items/items_tool", "printer_chip_pistol", 1, 1);
             chip.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.HydroreedFilterChip}_desc",
-                "古代水培过滤技术复现芯片。放入原版 3D 打印机即可打印九头蛇过滤器。");
+                "古代水培过滤技术复现芯片。放入原版 3D 打印机即可打印原版海德拉净水器。");
             chip.unitValue = Price;
             chip.EnableTag(MachinePrinter.PRINTER_CHIP_TAG);
 

@@ -258,8 +258,21 @@ namespace RelicArchive.Machines
                     return GrantUniqueSpecialRelic(RelicItemIds.AncientSoulDice, "ancient_soul_dice_dropped", blockDef.Id);
                 }
             }
+            else if (blockDef.Id == RelicItemIds.IceBlock3)
+            {
+                if (!RelicSaveData.GetBool("relic_charger_machine_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 15)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.ChargerMachine, "relic_charger_machine_dropped", blockDef.Id);
+                }
+            }
             else if (blockDef.Id == RelicItemIds.IceBlock4)
             {
+                if (!RelicSaveData.GetBool("relic_charger_machine_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 35)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.ChargerMachine, "relic_charger_machine_dropped", blockDef.Id);
+                }
                 if (!RelicSaveData.GetBool("ancient_eternal_strain_dropped", false) &&
                     UnityEngine.Random.Range(0, 100) < 20)
                 {

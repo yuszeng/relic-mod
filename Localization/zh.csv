@@ -40,93 +40,117 @@ tt_relic_aging,做旧：{0} 晚 (+{1})
 # 8 种封存物品
 item_relic_ice_block_1_name,浅层封存冰块
 item_relic_ice_block_1_desc,表面布满冰霜的普通冻块，隐约透出金属反光。
-item_relic_ice_block_1_flavor,在切开机上切开或许能发现低价值科技零件。
+item_relic_ice_block_1_flavor,放到切开机上剖开，看看里面封存着什么旧时代零件。
 item_relic_ice_block_2_name,致密封存冰块
 item_relic_ice_block_2_desc,半透明的高密度冰块，内部封存着规整的工业结构。
 item_relic_ice_block_2_flavor,比浅层冰块更致密，值得用切开机仔细剖开。
 item_relic_ice_block_3_name,深层幽蓝冰块
 item_relic_ice_block_3_desc,泛着幽蓝冷光的深层冻块，封存着旧时代精密设备。
-item_relic_ice_block_3_flavor,内含遗物的概率很高，偶尔能开出高价值核心。
+item_relic_ice_block_3_flavor,来自更深的冰层，切开后往往能发现保存完好的旧时代造物。
 item_relic_ice_block_4_name,极寒晶核冰块
-item_relic_ice_block_4_desc,极其罕见的深层极寒晶块，天然冰层深处隐约可见高能核心轮廓。
-item_relic_ice_block_4_flavor,需要双倍工作量才能切开，极有可能藏有顶级科技遗物。
+item_relic_ice_block_4_desc,极其罕见的深层极寒晶块，天然冰层深处隐约可见精密仪器的轮廓。
+item_relic_ice_block_4_flavor,冰质异常坚硬，需要双倍工作量才能切开。
 
 item_relic_earth_block_1_name,浅层沉积土块
 item_relic_earth_block_1_desc,松散的古代沉积土块，夹杂着零星碎屑。
-item_relic_earth_block_1_flavor,常见于浅层废墟，切开后多为低档历史杂物。
+item_relic_earth_block_1_flavor,常见于浅层废墟，用切开机剖开看看里面藏了什么。
 item_relic_earth_block_2_name,压实古旧土块
 item_relic_earth_block_2_desc,压实度较高的深色古土块，夹杂着碎陶片与砂砾。
 item_relic_earth_block_2_flavor,比松散表土更致密，可能封存着保存较好的器物或文献。
 item_relic_earth_block_3_name,深层遗址土块
-item_relic_earth_block_3_desc,厚重的深层古遗址土块，土缝间隐约露出青铜与黄金光泽。
-item_relic_earth_block_3_flavor,发掘自核心遗址区，高档收藏品常出于此。
+item_relic_earth_block_3_desc,厚重的深层古遗址土块，土缝间隐约露出金属与釉彩光泽。
+item_relic_earth_block_3_flavor,发掘自深层遗址区，值得小心切开一探究竟。
 item_relic_earth_block_4_name,鎏金浮雕土块
 item_relic_earth_block_4_desc,带有古代雕刻纹样残片的深层古土块，土层中嵌着华丽的金色浮雕。
-item_relic_earth_block_4_flavor,切开耗时更长，但极高概率藏有罕见的顶级历史藏品。
+item_relic_earth_block_4_flavor,土层结构极为致密，切开耗时更长，但往往封存着罕见珍品。
 
-# 10 种冰块科技遗物
+# 14 种冰块科技遗物（突然消失的高科技时代：人体改造 × 极寒农业）
 item_relic_ice_elec_comp_name,古代电子组件
-item_relic_ice_elec_comp_desc,旧时代通用电路模组。
-item_relic_ice_elec_comp_flavor,虽然年代久远，但焊点与芯片封装依然清晰可辨。
+item_relic_ice_elec_comp_desc,旧时代通用电路模组，民用义体与温室设备的标准备件。
+item_relic_ice_elec_comp_flavor,虽然年代久远，但焊点与芯片封装依然清晰可辨，还能用来修复旧时代设备。
 item_relic_ice_energy_cell_name,古代能源电池
-item_relic_ice_energy_cell_desc,高密度旧时代储能单元。
-item_relic_ice_energy_cell_flavor,外壳仍有微弱的工业编号，是科技收藏的入门藏品。
-item_relic_ice_data_disk_name,古代数据存储盘
-item_relic_ice_data_disk_desc,封存有旧时代只读数据的磁光盘片。
-item_relic_ice_data_disk_flavor,表面镀层在低温下保存良好。
+item_relic_ice_energy_cell_desc,高密度旧时代储能单元，几乎每户人家都会备上几块。
+item_relic_ice_energy_cell_flavor,外壳印着批量出厂编号，经电子组件修复后仍可作为超大容量电池使用。
 item_relic_ice_metal_part_name,古代精密金属零件
-item_relic_ice_metal_part_desc,公差极小的旧时代机械轴承与齿轮组件。
-item_relic_ice_metal_part_flavor,加工精度远超如今的废土作坊。
-item_relic_ice_comm_chip_name,古代通讯芯片
-item_relic_ice_comm_chip_desc,用于旧时代广域加密通讯的核心芯片。
-item_relic_ice_comm_chip_flavor,上层区技术爱好者与研究家都很关注这类遗物。
-item_relic_ice_tech_core_name,古代尖端科技核心
-item_relic_ice_tech_core_desc,高度集成的旧时代运算核心。
-item_relic_ice_tech_core_flavor,即便无法直接通电运行，其架构本身也具有极高研究价值。
+item_relic_ice_metal_part_desc,公差极小的旧时代机械轴承与齿轮组件，常见于日常义肢与自动农机。
+item_relic_ice_metal_part_flavor,哪怕是最基础的民用零件，加工精度也远超如今的废土作坊。
+item_relic_ice_alloy_ingot_name,古代合金锭
+item_relic_ice_alloy_ingot_desc,旧时代超高强度复合轻合金坯料，专门用于锻造民用义肢骨架与极寒温室框架。
+item_relic_ice_alloy_ingot_flavor,配方失传已久，表面至今不染一丝锈迹，仿佛刚从流水线上冷却下来。
+item_relic_ice_mech_hand_name,古代机械手
+item_relic_ice_mech_hand_desc,指节内置微型力反馈传感器的仿生义肢，在当时已是司空见惯的替换件。
+item_relic_ice_mech_hand_flavor,内侧刻着一句广告词：“告别脆弱的血肉，只需三十分钟。”
+item_relic_ice_bionic_eye_name,古代仿生义眼
+item_relic_ice_bionic_eye_desc,集成热成像与生物扫描镜片的替换眼球，连接着加密神经排线。
+item_relic_ice_bionic_eye_flavor,残存的缓存里只定格了一帧画面：整座城市在同一秒骤然熄灯结霜。
+item_relic_ice_memory_chip_name,古代记忆芯片
+item_relic_ice_memory_chip_desc,插入脑机接口后可存储自身记忆、也能读取他人记忆片段的微型芯片。
+item_relic_ice_memory_chip_flavor,芯片里最后一段留言写道：“大家都在排队上传，我也把今天的晚饭存进去了。”
+item_relic_ice_exo_bracer_name,古代外骨骼护腕
+item_relic_ice_exo_bracer_desc,与前臂神经直连的工业与日常助力护腕，锁扣已和骨骼固定环融为一体。
+item_relic_ice_exo_bracer_flavor,越往后期，人们似乎越习惯把所有劳作交给加装在身上的机械。
+item_relic_ice_frozen_fruit_name,古代转基因果实
+item_relic_ice_frozen_fruit_desc,极寒温室培育出的高阶基因作物，果皮晶莹剔透，内部仍封存着鲜活能量。
+item_relic_ice_frozen_fruit_flavor,正统基因株入口甘甜如暖流；可若只是仿制品，嚼起来就跟冰块兑白水没两样。
+item_relic_ice_neural_link_name,古代神经接口模块
+item_relic_ice_neural_link_desc,带有微型冷却鳍片与金手指的旧时代神经桥接器，是意识接入网络的核心部件。
+item_relic_ice_neural_link_flavor,到了文明后期，几乎所有人都靠它绕过肉体直接工作、交谈甚至做梦。
+item_relic_ice_mech_heart_name,古代机械心脏
+item_relic_ice_mech_heart_desc,钛合金封装的高阶人造血泵核心，外壳刻着完整的市民身份编号。
+item_relic_ice_mech_heart_flavor,当连心脏都变成可更换的标准件时，人们似乎已经不太在乎身体是否还是自己。
 item_relic_ice_high_energy_core_name,古代高能量核心
-item_relic_ice_high_energy_core_desc,封装严密的旧时代微型反应堆芯。
-item_relic_ice_high_energy_core_flavor,外壳隔热层完好，市场估价不菲。
+item_relic_ice_high_energy_core_desc,封装严密的旧时代微型反应堆芯，曾用来驱动整座温室或大型神经中枢。
+item_relic_ice_high_energy_core_flavor,完美真品至今仍蕴含澎湃热流，足以支撑特殊充能装置运转。
+item_relic_ice_zero_gene_plant_name,古代零号基因原株
+item_relic_ice_zero_gene_plant_desc,封存在绝对零度培养皿中的植物母体，所有极寒作物的基因都源自于此。
+item_relic_ice_zero_gene_plant_flavor,培养日志戛然而止于某天凌晨：操作员全部离岗，只留下自动恒温系统独自空转千年。
 item_relic_ice_quantum_data_core_name,古代量子数据核心
-item_relic_ice_quantum_data_core_desc,封存着海量加密档案的量子存储核心。
-item_relic_ice_quantum_data_core_flavor,在黑市与上层区收藏圈中备受追捧。
-item_relic_ice_central_core_name,古代文明中枢核心
-item_relic_ice_central_core_desc,旧时代城市级控制系统的中枢处理单元。
-item_relic_ice_central_core_flavor,极为罕见的顶级科技遗物，象征着失落的黄金纪元。
-item_relic_ice_quantum_starmap_name,古代量子星图矩阵
-item_relic_ice_quantum_starmap_desc,记录着完整旧时代星际航道的量子矩阵。
-item_relic_ice_quantum_starmap_flavor,传说中最珍贵的科技瑰宝之一。
+item_relic_ice_quantum_data_core_desc,封存着海量市民意识备份与最终撤离日志的量子存储核心。
+item_relic_ice_quantum_data_core_flavor,最后一条未发送的广播写着：“全员意识接入完成，准备撤离——等等，外部温度正在骤降……”
 
-# 10 种土块历史收藏品
+# 14 种土块历史收藏品（没落封建王朝：魔法 × 重矿业 × 地脉枯竭）
 item_relic_earth_coin_name,古代文明货币
-item_relic_earth_coin_desc,旧时代流通的金属硬币。
-item_relic_earth_coin_flavor,币面铭文虽已磨损，仍可辨认出昔日城邦的徽记。
-item_relic_earth_glass_ornament_name,古代玻璃饰片
-item_relic_earth_glass_ornament_desc,色彩温润的古代手工琉璃饰品。
-item_relic_earth_glass_ornament_flavor,在阳光下会折射出独特的旧时代工艺光泽。
+item_relic_earth_coin_desc,掺有微弱魔矿粉末的旧王朝流通硬币，成色越纯越能驱散微尘。
+item_relic_earth_coin_flavor,王朝鼎盛时连街边买菜的铜钱都要镀上一层矿粉，可见当时矿脉何其丰沛。
+item_relic_earth_ore_lantern_name,古代魔石矿灯
+item_relic_earth_ore_lantern_desc,不用油电、仅靠碎魔晶自发光的铁框矿工提灯。
+item_relic_earth_ore_lantern_flavor,灯底残留着厚厚的深井黑泥，见证了当年举国上下疯狂掘地的矿业时代。
 item_relic_earth_supply_voucher_name,古代物资兑换凭证
-item_relic_earth_supply_voucher_desc,旧时代灾变前夕印制的金属配给凭证。
-item_relic_earth_supply_voucher_flavor,见证了大崩溃前最后的秩序。
+item_relic_earth_supply_voucher_desc,王室矿务司印制的金属配给凭证，正面压印着矿井工号与精矿份额。
+item_relic_earth_supply_voucher_flavor,越往后的年份，凭证上的粮食配额越少，换来的矿石指标却翻了几倍。
 item_relic_earth_hist_doc_name,古代历史文书
-item_relic_earth_hist_doc_desc,密封保存的古代纸质档案与手稿。
-item_relic_earth_hist_doc_flavor,记录着旧时代普通人的生活与历史片段。
-item_relic_earth_music_disc_name,古代音乐记录盘
-item_relic_earth_music_disc_desc,刻录着旧时代交响乐的耐用黑胶金盘。
-item_relic_earth_music_disc_flavor,上层区顾客非常喜欢将其作为客厅陈设。
+item_relic_earth_hist_doc_desc,密封保存的矿脉勘探奏折与宫廷起居手稿。
+item_relic_earth_hist_doc_flavor,字里行间反复提到：“下层矿道越来越烫，魔晶却越挖越亮，陛下下令继续深掘。”
+item_relic_earth_leyline_compass_name,古代地脉罗盘
+item_relic_earth_leyline_compass_desc,以秘银和魔晶指针驱动的探矿罗盘，能直接感应地下魔力泉眼的流向。
+item_relic_earth_leyline_compass_flavor,指针死死卡在代表“地脉狂乱”的红区，仿佛直到埋入土中前都没停过震颤。
+item_relic_earth_pocket_watch_name,古代机械怀表
+item_relic_earth_pocket_watch_desc,黄铜雕花翻盖怀表，不靠电力、仅凭发条与微型魔石维持走时与星象刻度。
+item_relic_earth_pocket_watch_flavor,表盖内侧刻着一行小字：“地火已逼近第三矿层，愿时计停在平安之时。”
+item_relic_earth_astro_crystal_name,古代星象魔晶
+item_relic_earth_astro_crystal_desc,宫廷占星师用来推演地脉盛衰与魔法潮汐的多面水晶球。
+item_relic_earth_astro_crystal_flavor,晶核深处有几道焦黑的裂纹，裂纹延伸的方向正好指向王朝都城。
+item_relic_earth_mine_pact_name,古代矿脉契约石板
+item_relic_earth_mine_pact_desc,刻有王室火漆印与矿主血脉担保的玄武岩契约板。
+item_relic_earth_mine_pact_flavor,末期地脉枯竭，贵族们甚至用家族血脉作保，也要强行买下最后几条深井的开采权。
 item_relic_earth_royal_gold_coin_name,古代王室金币
-item_relic_earth_royal_gold_coin_desc,纯金铸造的旧时代王室纪念金币。
-item_relic_earth_royal_gold_coin_flavor,品相越完整，在收藏家眼中越值钱。
+item_relic_earth_royal_gold_coin_desc,末代王朝为筹措镇压矿灾与维持结界的军费急铸的纯金纪念币。
+item_relic_earth_royal_gold_coin_flavor,金币边缘铸造略显仓促，透出王朝末年焦头烂额的紧迫感。
 item_relic_earth_bronze_vessel_name,古代青铜祭器
-item_relic_earth_bronze_vessel_desc,铸有繁复几何纹样的古代青铜礼器。
-item_relic_earth_bronze_vessel_flavor,厚重的绿锈反而印证了它漫长的历史。
+item_relic_earth_bronze_vessel_desc,铭刻镇压地脉符文的古代青铜礼器，器壁厚重如钟。
+item_relic_earth_bronze_vessel_flavor,礼器底部留着明显的高温灼烧痕，像是曾被直接摆在喷涌的地火口上祈福。
 item_relic_earth_gold_statue_name,古代黄金雕像
-item_relic_earth_gold_statue_desc,工艺精湛的纯金微缩神像。
-item_relic_earth_gold_statue_flavor,任何一家高端当铺都梦寐以求的镇店之宝。
+item_relic_earth_gold_statue_desc,供奉地火与矿脉神祇的纯金微缩神像，工艺繁复华丽。
+item_relic_earth_gold_statue_flavor,底座铭文祈求神明“赐予永不枯竭的矿藏”，如今读来只觉讽刺。
+item_relic_earth_eternal_fire_name,永恒之火
+item_relic_earth_eternal_fire_desc,封存在黑曜石秘银灯盏中的不灭地脉魔火，传说是由整条地脉最后一口灵气凝成。
+item_relic_earth_eternal_fire_flavor,火焰终年不熄且不耗燃料，似乎蕴含着足以驱动旧时代精密装置的惊人热能。
 item_relic_earth_imperial_seal_name,古代王朝传国圣印
-item_relic_earth_imperial_seal_desc,象征旧时代最高权柄的玉石与黄金印玺。
-item_relic_earth_imperial_seal_flavor,顶级收藏家愿意为此付出高昂的委托报酬。
+item_relic_earth_imperial_seal_desc,象征旧王朝最高王权的玉石与黄金印玺，印钮盘踞着镇压地脉的石龙。
+item_relic_earth_imperial_seal_flavor,印底侧面刻着末代君王的遗诏残句：“地脉燃尽，黑灰遮天，封土避祸……”
 item_relic_earth_lost_crown_name,古代失落文明王冠
-item_relic_earth_lost_crown_desc,镶嵌着罕见宝石的失落文明王冠。
-item_relic_earth_lost_crown_flavor,历史价值无可估量的传世孤品。
+item_relic_earth_lost_crown_desc,镶嵌着地脉枯竭前最后一批稀世宝石的失落王朝王冠。
+item_relic_earth_lost_crown_flavor,冠沿金箔上仍沾着洗不掉的黑灰——王朝并非败于外敌，而是在无休止的挖掘中自我燃尽。
 
 npc_relic_excavator_name,遗物挖掘师
 npc_relic_excavator_greet,周三准时开摊！刚从旧时代遗迹层撬出来几块好货，自己挑吧。
@@ -190,8 +214,8 @@ tt_chip_sam_blocked,当前剧情路线禁止制造顶级遗物
 npc_relic_buyer_normal_name,古玩散客
 npc_relic_buyer_normal_greet,听说店里有旧时代小玩意儿？我没带鉴定机，主要图个新鲜，只看便宜的低档货。
 npc_relic_buyer_upper_name,上层区雅客
-npc_relic_buyer_upper_greet_appraiser,我在找品相不错的中档旧时代藏品。今天随身带了鉴定机，可别拿仿制品糊弄我。
-npc_relic_buyer_upper_greet_plain,我对中档旧时代遗物很有兴趣。今天出门匆忙没带鉴定机，只要合眼缘就行。
+npc_relic_buyer_upper_greet_appraiser,我随身带着鉴定仪，成色没问题的话价格好说。
+npc_relic_buyer_upper_greet_plain,只要品相合眼缘，价格不是问题。
 npc_relic_collector_name,伊芙琳
 npc_relic_collector_greet,我专收中档以上的旧时代遗物。我随身带着高精度鉴定机，只认货真价实的东西。
 npc_relic_researcher_name,艾琳娜
@@ -204,13 +228,22 @@ item_relic_showcase_flavor,防尘玻璃与柔光灯条构成的古董展柜。
 relic_showcase_panel,展示空间 (5×5)
 item_relic_sign_name,遗物灯牌
 item_relic_sign_desc,放入橱窗可吸引出售封存土块与冰块的遗物挖掘师到店供货。
-item_relic_chip_hydroreed_filter_name,3D打印芯片 (九头蛇过滤器)
-item_relic_chip_hydroreed_filter_desc,古代水培过滤技术复现芯片。放入原版 3D 打印机即可打印九头蛇过滤器。
+item_relic_chip_hydroreed_filter_name,3D打印芯片 (海德拉净水器)
+item_relic_chip_hydroreed_filter_desc,古代水培过滤技术复现芯片。放入原版 3D 打印机即可打印原版海德拉净水器。
+item_relic_repaired_energy_cell_name,古代超大容量电池
+item_relic_repaired_energy_cell_desc,经古代电子组件修复激活的旧时代高密度储能单元，拥有 2000 kJ 超大容量与 20 kW 输出功率，可正常充放电。
+item_relic_repaired_energy_cell_flavor,指示灯重新亮起沉稳的幽蓝光芒，足以支撑多台机器连续运转。
+item_relic_repaired_neural_module_name,古代全能系统模组
+item_relic_repaired_neural_module_desc,经古代电子组件修复的旧时代神经桥接模组，可插入任意通用机器模组槽：性能 +50%、效率 +50%、质量 +50%。
+item_relic_repaired_neural_module_flavor,微型冷却鳍片与金手指重新恢复导通，远超废土现有的一切改装模块。
+tt_relic_repair_comp,可拖拽至「古代能源电池」或「古代神经接口模块」上进行修复。
+tt_relic_repair_battery,用真品「古代电子组件」修复后可作为 2000 kJ 超大容量电池使用。
+tt_relic_repair_module,用真品「古代电子组件」修复后可作为全能模组使用（性能/效率/质量 +50%）。
 net_story_group,遗物人脉与委托
 net_collector_title,上层区收藏家（电话 8843）
 net_collector_desc,承接三阶段收藏委托（仅收真实遗物，1.25 倍报酬，可随时刷新）。
 net_researcher_title,旧时代研究家（电话 8844）
-net_researcher_desc,三阶段科技遗物研究任务，完成后解锁集水器限制解除与九头蛇过滤器 3D 打印芯片。
+net_researcher_desc,三阶段科技遗物研究，完成后解锁集水器限制解除与海德拉净水器 3D 打印芯片。
 net_sam_title,山姆·高（电话 8845）
 net_sam_desc,旧时代地下技术线人。保护或出卖山姆·高将决定顶级仿制芯片的获取权限。
 note_normal_fab_title,普通遗物制作技术笔记
@@ -276,17 +309,17 @@ machine_idle_short,待机
 collector_stage_label_0,初级收藏
 collector_stage_label_1,稀有收藏
 collector_stage_label_2,顶级收藏
-collector_stage0_greet,哼，要不是听说你这间下层区小店居然能淘到像样的古董真品，本小姐才懒得踩着高跟鞋下来吹风呢。
-collector_stage0_task,先说好，我对那些冰冷的铁疙瘩没兴趣——本小姐只收藏从土块里挖出来的旧时代艺术与生活遗物，越有年代感越合我胃口。\n【{0}委托】帮我寻一件真品「{1}」过来。别让我等太久，我可没多少耐心哦？
-collector_stage1_greet,哎呀，又见面了，小店主。可别露出那种自以为是的眼神啊——我才不是特意来看你的，只是上层区那帮土老帽的藏品实在俗气透顶。
-collector_stage1_task,上次从你这儿带回去的土块遗物摆在客厅里意外地耐看，连我闺蜜都偷偷打听是从哪儿淘来的呢。\n【{0}委托】这次本小姐点名想要真品「{1}」，你应该不会让本小姐失望吧？
-collector_stage2_greet,啧，每周六都准时往你这小破店跑，搞得像是在约会一样……喂，不许偷笑，笨蛋！
-collector_stage2_task,不过说真的，只有你这儿的泥土遗物还保留着一点老时代的体温，跟上层区那些冷冰冰的复制品完全不一样。\n【{0}委托】把真品「{1}」送到我面前吧——要是办妥了，晚上请本小姐喝一杯也不是不行？
-collector_choice_submit,交付委托「{0}」（真品）
-collector_missing,噗，柜台后面空空如也嘛。真品「{0}」还没弄到手？仿制品可糊弄不了我的眼睛哦。算了，我先在店里逛逛，看看有没有别的土块真货。
-collector_choice_refresh_btn,刷新委托目标
-collector_choice_refresh,换一个委托目标
-collector_refresh_reply,真拿你没办法，那就顺着你的意思换成「{0}」（真品）好了。别想偷懒，我先看看你店里的土块遗物。
+collector_stage0_greet,哼，要不是听说你这间小店居然能淘到像样的遗物，本小姐才懒得下来下层区吹风呢。
+collector_stage0_task,我对那些冰冷的铁疙瘩没兴趣，只收藏从土块里挖出来的旧时代遗物，越有年代感越合我胃口。最近我正好在找一件货真价实的「{1}」，你平时要是有见到，记得帮我留一下。
+collector_stage1_greet,哎呀，又见面了，小店主。
+collector_stage1_task,上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢。对了，我这几天还想收一件「{1}」，必须是正经老货，你这边有门路吗？
+collector_stage2_greet,啧，总往你这小店跑，搞得像是在约会一样……喂，不许偷笑，笨蛋！
+collector_stage2_task,不过说真的，只有你的遗物比较好一点，跟上层区那些仿制品完全不一样。最近还缺一件正经老货「{1}」就能凑齐我那面展柜了，要是有的话，晚上请本小姐喝一杯也不是不行哦？
+collector_choice_submit,你要的那件「{0}」，我帮你留着呢
+collector_missing,噗，柜台后面空空如也嘛。我要的可是货真价实的「{0}」，仿制品可糊弄不了我的眼睛。算了，我先在店里逛逛，看看有没有别的土块真货。
+collector_choice_refresh_btn,换个想找的目标
+collector_choice_refresh,换一个你想找的目标吧
+collector_refresh_reply,真拿你没办法，那就顺着你的意思换成原装的「{0}」好了。别想偷懒，我先看看你店里的土块遗物。
 collector_choice_note,购买普通制作技术笔记（{0}）
 collector_note_no_cash,你手头现金不足 {0}。我先看看店里的货。
 collector_note_success,笔记已经放你柜台上了，顺便看看你店里还有什么好货。
@@ -294,49 +327,49 @@ collector_choice_browse,先看看店里的货吧
 researcher_stage_label_0,初步研究
 researcher_stage_label_1,深入研究
 researcher_stage_label_2,古代技术
-researcher_stage0_greet,（她推了推鼻梁上的黑框眼镜，神情紧绷地打量着四周。）\n抱歉，我是周三例行过来采集旧时代科技样本的研究员。我随身带着高精度鉴定机，店里如果有冰块里切出来的科技遗物，只要是真品我都会按研究预算收下。
-researcher_stage0,研究所那边的老设备太缺乏有效对照组了，只有封存在极寒冰层里的旧时代零件才足够完整。\n【{0}任务】目前急需真品「{1}」作为对照样本，拜托你帮我留意一下。
-researcher_stage1_greet,（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，露出的眉眼比上次柔和好看得多。）\n周三好，店主。上次你提供的样本数据比研究所预期的还要干净，让我少熬了好几个通宵呢。
-researcher_stage1,说起来，每次来你这儿挑样本，总比在研究所里被一帮老学究盯着写报告自在多了。\n【{0}任务】这周我需要真品「{1}」，要是柜台上有其他冰块科技遗物我也会一并看看。
-researcher_stage2_greet,（她轻笑着走进店里，早已没了初见时那种生人勿近的学者架子，神态舒展又动人。）\n又是周三了，老实说，每周来你这里挑样本是我整周最轻松的时候——连实验室的咖啡喝起来都没你店里的空气顺口。
-researcher_stage2,我的集水与过滤课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的冰块遗物。\n【{0}任务】只要再拿到真品「{1}」，这项技术就能彻底突破瓶颈了。
+researcher_stage0_greet,你好，我是附近研究所的，平时都在找冰层里封存的旧时代科技零件。我随身带着便携鉴定仪，只要是原装老货我都会按研究预算收下。
+researcher_stage0,研究所那边的老设备太缺乏有效对照组了，只有封存在极寒冰层里的旧时代零件才足够完整。最近实验刚好卡在对照组上，店里要是有原装正品的「{1}」，方便匀给我吗？
+researcher_stage1_greet,你好呀，店主。上次从你这儿带回去的样本数据特别干净，让我少熬了好几个通宵。
+researcher_stage1,说起来，每次来你这儿挑样本，总比在研究所里被一帮老学究盯着写报告自在多了。最近我还在找货真价实的「{1}」，顺便也看看你柜台上有没其他冰块科技件。
+researcher_stage2_greet,忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。
+researcher_stage2,我的集水与过滤课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的冰块遗物。手头的课题就差最后一点了，要是能凑到原装的「{1}」，应该就能彻底跑通了。
 researcher_sam_concern,对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？
-researcher_choice_submit_btn,提交「{0}」（真品）
-researcher_choice_submit,提交研究样本「{0}」（真品）
-researcher_missing,唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。
-researcher_tech_unlock_msg,\n【技术解锁】已解除多台集水器共享空气限制，并开放古代九头蛇过滤器 3D 打印芯片购买！
-researcher_choice_refresh,更换研究样本
-researcher_refresh_reply,好的，我重新调整下实验清单，那就改找真品「{0}」吧。我先看看你店里的其他冰块科技遗物。
-researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。\n我会继承山姆·高的意志——其实最近我自己也在破解那 4 种「顶级旧时代遗物」的加密芯片。这批芯片我只在这里出售这一次，一共 {0} 信用点，你要接手吗？
-researcher_buy_top_btn,买下全部顶级芯片（{0}）
-researcher_choice_buy_top_chips,买下 4 种顶级加密芯片（{0} 信用点，仅此一次）
+researcher_choice_submit_btn,我这儿有原装的「{0}」
+researcher_choice_submit,你要的那件「{0}」我帮你留着呢，货真价实的老物件
+researcher_missing,唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。
+researcher_tech_unlock_msg,作为课题合作的回报，我已经帮你的店铺解除了多台集水器共享空气的限制，还开放了原版海德拉净水器的 3D 打印芯片购买。
+researcher_choice_refresh,换个研究样本
+researcher_refresh_reply,好的，我重新调整下实验清单，那就改找原装的「{0}」吧。我先看看你店里的其他冰块科技遗物。
+researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。我会继承山姆·高的意志，其实最近我自己也在破解那 4 种顶级旧时代遗物的加密芯片，这批芯片我只在这里出手这一次，一共 {0} 信用点，你要接手吗？
+researcher_buy_top_btn,把那批顶级芯片全收了，{0} 信用点
+researcher_choice_buy_top_chips,这 4 种顶级加密芯片我全要了，{0} 信用点
 researcher_buy_top_no_cash,你手头现金不够 {0} 信用点。没关系，我先看看你店里的货。
 researcher_buy_top_chips_reply,4 种顶级加密芯片已经放进你的仓库了。这是我唯一一次出手这批芯片，替我们好好保存它们吧。
 researcher_buy_top_skip,暂时先不买
-researcher_ask_sam_top,询问山姆·高与顶级芯片
-researcher_rebuy_btn,补购遗物制作机（{0} 信用点）
-researcher_unlock_fab_btn,解锁并购买遗物制作机（{0} 信用点）
-researcher_rebuy_no_cash,你手头现金不足 {0} 信用点，等凑够了周三再找我拿制作机吧。我先看看柜台上的冰块遗物。
+researcher_ask_sam_top,打听山姆·高和顶级芯片的事
+researcher_rebuy_btn,再买一台遗物制作机，{0} 信用点
+researcher_unlock_fab_btn,解锁并买下遗物制作机，{0} 信用点
+researcher_rebuy_no_cash,你手头现金不足 {0} 信用点，等凑够了下次再找我拿制作机吧。我先看看柜台上的冰块遗物。
 researcher_rebuy_success,我把山姆·高留下的那台遗物制作机整理好放到你仓库里了。虽然是仿制设备，但请妥善保管，别再弄丢了。
 sam_betrayed_line,……（山姆·高已在拾荒场被警官带走。）
-sam_stage0_line1,老板，初次见面，我叫山姆·高！听说每周三都有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
-sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我平时带些封存土块和冰块过来卖，手里还留着当年实验室流出来的遗物制作机和低、中、高档仿制芯片——只要付解锁费，我就能把制作机和全套芯片货源都给你摆上！
-sam_stage1_line1,又到周五啦，老板！我这周照例带了些封存土块和冰块过来。
+sam_stage0_line1,老板，初次见面，我叫山姆·高！听说最近常有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
+sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我平时带些封存土块和冰块过来卖，手里还留着当年实验室流出来的遗物制作机和仿制芯片——只要付一次解锁费，我就把货源全给你摆上！
+sam_stage1_line1,又见面啦，老板！我今天照例带了些封存土块和冰块过来。
 sam_stage1_line2,跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走，大概还记着我当年偷偷把她的研究数据拿去换宵夜的事吧。说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。
-sam_stage1_line3,坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，下周风声要是更紧，我可能得避一避。
+sam_stage1_line3,坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，风声要是再紧点，我可能得避一避。
 sam_stage2_line1,老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。
 sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！
-sam_choice_unlock_btn,解锁遗物制作机（{0} 信用点）
-sam_choice_unlock_player,花 {0} 信用点解锁「遗物制作机」与芯片渠道
+sam_choice_unlock_btn,解锁遗物制作机，{0} 信用点
+sam_choice_unlock_player,花 {0} 信用点解锁遗物制作机和芯片渠道
 sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。不花这笔钱我这边就只摆土块和冰块，先挑几块吧！
-sam_unlock_success,痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，周五来我这儿都能再补买。芯片和土块冰块我也一并给你摆柜台上了，慢慢挑！
+sam_unlock_success,痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，随时来我这儿都能再补买。
 sam_choice_skip,先不解锁
-sam_skip_reply,行吧，那给你看看我最近收购的遗物块
+sam_skip_reply,先看看我今天带来的这些封存土块和冰块，挑几块带回去切着玩呗！
 officer_greet,例行盘查。我们正在追查一批流出的旧时代加密芯片，有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？
-officer_choice_seen_btn,见过（告诉警官他去了拾荒场）
+officer_choice_seen_btn,见过，他往拾荒场那边去了
 officer_choice_seen_player,见过，他刚往拾荒场那边去了
 officer_seen_reply,干得好，配合执法。我们这就带队去拾荒场逮捕山姆·高！这 500 信用点线人赏金归你了。
-officer_choice_unseen_btn,没见过（替山姆·高打掩护）
+officer_choice_unseen_btn,没见过，我这儿只做正经生意
 officer_choice_unseen_player,没见过，我这里只做正经古董生意
 officer_unseen_reply,……哼，最好是这样。要是让我们查出你包庇非法芯片贩子，后果自负。
 noble_stage0_line1,啧，下层区这地方真是又破又小，连空气里都是一股穷酸寒碜味。要不是顺路，我才懒得踏进这种寒酸店铺。
@@ -371,8 +404,8 @@ noble_stage6_intro1,店主，我来报恩了！多亏当初你鼓励我继续奋
 noble_stage6_intro2,不过老实说，我还是没找到变回男生的方法，但我不会放弃的——拜托店主，如果以后有幸再遇到「古代特殊幻尘」的消息，一定帮我留一下。
 noble_stage6_intro3,话说回来……平时谈生意的时候，对面那帮家伙都用色眯眯的眼神盯着我看，虽然说让人很不舒服，但是他们和我交易都很爽快，估计是被我的美色迷倒了！\n不过做女生还是有好处的，我自己夜里也悄咪咪地偷偷自慰，体验着做女生的快感……那感觉太爽了，店主你要不要也试试啊？你改天如果有机会变成女生的话一定要试试，太爽了！我现在连梦尘都不想要了，彻底沉迷这个感觉了～
 noble_stage6_intro4,对了店主，你以前帮过我那么大忙，给你一次也不是不行哦～想给你揉揉胸部，或者想睡我一次也是没问题的哦！\n正事要紧：以后每周二我都会回来给你出售我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！
-noble_stage6_repeat,店主，周二准时来报恩了！这批 8 折大肉全摆你柜台上了，需要多少拿多少～
-buyer_normal_greet,听说店里有旧时代小玩意儿？我没带鉴定机，主要图个新鲜，只看便宜的低档货。
+noble_stage6_repeat,店主，我又带了一批 8 折大肉来报恩啦，全摆你柜台上了，需要多少拿多少～
+buyer_normal_greet,听说你这儿最近总能淘到旧时代的小玩意儿？
 labeler_category_relic_quality,遗物品质
 labeler_relic_quality_damaged,残缺
 labeler_relic_quality_counterfeit,仿制
@@ -389,3 +422,23 @@ pager_btn_sam,呼叫：山姆·高
 pager_btn_officer,呼叫：危机警官（盘查）
 pager_btn_collector,呼叫：上层区收藏家
 pager_btn_noble,呼叫：顽固贵族 / 罗兰
+item_relic_charger_machine_name,古代充能炉
+item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」或某种蕴含不灭烈焰的古老火种，即可为任意可充电电池极速充满电。
+item_relic_charger_machine_flavor,一半铭刻着地脉魔纹，一半焊接了冷核导流管——仿佛两个失落文明在这里握了手。
+mech_btn_charge_now,极速充能
+mech_label_charger_core,能量核心
+mech_label_charger_batteries,待充电池
+mech_charger_err_no_core,请放入完美真品「古代高能量核心」或蕴含不灭热能的古老火种
+mech_charger_err_no_battery,请放入需要充电的电池
+mech_charger_err_already_full,电池电量已满，无需充能
+mech_charger_done_notify,已为 {0} 块电池极速充满电！
+mech_charger_need_core,缺少核心（需完美真品高能量核心或古老火种）
+mech_charger_core_ready_empty,核心已就绪，请放入待充电池
+mech_charger_ready,核心就绪：可为 {0} 块电池极速充能
+mech_charger_all_full,电池均已满电
+mech_note_charger_name,充能炉使用说明
+mech_note_charger_body,无需接入店面电网。\n1. 核心槽仅接受完美真品「古代高能量核心」，或传闻中永不熄灭的古老火种（不会消耗）。\n2. 将待充电池放入电池区，点击「极速充能」即可瞬间充满。
+tt_relic_frozen_fruit,使用后直接食用：真品永久 +5 幸运，仿制品无效果。
+tt_relic_charger_core,完美真品似乎蕴含足以驱动特殊充能装置的能量。
+msg_frozen_fruit_luck,冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！
+msg_frozen_fruit_fake,尝起来像冰块兑白水，什么也没有发生。

@@ -114,6 +114,40 @@ namespace RelicArchive.Story
             });
         }
 
+        public static void SetCustomTradeDialogues(
+            StoreClient client,
+            string speaker,
+            string[] acceptDealLines,
+            string[] allDoneLines,
+            string wrongItemLine = null)
+        {
+            if (client == null)
+            {
+                return;
+            }
+
+            if (acceptDealLines != null && acceptDealLines.Length > 0)
+            {
+                client.acceptDealDialogue = ChainLines(new Dialogue(), speaker, acceptDealLines);
+            }
+
+            if (allDoneLines != null && allDoneLines.Length > 0)
+            {
+                Dialogue doneStart = new Dialogue();
+                Dialogue doneTail = ChainLines(doneStart, speaker, allDoneLines);
+                doneTail.SetEndAction(delegate
+                {
+                    PlayerStore.Instance?.DismissCurrentClient(callNextWhenPossible: false);
+                });
+                client.allDoneDialogue = doneStart;
+            }
+
+            if (!string.IsNullOrEmpty(wrongItemLine))
+            {
+                client.placedWrongItemWhenSellingToDialogue = new Dialogue().SetText(speaker, wrongItemLine);
+            }
+        }
+
         public static void GiveDirectItemOrEmporium(string itemId)
         {
             if (PlayerStore.Instance == null)

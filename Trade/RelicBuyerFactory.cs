@@ -35,37 +35,57 @@ namespace RelicArchive.Trade
         public static StoreClient CreateNormalBuyer()
         {
             string name = LocUtil.Get(RelicTextKeys.NpcBuyerNormalName, "古玩散客");
-            string greet = LocUtil.Get(RelicTextKeys.BuyerNormalGreet, "听说店里有旧时代小玩意儿？拿出来让我挑挑看。");
+            string greet = LocUtil.Get(RelicTextKeys.BuyerNormalGreet, "听说你这儿最近总能淘到旧时代的小玩意儿？");
+            string greet2 = LocUtil.Get("buyer_normal_greet_2", "我也不太懂行，就是图个新鲜，拿出来让我瞅瞅呗。");
 
-            return BuildSimpleRelicBuyer(
+            StoreClient client = BuildSimpleRelicBuyer(
                 NormalBuyerId,
                 name,
                 greet,
+                greet2,
                 "FACTION_LOWER_LEVEL",
                 isUpper: false,
                 budget: RelicBalance.NormalBuyerBudget,
                 hasAppraiser: false,
                 item => RelicStateHelper.IsRelic(item));
+
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("buyer_normal_sold", "哈哈，这小玩意儿挺有意思，回去摆桌上正合适！") },
+                new[] { LocUtil.Get("buyer_normal_done", "行，那我先走啦，回头有新鲜玩意儿再来逛。") },
+                LocUtil.Get("buyer_normal_wrong", "哎呀，这个我不太感兴趣，我想看的是旧时代遗物。"));
+            return client;
         }
 
         public static StoreClient CreateUpperBuyer()
         {
             bool hasAppraiser = UnityEngine.Random.Range(0, 100) < 25;
             string name = LocUtil.Get(RelicTextKeys.NpcBuyerUpperName, "上层区雅客");
-            string greet = hasAppraiser
-                ? LocUtil.Get("npc_relic_buyer_upper_greet_appraiser", "我对旧时代遗物很有兴趣。今天随身带了鉴定机，可别拿仿制品糊弄我。")
-                : LocUtil.Get("npc_relic_buyer_upper_greet", "我对旧时代遗物很有兴趣，看看你店里今天有什么好藏品。");
+            string greet = LocUtil.Get("npc_relic_buyer_upper_greet", "听说这间小店偶尔会流出不错的旧时代藏品，我顺路过来看看。");
+            string greet2 = hasAppraiser
+                ? LocUtil.Get("npc_relic_buyer_upper_greet_appraiser", "我随身带着鉴定仪，成色没问题的话价格好说。")
+                : LocUtil.Get("npc_relic_buyer_upper_greet_plain", "只要品相合眼缘，价格不是问题。");
 
             int budget = RelicBalance.ResearcherBudget > 800 ? RelicBalance.ResearcherBudget : 1500;
-            return BuildSimpleRelicBuyer(
+            StoreClient client = BuildSimpleRelicBuyer(
                 UpperBuyerId,
                 name,
                 greet,
+                greet2,
                 "FACTION_UPPER_LEVEL",
                 isUpper: true,
                 budget: budget,
                 hasAppraiser: hasAppraiser,
                 item => RelicStateHelper.IsRelic(item));
+
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("buyer_upper_sold", "不错，这件的工艺和年代感都很合我心意。") },
+                new[] { LocUtil.Get("buyer_upper_done", "今天就先挑到这儿，下次有好货我再过来。") },
+                LocUtil.Get("buyer_upper_wrong", "抱歉，我对这件没什么兴趣，我想看的是旧时代遗物。"));
+            return client;
         }
 
         public static StoreClient CreateCollectorBuyer() => CollectorStory.CreateCollectorBuyer();
@@ -113,6 +133,7 @@ namespace RelicArchive.Trade
             string id,
             string displayName,
             string greeting,
+            string greeting2,
             string faction,
             bool isUpper,
             int budget,
@@ -128,12 +149,8 @@ namespace RelicArchive.Trade
                 hasAppraiser,
                 preference);
 
-            client.mainDialogue
-                .SetText(displayName, greeting)
-                .SetEndAction(delegate
-                {
-                    client.OnIntroduced();
-                });
+            Dialogue tail = RelicDialogueHelper.ChainLines(client.mainDialogue, displayName, greeting, greeting2);
+            RelicDialogueHelper.EndWithShop(tail, client);
 
             client.AddBasicDialog();
             client.CompleteClientCreation(false);

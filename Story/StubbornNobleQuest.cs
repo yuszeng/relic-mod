@@ -459,7 +459,7 @@ namespace RelicArchive.Story
                     "不过做女生还是有好处的，我自己夜里也悄咪咪地偷偷自慰，体验着做女生的快感……那感觉太爽了，店主你要不要也试试啊？",
                     "你改天如果有机会变成女生的话一定要试试，太爽了！我现在连梦尘都不想要了，彻底沉迷这个感觉了～",
                     LocUtil.Get("noble_stage6_intro4", "对了店主，你以前帮过我那么大忙，给你一次也不是不行哦～想给你揉揉胸部，或者想睡我一次也是没问题的哦！"),
-                    "正事要紧：以后每周二我都会回来给你出售我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！");
+                    "正事要紧：以后我每次过来都会给你带来一批我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！");
 
                 RelicDialogueHelper.EndWithShop(tail, client, () =>
                 {
@@ -470,12 +470,17 @@ namespace RelicArchive.Story
             else
             {
                 RelicDialogueHelper.EndWithShop(
-                    client.mainDialogue.SetText(name, LocUtil.Get("noble_stage6_repeat", "店主，周二准时来报恩了！这批 8 折大肉全摆你柜台上了，需要多少拿多少～")),
+                    client.mainDialogue.SetText(name, LocUtil.Get("noble_stage6_repeat", "店主，我又带了一批 8 折大肉来报恩啦，全摆你柜台上了，需要多少拿多少～")),
                     client,
                     StockDiscountedMeat);
             }
 
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { "谢啦店主，这些肉品质绝对扎实！" },
+                new[] { "这批货就先放这儿啦，有需要随时跟我说。" });
             client.CompleteClientCreation(false);
             return client;
         }
@@ -538,10 +543,10 @@ namespace RelicArchive.Story
             {
                 return;
             }
-            string[] meatIds = { "raw_meat", "fat_meat", "processed_meat", "small_raw_meat", "raw_meat" };
-            foreach (string id in meatIds)
+            const int batchCount = 8;
+            for (int i = 0; i < batchCount; i++)
             {
-                GameItem meat = ItemSpawner.Spawn(id);
+                GameItem meat = ItemSpawner.Spawn("raw_meat");
                 if (meat != null)
                 {
                     meat.unitValue = Math.Max(1L, meat.unitValue * 80L / 100L);

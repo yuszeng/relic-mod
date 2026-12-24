@@ -37,91 +37,115 @@ tt_relic_aging,Aged: {0} nights (+{1})
 
 item_relic_ice_block_1_name,Shallow Sealed Ice Block
 item_relic_ice_block_1_desc,A frosty block with faint metallic reflections inside.
-item_relic_ice_block_1_flavor,Cut it open to potentially recover low-tier tech relics.
+item_relic_ice_block_1_flavor,Cut it open on the Cutter to see what old-world parts are sealed inside.
 item_relic_ice_block_2_name,Dense Sealed Ice Block
 item_relic_ice_block_2_desc,Dense translucent ice enclosing an orderly industrial shape.
 item_relic_ice_block_2_flavor,Denser than shallow ice and worth cutting carefully.
 item_relic_ice_block_3_name,Deep Azure Ice Block
 item_relic_ice_block_3_desc,Deep blue permafrost containing precision old-world hardware.
-item_relic_ice_block_3_flavor,High chance of containing mid or high-tier tech relics.
+item_relic_ice_block_3_flavor,From deeper ice layers; often holds well-preserved old-world devices.
 item_relic_ice_block_4_name,Cryo-Core Ice Block
-item_relic_ice_block_4_desc,Rare deep-glacier cryo-crystal block faintly revealing an energy core silhouette.
-item_relic_ice_block_4_flavor,Takes double work to cut, with a high chance of top-tier relics.
+item_relic_ice_block_4_desc,Rare deep-glacier cryo-crystal block faintly revealing precision instrument contours.
+item_relic_ice_block_4_flavor,Extremely hard ice that takes double work to cut open.
 
 item_relic_earth_block_1_name,Shallow Silt Earth Block
 item_relic_earth_block_1_desc,Loose ancient sediment mixed with scattered debris.
-item_relic_earth_block_1_flavor,Commonly found in shallow ruins.
+item_relic_earth_block_1_flavor,Commonly found in shallow ruins; cut it open to see what lies inside.
 item_relic_earth_block_2_name,Compacted Ancient Earth Block
 item_relic_earth_block_2_desc,Compacted dark ancient soil mixed with broken pottery shards and grit.
 item_relic_earth_block_2_flavor,May preserve intact artifacts or documents.
 item_relic_earth_block_3_name,Deep Ruin Earth Block
-item_relic_earth_block_3_desc,Heavy deep-ruin earth block with bronze and gold glints peeking from the soil.
-item_relic_earth_block_3_flavor,Excavated from core ruin sites.
+item_relic_earth_block_3_desc,Heavy deep-ruin earth block with metallic and glazed glints peeking from the soil.
+item_relic_earth_block_3_flavor,Excavated from deep ruin sites; worth cutting open carefully.
 item_relic_earth_block_4_name,Gilded Relief Earth Block
 item_relic_earth_block_4_desc,Deep ancient earth block embedding weathered carved stone reliefs and golden motifs.
-item_relic_earth_block_4_flavor,Requires extra work to cut, likely hiding top-tier relics.
+item_relic_earth_block_4_flavor,Dense soil requiring extra work to cut, often hiding rare treasures.
 
 item_relic_ice_elec_comp_name,Ancient Electronic Component
-item_relic_ice_elec_comp_desc,Old-world general-purpose circuit module.
-item_relic_ice_elec_comp_flavor,Solder joints remain remarkably intact.
+item_relic_ice_elec_comp_desc,Universal circuit module from the old era, used in civilian cybernetics and greenhouse rigs.
+item_relic_ice_elec_comp_flavor,Despite its age, the solder joints and chip packages remain crisp—and can still repair old-era gear.
 item_relic_ice_energy_cell_name,Ancient Energy Cell
-item_relic_ice_energy_cell_desc,High-density old-world power storage cell.
-item_relic_ice_energy_cell_flavor,An entry-level piece for tech collectors.
-item_relic_ice_data_disk_name,Ancient Data Storage Disk
-item_relic_ice_data_disk_desc,Magneto-optical disc preserving old-world read-only data.
-item_relic_ice_data_disk_flavor,Well preserved under permafrost.
+item_relic_ice_energy_cell_desc,High-density old-world power storage cell kept in nearly every household.
+item_relic_ice_energy_cell_flavor,Stamped with mass-production serials; once repaired, it works as an ultra-high-capacity battery.
 item_relic_ice_metal_part_name,Ancient Precision Metal Part
-item_relic_ice_metal_part_desc,High-tolerance old-world bearing and gear assembly.
-item_relic_ice_metal_part_flavor,Far exceeds modern wasteland machining.
-item_relic_ice_comm_chip_name,Ancient Communication Chip
-item_relic_ice_comm_chip_desc,Encrypted wide-band communication chip from the old era.
-item_relic_ice_comm_chip_flavor,Sought after by upper-district tech enthusiasts.
-item_relic_ice_tech_core_name,Ancient Cutting-Edge Tech Core
-item_relic_ice_tech_core_desc,Highly integrated old-world computing core.
-item_relic_ice_tech_core_flavor,Valuable for its architecture alone.
+item_relic_ice_metal_part_desc,High-tolerance bearing and gear assembly from everyday prosthetics and farm bots.
+item_relic_ice_metal_part_flavor,Even their basic civilian parts far exceed modern wasteland machining.
+item_relic_ice_alloy_ingot_name,Ancient Alloy Ingot
+item_relic_ice_alloy_ingot_desc,Ultra-light, high-tensile composite alloy ingot forged for civilian cybernetic frames and cryo-greenhouse rigs.
+item_relic_ice_alloy_ingot_flavor,Its formula is long lost, yet its surface remains spotless—as if it cooled off the assembly line yesterday.
+item_relic_ice_mech_hand_name,Ancient Mechanical Hand
+item_relic_ice_mech_hand_desc,Bionic prosthetic hand with micro force-feedback sensors in every knuckle.
+item_relic_ice_mech_hand_flavor,Engraved inside the wrist: "Leave fragile flesh behind—upgrade in thirty minutes."
+item_relic_ice_bionic_eye_name,Ancient Bionic Eye
+item_relic_ice_bionic_eye_desc,Replacement cybernetic eye with thermal optics and bio-scanners on a neural ribbon.
+item_relic_ice_bionic_eye_flavor,Its last cached frame captures the entire metropolis going dark and icing over in a single second.
+item_relic_ice_memory_chip_name,Ancient Memory Chip
+item_relic_ice_memory_chip_desc,Microchip that stores your own memories or reads another person's through a neural interface.
+item_relic_ice_memory_chip_flavor,Its final entry reads: "Everyone is queuing to upload. I backed up tonight's dinner too."
+item_relic_ice_exo_bracer_name,Ancient Exoskeleton Bracer
+item_relic_ice_exo_bracer_desc,Powered forearm brace wired directly into bone anchors and motor nerves.
+item_relic_ice_exo_bracer_flavor,In their final decades, people left every physical task to machinery bolted onto their limbs.
+item_relic_ice_frozen_fruit_name,Ancient GMO Fruit
+item_relic_ice_frozen_fruit_desc,Gene-crafted crop from cryonic greenhouses, still brimming with crisp vitality inside.
+item_relic_ice_frozen_fruit_flavor,A genuine strain melts like warm luck on the tongue; a replica tastes like plain ice water.
+item_relic_ice_neural_link_name,Ancient Neural Interface Module
+item_relic_ice_neural_link_desc,Neural bridge module with micro cooling fins and gold contacts for full-immersion links.
+item_relic_ice_neural_link_flavor,Eventually, nearly everyone bypassed their physical bodies to work, speak, and dream online.
+item_relic_ice_mech_heart_name,Ancient Mechanical Heart
+item_relic_ice_mech_heart_desc,Titanium-sealed artificial blood pump stamped with a citizen registration number.
+item_relic_ice_mech_heart_flavor,Once even the heart became a swappable part, few seemed to care how much flesh remained.
 item_relic_ice_high_energy_core_name,Ancient High-Energy Core
-item_relic_ice_high_energy_core_desc,Hermetically sealed old-world micro-reactor core.
-item_relic_ice_high_energy_core_flavor,Commands a high market price.
+item_relic_ice_high_energy_core_desc,Hermetically sealed micro-reactor core built to power entire greenhouses or neural hubs.
+item_relic_ice_high_energy_core_flavor,A perfect authentic core still radiates fierce heat, capable of driving special chargers.
+item_relic_ice_zero_gene_plant_name,Ancient Zero-Strain Gene Plant
+item_relic_ice_zero_gene_plant_desc,Original botanical specimen in an absolute-zero vessel from which all cryo-crops were bred.
+item_relic_ice_zero_gene_plant_flavor,Its logs end abruptly before dawn: all staff vanished, leaving life-support humming for centuries.
 item_relic_ice_quantum_data_core_name,Ancient Quantum Data Core
-item_relic_ice_quantum_data_core_desc,Quantum storage core holding vast encrypted archives.
-item_relic_ice_quantum_data_core_flavor,Prized by collectors and researchers alike.
-item_relic_ice_central_core_name,Ancient Civilization Central Core
-item_relic_ice_central_core_desc,City-scale old-world central processing unit.
-item_relic_ice_central_core_flavor,A symbol of the lost golden age.
-item_relic_ice_quantum_starmap_name,Ancient Quantum Starmap Matrix
-item_relic_ice_quantum_starmap_desc,Quantum matrix charting complete old-world starlanes.
-item_relic_ice_quantum_starmap_flavor,One of the rarest technological treasures known.
+item_relic_ice_quantum_data_core_desc,Quantum storage core holding mass consciousness backups and final evacuation logs.
+item_relic_ice_quantum_data_core_flavor,The last unsent broadcast reads: "All minds linked. Initiating transit—wait, exterior temps are plummeting—"
 
 item_relic_earth_coin_name,Ancient Civilization Coin
-item_relic_earth_coin_desc,Metal currency from the old world.
-item_relic_earth_coin_flavor,Worn inscriptions still show city-state emblems.
-item_relic_earth_glass_ornament_name,Ancient Glass Ornament
-item_relic_earth_glass_ornament_desc,Handcrafted ancient colored glass piece.
-item_relic_earth_glass_ornament_flavor,Catches the light with a timeless sheen.
+item_relic_earth_coin_desc,Dynastic metal currency alloyed with trace mana-ore dust.
+item_relic_earth_coin_flavor,Even market coins were dusted with magic ore at the dynasty's height, showing how rich the veins once were.
+item_relic_earth_ore_lantern_name,Ancient Mana-Stone Lantern
+item_relic_earth_ore_lantern_desc,Iron miner's lantern lit by crushed mana-crystals without oil or electricity.
+item_relic_earth_ore_lantern_flavor,Caked with deep-shaft soot, a relic of a kingdom obsessed with digging ever deeper.
 item_relic_earth_supply_voucher_name,Ancient Supply Voucher
-item_relic_earth_supply_voucher_desc,Metal ration token minted before the collapse.
-item_relic_earth_supply_voucher_flavor,A relic of the last days of old-world order.
+item_relic_earth_supply_voucher_desc,Metal ration token stamped by the Royal Mining Bureau with shaft numbers and ore quotas.
+item_relic_earth_supply_voucher_flavor,Later-year tokens cut grain rations in half while doubling mandatory ore quotas.
 item_relic_earth_hist_doc_name,Ancient Historical Document
-item_relic_earth_hist_doc_desc,Sealed paper archive and handwritten manuscript.
-item_relic_earth_hist_doc_flavor,Chronicles daily life in the old era.
-item_relic_earth_music_disc_name,Ancient Music Record Disc
-item_relic_earth_music_disc_desc,Durable gold-plated disc of old-world symphonies.
-item_relic_earth_music_disc_flavor,Popular among upper-district buyers.
+item_relic_earth_hist_doc_desc,Sealed mining survey memorials and court chronicles on preserved parchment.
+item_relic_earth_hist_doc_flavor,A recurring line reads: "The lower shafts grow hotter, yet the crystals shine brighter. His Majesty orders deeper digs."
+item_relic_earth_leyline_compass_name,Ancient Leyline Compass
+item_relic_earth_leyline_compass_desc,Mithril and mana-crystal compass tuned to trace subterranean leyline currents and rich veins.
+item_relic_earth_leyline_compass_flavor,Its needle is jammed in the crimson "Leyline Frenzy" zone, frozen mid-tremor before the collapse.
+item_relic_earth_pocket_watch_name,Ancient Mechanical Pocket Watch
+item_relic_earth_pocket_watch_desc,Engraved brass watch driven by clockwork and a tiny mana-stone, marking hours and astral tides.
+item_relic_earth_pocket_watch_flavor,Inscribed inside the lid: "Earthfire has reached the third shaft. May this watch stop in peaceful times."
+item_relic_earth_astro_crystal_name,Ancient Astral Mana Crystal
+item_relic_earth_astro_crystal_desc,Faceted divination crystal used by court astrologers to forecast leyline exhaustion.
+item_relic_earth_astro_crystal_flavor,Scorched fractures spiderweb through its core, pointing straight toward the royal capital.
+item_relic_earth_mine_pact_name,Ancient Mine Pact Tablet
+item_relic_earth_mine_pact_desc,Basalt contract tablet bearing royal wax seals and noble bloodline pledges for deep-shaft rights.
+item_relic_earth_mine_pact_flavor,As veins dried up, nobles wagered entire bloodlines just to claim the last few deep tunnels.
 item_relic_earth_royal_gold_coin_name,Ancient Royal Gold Coin
-item_relic_earth_royal_gold_coin_desc,Pure gold commemorative coin of an ancient dynasty.
-item_relic_earth_royal_gold_coin_flavor,Condition greatly affects its collector value.
+item_relic_earth_royal_gold_coin_desc,Pure gold coin hastily minted to fund wardens and containment rituals during the mine disasters.
+item_relic_earth_royal_gold_coin_flavor,Its rough, rushed rim betrays the panic of the dynasty's final years.
 item_relic_earth_bronze_vessel_name,Ancient Bronze Ritual Vessel
-item_relic_earth_bronze_vessel_desc,Ceremonial bronze vessel with intricate geometric motifs.
-item_relic_earth_bronze_vessel_flavor,Its heavy patina attests to its age.
+item_relic_earth_bronze_vessel_desc,Heavy ceremonial bronze vessel etched with wards meant to pacify restless leylines.
+item_relic_earth_bronze_vessel_flavor,Scorch marks scar its base, as if set directly over erupting subterranean vents.
 item_relic_earth_gold_statue_name,Ancient Gold Statue
-item_relic_earth_gold_statue_desc,Exquisitely crafted miniature solid-gold idol.
-item_relic_earth_gold_statue_flavor,A centerpiece for any high-end pawnshop.
+item_relic_earth_gold_statue_desc,Solid-gold idol dedicated to the gods of earthfire and deep veins.
+item_relic_earth_gold_statue_flavor,The plinth begs for "mines that never run dry"—ironic now, buried beneath ash.
+item_relic_earth_eternal_fire_name,Eternal Fire
+item_relic_earth_eternal_fire_desc,Undying leyline flame sealed in an obsidian-mithril lamp, forged from the earth's last magic breath.
+item_relic_earth_eternal_fire_flavor,Burns endlessly without fuel, radiating fierce heat that might even drive old-world charging gear.
 item_relic_earth_imperial_seal_name,Ancient Dynasty Imperial Seal
-item_relic_earth_imperial_seal_desc,Jade and gold seal symbolizing supreme ancient authority.
-item_relic_earth_imperial_seal_flavor,Top collectors pay handsomely for genuine seals.
+item_relic_earth_imperial_seal_desc,Jade and gold seal of supreme royal authority topped by a leyline-warding dragon.
+item_relic_earth_imperial_seal_flavor,Carved along its side is the last king's edict: "The veins are spent, ash blots the sky—seal the vaults..."
 item_relic_earth_lost_crown_name,Ancient Lost Civilization Crown
-item_relic_earth_lost_crown_desc,Jeweled crown of a vanished civilization.
-item_relic_earth_lost_crown_flavor,An irreplaceable historical masterpiece.
+item_relic_earth_lost_crown_desc,Jeweled crown set with the final gemstones pried from the dying earth.
+item_relic_earth_lost_crown_flavor,Soot clings permanently to its gold filigree—the dynasty fell not to invaders, but burned itself out from within.
 
 npc_relic_excavator_name,Relic Excavator
 npc_relic_excavator_greet,Right on schedule for Wednesday! Just pried a few sealed blocks out of the old-world strata.
@@ -199,6 +223,15 @@ item_relic_showcase_flavor,A dust-sealed glass case with soft display lighting.
 relic_showcase_panel,Display Space (5x5)
 item_relic_sign_name,Relic Sign
 item_relic_sign_desc,放入橱窗可吸引出售封存土块与冰块的遗物挖掘师到店供货。
+item_relic_repaired_energy_cell_name,Ancient High-Capacity Battery
+item_relic_repaired_energy_cell_desc,An old-world high-density power cell restored with an Ancient Electronic Component. 2000 kJ capacity, 20 kW output, rechargeable.
+item_relic_repaired_energy_cell_flavor,Its indicator glows a steady azure, enough to run multiple machines continuously.
+item_relic_repaired_neural_module_name,Ancient Omni System Module
+item_relic_repaired_neural_module_desc,A restored old-world neural bridge module compatible with any universal module bay: +50% Performance, +50% Efficiency, +50% Quality.
+item_relic_repaired_neural_module_flavor,Micro-fins and gold contacts hum back to life, far surpassing wasteland mods.
+tt_relic_repair_comp,Drag onto an Ancient Energy Cell or Ancient Neural Interface Module to repair it.
+tt_relic_repair_battery,Repair with an authentic Ancient Electronic Component to use as a 2000 kJ high-capacity battery.
+tt_relic_repair_module,Repair with an authentic Ancient Electronic Component to use as a +50% all-stats universal module.
 item_relic_chip_hydroreed_filter_name,3D Printer Chip (Hydroreed Filter)
 item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. Insert into the 3D Printer to print a Hydroreed Filter.
 net_story_group,Relic Contacts & Quests
@@ -299,7 +332,7 @@ researcher_sam_concern,对了……听说以前在研究所共事过的那位老
 researcher_choice_submit_btn,提交「{0}」（真品）
 researcher_choice_submit,提交研究样本「{0}」（真品）
 researcher_missing,唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。
-researcher_tech_unlock_msg,\n【技术解锁】已解除多台集水器共享空气限制，并开放古代九头蛇过滤器 3D 打印芯片购买！
+researcher_tech_unlock_msg,As promised, I've lifted the shared-air limit on your moisture farms and unlocked the vanilla Hydroreed Filter 3D Printer Chip for purchase.
 researcher_choice_refresh,更换研究样本
 researcher_refresh_reply,好的，我重新调整下实验清单，那就改找真品「{0}」吧。我先看看你店里的其他冰块科技遗物。
 researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。\n我会继承山姆·高的意志——其实最近我自己也在破解那 4 种「顶级旧时代遗物」的加密芯片。这批芯片我只在这里出售这一次，一共 {0} 信用点，你要接手吗？
@@ -384,3 +417,23 @@ pager_btn_sam,Call: Sam Gao
 pager_btn_officer,Call: Crisis Officer
 pager_btn_collector,Call: Upper-District Collector
 pager_btn_noble,Call: Stubborn Noble / Roland
+item_relic_charger_machine_name,Ancient Charger
+item_relic_charger_machine_desc,Old-era charging station found inside high-grade ice blocks. Requires no shop power—insert a Perfect genuine Ancient High-Energy Core or an undying ancient flame to fast-charge any rechargeable battery.
+item_relic_charger_machine_flavor,Leyline runes meet cryo-conduits—as if two vanished civilizations shook hands here.
+mech_btn_charge_now,Fast Charge
+mech_label_charger_core,Energy Core
+mech_label_charger_batteries,Batteries
+mech_charger_err_no_core,Insert a Perfect genuine High-Energy Core or an undying ancient flame
+mech_charger_err_no_battery,Insert rechargeable batteries first
+mech_charger_err_already_full,Batteries are already fully charged
+mech_charger_done_notify,Fast-charged {0} battery(s) to 100%!
+mech_charger_need_core,Needs Perfect genuine High-Energy Core or undying flame
+mech_charger_core_ready_empty,Core ready — insert batteries to charge
+mech_charger_ready,Core ready: {0} battery(s) ready to fast-charge
+mech_charger_all_full,All batteries fully charged
+mech_note_charger_name,Charger Guide
+mech_note_charger_body,Needs no shop power.\n1. Core slot accepts only a Perfect genuine Ancient High-Energy Core or a rumored undying ancient flame (not consumed).\n2. Place batteries in the tray and press Fast Charge to top them up instantly.
+tt_relic_frozen_fruit,Activate to eat: Genuine grants +5 permanent Luck; Replica has no effect.
+tt_relic_charger_core,A Perfect genuine piece seems potent enough to power a special charger.
+msg_frozen_fruit_luck,Sweet chilled pulp melts into warmth—your Luck permanently increased by +5!
+msg_frozen_fruit_fake,Tastes like plain ice water. Nothing happened.

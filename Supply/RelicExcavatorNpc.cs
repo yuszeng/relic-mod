@@ -1,6 +1,7 @@
 using System;
 using RelicArchive.Core;
 using RelicArchive.Items;
+using RelicArchive.Story;
 
 namespace RelicArchive.Supply
 {
@@ -82,11 +83,11 @@ namespace RelicArchive.Supply
         public static StoreClient CreateClient()
         {
             string displayName = LocUtil.Get("npc_relic_excavator_name", "遗物挖掘师");
-            bool isWednesday = StoreStation.Instance != null && (StoreStation.Instance.dayCounter % 7 == 3);
-            string greeting = isWednesday
-                ? LocUtil.Get("npc_relic_excavator_greet", "周三准时开摊！刚从旧时代遗迹层撬出来几块好货，自己挑吧。")
-                : LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，刚从遗迹层撬出来几块封存土块和冰块，自己挑吧。");
-            string offer = LocUtil.Get("npc_relic_excavator_offer", "不用全包，看上哪块拿哪块，价格公道。");
+            bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
+            string greeting = hasSign
+                ? LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，我正好刚从遗迹层撬出来几块封存货。")
+                : LocUtil.Get("npc_relic_excavator_greet", "老板，刚从遗迹层挖出来几块封存土块和冰块，顺路带过来给你瞧瞧。");
+            string offer = LocUtil.Get("npc_relic_excavator_offer", "不用全包，看上哪块拿哪块，价格都公道。");
 
             StoreClient client = new StoreClient();
             client.identifier = ClientId;
@@ -111,6 +112,11 @@ namespace RelicArchive.Supply
                 });
 
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                displayName,
+                new[] { LocUtil.Get("npc_relic_excavator_sold", "谢啦老板，祝你切出好东西！") },
+                new[] { LocUtil.Get("npc_relic_excavator_done", "就这些了，我先回矿层那边转转，有新货再来找你。") });
             client.CompleteClientCreation(false);
             return client;
         }

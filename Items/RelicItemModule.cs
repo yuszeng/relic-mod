@@ -29,6 +29,9 @@ namespace RelicArchive.Items
                 directory.Add(captured.Id, () => CreateRelic(captured));
                 directory.Add(captured.ChipId, () => RelicChipFactory.CreateChip(captured));
             }
+
+            directory.Add(RelicItemIds.RepairedEnergyCell, RelicRepairHelper.CreateRepairedEnergyCell);
+            directory.Add(RelicItemIds.RepairedNeuralModule, RelicRepairHelper.CreateRepairedNeuralModule);
         }
 
         public void OnEnable()
@@ -38,6 +41,7 @@ namespace RelicArchive.Items
             try
             {
                 harmony = new Harmony("com.relicarchive.items");
+                RelicRepairHelper.InstallPatches(harmony);
                 var mechMethod = AccessTools.Method(typeof(LocHelper), nameof(LocHelper.GetLocalizedMechanic), new[] { typeof(string), typeof(object[]) });
                 if (mechMethod != null)
                 {
@@ -123,7 +127,44 @@ namespace RelicArchive.Items
                 : RelicItemIds.TagEarthCategory);
 
             RelicStateHelper.ApplyState(item, def, RelicQuality.Normal, 0);
+
+            if (def.Id == RelicItemIds.IceFrozenFruit)
+            {
+                item.mayActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
+                item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
+                item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeFrozenFruit(curItem, curInv);
+            }
+
             return item;
+        }
+
+        private static void ConsumeFrozenFruit(GameItem item, GameInventory inventory)
+        {
+            if (item == null || !GeneralHelper.IsItemOwned(item))
+            {
+                return;
+            }
+
+            bool isAuthentic = RelicStateHelper.IsAuthentic(item);
+            inventory?.Expel(item);
+            item.Destroy();
+
+            if (isAuthentic)
+            {
+                if (PlayerStore.Instance?.healthData != null)
+                {
+                    PlayerStore.Instance.healthData.luck += 5;
+                }
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_frozen_fruit_luck",
+                    "冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！"));
+            }
+            else
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_frozen_fruit_fake",
+                    "尝起来像冰块兑白水，什么也没有发生。"));
+            }
         }
 
         private static void AppendTooltip(RichTextBuilder builder, GameItem item)
@@ -161,6 +202,26 @@ namespace RelicArchive.Items
                 {
                     long bonus = (long)agingNights * RelicBalance.AgingValuePerNight;
                     builder.AddLine(LocUtil.Format("tt_relic_aging", "做旧: {0} 晚 (+{1})", agingNights, bonus), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                }
+                if (relic.Id == RelicItemIds.IceElecComp)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_repair_comp", "可拖拽至「古代能源电池」或「古代神经接口模块」上进行修复。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceEnergyCell)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_repair_battery", "用真品「古代电子组件」修复后可作为 2000 kJ 超大容量电池使用。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceNeuralLink)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_repair_module", "用真品「古代电子组件」修复后可作为全能模组使用（性能/效率/质量 +50%）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceFrozenFruit)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_frozen_fruit", "使用后直接食用：真品永久 +5 幸运，仿制品无效果。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.EarthEternalFire || relic.Id == RelicItemIds.IceHighEnergyCore)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_charger_core", "完美真品似乎蕴含足以驱动特殊充能装置的能量。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 return;
             }

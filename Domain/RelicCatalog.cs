@@ -68,7 +68,7 @@ namespace RelicArchive.Domain
 
     /// <summary>
     /// 数据驱动的遗物与封存块目录：
-    /// 所有 20 种遗物与 8 种封存块集中在此定义，后续新增遗物只需在表中追加一行。
+    /// 所有 28 种遗物（每系 4 低 / 4 中 / 4 高 / 2 顶）与 8 种封存块集中在此定义，后续新增遗物只需在表中追加一行。
     /// </summary>
     public static class RelicCatalog
     {
@@ -86,29 +86,37 @@ namespace RelicArchive.Domain
 
         public static readonly IReadOnlyList<RelicDefinition> Relics = new[]
         {
-            // ---- 冰块科技遗物（10 种） ----
+            // ---- 冰块科技遗物（14 种：4 低 / 4 中 / 4 高 / 2 顶） ----
             new RelicDefinition(RelicItemIds.IceElecComp, RelicCategory.TechIce, RelicTier.Low, 80, 3, 2, "Items/items_material", "common_electronic"),
             new RelicDefinition(RelicItemIds.IceEnergyCell, RelicCategory.TechIce, RelicTier.Low, 120, 1, 2, "Items/items_tool", "powerblock"),
-            new RelicDefinition(RelicItemIds.IceDataDisk, RelicCategory.TechIce, RelicTier.Low, 150, 2, 1, "Items/itematlas", "codebook"),
             new RelicDefinition(RelicItemIds.IceMetalPart, RelicCategory.TechIce, RelicTier.Low, 100, 3, 2, "Items/items_material", "scrap_metal"),
-            new RelicDefinition(RelicItemIds.IceCommChip, RelicCategory.TechIce, RelicTier.Mid, 250, 1, 1, "Items/items_material", "common_electronic"),
-            new RelicDefinition(RelicItemIds.IceTechCore, RelicCategory.TechIce, RelicTier.High, 700, 2, 2, "Items/items_tool2", "projector"),
-            new RelicDefinition(RelicItemIds.IceHighEnergyCore, RelicCategory.TechIce, RelicTier.High, 850, 2, 2, "Items/items_tool", "powerblock"),
-            new RelicDefinition(RelicItemIds.IceQuantumDataCore, RelicCategory.TechIce, RelicTier.High, 1000, 2, 2, "Items/items_tool", "desequencer"),
-            new RelicDefinition(RelicItemIds.IceCentralCore, RelicCategory.TechIce, RelicTier.Top, 1200, 3, 2, "Items/itematlas", "mirage_generator"),
-            new RelicDefinition(RelicItemIds.IceQuantumStarmap, RelicCategory.TechIce, RelicTier.Top, 1500, 2, 2, "Items/items_tool2", "projector"),
+            new RelicDefinition(RelicItemIds.IceAlloyIngot, RelicCategory.TechIce, RelicTier.Low, 140, 2, 1, "Items/items_material", "scrap_metal"),
+            new RelicDefinition(RelicItemIds.IceMechHand, RelicCategory.TechIce, RelicTier.Mid, 280, 2, 1, "Items/items_tool", "wrench"),
+            new RelicDefinition(RelicItemIds.IceBionicEye, RelicCategory.TechIce, RelicTier.Mid, 310, 1, 1, "Items/items_material", "common_electronic"),
+            new RelicDefinition(RelicItemIds.IceMemoryChip, RelicCategory.TechIce, RelicTier.Mid, 350, 1, 1, "Items/items_material", "common_electronic"),
+            new RelicDefinition(RelicItemIds.IceExoBracer, RelicCategory.TechIce, RelicTier.Mid, 400, 2, 1, "Items/items_tool", "wrench"),
+            new RelicDefinition(RelicItemIds.IceFrozenFruit, RelicCategory.TechIce, RelicTier.High, 720, 1, 1, "Items/items_food", "apple"),
+            new RelicDefinition(RelicItemIds.IceNeuralLink, RelicCategory.TechIce, RelicTier.High, 820, 1, 1, "Items/items_tool", "desequencer"),
+            new RelicDefinition(RelicItemIds.IceMechHeart, RelicCategory.TechIce, RelicTier.High, 920, 2, 2, "Items/items_tool", "powerblock"),
+            new RelicDefinition(RelicItemIds.IceHighEnergyCore, RelicCategory.TechIce, RelicTier.High, 1050, 2, 2, "Items/items_tool", "powerblock"),
+            new RelicDefinition(RelicItemIds.IceZeroGenePlant, RelicCategory.TechIce, RelicTier.Top, 1350, 2, 2, "Items/items_amenities", "plant1"),
+            new RelicDefinition(RelicItemIds.IceQuantumDataCore, RelicCategory.TechIce, RelicTier.Top, 1600, 2, 2, "Items/items_tool", "desequencer"),
 
-            // ---- 土块历史收藏品（10 种） ----
-            new RelicDefinition(RelicItemIds.EarthCoin, RelicCategory.HistoryEarth, RelicTier.Low, 80, 1, 1, "Items/itematlas", "coin"),
-            new RelicDefinition(RelicItemIds.EarthGlassOrnament, RelicCategory.HistoryEarth, RelicTier.Low, 100, 2, 2, "Items/items_material", "glass_cullet"),
-            new RelicDefinition(RelicItemIds.EarthSupplyVoucher, RelicCategory.HistoryEarth, RelicTier.Low, 120, 2, 2, "Items/itematlas", "newspaper"),
-            new RelicDefinition(RelicItemIds.EarthHistDoc, RelicCategory.HistoryEarth, RelicTier.Low, 150, 2, 3, "Items/itematlas", "codebook"),
-            new RelicDefinition(RelicItemIds.EarthMusicDisc, RelicCategory.HistoryEarth, RelicTier.Mid, 300, 2, 2, "Items/items_furniture", "cassette_player"),
-            new RelicDefinition(RelicItemIds.EarthRoyalGoldCoin, RelicCategory.HistoryEarth, RelicTier.High, 650, 1, 1, "Items/itematlas", "coin"),
-            new RelicDefinition(RelicItemIds.EarthBronzeVessel, RelicCategory.HistoryEarth, RelicTier.High, 800, 3, 2, "Items/items_amenities", "perfume1"),
-            new RelicDefinition(RelicItemIds.EarthGoldStatue, RelicCategory.HistoryEarth, RelicTier.High, 1000, 2, 2, "Items/items_amenities", "perfume2"),
-            new RelicDefinition(RelicItemIds.EarthImperialSeal, RelicCategory.HistoryEarth, RelicTier.Top, 1200, 2, 2, "Items/itematlas", "scav_medal"),
-            new RelicDefinition(RelicItemIds.EarthLostCrown, RelicCategory.HistoryEarth, RelicTier.Top, 1500, 2, 2, "Items/itematlas", "scav_medal"),
+            // ---- 土块历史收藏品（14 种：4 低 / 4 中 / 4 高 / 2 顶，基础价值整体高于同档次冰块遗物） ----
+            new RelicDefinition(RelicItemIds.EarthCoin, RelicCategory.HistoryEarth, RelicTier.Low, 110, 1, 1, "Items/itematlas", "coin"),
+            new RelicDefinition(RelicItemIds.EarthOreLantern, RelicCategory.HistoryEarth, RelicTier.Low, 145, 1, 2, "Items/items_tool2", "flashlight"),
+            new RelicDefinition(RelicItemIds.EarthSupplyVoucher, RelicCategory.HistoryEarth, RelicTier.Low, 160, 2, 2, "Items/itematlas", "newspaper"),
+            new RelicDefinition(RelicItemIds.EarthHistDoc, RelicCategory.HistoryEarth, RelicTier.Low, 195, 2, 3, "Items/itematlas", "codebook"),
+            new RelicDefinition(RelicItemIds.EarthLeylineCompass, RelicCategory.HistoryEarth, RelicTier.Mid, 420, 1, 1, "Items/itematlas", "coin"),
+            new RelicDefinition(RelicItemIds.EarthPocketWatch, RelicCategory.HistoryEarth, RelicTier.Mid, 480, 1, 1, "Items/itematlas", "coin"),
+            new RelicDefinition(RelicItemIds.EarthAstroCrystal, RelicCategory.HistoryEarth, RelicTier.Mid, 540, 2, 2, "Items/items_amenities", "perfume1"),
+            new RelicDefinition(RelicItemIds.EarthMinePact, RelicCategory.HistoryEarth, RelicTier.Mid, 580, 2, 2, "Items/itematlas", "codebook"),
+            new RelicDefinition(RelicItemIds.EarthRoyalGoldCoin, RelicCategory.HistoryEarth, RelicTier.High, 880, 1, 1, "Items/itematlas", "coin"),
+            new RelicDefinition(RelicItemIds.EarthBronzeVessel, RelicCategory.HistoryEarth, RelicTier.High, 1100, 3, 2, "Items/items_amenities", "perfume1"),
+            new RelicDefinition(RelicItemIds.EarthGoldStatue, RelicCategory.HistoryEarth, RelicTier.High, 1350, 2, 2, "Items/items_amenities", "perfume2"),
+            new RelicDefinition(RelicItemIds.EarthEternalFire, RelicCategory.HistoryEarth, RelicTier.High, 1450, 2, 2, "Items/items_amenities", "perfume2"),
+            new RelicDefinition(RelicItemIds.EarthImperialSeal, RelicCategory.HistoryEarth, RelicTier.Top, 1700, 2, 2, "Items/itematlas", "scav_medal"),
+            new RelicDefinition(RelicItemIds.EarthLostCrown, RelicCategory.HistoryEarth, RelicTier.Top, 2000, 2, 2, "Items/itematlas", "scav_medal"),
         };
 
         private static readonly Dictionary<string, RelicDefinition> relicById = BuildRelicMap();

@@ -71,6 +71,12 @@ namespace RelicArchive.Story
                 }
 
                 client.AddBasicDialog();
+                RelicDialogueHelper.SetCustomTradeDialogues(
+                    client,
+                    name,
+                    new[] { "这组结构数据很完整，正好能拿回去当参考。" },
+                    new[] { "今天就先收这些吧，谢谢你，店主。" },
+                    "抱歉，我对土里挖出来的古董不太懂，平时只研究冰层里封存的科技造物。");
                 client.CompleteClientCreation(false);
                 return client;
             }
@@ -81,27 +87,27 @@ namespace RelicArchive.Story
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "（她推了推鼻梁上的黑框眼镜，神情紧绷地打量着四周。）",
-                    "抱歉，我是周三例行过来采集旧时代科技样本的研究员。店里如果有冰块里切出来的科技遗物，只要是真品我都会按研究预算收下。",
-                    LocUtil.Format("researcher_stage0_ask", "目前研究所急需真品「{0}」作为对照样本，拜托你帮我留意一下。", targetName));
+                    "（她推了推鼻梁上的黑框眼镜，有些拘谨地打量着柜台。）",
+                    "你好，我是附近研究所的，平时都在找冰层里封存的旧时代科技零件。",
+                    LocUtil.Format("researcher_stage0_ask", "最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，方便匀给我吗？", targetName));
             }
             else if (stage == 1)
             {
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，眉眼比上次柔和许多。）",
-                    "周三好，店主。上次你提供的样本数据比研究所预期的还要干净，让我少熬了好几个通宵呢。",
-                    LocUtil.Format("researcher_stage1_ask", "这周我需要真品「{0}」，要是柜台上有其他冰块科技遗物我也会一并看看。", targetName));
+                    "（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，眉眼柔和了许多。）",
+                    "你好呀，店主。上次从你这儿带回去的样本数据特别干净，让我少熬了好几个通宵。",
+                    LocUtil.Format("researcher_stage1_ask", "最近我还在找货真价实的「{0}」，顺便也看看你柜台上有没其他冰块科技件。", targetName));
             }
             else
             {
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "（她轻笑着走进店里，早已没了初见时那种生人勿近的学者架子，神态舒展又动人。）",
-                    "又是周三了，老实说，每周来你这里挑样本是我整周最轻松的时候——连实验室的咖啡喝起来都没你店里的空气顺口。",
-                    LocUtil.Format("researcher_stage2_ask", "我的课题已经到了最后一步，只要再拿到真品「{0}」，这项技术就能彻底突破瓶颈了。", targetName));
+                    "（她轻笑着走进店里，早已没了初见时那种生人勿近的架子，神态舒展又自然。）",
+                    "忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。",
+                    LocUtil.Format("researcher_stage2_ask", "手头的课题就差最后一点了，要是能凑到原装的「{0}」，应该就能彻底跑通了。", targetName));
             }
 
             int samStage = RelicSaveData.GetInt(SamGaoStory.SamStoryStageKey, 0);
@@ -118,15 +124,15 @@ namespace RelicArchive.Story
             RelicDialogueHelper.AddBranch(
                 tail,
                 "$",
-                LocUtil.Format("researcher_choice_submit_btn", "我这里有你要的真品「{0}」", targetName),
-                LocUtil.Format(RelicTextKeys.ResearcherChoiceSubmit, "我找到了你要的研究样本「{0}」（真品）", targetName),
+                LocUtil.Format("researcher_choice_submit_btn", "我这儿有原装的「{0}」", targetName),
+                LocUtil.Format(RelicTextKeys.ResearcherChoiceSubmit, "你要的那件「{0}」我帮你留着呢，货真价实的老物件", targetName),
                 submitNode =>
                 {
                     GameItem relic = RelicQuestState.FindAuthenticOwnedRelic(targetId);
                     if (relic == null)
                     {
                         RelicDialogueHelper.EndWithShop(
-                            submitNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherMissing, "唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。", targetName)),
+                            submitNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherMissing, "唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。", targetName)),
                             client);
                         return;
                     }
@@ -141,7 +147,7 @@ namespace RelicArchive.Story
                         RelicQuestState.UnlockMoistureLimit();
                         RelicQuestState.UnlockHydroreedChip();
                         RelicQuestState.SetResearcherStage(3);
-                        unlockMsg = LocUtil.Get("researcher_tech_unlock_msg", "作为课题合作的回报，我已经帮你的店铺解除了多台集水器共享空气的限制，还开放了古代九头蛇过滤器的 3D 打印芯片购买。");
+                        unlockMsg = LocUtil.Get("researcher_tech_unlock_msg", "作为课题合作的回报，我已经帮你的店铺解除了多台集水器共享空气的限制，还开放了原版海德拉净水器的 3D 打印芯片购买。");
 
                         Dialogue finalDoneTail = RelicDialogueHelper.ChainLines(
                             submitNode.NextDialogue(),
@@ -162,12 +168,12 @@ namespace RelicArchive.Story
                             submitNode.NextDialogue(),
                             name,
                             LocUtil.Format("researcher_complete_0_a", "数据核验完全吻合！这是 {0} 信用点研究拨款。", reward),
-                            LocUtil.Format("researcher_complete_0_b", "下次我希望能看到真品「{0}」，我先看看柜台上的其他冰块遗物。", nextName))
+                            LocUtil.Format("researcher_complete_0_b", "下次我希望能看到原装的「{0}」，我先看看柜台上的其他冰块遗物。", nextName))
                         : RelicDialogueHelper.ChainLines(
                             submitNode.NextDialogue(),
                             name,
                             LocUtil.Format("researcher_complete_1_a", "太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。", reward),
-                            LocUtil.Format("researcher_complete_1_b", "下次拜托你帮我留意真品「{0}」啦，我先逛逛店里。", nextName));
+                            LocUtil.Format("researcher_complete_1_b", "下次拜托你帮我留意货真价实的「{0}」啦，我先逛逛店里。", nextName));
 
                     RelicDialogueHelper.EndWithShop(completeTail, client);
                 });
@@ -184,13 +190,24 @@ namespace RelicArchive.Story
                 AttachBetrayedFabricatorBranch(tail, client, name);
             }
 
-            string browseText = LocUtil.Get("researcher_choice_not_yet", "暂时没有（先看看店里的货）");
+            string browseText = LocUtil.Get("researcher_choice_not_yet", "暂时还没收到，你先在店里逛逛");
             RelicDialogueHelper.AddBranch(tail, null, browseText, browseText, browseNode =>
             {
-                RelicDialogueHelper.EndWithShop(browseNode, client);
+                Dialogue declineTail = RelicDialogueHelper.ChainLines(
+                    browseNode.NextDialogue(),
+                    name,
+                    "没关系，这种旧时代零件本来就不好找。",
+                    "我先看看你柜台上还有没有别的冰块科技件吧。");
+                RelicDialogueHelper.EndWithShop(declineTail, client);
             });
 
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { "这组结构数据很完整，正好能拿回去当参考。" },
+                new[] { "今天就先收这些吧，谢谢你，店主。" },
+                "抱歉，我对土里挖出来的古董不太懂，平时只研究冰层里封存的科技造物。");
             client.CompleteClientCreation(false);
             return client;
         }
@@ -210,8 +227,8 @@ namespace RelicArchive.Story
             RelicDialogueHelper.AddBranch(
                 samWillNode,
                 "$",
-                LocUtil.Format("researcher_buy_top_btn", "买下全部顶级芯片（{0}）", bundlePrice),
-                LocUtil.Format(RelicTextKeys.ResearcherChoiceBuyTopChips, "买下 4 种顶级加密芯片（{0} 信用点，仅此一次）", bundlePrice),
+                LocUtil.Format("researcher_buy_top_btn", "把那批顶级芯片全收了，{0} 信用点", bundlePrice),
+                LocUtil.Format(RelicTextKeys.ResearcherChoiceBuyTopChips, "这 4 种顶级加密芯片我全要了，{0} 信用点", bundlePrice),
                 buyTopNode =>
                 {
                     if (!RelicDialogueHelper.HasCash((int)Math.Min(int.MaxValue, bundlePrice)))
@@ -239,7 +256,12 @@ namespace RelicArchive.Story
             string skipTopText = LocUtil.Get("researcher_buy_top_skip", "暂时先不买");
             RelicDialogueHelper.AddBranch(samWillNode, null, skipTopText, skipTopText, skipTopNode =>
             {
-                RelicDialogueHelper.EndWithShop(skipTopNode, client);
+                Dialogue skipTail = RelicDialogueHelper.ChainLines(
+                    skipTopNode.NextDialogue(),
+                    name,
+                    "好，这批芯片我会替你先留着。",
+                    "等你手头宽裕或者有需要的时候再告诉我。");
+                RelicDialogueHelper.EndWithShop(skipTail, client);
             });
 
             parent.AddChoice(DirectoryMaster.Item("postit"), askText, string.Empty, askPlayerNode);
@@ -250,15 +272,15 @@ namespace RelicArchive.Story
             bool alreadyUnlocked = RelicQuestState.IsFabricatorUnlocked();
             int fabPrice = alreadyUnlocked ? FabricatorMachine.Price : RelicBalance.FabricatorUnlockCost;
             string choiceTitle = alreadyUnlocked
-                ? LocUtil.Format(RelicTextKeys.ResearcherRebuyBtn, "补购遗物制作机（{0} 信用点）", fabPrice)
-                : LocUtil.Format("researcher_unlock_fab_btn", "解锁并购买遗物制作机（{0} 信用点）", fabPrice);
+                ? LocUtil.Format(RelicTextKeys.ResearcherRebuyBtn, "再买一台遗物制作机，{0} 信用点", fabPrice)
+                : LocUtil.Format("researcher_unlock_fab_btn", "解锁并买下遗物制作机，{0} 信用点", fabPrice);
 
             RelicDialogueHelper.AddBranch(parent, "$", choiceTitle, choiceTitle, buyFabNode =>
             {
                 if (!RelicDialogueHelper.HasCash(fabPrice))
                 {
                     RelicDialogueHelper.EndWithShop(
-                        buyFabNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherRebuyNoCash, "你手头现金不足 {0} 信用点，等凑够了周三再找我拿制作机吧。我先看看柜台上的冰块遗物。", fabPrice)),
+                        buyFabNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherRebuyNoCash, "你手头现金不足 {0} 信用点，等凑够了下次再找我拿制作机吧。我先看看柜台上的冰块遗物。", fabPrice)),
                         client);
                     return;
                 }

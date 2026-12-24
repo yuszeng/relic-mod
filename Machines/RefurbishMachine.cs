@@ -198,10 +198,6 @@ namespace RelicArchive.Machines
                 return;
             }
 
-            string recipeLine = targetIndex == 1
-                ? LocUtil.Get(RelicTextKeys.MachineRefurbRecipePerfect, "目标完美配方: 废金属×3 + 线缆×2 + 普通电子元件×1")
-                : LocUtil.Get(RelicTextKeys.MachineRefurbRecipeNormal, "目标普通配方: 废金属×2 + 线缆×1");
-
             if (CanStartNextBatch(out _))
             {
                 string qualityLabel = TargetQuality == RelicQuality.Perfect
@@ -210,11 +206,11 @@ namespace RelicArchive.Machines
                 string readyText = RelicMachineCommon.IsPowered(machine, batterySlot)
                     ? LocUtil.Format(RelicTextKeys.MachineRefurbReady, "就绪: 点击右侧按钮修复至 {0}", qualityLabel)
                     : LocUtil.Get(RelicTextKeys.MachineRefurbNoPower, "就绪: 缺少电力");
-                statusText.SetText(recipeLine + "\n" + readyText);
+                statusText.SetText(readyText);
                 return;
             }
 
-            statusText.SetText(recipeLine + "\n" + GetBlockReason());
+            statusText.SetText(GetBlockReason());
         }
 
         private string GetBlockReason()
