@@ -107,8 +107,9 @@ namespace RelicArchive.Domain
             item.ModifyTag(RelicItemIds.TagCategory, t => t.Enable().SetInt((int)def.Category), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagTier, t => t.Enable().SetInt((int)def.Tier), skipValidate: true);
 
-            long multPct = RelicBalance.GetQualityMultiplierPercent(effectiveQuality);
-            item.unitValue = (long)Math.Round(def.BaseValue * (multPct / 100.0), MidpointRounding.AwayFromZero);
+            // unitValue 固定为基础价值，品质倍率完全交由 ItemFeature / ItemCondition.modValue 计算，
+            // 这样真品不会二次叠乘，且使用标签机伪造标签时可正确按 fakeCondition.modValue 浮夸预估价。
+            item.unitValue = def.BaseValue;
             item.lateUnitValue = (long)clampedNights * RelicBalance.AgingValuePerNight;
 
             SyncQualityFeature(item, def, effectiveQuality);
@@ -147,9 +148,8 @@ namespace RelicArchive.Domain
             feature.useCondition = true;
             feature.fakeCondition = cond;
             feature.realCondition = cond;
-            // unitValue 已包含品质倍率，此处固定为 0 以防 GetCurrentValue 二次叠乘
-            feature.SetPreExposedValueMod(0);
-            feature.SetValueModifier(0);
+            feature.SetPreExposedValueMod(cond.modValue);
+            feature.SetValueModifier(cond.modValue);
         }
 
         private static void SyncAuthenticityFeature(GameItem item, RelicQuality quality)
@@ -208,25 +208,21 @@ namespace RelicArchive.Domain
 
         private static ItemCondition GetQualityCondition(RelicQuality quality)
         {
-            int modVal;
+            int modVal = RelicBalance.GetQualityMultiplierPercent(quality) - 100;
             string id;
             switch (quality)
             {
                 case RelicQuality.Damaged:
                     id = "relic_quality_damaged";
-                    modVal = -40;
                     break;
                 case RelicQuality.Counterfeit:
                     id = "relic_quality_counterfeit";
-                    modVal = -20;
                     break;
                 case RelicQuality.Normal:
                     id = "relic_quality_normal";
-                    modVal = 0;
                     break;
                 default:
                     id = "relic_quality_perfect";
-                    modVal = 50;
                     break;
             }
 
@@ -255,6 +251,55 @@ namespace RelicArchive.Domain
                 return;
             }
             ApplyState(item, def, GetQuality(item), GetAgingNights(item) + nights);
+        }
+
+        /// <summary>
+        /// 读档后同步旧存档遗物的基础价值与品质词条（保留玩家已贴的伪造标签）。
+        /// </summary>
+        public static void NormalizeSavedRelic(GameItem item)
+        {
+            if (item == null || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
+            {
+                return;
+            }
+
+            RelicQuality quality = GetQuality(item);
+            RelicQuality effectiveQuality = IsTopTier(def) && quality != RelicQuality.Counterfeit
+                ? RelicQuality.Normal
+                : quality;
+
+            item.unitValue = def.BaseValue;
+            item.lateUnitValue = (long)GetAgingNights(item) * RelicBalance.AgingValuePerNight;
+
+            ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
+            if (feature != null && !(IsTopTier(def) && quality != RelicQuality.Counterfeit))
+            {
+                ItemCondition realCond = GetQualityCondition(effectiveQuality);
+                feature.realCondition = realCond;
+                if (feature.fakeCondition == null || feature.fakeCondition.identifier == realCond.identifier)
+                {
+                    feature.fakeCondition = realCond;
+                }
+                else
+                {
+                    feature.fakeCondition.modValue = GetModValueFromIdentifier(feature.fakeCondition.identifier);
+                }
+                feature.SetPreExposedValueMod(feature.fakeCondition.modValue);
+                feature.SetValueModifier(realCond.modValue);
+            }
+
+            item.SyncModifiedState();
+        }
+
+        private static int GetModValueFromIdentifier(string id)
+        {
+            switch (id)
+            {
+                case "relic_quality_damaged": return RelicBalance.GetQualityMultiplierPercent(RelicQuality.Damaged) - 100;
+                case "relic_quality_counterfeit": return RelicBalance.GetQualityMultiplierPercent(RelicQuality.Counterfeit) - 100;
+                case "relic_quality_perfect": return RelicBalance.GetQualityMultiplierPercent(RelicQuality.Perfect) - 100;
+                default: return 0;
+            }
         }
     }
 }

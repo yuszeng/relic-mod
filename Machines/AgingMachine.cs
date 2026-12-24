@@ -129,7 +129,7 @@ namespace RelicArchive.Machines
             }
 
             List<GameItem> relics = GetRelicsInChamber();
-            string header = LocUtil.Format(RelicTextKeys.MachineAgingHeader, "做旧收益: +{0}/晚 (无上限 / 不改品质真伪)", RelicBalance.AgingValuePerNight);
+            string header = LocUtil.Format(RelicTextKeys.MachineAgingHeader, "做旧收益: +{0}/晚", RelicBalance.AgingValuePerNight);
             if (relics.Count == 0)
             {
                 machine.ModifyTag(RelicMachineAnimator.AgingActiveTag, s => s.Enable().SetInt(0));

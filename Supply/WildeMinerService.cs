@@ -301,7 +301,7 @@ namespace RelicArchive.Supply
 
             for (int i = 0; i < yieldCount; i++)
             {
-                var grade = RelicLootPicker.PickGrade();
+                var grade = RelicLootPicker.PickGrade(SupplyChannel.WildeMiner);
                 var category = RelicLootPicker.PickCategory();
                 int price = RelicBalance.GetScavengerPrice(grade);
                 GameItem item = RelicLootPicker.SpawnSealedBlock(category, grade, price);

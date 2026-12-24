@@ -24,10 +24,10 @@ cfg_trade_commission_reward_pct,收藏委托报酬倍率(%)
 # 通用提示词
 cat_tech_ice,冰块科技遗物
 cat_history_earth,土块历史收藏
-tier_low,低档
-tier_mid,中档
-tier_high,高档
-tier_top,顶级
+tier_low,凡品
+tier_mid,精良
+tier_high,珍稀
+tier_top,传世
 quality_damaged,残缺
 quality_counterfeit,仿制
 quality_normal,普通
@@ -68,7 +68,7 @@ item_relic_earth_block_4_flavor,土层结构极为致密，切开耗时更长，
 item_relic_ice_elec_comp_name,古代电子组件
 item_relic_ice_elec_comp_desc,旧时代通用电路模组，民用义体与温室设备的标准备件。
 item_relic_ice_elec_comp_flavor,虽然年代久远，但焊点与芯片封装依然清晰可辨，还能用来修复旧时代设备。
-item_relic_ice_energy_cell_name,古代能源电池
+item_relic_ice_energy_cell_name,损坏的古代能源电池
 item_relic_ice_energy_cell_desc,高密度旧时代储能单元，几乎每户人家都会备上几块。
 item_relic_ice_energy_cell_flavor,外壳印着批量出厂编号，经电子组件修复后仍可作为超大容量电池使用。
 item_relic_ice_metal_part_name,古代精密金属零件
@@ -92,7 +92,7 @@ item_relic_ice_neural_overclock_powder_flavor,标签上写着“每晚限一次�
 item_relic_ice_frozen_fruit_name,古代转基因果实
 item_relic_ice_frozen_fruit_desc,极寒温室培育出的高阶基因作物，果皮晶莹剔透，内部仍封存着鲜活能量。
 item_relic_ice_frozen_fruit_flavor,正统基因株入口甘甜如暖流；可若只是仿制品，嚼起来就跟冰块兑白水没两样。
-item_relic_ice_neural_link_name,古代神经接口模块
+item_relic_ice_neural_link_name,损坏的古代全能模组
 item_relic_ice_neural_link_desc,带有微型冷却鳍片与金手指的旧时代神经桥接器，是意识接入网络的核心部件。
 item_relic_ice_neural_link_flavor,到了文明后期，几乎所有人都靠它绕过肉体直接工作、交谈甚至做梦。
 item_relic_ice_mech_heart_name,古代机械心脏
@@ -229,19 +229,19 @@ item_relic_showcase_name,遗物展示柜
 item_relic_showcase_desc,放入橱窗占用 3×3 格，内部提供 5×5 遗物展示空间。不提供鉴定，不改变品质与售价，内部遗物计入橱窗统计。
 item_relic_showcase_flavor,防尘玻璃与柔光灯条构成的古董展柜。
 relic_showcase_panel,展示空间 (5×5)
-item_relic_sign_name,遗物灯牌
-item_relic_sign_desc,放入橱窗可吸引出售封存土块与冰块的遗物挖掘师到店供货。
+item_relic_sign_name,遗物霓虹灯牌
+item_relic_sign_desc,将其放置在展示柜中，可吸引出售封存遗物的顾客
 item_relic_chip_hydroreed_filter_name,3D打印芯片 (海德拉净水器)
 item_relic_chip_hydroreed_filter_desc,古代水培过滤技术复现芯片。放入原版 3D 打印机即可打印原版海德拉净水器。
-item_relic_repaired_energy_cell_name,古代超大容量电池
-item_relic_repaired_energy_cell_desc,经古代电子组件修复激活的旧时代高密度储能单元，拥有 2000 kJ 超大容量与 20 kW 输出功率，可正常充放电。
-item_relic_repaired_energy_cell_flavor,指示灯重新亮起沉稳的幽蓝光芒，足以支撑多台机器连续运转。
+item_relic_repaired_energy_cell_name,古代能量电池
+item_relic_repaired_energy_cell_desc,经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +10 kJ 电量。
+item_relic_repaired_energy_cell_flavor,指示灯重新亮起沉稳的幽蓝光芒，内部微型冷核仍在缓慢自发聚能。
 item_relic_repaired_neural_module_name,古代全能系统模组
 item_relic_repaired_neural_module_desc,经古代电子组件修复的旧时代神经桥接模组，可插入任意通用机器模组槽：性能 +50%、效率 +50%、质量 +50%。
 item_relic_repaired_neural_module_flavor,微型冷却鳍片与金手指重新恢复导通，远超废土现有的一切改装模块。
-tt_relic_repair_comp,可拖拽至「古代能源电池」或「古代神经接口模块」上进行修复。
-tt_relic_repair_battery,用真品「古代电子组件」修复后可作为 2000 kJ 超大容量电池使用。
-tt_relic_repair_module,用真品「古代电子组件」修复后可作为全能模组使用（性能/效率/质量 +50%）。
+tt_relic_repair_comp,集齐 5 个真品电子组件与 5 个真品金属零件：\n可与「损坏的古代能源电池」或\n「损坏的古代全能模组」互相拖拽修复。
+tt_relic_repair_battery,消耗 5 个真品电子组件与 5 个真品金属零件：\n可修复为 300 kJ「古代能量电池」\n（输出 20 kW，每晚自充能 +10 kJ）。
+tt_relic_repair_module,消耗 5 个真品电子组件与 5 个真品金属零件：\n可修复为「古代全能系统模组」\n（性能/效率/质量 +50%）。
 net_story_group,遗物人脉与委托
 net_collector_title,上层区收藏家（电话 8843）
 net_collector_desc,承接三阶段收藏委托（仅收真实遗物，1.25 倍报酬，可随时刷新）。
@@ -269,7 +269,7 @@ npc_stubborn_tycoon_name,罗兰
 cfg_machine_restoration_unlock_cost,王尔德修复与做旧解锁费用
 cfg_machine_fabricator_unlock_cost,山姆制作机解锁费用
 network_restoration_unlock_title,遗物修复与做旧渠道
-network_restoration_unlock_desc,打通古代遗物整备产线。解锁后立即配发修复机与做旧机；若机器丢失，后续可在博士处重新购回。
+network_restoration_unlock_desc,打通古代遗物整备产线。解锁后立即配发切开机、修复机、做旧机与《旧时代遗物指南》；若后续丢失，可在博士处重新购回。
 
 item_relic_ancient_soul_dice_name,超古代互换骰子
 item_relic_ancient_soul_dice_desc,刻着交换图案的神秘骰子，还配套着一只古老的石制骰盅。旧时代科研院留下的违规玩具，摇动后会随机和身边的人发生意想不到的有趣反应。
@@ -278,13 +278,13 @@ item_relic_ancient_folding_box_name,古代空间折叠匣
 item_relic_ancient_folding_box_desc,通体由银灰折叠合金铸成的旧时代高维储物匣，表面铭刻着上层区某古老家族的族徽。当前处于声纹与密码双重锁定状态，无法开启。
 item_relic_ancient_folding_box_flavor,匣盖缝隙间隐约透出冷冽的微光，似乎只有真正的失主才能念出开启密语。
 item_relic_simple_folding_box_name,简易空间折叠匣
-item_relic_simple_folding_box_desc,艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 1×2 格，却拥有 4×4 内部储物空间，且自带低温保鲜力场。
+item_relic_simple_folding_box_desc,艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 10×10 内部储物空间，且自带低温保鲜力场。
 item_relic_simple_folding_box_flavor,无需密码与声纹即可直接开启，食物放进去再久也不会变质。
 item_relic_ancient_scapegoat_doll_name,古代替罪泥偶
 item_relic_ancient_scapegoat_doll_desc,表面涂着粗糙陶泥、底座却刻有旧时代上层区秘纹咒印的古怪泥偶，仿佛专门用来替人承接灾厄与罪责。
 item_relic_ancient_scapegoat_doll_flavor,底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。
 # 自动收口：机器状态、特殊物品与剧情对话文案
-machine_aging_header,做旧收益: +{0}/晚 (无上限 / 不改品质真伪)
+machine_aging_header,做旧收益: +{0}/晚
 machine_aging_idle,待机: 请放入任意遗物
 machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
 machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
@@ -303,14 +303,14 @@ machine_fab_missing_mat,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ
 machine_fab_ready,就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ | 可连续制造: {3} 件
 machine_refurb_recipe_perfect,目标完美配方: 废金属×3 + 线缆×2 + 普通电子元件×1
 machine_refurb_recipe_normal,目标普通配方: 废金属×2 + 线缆×1
-machine_refurb_ready,就绪: 点击右侧按钮修复至 {0}
-machine_refurb_nopower,就绪: 缺少电力
-machine_refurb_idle,待机: 请放入待修复遗物
-machine_refurb_err_counterfeit,不可修复: 仿制品无法修复
-machine_refurb_err_perfect,不可修复: 已达完美品质
-machine_refurb_err_already_normal,不可修复: 已是普通品质，请切换目标为「完美」
-machine_refurb_missing_3,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}, 电子元件 {4}/{5}"
-machine_refurb_missing_2,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}"
+machine_refurb_ready,就绪:\n点击修复至 {0}
+machine_refurb_nopower,就绪:\n缺少电力
+machine_refurb_idle,待机:\n请放入待修复遗物
+machine_refurb_err_counterfeit,不可修复:\n仿制品无法修复
+machine_refurb_err_perfect,不可修复:\n已达完美品质
+machine_refurb_err_already_normal,不可修复:\n已是普通品质，\n请切换至「完美」
+machine_refurb_missing_3,缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}\n电子元件 {4}/{5}
+machine_refurb_missing_2,缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}
 machine_idle_short,待机
 collector_stage_label_0,初级收藏
 collector_stage_label_1,稀有收藏
@@ -343,7 +343,7 @@ researcher_sam_concern,对了……听说以前在研究所共事过的那位老
 researcher_choice_submit_btn,我这儿有原装的「{0}」
 researcher_choice_submit,你要的那件「{0}」我帮你留着呢，货真价实的老物件
 researcher_missing,唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。
-researcher_tech_unlock_msg,作为课题合作的回报，我已经帮你的店铺解除了多台集水器共享空气的限制，还开放了原版海德拉净水器的 3D 打印芯片购买。
+researcher_tech_unlock_msg,作为课题圆满结题的特别津贴，我额外向研究所为你申请了 {0} 信用点研究奖金。
 researcher_choice_refresh,换个研究样本
 researcher_refresh_reply,好的，我重新调整下实验清单，那就改找原装的「{0}」吧。我先看看你店里的其他冰块科技遗物。
 researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。我会继承山姆·高的意志，其实最近我自己也在破解那 4 种顶级旧时代遗物的加密芯片，这批芯片我只在这里出手这一次，一共 {0} 信用点，你要接手吗？
@@ -398,9 +398,9 @@ noble_stage3_line1,店主，我在拾荒场捡了套衣服先穿着……真没�
 noble_stage3_line2,日子太难了，拾荒场那帮拾荒者整天都用色眯眯的眼光盯着我看，让人浑身难受……昨晚还差点被一个拾荒者侮辱，我拼命推开他的时候，他的头重重撞到了石头上，不知道现在是生是死……
 noble_stage3_line3,不过我不能坐以待毙，还是得努力生活！我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。
 noble_stage4_greet,店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。\n我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？
-noble_stage4_choice_a,1、换个职业试试吧
+noble_stage4_choice_a,换个职业试试吧
 noble_stage4_reply_a,换个职业吗……也许你是对的。凭我现在的模样，说不定在上层区能找到一条新路子……谢谢你，店主。
-noble_stage4_choice_b,2、继续奋斗下试试呢
+noble_stage4_choice_b,继续奋斗下试试呢
 noble_stage4_reply_b,……你说得对，都熬到这一步了，不能半途而废！我回去重新学养殖和冷链渠道，总有一天能东山再起！
 noble_stage5_intro1,嗨，店主～好久不见。那天之后，我认识了一个中层区的人，他把我睡了……那感觉和吸梦尘有的比啊，做女生太爽了，男生这辈子都体验不到的感觉，我不想变回去了！
 noble_stage5_intro2,我现在在中层区做妓女，偶尔还会去上层区的高档场所，万一遇到哪个上层区的人看上我了，我就回到上层区了。现在的日子好爽，腿张开钱就来了，比养老鼠来钱快多了！
@@ -429,40 +429,42 @@ pager_btn_officer,呼叫：危机警官（盘查）
 pager_btn_collector,呼叫：上层区收藏家
 pager_btn_noble,呼叫：顽固贵族 / 罗兰
 item_relic_charger_machine_name,古代充能炉
-item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」或某种蕴含不灭烈焰的古老火种，即可为任意可充电电池极速充满电。
+item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」，每晚可为电池充能（原版充能器的 3 倍速度）。
 item_relic_charger_machine_flavor,一半铭刻着地脉魔纹，一半焊接了冷核导流管——仿佛两个失落文明在这里握了手。
 mech_btn_charge_now,极速充能
 mech_label_charger_core,能量核心
 mech_label_charger_batteries,待充电池
-mech_charger_err_no_core,请放入完美真品「古代高能量核心」或蕴含不灭热能的古老火种
+mech_charger_err_no_core,请先放入完美真品「古代高能量核心」
 mech_charger_err_no_battery,请放入需要充电的电池
 mech_charger_err_already_full,电池电量已满，无需充能
 mech_charger_done_notify,已为 {0} 块电池极速充满电！
-mech_charger_need_core,缺少核心（需完美真品高能量核心或古老火种）
-mech_charger_core_ready_empty,核心已就绪，请放入待充电池
-mech_charger_ready,核心就绪：可为 {0} 块电池极速充能
+mech_charger_need_core,缺少核心（需完美真品古代高能量核心）
+mech_charger_core_ready_empty,核心已就绪（每晚 +{0} 电量），请放入待充电池
+mech_charger_ready,核心就绪：每晚为全部 {0} 块电池各充能 +{1} 电量
 mech_charger_all_full,电池均已满电
 mech_note_charger_name,充能炉使用说明
-mech_note_charger_body,无需接入店面电网。\n1. 核心槽仅接受完美真品「古代高能量核心」，或传闻中永不熄灭的古老火种（不会消耗）。\n2. 将待充电池放入电池区，点击「极速充能」即可瞬间充满。
-tt_relic_frozen_fruit,使用后直接食用：真品永久 +5 幸运，仿制品无效果。
-tt_relic_charger_core,完美真品似乎蕴含足以驱动特殊充能装置的能量。
+mech_note_charger_body,无需接入店面电网。\\n1. 核心槽仅接受完美真品「古代高能量核心」（不会消耗）。\\n2. 将待充电池放入电池区，过夜后为里面的全部可充电电池各自充能 +10 电量。
+tt_relic_frozen_fruit,使用后直接食用：\n真品有小概率永久 +5 幸运，仿制品无效果。
+tt_relic_charger_core,完美真品似乎蕴含足以驱动\n特殊充能装置的能量。
 msg_frozen_fruit_luck,冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！
 msg_frozen_fruit_fake,尝起来像冰块兑白水，什么也没有发生。
-machine_refurb_err_top,不可修复: 顶级遗物无品质分级
+machine_refurb_err_top,不可修复:\n顶级遗物无分级
 tt_sealed_leyline_resonant,地脉共鸣: 切开必不出空，高档/顶级掉落权重提升
 tt_relic_auth_genuine,真品
 tt_relic_auth_counterfeit,仿制
 tt_relic_auth_line,状态: {0}
-tt_relic_overclock_powder,使用后直接吸食：真品当晚出门次数 +1（每晚限 1 次），仿制品无效果。
-tt_relic_leyline_compass,仅真品可用（剩余 {0}/{1} 次）：拖至封存块赋予「地脉共鸣」。
-tt_relic_illusion_ointment,仅真品可用（剩余 {0}/{1} 次）：拖至待售商品赋予「幻光镀层」(+25%~30%)。
-tt_relic_quantum_aura,唯一光环（真品持有生效）：今日全店通电机器效率 {0}{1}%。
-tt_relic_zero_gene_aura,唯一光环（真品持有生效）：每日结算 25% 概率产出 1 份随机原版食物。
-tt_relic_crown_aura,唯一光环（真品持有生效）：常驻提升店铺吸引力 +{0}。
-tt_relic_mithril_scale_aura,唯一光环（真品持有生效）：过夜结算随机消除 0~500 信用点违禁品涉案记录。
+tt_relic_overclock_powder,使用后直接吸食：\n真品当晚出门次数 +1（每晚限 1 次），\n仿制品无效果。
+tt_relic_leyline_compass,仅真品可用：\n拖至封存块赋予「地脉共鸣」。
+tt_relic_illusion_ointment,仅真品可用：\n拖至待售商品赋予「幻光镀层」(+25%~30%)。
+tt_relic_repair_comp_label,电子组件: 
+tt_relic_repair_part_label,金属零件: 
+tt_relic_quantum_aura,传世特性（真品持有生效）：\n切开冰块与土块永不切空（任意等级切开机均生效），\n且完美品质基础出率 +{0}%。
+tt_relic_zero_gene_aura,传世特性（真品持有生效）：\n每日结算 25% 概率产出 1 份随机原版食物。
+tt_relic_crown_aura,传世特性（真品持有生效）：\n常驻提升店铺吸引力 +{0}。
+tt_relic_mithril_scale_aura,传世特性（真品持有生效）：\n过夜结算随机消除 0~500 信用点违禁品涉案记录。
 tt_ancient_folding_box_locked,锁定状态：需要原主人的密码或声纹才能开启。
-tt_simple_folding_box_desc,折叠保鲜空间 (4×4)：内部食物不会变质。
-simple_folding_box_panel,折叠保鲜空间 (4×4)
+tt_simple_folding_box_desc,折叠保鲜空间 (10×10)：内部食物不会变质。
+simple_folding_box_panel,折叠保鲜空间 (10×10)
 item_feature_illusion_coating,幻光镀层 (+{0}%)
 msg_folding_box_locked,古代空间折叠匣处于加密锁定状态，需要原主人的密码或声纹才能打开。
 msg_overclock_powder_limit,神经超频粉每晚仅限生效 1 次，今晚已使用过，请勿过量吸食。
@@ -471,7 +473,9 @@ msg_overclock_powder_fake,吸起来像劣质石灰粉，什么效果也没有。
 msg_leyline_compass_applied,地脉罗盘指针剧烈震颤，封存块已附加「地脉共鸣」：切开必不出空且高阶掉落大幅提升！
 msg_illusion_ointment_applied,「{0}」已涂抹幻光镀层，当前估价临时提升 +{1}%！
 msg_aura_zero_gene_food,古代零号基因原株今晨结出了营养组织，店铺仓库新增 1 份「{0}」。
-msg_aura_quantum_core_morning,古代量子数据核心算力波动：今日全店通电机器效率 {0}{1}%。
+msg_aura_quantum_core_part,古代量子数据核心完成量子重组，店铺仓库新增 1 份「{0}」。
+msg_frozen_fruit_normal,果肉清甜爽口，但这次似乎没有感受到什么特殊的变化。
+msg_relic_repair_need_mats,修复需要 {0} 个真品「古代电子组件」与 {0} 个真品「古代金属零件」（当前：{1}/{0} 组件，{2}/{0} 零件）
 msg_aura_mithril_scale_zero,古代秘银天平的指针今日纹丝不动，未消除任何违禁品涉案记录。
 msg_aura_mithril_scale_reduced,古代秘银天平悄然倾斜，昨夜消除了 {0} 信用点的违禁品涉案记录。
 npc_hawk_name,霍克

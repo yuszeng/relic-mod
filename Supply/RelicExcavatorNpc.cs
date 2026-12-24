@@ -130,7 +130,7 @@ namespace RelicArchive.Supply
 
             for (int i = 0; i < StockCount; i++)
             {
-                var grade = RelicLootPicker.PickGrade();
+                var grade = RelicLootPicker.PickGrade(SupplyChannel.Excavator);
                 var category = RelicLootPicker.PickCategory();
                 int price = RelicBalance.GetExcavatorPrice(grade);
                 GameItem item = RelicLootPicker.SpawnSealedBlock(category, grade, price);

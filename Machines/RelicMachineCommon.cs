@@ -137,23 +137,23 @@ namespace RelicArchive.Machines
             return MachineHelper.TryDrawCyclePower(machine, batterySlot);
         }
 
-        public static void PlaceInOutputOrInventory(GameGridInventory outputGrid, GameItem item)
+        public static void PlaceInOutputOrInventory(GameInventory outputInv, GameItem item)
         {
             if (item == null)
             {
                 return;
             }
-            if (outputGrid != null)
+            if (outputInv != null)
             {
-                Func<GameItem, GameInventory, bool> prevRule = outputGrid.mayInventoryAddItemFunc;
-                outputGrid.mayInventoryAddItemFunc = null;
+                Func<GameItem, GameInventory, bool> prevRule = outputInv.mayInventoryAddItemFunc;
+                outputInv.mayInventoryAddItemFunc = null;
                 try
                 {
-                    GraphUtils.TryAcceptAll(outputGrid, item);
+                    GraphUtils.TryAcceptAll(outputInv, item);
                 }
                 finally
                 {
-                    outputGrid.mayInventoryAddItemFunc = prevRule;
+                    outputInv.mayInventoryAddItemFunc = prevRule;
                 }
             }
             if (item.parentInventory == null)

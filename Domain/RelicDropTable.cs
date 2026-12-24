@@ -26,9 +26,9 @@ namespace RelicArchive.Domain
             }
         }
 
-        public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false)
+        public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
         {
-            if (leylineResonant || machineLevel >= 3)
+            if (leylineResonant || quantumScan || machineLevel >= 3)
             {
                 return false;
             }
@@ -101,10 +101,20 @@ namespace RelicArchive.Domain
             List<RelicDefinition> pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.Category == category && def.Tier == tier)
+                if (def.Category != category || def.Tier != tier)
                 {
-                    pool.Add(def);
+                    continue;
                 }
+                if (tier == RelicTier.Top && RelicArchive.Core.RelicAuraManager.HasExistingTopRelic(def.Id))
+                {
+                    continue;
+                }
+                pool.Add(def);
+            }
+
+            if (pool.Count == 0 && tier == RelicTier.Top)
+            {
+                return RollRelicDefinition(category, RelicTier.High);
             }
 
             if (pool.Count == 0)
@@ -115,10 +125,11 @@ namespace RelicArchive.Domain
             return pool[Rng.Next(pool.Count)];
         }
 
-        public static RelicQuality RollNormalQuality()
+        public static RelicQuality RollNormalQuality(bool quantumScan = false)
         {
             int roll = Rng.Next(100);
-            if (roll < 50) return RelicQuality.Damaged;
+            int damagedCap = quantumScan ? 40 : 50;
+            if (roll < damagedCap) return RelicQuality.Damaged;
             if (roll < 90) return RelicQuality.Normal;
             return RelicQuality.Perfect;
         }
@@ -129,13 +140,14 @@ namespace RelicArchive.Domain
             out RelicDefinition relicDef,
             out RelicQuality finalQuality,
             out bool wasDamaged,
-            bool leylineResonant = false)
+            bool leylineResonant = false,
+            bool quantumScan = false)
         {
             relicDef = null;
             finalQuality = RelicQuality.Normal;
             wasDamaged = false;
 
-            if (blockDef == null || IsEmptyBlock(blockDef.Grade, machineLevel, leylineResonant))
+            if (blockDef == null || IsEmptyBlock(blockDef.Grade, machineLevel, leylineResonant, quantumScan))
             {
                 return false;
             }
@@ -155,7 +167,7 @@ namespace RelicArchive.Domain
                 return true;
             }
 
-            finalQuality = RollNormalQuality();
+            finalQuality = RollNormalQuality(quantumScan);
             int damagePct = GetDamageChancePercent(machineLevel);
             if (damagePct > 0 && Rng.Next(100) < damagePct)
             {

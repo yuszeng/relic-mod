@@ -38,6 +38,7 @@ namespace RelicArchive.Items
         {
             RelicStateHelper.RegisterLabelerConditions();
             ModHook.OnCreateTooltipLate += AppendTooltip;
+            ModHook.OnGameLoadedLate += NormalizeAllSavedRelics;
             try
             {
                 harmony = new Harmony("com.relicarchive.items");
@@ -58,8 +59,33 @@ namespace RelicArchive.Items
         public void OnDisable()
         {
             ModHook.OnCreateTooltipLate -= AppendTooltip;
+            ModHook.OnGameLoadedLate -= NormalizeAllSavedRelics;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
+        }
+
+        private static void NormalizeAllSavedRelics()
+        {
+            if (EmporiumEntry.Instance == null)
+            {
+                return;
+            }
+            var items = EmporiumEntry.Instance.GetAllItems();
+            if (items != null)
+            {
+                foreach (GameItem item in items)
+                {
+                    RelicStateHelper.NormalizeSavedRelic(item);
+                }
+            }
+            var parked = HiddenStashHelper.GetParkedItems();
+            if (parked != null)
+            {
+                foreach (GameItem item in parked)
+                {
+                    RelicStateHelper.NormalizeSavedRelic(item);
+                }
+            }
         }
 
         private static bool LocalizedMechanicPrefix(string key, ref string __result)
@@ -162,13 +188,22 @@ namespace RelicArchive.Items
 
             if (isAuthentic)
             {
-                if (PlayerStore.Instance?.healthData != null)
+                if (UnityEngine.Random.Range(0, 100) < 20)
                 {
-                    PlayerStore.Instance.healthData.luck += 5;
+                    if (PlayerStore.Instance?.healthData != null)
+                    {
+                        PlayerStore.Instance.healthData.luck += 5;
+                    }
+                    StoreUIManager.Instance?.Notify(LocUtil.Get(
+                        "msg_frozen_fruit_luck",
+                        "冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！"));
                 }
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_frozen_fruit_luck",
-                    "冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！"));
+                else
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get(
+                        "msg_frozen_fruit_normal",
+                        "果肉清甜爽口，但这次似乎没有感受到什么特殊的变化。"));
+                }
             }
             else
             {
@@ -232,7 +267,7 @@ namespace RelicArchive.Items
                 builder.AddLine(LocUtil.Format("tt_sealed_info", "封存类型: {0} | {1} 阶封存", catText, (int)block.Grade), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
                 if (item.IsTag(RelicItemIds.TagLeylineResonant))
                 {
-                    builder.AddLine(LocUtil.Get("tt_sealed_leyline_resonant", "地脉共鸣: 切开必不出空，高档/顶级掉落权重提升"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_sealed_leyline_resonant", "地脉共鸣: 切开必不出空，珍稀/传世掉落权重提升"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 return;
             }
@@ -276,55 +311,55 @@ namespace RelicArchive.Items
                 }
                 if (relic.Id == RelicItemIds.IceElecComp)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_repair_comp", "可拖拽至「古代能源电池」或「古代神经接口模块」上进行修复。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_repair_comp", "集齐 5 个真品电子组件与 5 个真品金属零件：\n可与「损坏的古代能源电池」或\n「损坏的古代全能模组」互相拖拽修复。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceEnergyCell)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_repair_battery", "用真品「古代电子组件」修复后可作为 2000 kJ 超大容量电池使用。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    AppendRepairProgressTooltip(builder, item);
+                    builder.AddLine(LocUtil.Get("tt_relic_repair_battery", "直接拖入真品古代电子组件与古代金属零件（各 5 个）：\n可修复为 300 kJ「古代能量电池」\n（输出 20 kW，每晚自充能 +10 kJ）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceNeuralLink)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_repair_module", "用真品「古代电子组件」修复后可作为全能模组使用（性能/效率/质量 +50%）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    AppendRepairProgressTooltip(builder, item);
+                    builder.AddLine(LocUtil.Get("tt_relic_repair_module", "直接拖入真品古代电子组件与古代金属零件（各 5 个）：\n可修复为「古代全能系统模组」\n（性能/效率/质量 +50%）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceFrozenFruit)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_frozen_fruit", "使用后直接食用：真品永久 +5 幸运，仿制品无效果。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_frozen_fruit", "使用后直接食用：\n真品有小概率永久 +5 幸运，仿制品无效果。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceNeuralOverclockPowder)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_overclock_powder", "使用后直接吸食：真品当晚出门次数 +1（每晚限 1 次），仿制品无效果。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_overclock_powder", "使用后直接吸食：\n真品当晚出门次数 +1（每晚限 1 次），\n仿制品无效果。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthLeylineCompass)
                 {
-                    int charges = RelicConsumableTargetHelper.GetRemainingCharges(item);
-                    builder.AddLine(LocUtil.Format("tt_relic_leyline_compass", "仅真品可用（剩余 {0}/{1} 次）：拖至封存块赋予「地脉共鸣」。", charges, RelicConsumableTargetHelper.DefaultCharges), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    AppendUseCountTooltip(builder, item);
+                    builder.AddLine(LocUtil.Get("tt_relic_leyline_compass", "仅真品可用：\n拖至封存块赋予「地脉共鸣」。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthIllusionOintment)
                 {
-                    int charges = RelicConsumableTargetHelper.GetRemainingCharges(item);
-                    builder.AddLine(LocUtil.Format("tt_relic_illusion_ointment", "仅真品可用（剩余 {0}/{1} 次）：拖至待售商品赋予「幻光镀层」(+25%~30%)。", charges, RelicConsumableTargetHelper.DefaultCharges), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    AppendUseCountTooltip(builder, item);
+                    builder.AddLine(LocUtil.Get("tt_relic_illusion_ointment", "仅真品可用：\n拖至待售商品赋予「幻光镀层」(+25%~30%)。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceQuantumDataCore)
                 {
-                    int delta = RelicAuraManager.GetQuantumEfficiencyDeltaPercent();
-                    string sign = delta >= 0 ? "+" : string.Empty;
-                    builder.AddLine(LocUtil.Format("tt_relic_quantum_aura", "唯一光环（真品持有生效）：今日全店通电机器效率 {0}{1}%。", sign, delta), ignoreEmpty: true, delta >= 0 ? RenderHandler.ColorPalette.LightGreen : RenderHandler.ColorPalette.LightRed);
+                    builder.AddLine(LocUtil.Format("tt_relic_quantum_aura", "传世特性（真品持有生效）：\n切开冰块与土块永不切空（任意等级切开机均生效），\n且完美品质基础出率 +{0}%。", RelicAuraManager.QuantumPerfectBonusPercent), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceZeroGenePlant)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_zero_gene_aura", "唯一光环（真品持有生效）：每日结算 25% 概率产出 1 份随机原版食物。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_zero_gene_aura", "传世特性（真品持有生效）：\n每日结算 25% 概率产出 1 份随机原版食物。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthLostCrown)
                 {
-                    builder.AddLine(LocUtil.Format("tt_relic_crown_aura", "唯一光环（真品持有生效）：常驻提升店铺吸引力 +{0}。", RelicAuraManager.CrownAttractivenessBonus), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Format("tt_relic_crown_aura", "传世特性（真品持有生效）：\n常驻提升店铺吸引力 +{0}。", RelicAuraManager.CrownAttractivenessBonus), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthImperialSeal)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_mithril_scale_aura", "唯一光环（真品持有生效）：过夜结算随机消除 0~500 信用点违禁品涉案记录。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_mithril_scale_aura", "传世特性（真品持有生效）：\n过夜结算随机消除 0~500 信用点违禁品涉案记录。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthEternalFire || relic.Id == RelicItemIds.IceHighEnergyCore)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_charger_core", "完美真品似乎蕴含足以驱动特殊充能装置的能量。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_charger_core", "完美真品似乎蕴含足以驱动\n特殊充能装置的能量。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 return;
             }
@@ -337,7 +372,7 @@ namespace RelicArchive.Items
 
             if (item.identifier == RelicItemIds.SimpleFoldingBox)
             {
-                builder.AddLine(LocUtil.Get("tt_simple_folding_box_desc", "折叠保鲜空间 (4×4)：内部食物不会变质。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                builder.AddLine(LocUtil.Get("tt_simple_folding_box_desc", "折叠保鲜空间 (10×10)：内部食物不会变质。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 return;
             }
 
@@ -351,10 +386,31 @@ namespace RelicArchive.Items
                     builder.AddLine(LocUtil.Format("tt_chip_meta", "仿制目标: {0} | {1}", catText, tierText), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
                     if (targetRelic.Tier == RelicTier.Top && !SamRouteState.CanFabricate(targetRelic.Tier))
                     {
-                        builder.AddLine(LocUtil.Get("tt_chip_sam_blocked", "当前剧情路线禁止制造顶级遗物"), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
+                        builder.AddLine(LocUtil.Get("tt_chip_sam_blocked", "当前剧情路线禁止制造传世遗物"), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
                     }
                 }
             }
+        }
+
+        private static void AppendUseCountTooltip(RichTextBuilder builder, GameItem item)
+        {
+            int charges = RelicConsumableTargetHelper.GetRemainingCharges(item);
+            int maxCharges = RelicConsumableTargetHelper.DefaultCharges;
+            builder.Add(LocHelper.GetLocalizedMechanic("mech_use_count_use_left"), RenderHandler.ColorPalette.LightCyan);
+            builder.AddProgressBar((float)charges / maxCharges, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+            builder.AddLine($"({charges}/{maxCharges})", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+        }
+
+        private static void AppendRepairProgressTooltip(RichTextBuilder builder, GameItem item)
+        {
+            (int comps, int parts) = RelicRepairHelper.GetRepairProgress(item);
+            builder.Add(LocUtil.Get("tt_relic_repair_comp_label", "电子组件: "), RenderHandler.ColorPalette.LightCyan);
+            builder.AddProgressBar(comps / 5f, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+            builder.AddLine($"({comps}/5)", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+
+            builder.Add(LocUtil.Get("tt_relic_repair_part_label", "金属零件: "), RenderHandler.ColorPalette.LightCyan);
+            builder.AddProgressBar(parts / 5f, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+            builder.AddLine($"({parts}/5)", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
         }
 
         private static string GetCategoryLabel(RelicCategory category)
@@ -368,10 +424,10 @@ namespace RelicArchive.Items
         {
             switch (tier)
             {
-                case RelicTier.Low: return LocUtil.Get("tier_low", "低档");
-                case RelicTier.Mid: return LocUtil.Get("tier_mid", "中档");
-                case RelicTier.High: return LocUtil.Get("tier_high", "高档");
-                default: return LocUtil.Get("tier_top", "顶级");
+                case RelicTier.Low: return LocUtil.Get("tier_low", "凡品");
+                case RelicTier.Mid: return LocUtil.Get("tier_mid", "精良");
+                case RelicTier.High: return LocUtil.Get("tier_high", "珍稀");
+                default: return LocUtil.Get("tier_top", "传世");
             }
         }
 

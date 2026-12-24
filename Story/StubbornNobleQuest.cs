@@ -317,7 +317,7 @@ namespace RelicArchive.Story
                 "店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。",
                 "我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？");
 
-            string opt1Text = LocUtil.Get(RelicTextKeys.NobleStage4ChoiceA, "1、换个职业试试吧");
+            string opt1Text = LocUtil.Get(RelicTextKeys.NobleStage4ChoiceA, "换个职业试试吧");
             RelicDialogueHelper.AddBranch(stage4Tail, null, opt1Text, opt1Text, opt1 =>
             {
                 SetStage(5);
@@ -327,7 +327,7 @@ namespace RelicArchive.Story
                     client);
             });
 
-            string opt2Text = LocUtil.Get(RelicTextKeys.NobleStage4ChoiceB, "2、继续奋斗下试试呢");
+            string opt2Text = LocUtil.Get(RelicTextKeys.NobleStage4ChoiceB, "继续奋斗下试试呢");
             RelicDialogueHelper.AddBranch(stage4Tail, null, opt2Text, opt2Text, opt2 =>
             {
                 SetStage(6);

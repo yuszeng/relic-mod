@@ -18,12 +18,13 @@ namespace RelicArchive.Machines
         {
             public WeakReference<GameItem> MachineRef;
             public Func<bool> HasItemChecker;
+            public Func<string> KeyResolver;
         }
 
         private static readonly List<MachineEntry> TrackedMachines = new List<MachineEntry>();
         private float timer;
 
-        public static void Register(GameItem machine, Func<bool> hasItemChecker = null)
+        public static void Register(GameItem machine, Func<bool> hasItemChecker = null, Func<string> keyResolver = null)
         {
             if (machine == null)
             {
@@ -37,6 +38,10 @@ namespace RelicArchive.Machines
                     {
                         TrackedMachines[i].HasItemChecker = hasItemChecker;
                     }
+                    if (keyResolver != null)
+                    {
+                        TrackedMachines[i].KeyResolver = keyResolver;
+                    }
                     return;
                 }
             }
@@ -44,12 +49,18 @@ namespace RelicArchive.Machines
             {
                 MachineRef = new WeakReference<GameItem>(machine),
                 HasItemChecker = hasItemChecker,
+                KeyResolver = keyResolver,
             });
         }
 
         public static void SetActiveChecker(GameItem machine, Func<bool> hasItemChecker)
         {
             Register(machine, hasItemChecker);
+        }
+
+        public static void SetKeyResolver(GameItem machine, Func<string> keyResolver)
+        {
+            Register(machine, null, keyResolver);
         }
 
         private static RelicMachineAnimator instance;
@@ -89,10 +100,18 @@ namespace RelicArchive.Machines
                     continue;
                 }
 
-                bool active = IsWorking(machine) || (entry.HasItemChecker != null && entry.HasItemChecker());
-                string targetKey = active
-                    ? $"{machine.identifier}_1"
-                    : machine.identifier;
+                string targetKey;
+                if (entry.KeyResolver != null)
+                {
+                    targetKey = entry.KeyResolver();
+                }
+                else
+                {
+                    bool active = IsWorking(machine) || (entry.HasItemChecker != null && entry.HasItemChecker());
+                    targetKey = active
+                        ? $"{machine.identifier}_1"
+                        : machine.identifier;
+                }
 
                 if (!string.Equals(machine.spritePath, targetKey, StringComparison.Ordinal))
                 {

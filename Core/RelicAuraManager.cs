@@ -7,19 +7,20 @@ using RelicArchive.Items;
 namespace RelicArchive.Core
 {
     /// <summary>
-    /// 四大顶级遗物唯一光环统一管理器：
-    /// - 全局规则：仅真品生效，同类顶级遗物全店最多 1 件生效（不可叠加），持有即生效。
+    /// 四大传世遗物特性统一管理器：
+    /// - 全局规则：仅真品生效，同类传世遗物全店最多 1 件生效（不可叠加），持有即生效。
     /// - 古代零号基因原株：每天结算 25% 概率产出 1 份随机原版食物（按 dayCounter 幂等）。
-    /// - 古代量子数据核心：每天按 dayCounter 确定性生成全店通电机器效率波动 (-10% ~ +35%)。
+    /// - 古代量子数据核心：全店通电机器工作速度稳定 +25%，且每日清晨 25% 概率凝聚 1 份基础零件。
     /// - 古代失落文明王冠：常驻提升店铺吸引力 (+150)。
+    /// - 古代量子数据核心：真品持有时，切开机永不切空（任意等级均生效），且完美品质基础出率 +10%。
     /// - 古代秘银天平：过夜结算且违禁品涉案金额 > 0 时，按 dayCounter 确定性消除 0~500 信用点记录。
     /// </summary>
     internal static class RelicAuraManager
     {
         public const int CrownAttractivenessBonus = 150;
+        public const int QuantumPerfectBonusPercent = 10;
 
         private const string ZeroGeneDayKey = "aura_zero_gene_day";
-        private const string QuantumCoreDayKey = "aura_quantum_core_day";
         private const string MithrilScaleDayKey = "aura_mithril_scale_day";
 
         private static readonly string[] VanillaFoodPool =
@@ -55,15 +56,6 @@ namespace RelicArchive.Core
                 {
                     harmony.Patch(attractMethod, postfix: new HarmonyMethod(typeof(RelicAuraManager), nameof(AttractivenessPostfix)));
                 }
-
-                var moduleMethod = AccessTools.Method(
-                    typeof(ModuleHelper),
-                    nameof(ModuleHelper.ApplyBasicModuleEffect),
-                    new[] { typeof(GameInventory), typeof(GameItem), typeof(GameItem) });
-                if (moduleMethod != null)
-                {
-                    harmony.Patch(moduleMethod, postfix: new HarmonyMethod(typeof(RelicAuraManager), nameof(ApplyBasicModuleEffectPostfix)));
-                }
             }
             catch (Exception ex)
             {
@@ -76,6 +68,40 @@ namespace RelicArchive.Core
             ModHook.OnWakingUpLate -= OnMorningSettlement;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
+        }
+
+        public static bool HasExistingTopRelic(string relicId)
+        {
+            if (string.IsNullOrEmpty(relicId) || PlayerStore.Instance == null)
+            {
+                return false;
+            }
+
+            List<GameItem> owned = PlayerStore.Instance.FindAllItem(true);
+            if (owned != null)
+            {
+                foreach (GameItem item in owned)
+                {
+                    if (item != null && item.identifier == relicId)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            List<GameItem> parked = HiddenStashHelper.GetParkedItems();
+            if (parked != null)
+            {
+                foreach (GameItem item in parked)
+                {
+                    if (item != null && item.identifier == relicId)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         public static bool HasAuthenticTopRelic(string relicId)
@@ -112,22 +138,9 @@ namespace RelicArchive.Core
             return false;
         }
 
-        public static int GetQuantumEfficiencyDeltaPercent()
+        public static bool HasQuantumScanAura()
         {
-            int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-            return GetQuantumEfficiencyDeltaPercent(day);
-        }
-
-        public static int GetQuantumEfficiencyDeltaPercent(int day)
-        {
-            unchecked
-            {
-                uint h = (uint)(day * 747796405 + 2891336453);
-                h ^= h >> 16;
-                h *= 2246822519u;
-                h ^= h >> 13;
-                return (int)(h % 46u) - 10; // [-10, +35]
-            }
+            return HasAuthenticTopRelic(RelicItemIds.IceQuantumDataCore);
         }
 
         public static int GetMithrilScaleReduction(int day)
@@ -154,7 +167,6 @@ namespace RelicArchive.Core
                 int day = StoreStation.Instance.dayCounter;
 
                 SettleZeroGenePlant(day);
-                SettleQuantumDataCore(day);
                 SettleMithrilScale(day);
             }
             catch (Exception ex)
@@ -192,27 +204,6 @@ namespace RelicArchive.Core
                 "msg_aura_zero_gene_food",
                 "古代零号基因原株今晨结出了营养组织，店铺仓库新增 1 份「{0}」。",
                 food.name));
-        }
-
-        private static void SettleQuantumDataCore(int day)
-        {
-            if (RelicSaveData.GetInt(QuantumCoreDayKey, -1) == day)
-            {
-                return;
-            }
-            if (!HasAuthenticTopRelic(RelicItemIds.IceQuantumDataCore))
-            {
-                return;
-            }
-
-            RelicSaveData.SetInt(QuantumCoreDayKey, day);
-            int delta = GetQuantumEfficiencyDeltaPercent(day);
-            string sign = delta >= 0 ? "+" : string.Empty;
-            StoreUIManager.Instance?.Notify(LocUtil.Format(
-                "msg_aura_quantum_core_morning",
-                "古代量子数据核心算力波动：今日全店通电机器效率 {0}{1}%。",
-                sign,
-                delta));
         }
 
         private static void SettleMithrilScale(int day)
@@ -279,34 +270,6 @@ namespace RelicArchive.Core
             {
                 __result += CrownAttractivenessBonus;
             }
-        }
-
-        private static void ApplyBasicModuleEffectPostfix(GameInventory invModule, GameItem item, GameItem system)
-        {
-            if (system == null || !HasAuthenticTopRelic(RelicItemIds.IceQuantumDataCore))
-            {
-                return;
-            }
-
-            if (!system.IsGameItemType("MACHINE") || MachineryHelper.GetMachinePowerUsage(system) <= 0)
-            {
-                return;
-            }
-
-            int speed = system.GetTagReadonly(MachineProgressHelper.CURRENT_PROCESSING_SPEED_TAG).GetInt();
-            if (speed <= 0)
-            {
-                return;
-            }
-
-            int delta = GetQuantumEfficiencyDeltaPercent();
-            if (delta == 0)
-            {
-                return;
-            }
-
-            int adjusted = Math.Max(1, (int)Math.Round(speed * (100 + delta) / 100.0, MidpointRounding.AwayFromZero));
-            system.ModifyTag(MachineProgressHelper.CURRENT_PROCESSING_SPEED_TAG, s => s.SetInt(adjusted));
         }
     }
 }

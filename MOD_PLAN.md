@@ -1065,3 +1065,20 @@
 1. 本文档。
 2. 旧项目经验库：`/Users/yushan/gitProject/mod/docs/modding-knowledge/`（参考资料；与本项目冲突时以本项目为准）。
 3. 阶段 0 开始后，再读本机 `Assembly-CSharp` 反编译结果。未核对前不要写类名。
+
+---
+
+## 十八、明日待办优化计划（2026-12-25）
+
+### 1. NPC 剧情与委托节奏优化（发布任务后不立即索要，给时间收集、下周再来）
+- **现状问题**：`CollectorStory.cs` 与 `ResearcherStory.cs` 在首次开口布置委托时，同一段对话末尾直接弹出「我帮你留着呢 / 暂时还没收到」选项，玩家刚接任务就被立刻要货。
+- **改造方案**：
+  - 在 `Story/RelicQuestState.cs` 为收藏家、研究家分别增加 `AssignedStage` / `AssignedDay`（记录当前阶段任务是否已布置及布置时的 `dayCounter`）。
+  - **首次布置当前阶段（未布置或 `dayCounter == AssignedDay`）**：只交代目标遗物并说明“给你时间慢慢收集，下周我再来取/看”，不显示交付/暂未收到选项，直接进店浏览（研究家的山姆·高支线与折叠匣赠礼分支仍保留挂载）。
+  - **下周回访（已布置且 `dayCounter > AssignedDay`）**：开场切换为回访验收台词，此时才弹出「交付 / 暂时还没收到」选项。
+  - **交付并进入下一阶段**：交付成功后顺势布置下一阶段目标并告知“下周再来取”，同步更新 `AssignedStage` 与 `AssignedDay`。
+  - 同步更新 `Localization/zh.csv` 与 `Localization/en.csv` 对应台词。
+
+### 2. 严格区分冰块遗物与土块遗物收购范围（修复收藏家能收冰块遗物）
+- **根因定位**：`Trade/RelicBuyerFactory.cs`（`CreateRelicBuyerShell`）向 `client.clientBuyingTagList` 添加了宽泛的 `RelicItemIds.TypeRelic`（`RELIC`）；而原版 `StoreClient.cs`（L478-L488）先遍历 `clientBuyingTagList` 命中即返回 `true`，不会再执行后面的 `willAcceptItemPreference`。
+- **修复方案**：在 `RelicBuyerFactory.CreateRelicBuyerShell` 中，当传入了自定义 `preference`（如收藏家只收 `TagEarthCategory`、研究家只收 `TagIceCategory`）时，不再向 `clientBuyingTagList` 添加 `TypeRelic`，让 `willAcceptItem` 真正生效（或按阵营分别仅加入 `TagEarthCategory` / `TagIceCategory`）。

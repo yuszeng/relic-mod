@@ -146,10 +146,10 @@ namespace RelicArchive.Story
                     string unlockMsg = string.Empty;
                     if (stage >= 2)
                     {
-                        RelicQuestState.UnlockMoistureLimit();
-                        RelicQuestState.UnlockHydroreedChip();
+                        const int extraResearchGrant = 1500;
+                        RelicDialogueHelper.GrantCash(extraResearchGrant);
                         RelicQuestState.SetResearcherStage(3);
-                        unlockMsg = LocUtil.Get("researcher_tech_unlock_msg", "作为课题合作的回报，我已经帮你的店铺解除了多台集水器共享空气的限制，还开放了原版海德拉净水器的 3D 打印芯片购买。");
+                        unlockMsg = LocUtil.Format("researcher_tech_unlock_msg", "作为课题圆满结题的特别津贴，我额外向研究所为你申请了 {0} 信用点研究奖金。", extraResearchGrant);
 
                         Dialogue finalDoneTail = RelicDialogueHelper.ChainLines(
                             submitNode.NextDialogue(),

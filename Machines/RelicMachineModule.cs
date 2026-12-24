@@ -18,13 +18,13 @@ namespace RelicArchive.Machines
         private static readonly string[] AlwaysShopIds =
         {
             RelicItemIds.CutterMachine,
-            RelicItemIds.RelicGuide,
         };
 
         private static readonly string[] RestorationShopIds =
         {
             RelicItemIds.RefurbishMachine,
             RelicItemIds.AgingMachine,
+            RelicItemIds.RelicGuide,
         };
 
         private Harmony harmony;
@@ -78,7 +78,7 @@ namespace RelicArchive.Machines
                     RelicBalance.RestorationUnlockCost,
                     CardSubtitle,
                     () => LocUtil.Get("network_restoration_unlock_title", "遗物修复与做旧渠道"),
-                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发切开机、修复机与做旧机；若机器丢失，后续可在博士处重新购回。"),
+                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发切开机、修复机、做旧机与《旧时代遗物指南》；若后续丢失，可在博士处重新购回。"),
                     onUnlock: GrantRestorationMachinesIfMissing,
                     tab: null,
                     iconKey: modId + ":relic_network_restoration",
@@ -108,6 +108,7 @@ namespace RelicArchive.Machines
                     RelicItemIds.CutterMachine,
                     RelicItemIds.RefurbishMachine,
                     RelicItemIds.AgingMachine,
+                    RelicItemIds.RelicGuide,
                 };
                 foreach (string machineId in grantIds)
                 {

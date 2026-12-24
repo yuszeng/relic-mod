@@ -4,9 +4,16 @@ using RelicArchive.Items;
 
 namespace RelicArchive.Supply
 {
+    internal enum SupplyChannel
+    {
+        Scavenger = 0,
+        Excavator = 1,
+        WildeMiner = 2,
+    }
+
     /// <summary>
     /// 封存物供应共享抽取与生成工具：
-    /// 统一处理冰块/土块 50/50 抽取、1~4 号档次权重（35%/30%/25%/10%）及矿工产量分布。
+    /// 统一处理冰块/土块 50/50 抽取、分渠道 1~4 号档次权重及矿工产量分布。
     /// </summary>
     internal static class RelicLootPicker
     {
@@ -17,13 +24,32 @@ namespace RelicArchive.Supply
             return Rng.Next(2) == 0 ? RelicCategory.TechIce : RelicCategory.HistoryEarth;
         }
 
-        public static SealedGrade PickGrade()
+        public static SealedGrade PickGrade(SupplyChannel channel = SupplyChannel.Scavenger)
         {
             int roll = Rng.Next(100);
-            if (roll < 35) return SealedGrade.Grade1;
-            if (roll < 65) return SealedGrade.Grade2;
-            if (roll < 90) return SealedGrade.Grade3;
-            return SealedGrade.Grade4;
+            switch (channel)
+            {
+                case SupplyChannel.WildeMiner:
+                    // 电话雇佣矿工（8842）：15% / 30% / 33% / 22%
+                    if (roll < 15) return SealedGrade.Grade1;
+                    if (roll < 45) return SealedGrade.Grade2;
+                    if (roll < 78) return SealedGrade.Grade3;
+                    return SealedGrade.Grade4;
+
+                case SupplyChannel.Excavator:
+                    // 遗物挖掘师（周三/灯牌）：35% / 35% / 25% / 5%
+                    if (roll < 35) return SealedGrade.Grade1;
+                    if (roll < 70) return SealedGrade.Grade2;
+                    if (roll < 95) return SealedGrade.Grade3;
+                    return SealedGrade.Grade4;
+
+                default:
+                    // 拾荒客：45% / 35% / 17% / 3%
+                    if (roll < 45) return SealedGrade.Grade1;
+                    if (roll < 80) return SealedGrade.Grade2;
+                    if (roll < 97) return SealedGrade.Grade3;
+                    return SealedGrade.Grade4;
+            }
         }
 
         public static int PickMinerYieldCount()

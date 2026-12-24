@@ -56,12 +56,12 @@ namespace RelicArchive.Core
             ModConfig config = ModHelper.GetConfig(modId);
 
             scavPrice1 = DefineInt(config, "supply.scav_price_1", 25, 1, 2000, SectionSupply, requiresRestart: true);
-            scavPrice2 = DefineInt(config, "supply.scav_price_2", 40, 1, 2000, SectionSupply, requiresRestart: true);
+            scavPrice2 = DefineInt(config, "supply.scav_price_2", 50, 1, 2000, SectionSupply, requiresRestart: true);
             scavPrice3 = DefineInt(config, "supply.scav_price_3", 130, 1, 2000, SectionSupply, requiresRestart: true);
             scavPrice4 = DefineInt(config, "supply.scav_price_4", 250, 1, 5000, SectionSupply, requiresRestart: true);
 
             excavatorPrice1 = DefineInt(config, "supply.excavator_price_1", 30, 1, 2000, SectionSupply);
-            excavatorPrice2 = DefineInt(config, "supply.excavator_price_2", 48, 1, 2000, SectionSupply);
+            excavatorPrice2 = DefineInt(config, "supply.excavator_price_2", 60, 1, 2000, SectionSupply);
             excavatorPrice3 = DefineInt(config, "supply.excavator_price_3", 156, 1, 2000, SectionSupply);
             excavatorPrice4 = DefineInt(config, "supply.excavator_price_4", 300, 1, 5000, SectionSupply);
 
@@ -72,7 +72,7 @@ namespace RelicArchive.Core
             multCounterfeitPct = DefineInt(config, "quality.mult_counterfeit_pct", 80, 10, 200, SectionQuality);
             multNormalPct = DefineInt(config, "quality.mult_normal_pct", 100, 10, 300, SectionQuality);
             multPerfectPct = DefineInt(config, "quality.mult_perfect_pct", 150, 50, 500, SectionQuality);
-            agingValuePerNight = DefineInt(config, "quality.aging_per_night", 20, 1, 100, SectionQuality);
+            agingValuePerNight = DefineInt(config, "quality.aging_per_night", 10, 1, 100, SectionQuality);
 
             cutterWorkNormal = DefineInt(config, "machine.cutter_work_normal", 12, 1, 200, SectionMachine);
             cutterWorkGrade4 = DefineInt(config, "machine.cutter_work_grade4", 24, 1, 200, SectionMachine);

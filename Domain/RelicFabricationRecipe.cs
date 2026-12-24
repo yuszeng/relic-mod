@@ -159,11 +159,11 @@ namespace RelicArchive.Domain
         {
             switch (tier)
             {
-                case RelicTier.Low: return 150;
-                case RelicTier.Mid: return 300;
-                case RelicTier.High: return 600;
-                case RelicTier.Top: return 1200;
-                default: return 150;
+                case RelicTier.Low: return 80;
+                case RelicTier.Mid: return 180;
+                case RelicTier.High: return 350;
+                case RelicTier.Top: return 650;
+                default: return 80;
             }
         }
     }

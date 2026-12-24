@@ -9,7 +9,7 @@ namespace RelicArchive.Items
     /// </summary>
     internal static class SpecialRelicItems
     {
-        public const int BasePrice = 1500;
+        public const int BasePrice = 1000;
 
         public static GameItem CreateSoulDice()
         {
@@ -33,7 +33,7 @@ namespace RelicArchive.Items
                 "底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。",
                 "Items/items_amenities",
                 "perfume2",
-                1,
+                2,
                 2);
         }
 

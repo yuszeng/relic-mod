@@ -22,10 +22,10 @@ cfg_trade_commission_reward_pct,Collector Commission Reward (%)
 
 cat_tech_ice,Ice Tech Relic
 cat_history_earth,Earth History Relic
-tier_low,Low Tier
-tier_mid,Mid Tier
-tier_high,High Tier
-tier_top,Top Tier
+tier_low,Common
+tier_mid,Fine
+tier_high,Rare
+tier_top,Heirloom
 quality_damaged,Damaged
 quality_counterfeit,Counterfeit
 quality_normal,Normal
@@ -64,7 +64,7 @@ item_relic_earth_block_4_flavor,Dense soil requiring extra work to cut, often hi
 item_relic_ice_elec_comp_name,Ancient Electronic Component
 item_relic_ice_elec_comp_desc,Universal circuit module from the old era, used in civilian cybernetics and greenhouse rigs.
 item_relic_ice_elec_comp_flavor,Despite its age, the solder joints and chip packages remain crisp—and can still repair old-era gear.
-item_relic_ice_energy_cell_name,Ancient Energy Cell
+item_relic_ice_energy_cell_name,Damaged Ancient Energy Cell
 item_relic_ice_energy_cell_desc,High-density old-world power storage cell kept in nearly every household.
 item_relic_ice_energy_cell_flavor,Stamped with mass-production serials; once repaired, it works as an ultra-high-capacity battery.
 item_relic_ice_metal_part_name,Ancient Precision Metal Part
@@ -88,7 +88,7 @@ item_relic_ice_neural_overclock_powder_flavor,The label reads "Max 1 per night",
 item_relic_ice_frozen_fruit_name,Ancient GMO Fruit
 item_relic_ice_frozen_fruit_desc,Gene-crafted crop from cryonic greenhouses, still brimming with crisp vitality inside.
 item_relic_ice_frozen_fruit_flavor,A genuine strain melts like warm luck on the tongue; a replica tastes like plain ice water.
-item_relic_ice_neural_link_name,Ancient Neural Interface Module
+item_relic_ice_neural_link_name,Damaged Ancient Omni-Module
 item_relic_ice_neural_link_desc,Neural bridge module with micro cooling fins and gold contacts for full-immersion links.
 item_relic_ice_neural_link_flavor,Eventually, nearly everyone bypassed their physical bodies to work, speak, and dream online.
 item_relic_ice_mech_heart_name,Ancient Mechanical Heart
@@ -224,17 +224,17 @@ item_relic_showcase_name,Relic Display Case
 item_relic_showcase_desc,Occupies 3x3 in the showcase and provides a 5x5 inner space for relics. No appraisal or price changes; contents count toward showcase stats.
 item_relic_showcase_flavor,A dust-sealed glass case with soft display lighting.
 relic_showcase_panel,Display Space (5x5)
-item_relic_sign_name,Relic Sign
-item_relic_sign_desc,放入橱窗可吸引出售封存土块与冰块的遗物挖掘师到店供货。
-item_relic_repaired_energy_cell_name,Ancient High-Capacity Battery
-item_relic_repaired_energy_cell_desc,An old-world high-density power cell restored with an Ancient Electronic Component. 2000 kJ capacity, 20 kW output, rechargeable.
-item_relic_repaired_energy_cell_flavor,Its indicator glows a steady azure, enough to run multiple machines continuously.
+item_relic_sign_name,Relic Neon Sign
+item_relic_sign_desc,Place it in the Display Case to attract customers selling sealed relics.
+item_relic_repaired_energy_cell_name,Ancient Energy Battery
+item_relic_repaired_energy_cell_desc,An old-world high-density power cell restored with ancient parts. 300 kJ capacity, 20 kW output, self-charges +10 kJ per night.
+item_relic_repaired_energy_cell_flavor,Its indicator glows a steady azure as its micro cryo-core slowly recharges itself.
 item_relic_repaired_neural_module_name,Ancient Omni System Module
 item_relic_repaired_neural_module_desc,A restored old-world neural bridge module compatible with any universal module bay: +50% Performance, +50% Efficiency, +50% Quality.
 item_relic_repaired_neural_module_flavor,Micro-fins and gold contacts hum back to life, far surpassing wasteland mods.
-tt_relic_repair_comp,Drag onto an Ancient Energy Cell or Ancient Neural Interface Module to repair it.
-tt_relic_repair_battery,Repair with an authentic Ancient Electronic Component to use as a 2000 kJ high-capacity battery.
-tt_relic_repair_module,Repair with an authentic Ancient Electronic Component to use as a +50% all-stats universal module.
+tt_relic_repair_comp,With 5 genuine components and 5 genuine metal parts:\ndrag onto (or from) a Damaged Ancient Energy Cell\nor Damaged Ancient Omni-Module to repair.
+tt_relic_repair_battery,Repair with 5 genuine components & 5 metal parts:\ninto a 300 kJ Ancient Energy Battery\n(20 kW output, +10 kJ/night self-charge).
+tt_relic_repair_module,Repair with 5 genuine components & 5 metal parts:\ninto an Ancient Omni-System Module\n(+50% performance / efficiency / quality).
 item_relic_chip_hydroreed_filter_name,3D Printer Chip (Hydroreed Filter)
 item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. Insert into the 3D Printer to print a Hydroreed Filter.
 net_story_group,Relic Contacts & Quests
@@ -264,7 +264,7 @@ npc_stubborn_tycoon_name,Roland
 cfg_machine_restoration_unlock_cost,Wilde Restoration Unlock Cost
 cfg_machine_fabricator_unlock_cost,Sam Fabricator Unlock Cost
 network_restoration_unlock_title,Relic Restoration & Aging Channel
-network_restoration_unlock_desc,Unlock the relic restoration line. Grants the Refurbish and Aging machines on unlock; lost machines can be rebought from the Inventor.
+network_restoration_unlock_desc,Unlock the relic restoration line. Grants Cutter, Refurbish, Aging machines and the Relic Guide on unlock; lost items can be rebought from the Inventor.
 
 item_relic_ancient_soul_dice_name,Ancient Swap Dice
 item_relic_ancient_soul_dice_desc,A mysterious die engraved with swap runes, paired with an ancient stone shaker cup. An illicit old-world lab toy that triggers bizarre reactions with whoever is nearby.
@@ -273,13 +273,13 @@ item_relic_ancient_folding_box_name,Ancient Spatial Folding Box
 item_relic_ancient_folding_box_desc,An old-world dimensional storage box forged from silver-gray folding alloy, bearing an upper-district family crest. Locked by dual voiceprint and password.
 item_relic_ancient_folding_box_flavor,A cold glint leaks from the seam—only the true owner knows the pass-phrase.
 item_relic_simple_folding_box_name,Simple Spatial Folding Box
-item_relic_simple_folding_box_desc,A low-spec civilian replica reverse-engineered by Elena: takes only 1x2 slots while offering 4x4 internal storage with built-in preservation.
+item_relic_simple_folding_box_desc,A low-spec civilian replica reverse-engineered by Elena: takes 3x2 slots while offering 10x10 internal storage with built-in preservation.
 item_relic_simple_folding_box_flavor,Opens without a password, and food stored inside never spoils.
 item_relic_ancient_scapegoat_doll_name,Ancient Scapegoat Doll
 item_relic_ancient_scapegoat_doll_desc,A crude clay doll whose base bears an old-world upper-district curse seal, seemingly crafted to shift blame and misfortune.
 item_relic_ancient_scapegoat_doll_flavor,The base carving matches a miner family's heirloom badge—displaying it in the showcase may draw someone who knows its story.
 # Auto-synced keys (ZH placeholder pending EN translation)
-machine_aging_header,做旧收益: +{0}/晚 (无上限 / 不改品质真伪)
+machine_aging_header,做旧收益: +{0}/晚
 machine_aging_idle,待机: 请放入任意遗物
 machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
 machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
@@ -338,7 +338,7 @@ researcher_sam_concern,对了……听说以前在研究所共事过的那位老
 researcher_choice_submit_btn,提交「{0}」（真品）
 researcher_choice_submit,提交研究样本「{0}」（真品）
 researcher_missing,唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。
-researcher_tech_unlock_msg,As promised, I've lifted the shared-air limit on your moisture farms and unlocked the vanilla Hydroreed Filter 3D Printer Chip for purchase.
+researcher_tech_unlock_msg,As a special bonus for completing the project, I've secured an extra {0} credits research grant for you.
 researcher_choice_refresh,更换研究样本
 researcher_refresh_reply,好的，我重新调整下实验清单，那就改找真品「{0}」吧。我先看看你店里的其他冰块科技遗物。
 researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。\n我会继承山姆·高的意志——其实最近我自己也在破解那 4 种「顶级旧时代遗物」的加密芯片。这批芯片我只在这里出售这一次，一共 {0} 信用点，你要接手吗？
@@ -393,9 +393,9 @@ noble_stage3_line1,店主，我在拾荒场捡了套衣服先穿着……真没�
 noble_stage3_line2,日子太难了，拾荒场那帮拾荒者整天都用色眯眯的眼光盯着我看，让人浑身难受……昨晚还差点被一个拾荒者侮辱，我拼命推开他的时候，他的头重重撞到了石头上，不知道现在是生是死……
 noble_stage3_line3,不过我不能坐以待毙，还是得努力生活！我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。
 noble_stage4_greet,店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。\n我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？
-noble_stage4_choice_a,1、换个职业试试吧
+noble_stage4_choice_a,换个职业试试吧
 noble_stage4_reply_a,换个职业吗……也许你是对的。凭我现在的模样，说不定在上层区能找到一条新路子……谢谢你，店主。
-noble_stage4_choice_b,2、继续奋斗下试试呢
+noble_stage4_choice_b,继续奋斗下试试呢
 noble_stage4_reply_b,……你说得对，都熬到这一步了，不能半途而废！我回去重新学养殖和冷链渠道，总有一天能东山再起！
 noble_stage5_intro1,嗨，店主～好久不见。那天之后，我认识了一个中层区的人，他把我睡了……那感觉和吸梦尘有的比啊，做女生太爽了，男生这辈子都体验不到的感觉，我不想变回去了！
 noble_stage5_intro2,我现在在中层区做妓女，偶尔还会去上层区的高档场所，万一遇到哪个上层区的人看上我了，我就回到上层区了。现在的日子好爽，腿张开钱就来了，比养老鼠来钱快多了！
@@ -424,7 +424,7 @@ pager_btn_officer,Call: Crisis Officer
 pager_btn_collector,Call: Upper-District Collector
 pager_btn_noble,Call: Stubborn Noble / Roland
 item_relic_charger_machine_name,Ancient Charger
-item_relic_charger_machine_desc,Old-era charging station found inside high-grade ice blocks. Requires no shop power—insert a Perfect genuine Ancient High-Energy Core or an undying ancient flame to fast-charge any rechargeable battery.
+item_relic_charger_machine_desc,Old-era charging station found inside high-grade ice blocks. Requires no shop power—insert a Perfect genuine Ancient High-Energy Core or an undying ancient flame to charge batteries overnight (3x vanilla speed).
 item_relic_charger_machine_flavor,Leyline runes meet cryo-conduits—as if two vanished civilizations shook hands here.
 mech_btn_charge_now,Fast Charge
 mech_label_charger_core,Energy Core
@@ -433,31 +433,33 @@ mech_charger_err_no_core,Insert a Perfect genuine High-Energy Core or an undying
 mech_charger_err_no_battery,Insert rechargeable batteries first
 mech_charger_err_already_full,Batteries are already fully charged
 mech_charger_done_notify,Fast-charged {0} battery(s) to 100%!
-mech_charger_need_core,Needs Perfect genuine High-Energy Core or undying flame
-mech_charger_core_ready_empty,Core ready — insert batteries to charge
-mech_charger_ready,Core ready: {0} battery(s) ready to fast-charge
+mech_charger_need_core,Needs Perfect genuine High-Energy Core or an ancient flame
+mech_charger_core_ready_empty,Core ready (+{0}/night) — insert batteries to charge
+mech_charger_ready,Core ready: charging all {0} battery(s) +{1}/night each
 mech_charger_all_full,All batteries fully charged
 mech_note_charger_name,Charger Guide
-mech_note_charger_body,Needs no shop power.\n1. Core slot accepts only a Perfect genuine Ancient High-Energy Core or a rumored undying ancient flame (not consumed).\n2. Place batteries in the tray and press Fast Charge to top them up instantly.
-tt_relic_frozen_fruit,Activate to eat: Genuine grants +5 permanent Luck; Replica has no effect.
-tt_relic_charger_core,A Perfect genuine piece seems potent enough to power a special charger.
+mech_note_charger_body,Needs no shop power.\n1. Core slot accepts only a Perfect genuine Ancient High-Energy Core or an undying ancient flame (not consumed).\n2. Place batteries in the tray; every rechargeable battery inside charges +10 overnight.
+tt_relic_frozen_fruit,Activate to eat:\nGenuine has a small chance for +5 permanent Luck;\nReplica has no effect.
+tt_relic_charger_core,A Perfect genuine piece seems potent enough\nto power a special charger.
 msg_frozen_fruit_luck,Sweet chilled pulp melts into warmth—your Luck permanently increased by +5!
 msg_frozen_fruit_fake,Tastes like plain ice water. Nothing happened.
-machine_refurb_err_top,Cannot restore: Top-tier relics have no quality grades
+machine_refurb_err_top,Cannot restore:\nTop-tier relics have no grades
 tt_sealed_leyline_resonant,Leyline Resonant: 0% empty chance and boosted High/Top drop weights
 tt_relic_auth_genuine,Genuine
 tt_relic_auth_counterfeit,Replica
 tt_relic_auth_line,Status: {0}
-tt_relic_overclock_powder,Activate to use: Genuine grants +1 night outing tonight (1/night max); Replica has no effect.
-tt_relic_leyline_compass,Genuine only ({0}/{1} uses left): Drag onto a sealed block to imbue Leyline Resonance.
-tt_relic_illusion_ointment,Genuine only ({0}/{1} uses left): Drag onto merchandise to apply Illusion Coating (+25%~30%).
-tt_relic_quantum_aura,Unique Aura (Genuine owned): Today's powered machine efficiency {0}{1}%.
-tt_relic_zero_gene_aura,Unique Aura (Genuine owned): 25% chance each morning to produce 1 random vanilla food item.
-tt_relic_crown_aura,Unique Aura (Genuine owned): Permanently increases store attractiveness by +{0}.
-tt_relic_mithril_scale_aura,Unique Aura (Genuine owned): Overnight settlement clears 0~500 credits of contraband crime record.
+tt_relic_overclock_powder,Activate to use:\nGenuine grants +1 night outing tonight (1/night max);\nReplica has no effect.
+tt_relic_leyline_compass,Genuine only:\nDrag onto a sealed block to imbue Leyline Resonance.
+tt_relic_illusion_ointment,Genuine only:\nDrag onto merchandise to apply Illusion Coating (+25%~30%).
+tt_relic_repair_comp_label,Elec. Components: 
+tt_relic_repair_part_label,Metal Parts: 
+tt_relic_quantum_aura,Heirloom Trait (Genuine owned):\nCutting sealed blocks never yields empty (even at Lv.0/Lv.1),\nand base Perfect quality chance +{0}%.
+tt_relic_zero_gene_aura,Heirloom Trait (Genuine owned):\n25% chance each morning to produce 1 random vanilla food item.
+tt_relic_crown_aura,Heirloom Trait (Genuine owned):\nPermanently increases store attractiveness by +{0}.
+tt_relic_mithril_scale_aura,Heirloom Trait (Genuine owned):\nOvernight settlement clears 0~500 credits of contraband crime record.
 tt_ancient_folding_box_locked,Locked: Requires the original owner's password or voiceprint to open.
-tt_simple_folding_box_desc,Folding Preservation Space (4x4): Food inside will not spoil.
-simple_folding_box_panel,Folding Preservation Space (4x4)
+tt_simple_folding_box_desc,Folding Preservation Space (10x10): Food inside will not spoil.
+simple_folding_box_panel,Folding Preservation Space (10x10)
 item_feature_illusion_coating,Illusion Coating (+{0}%)
 msg_folding_box_locked,The Ancient Spatial Folding Box is locked by voiceprint and password.
 msg_overclock_powder_limit,Neural Overclock Powder can only take effect once per night.
@@ -466,7 +468,9 @@ msg_overclock_powder_fake,Tastes like chalk dust. Nothing happened.
 msg_leyline_compass_applied,The compass needle trembles—the sealed block is now Leyline Resonant (no empty cut, higher tier odds)!
 msg_illusion_ointment_applied,Applied Illusion Coating to "{0}": estimated value boosted by +{1}%!
 msg_aura_zero_gene_food,Ancient Zero Gene Plant sprouted nutrients this morning: added "{0}" to storage.
-msg_aura_quantum_core_morning,Ancient Quantum Data Core flux: today's powered machine efficiency is {0}{1}%.
+msg_aura_quantum_core_part,Ancient Quantum Data Core reassembled matter: added "{0}" to storage.
+msg_frozen_fruit_normal,Sweet and crisp, though nothing unusual happened this time.
+msg_relic_repair_need_mats,Requires {0} genuine Electronic Components and {0} genuine Metal Parts (currently {1}/{0} components, {2}/{0} parts)
 msg_aura_mithril_scale_zero,The Ancient Mithril Scale's needle didn't budge today—no contraband records cleared.
 msg_aura_mithril_scale_reduced,The Ancient Mithril Scale tilted quietly, clearing {0} credits of contraband records overnight.
 npc_hawk_name,Hawk

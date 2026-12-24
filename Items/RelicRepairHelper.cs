@@ -7,14 +7,30 @@ namespace RelicArchive.Items
 {
     /// <summary>
     /// 冰块遗物实用化修复机制：
-    /// 将「古代电子组件」拖拽至非仿制的「古代能源电池」或「古代神经接口模块」上，
-    /// 消耗两者并修复为可实际使用的「古代超大容量电池（2000 kJ / 20 kW）」或「古代全能系统模组（全属性 +50%）」。
+    /// 消耗 5 个真品「古代电子组件」与 5 个真品「古代金属零件」，
+    /// 将非仿制的「古代能源电池」或「古代神经接口模块」修复为：
+    /// 「古代能量电池（300 kJ / 20 kW，每晚自充能 +10 kJ）」或「古代全能系统模组（全属性 +50%）」。
     /// </summary>
     internal static class RelicRepairHelper
     {
-        public const int RepairedBatteryEnergy = 2000;
+        public const int RepairedBatteryEnergy = 300;
         public const int RepairedBatteryBandwidth = 20;
+        public const int RepairedBatterySelfChargePerNight = 10;
         public const int RepairedModuleBonusPct = 50;
+        public const int RequiredRepairCount = 5;
+        private const string TagRepairComps = "relic_repair_comp_count";
+        private const string TagRepairParts = "relic_repair_part_count";
+
+        public static (int comps, int parts) GetRepairProgress(GameItem relic)
+        {
+            if (relic == null)
+            {
+                return (0, 0);
+            }
+            int comps = Math.Clamp(relic.ReadTagInt(TagRepairComps), 0, RequiredRepairCount);
+            int parts = Math.Clamp(relic.ReadTagInt(TagRepairParts), 0, RequiredRepairCount);
+            return (comps, parts);
+        }
 
         public static void InstallPatches(Harmony harmony)
         {
@@ -51,18 +67,31 @@ namespace RelicArchive.Items
         public static GameItem CreateRepairedEnergyCell()
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.RepairedEnergyCell}_name", "古代超大容量电池"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.RepairedEnergyCell}_name", "古代能量电池"));
 
             ModContext.ApplySpriteWithFallback(item, RelicItemIds.IceEnergyCell, "Items/items_tool", "battery_dis100", 1, 2);
             item.SetShape(new GridShapeBuilder(1, 2).SetDataFill(1, 2, 1));
             item.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedEnergyCell}_desc",
-                "经古代电子组件修复激活的旧时代高密度储能单元，拥有 2000 kJ 超大容量与 20 kW 输出功率，可正常充放电。");
+                "经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +10 kJ 电量。");
             item.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedEnergyCell}_flavor",
-                "指示灯重新亮起沉稳的幽蓝光芒，足以支撑多台机器连续运转。");
-            item.unitValue = 500;
+                "指示灯重新亮起沉稳的幽蓝光芒，内部微型冷核仍在缓慢自发聚能。");
+            item.unitValue = 350;
             PowerHelper.InitPowerSourceItem(item, RepairedBatteryEnergy, RepairedBatteryBandwidth);
+            item.onCycleEndSlotItemFunc = (curItem, _, __) =>
+            {
+                if (curItem == null)
+                {
+                    return;
+                }
+                int cur = curItem.ReadTagInt("power_source_item_energy");
+                int max = curItem.ReadTagInt("power_source_item_max_energy");
+                if (cur < max)
+                {
+                    PowerHelper.ChargeBattery(curItem, RepairedBatterySelfChargePerNight, ignoreBlackout: true);
+                }
+            };
             return item;
         }
 
@@ -71,15 +100,15 @@ namespace RelicArchive.Items
             GameItem item = ItemDirectory.CreateEmptyItem()
                 .SetName(LocUtil.Get($"item_{RelicItemIds.RepairedNeuralModule}_name", "古代全能系统模组"));
 
-            ModContext.ApplySpriteWithFallback(item, RelicItemIds.IceNeuralLink, "Items/items_module", "module_yellow_2", 1, 1);
-            item.SetShape(new GridShapeBuilder(1, 1).SetDataFill(1, 1, 1));
+            ModContext.ApplySpriteWithFallback(item, RelicItemIds.IceNeuralLink, "Items/items_module", "module_yellow_2", 2, 2);
+            item.SetShape(new GridShapeBuilder(2, 2).SetDataFill(2, 2, 1));
             item.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedNeuralModule}_desc",
                 "经古代电子组件修复的旧时代神经桥接模组，可插入任意通用机器模组槽：性能 +50%、效率 +50%、质量 +50%。");
             item.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedNeuralModule}_flavor",
                 "微型冷却鳍片与金手指重新恢复导通，远超废土现有的一切改装模块。");
-            item.unitValue = 800;
+            item.unitValue = 550;
             ModuleHelper.InitModuleItem(
                 item,
                 "MODULE_TYPE_UNIVERSAL",
@@ -91,7 +120,8 @@ namespace RelicArchive.Items
 
         private static bool IsRepairComponent(GameItem item)
         {
-            return item != null && item.identifier == RelicItemIds.IceElecComp;
+            return item != null &&
+                   (item.identifier == RelicItemIds.IceElecComp || item.identifier == RelicItemIds.IceMetalPart);
         }
 
         private static string GetRepairedOutputId(GameItem target)
@@ -116,9 +146,28 @@ namespace RelicArchive.Items
             return item != null && RelicStateHelper.GetQuality(item) != RelicQuality.Counterfeit;
         }
 
+        private static bool ResolveRepairPair(GameItem source, GameItem target, out GameItem componentItem, out GameItem relicTarget)
+        {
+            if (IsRepairComponent(source) && GetRepairedOutputId(target) != null)
+            {
+                componentItem = source;
+                relicTarget = target;
+                return true;
+            }
+            if (GetRepairedOutputId(source) != null && IsRepairComponent(target))
+            {
+                componentItem = target;
+                relicTarget = source;
+                return true;
+            }
+            componentItem = null;
+            relicTarget = null;
+            return false;
+        }
+
         private static void MayTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (!__result && IsRepairComponent(__instance) && GetRepairedOutputId(targetItem) != null)
+            if (!__result && ResolveRepairPair(__instance, targetItem, out _, out _))
             {
                 __result = true;
             }
@@ -126,50 +175,90 @@ namespace RelicArchive.Items
 
         private static void CanTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (IsRepairComponent(__instance) && GetRepairedOutputId(targetItem) != null)
+            if (ResolveRepairPair(__instance, targetItem, out GameItem compItem, out GameItem relicTarget))
             {
-                __result = IsGenuine(__instance) && IsGenuine(targetItem);
+                if (!IsGenuine(compItem) || !IsGenuine(relicTarget))
+                {
+                    __result = false;
+                    return;
+                }
+                (int comps, int parts) = GetRepairProgress(relicTarget);
+                __result = compItem.identifier == RelicItemIds.IceElecComp
+                    ? comps < RequiredRepairCount
+                    : parts < RequiredRepairCount;
             }
         }
 
         private static bool OnTargetPrefix(GameItem __instance, GameItem targetItem)
         {
-            if (!IsRepairComponent(__instance))
+            if (!ResolveRepairPair(__instance, targetItem, out GameItem compItem, out GameItem relicTarget))
             {
                 return true;
             }
 
-            string outputId = GetRepairedOutputId(targetItem);
+            string outputId = GetRepairedOutputId(relicTarget);
             if (outputId == null)
             {
                 return true;
             }
 
-            if (!IsGenuine(__instance) || !IsGenuine(targetItem))
+            if (!IsGenuine(compItem) || !IsGenuine(relicTarget))
             {
                 return false;
             }
 
             try
             {
-                GameInventory targetInv = targetItem.parentInventory;
+                (int comps, int parts) = GetRepairProgress(relicTarget);
+                if (compItem.identifier == RelicItemIds.IceElecComp)
+                {
+                    if (comps >= RequiredRepairCount)
+                    {
+                        return false;
+                    }
+                    comps++;
+                    relicTarget.ModifyTag(TagRepairComps, s => s.Enable().SetInt(comps), skipValidate: true);
+                }
+                else if (compItem.identifier == RelicItemIds.IceMetalPart)
+                {
+                    if (parts >= RequiredRepairCount)
+                    {
+                        return false;
+                    }
+                    parts++;
+                    relicTarget.ModifyTag(TagRepairParts, s => s.Enable().SetInt(parts), skipValidate: true);
+                }
+                else
+                {
+                    return false;
+                }
+
+                compItem.Destroy();
+
+                if (comps < RequiredRepairCount || parts < RequiredRepairCount)
+                {
+                    relicTarget.SyncModifiedState();
+                    AudioManager.Instance?.Play3("module_insert");
+                    return false;
+                }
+
+                GameInventory targetInv = relicTarget.parentInventory;
                 GameItem repaired = DirectoryMaster.Item(outputId);
                 if (repaired == null)
                 {
                     return false;
                 }
 
-                __instance.Destroy();
-                targetItem.Destroy();
+                relicTarget.Destroy();
 
-                if (targetInv != null && GraphUtils.TryAcceptAll(targetInv, repaired) > 0)
+                if (targetInv != null && GraphUtils.TryAcceptAll(targetInv, repaired) == 0)
                 {
                     AudioManager.Instance?.Play3("repair");
                     return false;
                 }
 
                 if (EmporiumEntry.Instance?.invElement != null &&
-                    GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, repaired) > 0)
+                    GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, repaired) == 0)
                 {
                     AudioManager.Instance?.Play3("repair");
                     return false;

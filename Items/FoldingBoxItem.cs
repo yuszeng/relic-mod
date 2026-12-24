@@ -9,18 +9,18 @@ namespace RelicArchive.Items
     /// </summary>
     internal static class FoldingBoxItem
     {
-        public const int AncientBasePrice = 1800;
-        public const int SimpleBasePrice = 1200;
-        private const int SimpleInnerW = 4;
-        private const int SimpleInnerH = 4;
+        public const int AncientBasePrice = 1100;
+        public const int SimpleBasePrice = 750;
+        private const int SimpleInnerW = 10;
+        private const int SimpleInnerH = 10;
 
         public static GameItem CreateAncientFoldingBox()
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
                 .SetName(LocUtil.Get($"item_{RelicItemIds.AncientFoldingBox}_name", "古代空间折叠匣"));
 
-            ModContext.ApplySpriteWithFallback(item, RelicItemIds.AncientFoldingBox, "Items/items_tool", "battery", 2, 2);
-            item.SetShape(new GridShapeBuilder(2, 2).SetDataFill(2, 2, 1));
+            ModContext.ApplySpriteWithFallback(item, RelicItemIds.AncientFoldingBox, "Items/items_tool", "battery", 3, 2);
+            item.SetShape(new GridShapeBuilder(3, 2).SetDataFill(3, 2, 1));
             item.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.AncientFoldingBox}_desc",
                 "通体由银灰折叠合金铸成的旧时代高维储物匣，表面铭刻着上层区某古老家族的族徽。当前处于声纹与密码双重锁定状态，无法开启。");
@@ -50,24 +50,25 @@ namespace RelicArchive.Items
         {
             GameGridInventory innerGrid = new GameGridInventory(SimpleInnerW, SimpleInnerH);
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
-                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel", "折叠保鲜空间 (4×4)"), innerGrid, "folding_box"));
+                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel", "折叠保鲜空间 (10×10)"), innerGrid, "folding_box"));
 
             GameItem box = ItemDirectory.CreateEmptyItem()
                 .SetName(LocUtil.Get($"item_{RelicItemIds.SimpleFoldingBox}_name", "简易空间折叠匣"));
 
-            ModContext.ApplySpriteWithFallback(box, RelicItemIds.SimpleFoldingBox, "Items/items_tool", "battery", 1, 2);
-            box.SetShape(new GridShapeBuilder(1, 2).SetDataFill(1, 2, 1));
+            ModContext.ApplySpriteWithFallback(box, RelicItemIds.SimpleFoldingBox, "Items/items_tool", "battery", 3, 2);
+            box.SetShape(new GridShapeBuilder(3, 2).SetDataFill(3, 2, 1));
             box.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.SimpleFoldingBox}_desc",
-                "艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 1×2 格，却拥有 4×4 内部储物空间，且自带低温保鲜力场。");
+                "艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 10×10 内部储物空间，且自带低温保鲜力场。");
             box.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.SimpleFoldingBox}_flavor",
                 "无需密码与声纹即可直接开启，食物放进去再久也不会变质。");
             box.unitValue = SimpleBasePrice;
-            box.SetGameItemType("STORAGE");
+            box.SetGameItemType("MACHINE");
             box.SetContentWindow(window);
             box.EnableTag("IMPORTANT_TAG");
             ContainerHelper.InitContainerItem(innerGrid, box);
+            box.DisableTag("CONTAINER_TAG");
 
             box.onCycleEndSlotItemFunc = (curItem, _, __) => PreserveContents(innerGrid, curItem);
             box.SyncModifiedState();

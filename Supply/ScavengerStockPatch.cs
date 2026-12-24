@@ -98,7 +98,7 @@ namespace RelicArchive.Supply
                 return;
             }
 
-            var grade = RelicLootPicker.PickGrade();
+            var grade = RelicLootPicker.PickGrade(SupplyChannel.Scavenger);
             var category = RelicLootPicker.PickCategory();
             int price = RelicBalance.GetScavengerPrice(grade);
             GameItem item = RelicLootPicker.SpawnSealedBlock(category, grade, price);

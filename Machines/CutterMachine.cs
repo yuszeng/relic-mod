@@ -61,6 +61,8 @@ namespace RelicArchive.Machines
 
             CutterEngine engine = new CutterEngine(machine, batterySlot, moduleGrid, materialGrid, outputGrid, statusText);
             materialGrid.mayInventoryRemoveItemFunc = (item, _) => !engine.IsLockedWorkingBlock(item);
+            batterySlot.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
+            moduleGrid.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, materialGrid, outputGrid);
             ModHook.OnGameLoadedLate += engine.RefreshStatus;
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
@@ -150,6 +152,7 @@ namespace RelicArchive.Machines
 
                         SetBatchBlockId(def.Id);
                         MachineProgressHelper.StartProgressTypeMachine(machine, workload);
+                        GeneralHelper.LockItem(nextBlock);
                     }
 
                     if (MachineProgressHelper.GetMachineState(machine) != StateWorking)
@@ -196,6 +199,11 @@ namespace RelicArchive.Machines
             }
         }
 
+        public bool IsWorking()
+        {
+            return machine != null && MachineProgressHelper.GetMachineState(machine) == StateWorking;
+        }
+
         public bool IsLockedWorkingBlock(GameItem item)
         {
             if (item == null || machine == null)
@@ -217,13 +225,15 @@ namespace RelicArchive.Machines
             if (blockItem != null && RelicCatalog.TryGetSealedBlock(blockItem.identifier, out SealedBlockDefinition blockDef))
             {
                 bool leylineResonant = blockItem.IsTag(RelicItemIds.TagLeylineResonant);
+                GeneralHelper.UnlockItem(blockItem);
                 blockItem.Destroy();
 
                 int level = CutterUpgrade.GetLevel(machine);
+                bool quantumScan = RelicAuraManager.HasQuantumScanAura();
                 if (TrySpawnUniqueSpecialRelic(blockDef))
                 {
                 }
-                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant))
+                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan))
                 {
                     GameItem relic = ItemSpawner.Spawn(relicDef.Id);
                     if (relic != null)
@@ -308,6 +318,8 @@ namespace RelicArchive.Machines
                 return;
             }
 
+            SyncWorkingBlockLock();
+
             ModuleHelper.ApplyBasicModuleEffect(moduleGrid, machine, machine);
             int speed = machine.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt();
             if (speed <= 0)
@@ -354,6 +366,32 @@ namespace RelicArchive.Machines
             }
 
             statusText.SetText(levelLine + "\n" + speedLine + "\n" + workLine);
+        }
+
+        private void SyncWorkingBlockLock()
+        {
+            if (materialGrid?.childItems == null || machine == null)
+            {
+                return;
+            }
+
+            bool working = MachineProgressHelper.GetMachineState(machine) == StateWorking;
+            GameItem active = working ? (FindSealedBlockById(GetBatchBlockId()) ?? FindFirstSealedBlock()) : null;
+            foreach (GameItem item in materialGrid.childItems)
+            {
+                if (item == null)
+                {
+                    continue;
+                }
+                if (active != null && item == active)
+                {
+                    GeneralHelper.LockItem(item);
+                }
+                else if (GeneralHelper.IsItemLocked(item))
+                {
+                    GeneralHelper.UnlockItem(item);
+                }
+            }
         }
 
         private GameItem FindFirstSealedBlock()
