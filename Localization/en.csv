@@ -82,9 +82,9 @@ item_relic_ice_bionic_eye_flavor,Its last cached frame captures the entire metro
 item_relic_ice_memory_chip_name,Ancient Memory Chip
 item_relic_ice_memory_chip_desc,Microchip that stores your own memories or reads another person's through a neural interface.
 item_relic_ice_memory_chip_flavor,Its final entry reads: "Everyone is queuing to upload. I backed up tonight's dinner too."
-item_relic_ice_exo_bracer_name,Ancient Exoskeleton Bracer
-item_relic_ice_exo_bracer_desc,Powered forearm brace wired directly into bone anchors and motor nerves.
-item_relic_ice_exo_bracer_flavor,In their final decades, people left every physical task to machinery bolted onto their limbs.
+item_relic_ice_neural_overclock_powder_name,Ancient Neural Overclock Powder
+item_relic_ice_neural_overclock_powder_desc,An old-world neural stimulant sealed in a pressurized ampoule that temporarily pushes past human fatigue limits.
+item_relic_ice_neural_overclock_powder_flavor,The label reads "Max 1 per night", followed by a scratched-out warning.
 item_relic_ice_frozen_fruit_name,Ancient GMO Fruit
 item_relic_ice_frozen_fruit_desc,Gene-crafted crop from cryonic greenhouses, still brimming with crisp vitality inside.
 item_relic_ice_frozen_fruit_flavor,A genuine strain melts like warm luck on the tongue; a replica tastes like plain ice water.
@@ -140,9 +140,12 @@ item_relic_earth_gold_statue_flavor,The plinth begs for "mines that never run dr
 item_relic_earth_eternal_fire_name,Eternal Fire
 item_relic_earth_eternal_fire_desc,Undying leyline flame sealed in an obsidian-mithril lamp, forged from the earth's last magic breath.
 item_relic_earth_eternal_fire_flavor,Burns endlessly without fuel, radiating fierce heat that might even drive old-world charging gear.
-item_relic_earth_imperial_seal_name,Ancient Dynasty Imperial Seal
-item_relic_earth_imperial_seal_desc,Jade and gold seal of supreme royal authority topped by a leyline-warding dragon.
-item_relic_earth_imperial_seal_flavor,Carved along its side is the last king's edict: "The veins are spent, ash blots the sky—seal the vaults..."
+item_relic_earth_imperial_seal_name,Ancient Mithril Scale
+item_relic_earth_imperial_seal_desc,An old-world mithril balance scale that remains perpetually level—rumored to quietly erase stains from smuggling ledgers.
+item_relic_earth_imperial_seal_flavor,Tiny script along the base reads: "Every loss demands a balance."
+item_relic_earth_illusion_ointment_name,Ancient Illusion Ointment
+item_relic_earth_illusion_ointment_desc,A pearlescent alchemical coating paste that gives any item's surface a dazzling luxury sheen.
+item_relic_earth_illusion_ointment_flavor,Even the pickiest appraiser lingers an extra moment under the lamp.
 item_relic_earth_lost_crown_name,Ancient Lost Civilization Crown
 item_relic_earth_lost_crown_desc,Jeweled crown set with the final gemstones pried from the dying earth.
 item_relic_earth_lost_crown_flavor,Soot clings permanently to its gold filigree—the dynasty fell not to invaders, but burned itself out from within.
@@ -266,12 +269,15 @@ network_restoration_unlock_desc,Unlock the relic restoration line. Grants the Re
 item_relic_ancient_soul_dice_name,Ancient Swap Dice
 item_relic_ancient_soul_dice_desc,A mysterious die engraved with swap runes, paired with an ancient stone shaker cup. An illicit old-world lab toy that triggers bizarre reactions with whoever is nearby.
 item_relic_ancient_soul_dice_flavor,The swap runes feel warm to the touch, and faint scorch marks linger inside the stone cup.
-item_relic_ancient_eternal_strain_name,Ancient Eternal Strain
-item_relic_ancient_eternal_strain_desc,A bioluminescent blue plant sealed inside a glass dome. A tiny whiff of its pollen is lethal, yet continuing to inhale it while poisoned triggers rapid cellular regeneration—capable of becoming either a miracle cure or a deadly toxin.
-item_relic_ancient_eternal_strain_flavor,Fine blue spores cling to the glass dome, separating life and death by a thin crystal wall.
-item_relic_ancient_ark_reactor_name,Ancient Ark Reactor
-item_relic_ancient_ark_reactor_desc,A compact chest-mounted power core rumored to be the prototype for the entire space station's energy grid. Frozen too long and heavily damaged—perhaps there is a way to repair it.
-item_relic_ancient_ark_reactor_flavor,A faint blue pulse still flickers within its ring coils, waiting to reignite.
+item_relic_ancient_folding_box_name,Ancient Spatial Folding Box
+item_relic_ancient_folding_box_desc,An old-world dimensional storage box forged from silver-gray folding alloy, bearing an upper-district family crest. Locked by dual voiceprint and password.
+item_relic_ancient_folding_box_flavor,A cold glint leaks from the seam—only the true owner knows the pass-phrase.
+item_relic_simple_folding_box_name,Simple Spatial Folding Box
+item_relic_simple_folding_box_desc,A low-spec civilian replica reverse-engineered by Elena: takes only 1x2 slots while offering 4x4 internal storage with built-in preservation.
+item_relic_simple_folding_box_flavor,Opens without a password, and food stored inside never spoils.
+item_relic_ancient_scapegoat_doll_name,Ancient Scapegoat Doll
+item_relic_ancient_scapegoat_doll_desc,A crude clay doll whose base bears an old-world upper-district curse seal, seemingly crafted to shift blame and misfortune.
+item_relic_ancient_scapegoat_doll_flavor,The base carving matches a miner family's heirloom badge—displaying it in the showcase may draw someone who knows its story.
 # Auto-synced keys (ZH placeholder pending EN translation)
 machine_aging_header,做旧收益: +{0}/晚 (无上限 / 不改品质真伪)
 machine_aging_idle,待机: 请放入任意遗物
@@ -437,3 +443,34 @@ tt_relic_frozen_fruit,Activate to eat: Genuine grants +5 permanent Luck; Replica
 tt_relic_charger_core,A Perfect genuine piece seems potent enough to power a special charger.
 msg_frozen_fruit_luck,Sweet chilled pulp melts into warmth—your Luck permanently increased by +5!
 msg_frozen_fruit_fake,Tastes like plain ice water. Nothing happened.
+machine_refurb_err_top,Cannot restore: Top-tier relics have no quality grades
+tt_sealed_leyline_resonant,Leyline Resonant: 0% empty chance and boosted High/Top drop weights
+tt_relic_auth_genuine,Genuine
+tt_relic_auth_counterfeit,Replica
+tt_relic_auth_line,Status: {0}
+tt_relic_overclock_powder,Activate to use: Genuine grants +1 night outing tonight (1/night max); Replica has no effect.
+tt_relic_leyline_compass,Genuine only ({0}/{1} uses left): Drag onto a sealed block to imbue Leyline Resonance.
+tt_relic_illusion_ointment,Genuine only ({0}/{1} uses left): Drag onto merchandise to apply Illusion Coating (+25%~30%).
+tt_relic_quantum_aura,Unique Aura (Genuine owned): Today's powered machine efficiency {0}{1}%.
+tt_relic_zero_gene_aura,Unique Aura (Genuine owned): 25% chance each morning to produce 1 random vanilla food item.
+tt_relic_crown_aura,Unique Aura (Genuine owned): Permanently increases store attractiveness by +{0}.
+tt_relic_mithril_scale_aura,Unique Aura (Genuine owned): Overnight settlement clears 0~500 credits of contraband crime record.
+tt_ancient_folding_box_locked,Locked: Requires the original owner's password or voiceprint to open.
+tt_simple_folding_box_desc,Folding Preservation Space (4x4): Food inside will not spoil.
+simple_folding_box_panel,Folding Preservation Space (4x4)
+item_feature_illusion_coating,Illusion Coating (+{0}%)
+msg_folding_box_locked,The Ancient Spatial Folding Box is locked by voiceprint and password.
+msg_overclock_powder_limit,Neural Overclock Powder can only take effect once per night.
+msg_overclock_powder_used,Your mind surges with clarity—tonight's outing count +1!
+msg_overclock_powder_fake,Tastes like chalk dust. Nothing happened.
+msg_leyline_compass_applied,The compass needle trembles—the sealed block is now Leyline Resonant (no empty cut, higher tier odds)!
+msg_illusion_ointment_applied,Applied Illusion Coating to "{0}": estimated value boosted by +{1}%!
+msg_aura_zero_gene_food,Ancient Zero Gene Plant sprouted nutrients this morning: added "{0}" to storage.
+msg_aura_quantum_core_morning,Ancient Quantum Data Core flux: today's powered machine efficiency is {0}{1}%.
+msg_aura_mithril_scale_zero,The Ancient Mithril Scale's needle didn't budge today—no contraband records cleared.
+msg_aura_mithril_scale_reduced,The Ancient Mithril Scale tilted quietly, clearing {0} credits of contraband records overnight.
+npc_hawk_name,Hawk
+npc_curio_collector_name,Upper-District Curio Collector
+npc_folding_youth_name,Meek Youth
+npc_folding_youth_rich_name,Nouveau-Riche Smuggler
+npc_folding_noble_name,Fierce Upper-District Noble

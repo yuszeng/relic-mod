@@ -43,6 +43,7 @@ namespace RelicArchive.Story
                     "（她今天神色格外轻松，手里端着一杯热咖啡朝你微笑。）",
                     "多亏你之前提供的最后那批关键样本，集水与过滤课题已经彻底结题了。",
                     "现在我不用再赶实验进度啦，今天只是顺路来看看你店里有没有新到的冰块科技遗物。");
+                doneTail = AppendSimpleFoldingBoxGiftIfReady(doneTail, name);
                 if (hasAppraiser)
                 {
                     doneTail = doneTail.NextDialogue().SetText(name, "另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。");
@@ -120,6 +121,7 @@ namespace RelicArchive.Story
             {
                 tail = tail.NextDialogue().SetText(name, "另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。");
             }
+            tail = AppendSimpleFoldingBoxGiftIfReady(tail, name);
 
             RelicDialogueHelper.AddBranch(
                 tail,
@@ -292,6 +294,22 @@ namespace RelicArchive.Story
                     buyFabNode.NextDialogue().SetText(name, LocUtil.Get(RelicTextKeys.ResearcherRebuySuccess, "我把山姆·高留下的那台遗物制作机整理好放到你仓库里了。虽然是仿制设备，但请妥善保管，别再弄丢了。")),
                     client);
             });
+        }
+
+        private static Dialogue AppendSimpleFoldingBoxGiftIfReady(Dialogue tail, string name)
+        {
+            if (FoldingBoxStory.GetStage() != 2 || FoldingBoxStory.HasElenaGiftedSimpleBox())
+            {
+                return tail;
+            }
+
+            FoldingBoxStory.MarkElenaGiftedSimpleBox();
+            RelicDialogueHelper.GiveDirectItemOrEmporium(RelicItemIds.SimpleFoldingBox);
+            return RelicDialogueHelper.ChainLines(
+                tail.NextDialogue(),
+                name,
+                LocUtil.Get("elena_folding_box_gift_1", "对了！前几天那位脾气很冲的上层区贵族，居然把你归还的「古代空间折叠匣」无偿借给我研究了！"),
+                LocUtil.Get("elena_folding_box_gift_2", "我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 4×4 保鲜空间，食物放进去不会变质哦。"));
         }
 
         private static long ComputeTopChipsBundlePrice()

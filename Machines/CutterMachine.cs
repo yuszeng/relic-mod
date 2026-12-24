@@ -216,13 +216,14 @@ namespace RelicArchive.Machines
             GameItem blockItem = FindSealedBlockById(batchBlockId) ?? FindFirstSealedBlock();
             if (blockItem != null && RelicCatalog.TryGetSealedBlock(blockItem.identifier, out SealedBlockDefinition blockDef))
             {
+                bool leylineResonant = blockItem.IsTag(RelicItemIds.TagLeylineResonant);
                 blockItem.Destroy();
 
                 int level = CutterUpgrade.GetLevel(machine);
                 if (TrySpawnUniqueSpecialRelic(blockDef))
                 {
                 }
-                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged))
+                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant))
                 {
                     GameItem relic = ItemSpawner.Spawn(relicDef.Id);
                     if (relic != null)
@@ -230,7 +231,7 @@ namespace RelicArchive.Machines
                         RelicStateHelper.ApplyState(relic, relicDef, quality, 0);
                         RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
                     }
-                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}).");
+                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}, leyline={leylineResonant}).");
                 }
                 else
                 {
@@ -257,6 +258,11 @@ namespace RelicArchive.Machines
                 {
                     return GrantUniqueSpecialRelic(RelicItemIds.AncientSoulDice, "ancient_soul_dice_dropped", blockDef.Id);
                 }
+                if (!RelicSaveData.GetBool("ancient_scapegoat_doll_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 25)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.AncientScapegoatDoll, "ancient_scapegoat_doll_dropped", blockDef.Id);
+                }
             }
             else if (blockDef.Id == RelicItemIds.IceBlock3)
             {
@@ -273,15 +279,10 @@ namespace RelicArchive.Machines
                 {
                     return GrantUniqueSpecialRelic(RelicItemIds.ChargerMachine, "relic_charger_machine_dropped", blockDef.Id);
                 }
-                if (!RelicSaveData.GetBool("ancient_eternal_strain_dropped", false) &&
-                    UnityEngine.Random.Range(0, 100) < 20)
+                if (!RelicSaveData.GetBool("ancient_folding_box_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 25)
                 {
-                    return GrantUniqueSpecialRelic(RelicItemIds.AncientEternalStrain, "ancient_eternal_strain_dropped", blockDef.Id);
-                }
-                if (!RelicSaveData.GetBool("ancient_ark_reactor_dropped", false) &&
-                    UnityEngine.Random.Range(0, 100) < 20)
-                {
-                    return GrantUniqueSpecialRelic(RelicItemIds.AncientArkReactor, "ancient_ark_reactor_dropped", blockDef.Id);
+                    return GrantUniqueSpecialRelic(RelicItemIds.AncientFoldingBox, "ancient_folding_box_dropped", blockDef.Id);
                 }
             }
             return false;

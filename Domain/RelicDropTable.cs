@@ -26,9 +26,9 @@ namespace RelicArchive.Domain
             }
         }
 
-        public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0)
+        public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false)
         {
-            if (machineLevel >= 3)
+            if (leylineResonant || machineLevel >= 3)
             {
                 return false;
             }
@@ -44,9 +44,37 @@ namespace RelicArchive.Domain
             return Rng.Next(100) < emptyPct;
         }
 
-        public static RelicTier RollTier(SealedGrade grade)
+        public static RelicTier RollTier(SealedGrade grade, bool leylineResonant = false)
         {
             int roll = Rng.Next(1000);
+            if (leylineResonant)
+            {
+                switch (grade)
+                {
+                    case SealedGrade.Grade1:
+                        if (roll < 500) return RelicTier.Low;
+                        if (roll < 900) return RelicTier.Mid;
+                        return RelicTier.High;
+
+                    case SealedGrade.Grade2:
+                        if (roll < 250) return RelicTier.Low;
+                        if (roll < 700) return RelicTier.Mid;
+                        if (roll < 950) return RelicTier.High;
+                        return RelicTier.Top;
+
+                    case SealedGrade.Grade3:
+                        if (roll < 50) return RelicTier.Low;
+                        if (roll < 350) return RelicTier.Mid;
+                        if (roll < 850) return RelicTier.High;
+                        return RelicTier.Top;
+
+                    default:
+                        if (roll < 50) return RelicTier.Mid;
+                        if (roll < 700) return RelicTier.High;
+                        return RelicTier.Top;
+                }
+            }
+
             switch (grade)
             {
                 case SealedGrade.Grade1:
@@ -100,22 +128,31 @@ namespace RelicArchive.Domain
             int machineLevel,
             out RelicDefinition relicDef,
             out RelicQuality finalQuality,
-            out bool wasDamaged)
+            out bool wasDamaged,
+            bool leylineResonant = false)
         {
             relicDef = null;
             finalQuality = RelicQuality.Normal;
             wasDamaged = false;
 
-            if (blockDef == null || IsEmptyBlock(blockDef.Grade, machineLevel))
+            if (blockDef == null || IsEmptyBlock(blockDef.Grade, machineLevel, leylineResonant))
             {
                 return false;
             }
 
-            RelicTier tier = RollTier(blockDef.Grade);
+            RelicTier tier = RollTier(blockDef.Grade, leylineResonant);
             relicDef = RollRelicDefinition(blockDef.Category, tier);
             if (relicDef == null)
             {
                 return false;
+            }
+
+            // 顶级遗物取消品质分级：常规切出直接为无品质后缀真品，机器损坏也不会使其变为残缺
+            if (relicDef.Tier == RelicTier.Top)
+            {
+                finalQuality = RelicQuality.Normal;
+                wasDamaged = false;
+                return true;
             }
 
             finalQuality = RollNormalQuality();

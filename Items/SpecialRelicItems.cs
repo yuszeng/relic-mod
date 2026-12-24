@@ -4,8 +4,8 @@ namespace RelicArchive.Items
 {
     /// <summary>
     /// 特殊顶级遗物（剧情拓展道具）：
-    /// - 土块：超古代互换骰子（与古代特殊幻尘同属 4 号土块）
-    /// - 冰块：古代永恒毒株、古代方舟反应堆（同属 4 号冰块）
+    /// - 土块：超古代互换骰子、古代替罪泥偶（与古代特殊幻尘同属 4 号土块）
+    /// - 冰块：古代空间折叠匣（4 号冰块）
     /// </summary>
     internal static class SpecialRelicItems
     {
@@ -24,29 +24,16 @@ namespace RelicArchive.Items
                 2);
         }
 
-        public static GameItem CreateEternalStrain()
+        public static GameItem CreateScapegoatDoll()
         {
             return CreateSpecialRelic(
-                RelicItemIds.AncientEternalStrain,
-                "古代永恒毒株",
-                "封存在玻璃罩里、幽幽冒着蓝光的奇异植物。产出的花粉只需一点点就能让人中毒身亡；但在中毒过程中若持续吸入花粉，反而会激活体内的修复能力化险为夷——既能改良成救命良药，也能被当成致命毒物。",
-                "玻璃罩内壁凝结着细密的蓝光孢子，危险与生机就隔着这一层薄薄的晶体。",
-                "Items/items_plant",
-                "plant1",
-                2,
-                3);
-        }
-
-        public static GameItem CreateArkReactor()
-        {
-            return CreateSpecialRelic(
-                RelicItemIds.AncientArkReactor,
-                "古代方舟反应堆",
-                "形似旧时代单兵胸口反应炉的微型高能核心，听说是整座空间站能源系统的原型机。可惜在极寒冰层中封存太久已经损坏，或许有什么方法可以修复它。",
-                "环状线圈里还残存着一丝微弱的蓝光脉冲，仿佛随时能再次点燃整座街区。",
-                "Items/items_tool",
-                "battery",
-                2,
+                RelicItemIds.AncientScapegoatDoll,
+                "古代替罪泥偶",
+                "表面涂着粗糙陶泥、底座却刻有旧时代上层区秘纹咒印的古怪泥偶，仿佛专门用来替人承接灾厄与罪责。",
+                "底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。",
+                "Items/items_amenities",
+                "perfume2",
+                1,
                 2);
         }
 

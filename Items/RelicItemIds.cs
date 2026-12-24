@@ -21,6 +21,11 @@ namespace RelicArchive.Items
         public const string TagCategory = "RELIC_CATEGORY_INT";
         public const string TagTier = "RELIC_TIER_INT";
         public const string TagSealedGrade = "RELIC_SEALED_GRADE_INT";
+        public const string TagLeylineResonant = "RELIC_LEYLINE_RESONANT_TAG";
+        public const string TagIllusionCoating = "RELIC_ILLUSION_COATING_TAG";
+        public const string TagIllusionBonusPct = "RELIC_ILLUSION_BONUS_PCT_INT";
+        public const string TagUseCharges = "RELIC_USE_CHARGES_INT";
+        public const string TagFoldingBoxLocked = "RELIC_FOLDING_BOX_LOCKED_TAG";
 
         // ---- 8 种封存物品 ----
         public const string IceBlock1 = "relic_ice_block_1";
@@ -52,11 +57,12 @@ namespace RelicArchive.Items
         public const string RepairedEnergyCell = "relic_repaired_energy_cell";
         public const string RepairedNeuralModule = "relic_repaired_neural_module";
 
-        // ---- 特殊任务遗物 ----
+        // ---- 特殊任务遗物与配套物品 ----
         public const string AncientDreamDust = "relic_ancient_dream_dust";
         public const string AncientSoulDice = "relic_ancient_soul_dice";
-        public const string AncientEternalStrain = "relic_ancient_eternal_strain";
-        public const string AncientArkReactor = "relic_ancient_ark_reactor";
+        public const string AncientFoldingBox = "relic_ancient_folding_box";
+        public const string SimpleFoldingBox = "relic_simple_folding_box";
+        public const string AncientScapegoatDoll = "relic_ancient_scapegoat_doll";
 
         // ---- 14 种冰块科技遗物（4 低 / 4 中 / 4 高 / 2 顶） ----
         public const string IceElecComp = "relic_ice_elec_comp";
@@ -66,27 +72,29 @@ namespace RelicArchive.Items
         public const string IceMechHand = "relic_ice_mech_hand";
         public const string IceBionicEye = "relic_ice_bionic_eye";
         public const string IceMemoryChip = "relic_ice_memory_chip";
-        public const string IceExoBracer = "relic_ice_exo_bracer";
+        public const string IceMechHeart = "relic_ice_mech_heart";
         public const string IceFrozenFruit = "relic_ice_frozen_fruit";
         public const string IceNeuralLink = "relic_ice_neural_link";
-        public const string IceMechHeart = "relic_ice_mech_heart";
+        public const string IceNeuralOverclockPowder = "relic_ice_neural_overclock_powder";
         public const string IceHighEnergyCore = "relic_ice_high_energy_core";
         public const string IceZeroGenePlant = "relic_ice_zero_gene_plant";
         public const string IceQuantumDataCore = "relic_ice_quantum_data_core";
 
-        // ---- 14 种土块历史收藏品（4 低 / 4 中 / 4 高 / 2 顶） ----
+        // ---- 15 种土块历史收藏品（4 低 / 3 中 / 6 高 / 2 顶） ----
         public const string EarthCoin = "relic_earth_coin";
         public const string EarthSupplyVoucher = "relic_earth_supply_voucher";
         public const string EarthHistDoc = "relic_earth_hist_doc";
         public const string EarthOreLantern = "relic_earth_ore_lantern";
         public const string EarthPocketWatch = "relic_earth_pocket_watch";
-        public const string EarthLeylineCompass = "relic_earth_leyline_compass";
         public const string EarthAstroCrystal = "relic_earth_astro_crystal";
         public const string EarthMinePact = "relic_earth_mine_pact";
+        public const string EarthLeylineCompass = "relic_earth_leyline_compass";
         public const string EarthRoyalGoldCoin = "relic_earth_royal_gold_coin";
         public const string EarthBronzeVessel = "relic_earth_bronze_vessel";
+        public const string EarthIllusionOintment = "relic_earth_illusion_ointment";
         public const string EarthGoldStatue = "relic_earth_gold_statue";
         public const string EarthEternalFire = "relic_earth_eternal_fire";
+        // 沿用原 ID 以保证老存档与芯片兼容，物品已调整为「古代秘银天平」
         public const string EarthImperialSeal = "relic_earth_imperial_seal";
         public const string EarthLostCrown = "relic_earth_lost_crown";
     }

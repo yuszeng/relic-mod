@@ -27,8 +27,9 @@ namespace RelicArchive.Story
             directory.Add(RelicItemIds.HydroreedFilterChip, HydroreedChipItem.Create);
             directory.Add(RelicItemIds.AncientDreamDust, AncientDreamDustItem.Create);
             directory.Add(RelicItemIds.AncientSoulDice, SpecialRelicItems.CreateSoulDice);
-            directory.Add(RelicItemIds.AncientEternalStrain, SpecialRelicItems.CreateEternalStrain);
-            directory.Add(RelicItemIds.AncientArkReactor, SpecialRelicItems.CreateArkReactor);
+            directory.Add(RelicItemIds.AncientFoldingBox, FoldingBoxItem.CreateAncientFoldingBox);
+            directory.Add(RelicItemIds.SimpleFoldingBox, FoldingBoxItem.CreateSimpleFoldingBox);
+            directory.Add(RelicItemIds.AncientScapegoatDoll, SpecialRelicItems.CreateScapegoatDoll);
             directory.Add(RelicItemIds.StoryPager, StoryPagerItem.Create);
         }
 
@@ -59,6 +60,8 @@ namespace RelicArchive.Story
         {
             SamGaoStory.RegisterClients();
             StubbornNobleQuest.RegisterClientFactory();
+            ScapegoatDollStory.RegisterClientFactories();
+            FoldingBoxStory.RegisterClientFactories();
         }
 
         private static void OnGenerateScheduledVisitors(StoreClientManager manager)
@@ -92,6 +95,10 @@ namespace RelicArchive.Story
 
                 // 上城区顽固男子奇遇线
                 StubbornNobleQuest.TrySpawnVisitor(manager);
+
+                // 古代替罪泥偶（霍克线）与古代空间折叠匣（双人反差线）
+                ScapegoatDollStory.TrySpawnVisitors(manager, day);
+                FoldingBoxStory.TrySpawnVisitors(manager, day);
             }
             catch (Exception ex)
             {

@@ -86,9 +86,9 @@ item_relic_ice_bionic_eye_flavor,残存的缓存里只定格了一帧画面：�
 item_relic_ice_memory_chip_name,古代记忆芯片
 item_relic_ice_memory_chip_desc,插入脑机接口后可存储自身记忆、也能读取他人记忆片段的微型芯片。
 item_relic_ice_memory_chip_flavor,芯片里最后一段留言写道：“大家都在排队上传，我也把今天的晚饭存进去了。”
-item_relic_ice_exo_bracer_name,古代外骨骼护腕
-item_relic_ice_exo_bracer_desc,与前臂神经直连的工业与日常助力护腕，锁扣已和骨骼固定环融为一体。
-item_relic_ice_exo_bracer_flavor,越往后期，人们似乎越习惯把所有劳作交给加装在身上的机械。
+item_relic_ice_neural_overclock_powder_name,古代神经超频粉
+item_relic_ice_neural_overclock_powder_desc,封装在微型高压安瓿中的旧时代神经兴奋剂，吸食后可短暂突破人体疲劳阈值。
+item_relic_ice_neural_overclock_powder_flavor,标签上写着“每晚限一次”，再往下是一串被抹去的禁忌警告。
 item_relic_ice_frozen_fruit_name,古代转基因果实
 item_relic_ice_frozen_fruit_desc,极寒温室培育出的高阶基因作物，果皮晶莹剔透，内部仍封存着鲜活能量。
 item_relic_ice_frozen_fruit_flavor,正统基因株入口甘甜如暖流；可若只是仿制品，嚼起来就跟冰块兑白水没两样。
@@ -145,9 +145,12 @@ item_relic_earth_gold_statue_flavor,底座铭文祈求神明“赐予永不枯�
 item_relic_earth_eternal_fire_name,永恒之火
 item_relic_earth_eternal_fire_desc,封存在黑曜石秘银灯盏中的不灭地脉魔火，传说是由整条地脉最后一口灵气凝成。
 item_relic_earth_eternal_fire_flavor,火焰终年不熄且不耗燃料，似乎蕴含着足以驱动旧时代精密装置的惊人热能。
-item_relic_earth_imperial_seal_name,古代王朝传国圣印
-item_relic_earth_imperial_seal_desc,象征旧王朝最高王权的玉石与黄金印玺，印钮盘踞着镇压地脉的石龙。
-item_relic_earth_imperial_seal_flavor,印底侧面刻着末代君王的遗诏残句：“地脉燃尽，黑灰遮天，封土避祸……”
+item_relic_earth_imperial_seal_name,古代秘银天平
+item_relic_earth_imperial_seal_desc,以秘银铸成、至今仍保持绝对平衡的旧时代审判天平，传闻连走私账簿上的污点都能悄然抹平。
+item_relic_earth_imperial_seal_flavor,天平底座刻着一行微小的铭文：“凡有所失，必有所偿。”
+item_relic_earth_illusion_ointment_name,古代幻光魔膏
+item_relic_earth_illusion_ointment_desc,散发着珍珠光泽的旧时代炼金镀层膏剂，涂抹在商品表面能折射出令人目眩的奢华质感。
+item_relic_earth_illusion_ointment_flavor,哪怕是最挑剔的鉴赏家，在灯下也会多看它几眼。
 item_relic_earth_lost_crown_name,古代失落文明王冠
 item_relic_earth_lost_crown_desc,镶嵌着地脉枯竭前最后一批稀世宝石的失落王朝王冠。
 item_relic_earth_lost_crown_flavor,冠沿金箔上仍沾着洗不掉的黑灰——王朝并非败于外敌，而是在无休止的挖掘中自我燃尽。
@@ -271,12 +274,15 @@ network_restoration_unlock_desc,打通古代遗物整备产线。解锁后立即
 item_relic_ancient_soul_dice_name,超古代互换骰子
 item_relic_ancient_soul_dice_desc,刻着交换图案的神秘骰子，还配套着一只古老的石制骰盅。旧时代科研院留下的违规玩具，摇动后会随机和身边的人发生意想不到的有趣反应。
 item_relic_ancient_soul_dice_flavor,骰面上的交换符文在指尖微微发烫，石制骰盅内壁似乎还残留着某次实验的焦痕。
-item_relic_ancient_eternal_strain_name,古代永恒毒株
-item_relic_ancient_eternal_strain_desc,封存在玻璃罩里、幽幽冒着蓝光的奇异植物。产出的花粉只需一点点就能让人中毒身亡；但在中毒过程中若持续吸入花粉，反而会激活体内的修复能力化险为夷——既能改良成救命良药，也能被当成致命毒物。
-item_relic_ancient_eternal_strain_flavor,玻璃罩内壁凝结着细密的蓝光孢子，危险与生机就隔着这一层薄薄的晶体。
-item_relic_ancient_ark_reactor_name,古代方舟反应堆
-item_relic_ancient_ark_reactor_desc,形似旧时代单兵胸口反应炉的微型高能核心，听说是整座空间站能源系统的原型机。可惜在极寒冰层中封存太久已经损坏，或许有什么方法可以修复它。
-item_relic_ancient_ark_reactor_flavor,环状线圈里还残存着一丝微弱的蓝光脉冲，仿佛随时能再次点燃整座街区。
+item_relic_ancient_folding_box_name,古代空间折叠匣
+item_relic_ancient_folding_box_desc,通体由银灰折叠合金铸成的旧时代高维储物匣，表面铭刻着上层区某古老家族的族徽。当前处于声纹与密码双重锁定状态，无法开启。
+item_relic_ancient_folding_box_flavor,匣盖缝隙间隐约透出冷冽的微光，似乎只有真正的失主才能念出开启密语。
+item_relic_simple_folding_box_name,简易空间折叠匣
+item_relic_simple_folding_box_desc,艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 1×2 格，却拥有 4×4 内部储物空间，且自带低温保鲜力场。
+item_relic_simple_folding_box_flavor,无需密码与声纹即可直接开启，食物放进去再久也不会变质。
+item_relic_ancient_scapegoat_doll_name,古代替罪泥偶
+item_relic_ancient_scapegoat_doll_desc,表面涂着粗糙陶泥、底座却刻有旧时代上层区秘纹咒印的古怪泥偶，仿佛专门用来替人承接灾厄与罪责。
+item_relic_ancient_scapegoat_doll_flavor,底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。
 # 自动收口：机器状态、特殊物品与剧情对话文案
 machine_aging_header,做旧收益: +{0}/晚 (无上限 / 不改品质真伪)
 machine_aging_idle,待机: 请放入任意遗物
@@ -442,3 +448,34 @@ tt_relic_frozen_fruit,使用后直接食用：真品永久 +5 幸运，仿制品
 tt_relic_charger_core,完美真品似乎蕴含足以驱动特殊充能装置的能量。
 msg_frozen_fruit_luck,冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！
 msg_frozen_fruit_fake,尝起来像冰块兑白水，什么也没有发生。
+machine_refurb_err_top,不可修复: 顶级遗物无品质分级
+tt_sealed_leyline_resonant,地脉共鸣: 切开必不出空，高档/顶级掉落权重提升
+tt_relic_auth_genuine,真品
+tt_relic_auth_counterfeit,仿制
+tt_relic_auth_line,状态: {0}
+tt_relic_overclock_powder,使用后直接吸食：真品当晚出门次数 +1（每晚限 1 次），仿制品无效果。
+tt_relic_leyline_compass,仅真品可用（剩余 {0}/{1} 次）：拖至封存块赋予「地脉共鸣」。
+tt_relic_illusion_ointment,仅真品可用（剩余 {0}/{1} 次）：拖至待售商品赋予「幻光镀层」(+25%~30%)。
+tt_relic_quantum_aura,唯一光环（真品持有生效）：今日全店通电机器效率 {0}{1}%。
+tt_relic_zero_gene_aura,唯一光环（真品持有生效）：每日结算 25% 概率产出 1 份随机原版食物。
+tt_relic_crown_aura,唯一光环（真品持有生效）：常驻提升店铺吸引力 +{0}。
+tt_relic_mithril_scale_aura,唯一光环（真品持有生效）：过夜结算随机消除 0~500 信用点违禁品涉案记录。
+tt_ancient_folding_box_locked,锁定状态：需要原主人的密码或声纹才能开启。
+tt_simple_folding_box_desc,折叠保鲜空间 (4×4)：内部食物不会变质。
+simple_folding_box_panel,折叠保鲜空间 (4×4)
+item_feature_illusion_coating,幻光镀层 (+{0}%)
+msg_folding_box_locked,古代空间折叠匣处于加密锁定状态，需要原主人的密码或声纹才能打开。
+msg_overclock_powder_limit,神经超频粉每晚仅限生效 1 次，今晚已使用过，请勿过量吸食。
+msg_overclock_powder_used,神经超频粉直冲脑海，你的精力瞬间亢奋——今晚可出门次数 +1！
+msg_overclock_powder_fake,吸起来像劣质石灰粉，什么效果也没有。
+msg_leyline_compass_applied,地脉罗盘指针剧烈震颤，封存块已附加「地脉共鸣」：切开必不出空且高阶掉落大幅提升！
+msg_illusion_ointment_applied,「{0}」已涂抹幻光镀层，当前估价临时提升 +{1}%！
+msg_aura_zero_gene_food,古代零号基因原株今晨结出了营养组织，店铺仓库新增 1 份「{0}」。
+msg_aura_quantum_core_morning,古代量子数据核心算力波动：今日全店通电机器效率 {0}{1}%。
+msg_aura_mithril_scale_zero,古代秘银天平的指针今日纹丝不动，未消除任何违禁品涉案记录。
+msg_aura_mithril_scale_reduced,古代秘银天平悄然倾斜，昨夜消除了 {0} 信用点的违禁品涉案记录。
+npc_hawk_name,霍克
+npc_curio_collector_name,上层区猎奇收藏家
+npc_folding_youth_name,温顺青年
+npc_folding_youth_rich_name,发迹的走私青年
+npc_folding_noble_name,凶恶上层区贵族

@@ -42,6 +42,7 @@ namespace RelicArchive.Items
             {
                 harmony = new Harmony("com.relicarchive.items");
                 RelicRepairHelper.InstallPatches(harmony);
+                RelicConsumableTargetHelper.InstallPatches(harmony);
                 var mechMethod = AccessTools.Method(typeof(LocHelper), nameof(LocHelper.GetLocalizedMechanic), new[] { typeof(string), typeof(object[]) });
                 if (mechMethod != null)
                 {
@@ -134,6 +135,16 @@ namespace RelicArchive.Items
                 item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
                 item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeFrozenFruit(curItem, curInv);
             }
+            else if (def.Id == RelicItemIds.IceNeuralOverclockPowder)
+            {
+                item.mayActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
+                item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
+                item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeOverclockPowder(curItem, curInv);
+            }
+            else if (def.Id == RelicItemIds.EarthLeylineCompass || def.Id == RelicItemIds.EarthIllusionOintment)
+            {
+                RelicConsumableTargetHelper.InitCharges(item, RelicConsumableTargetHelper.DefaultCharges);
+            }
 
             return item;
         }
@@ -167,6 +178,46 @@ namespace RelicArchive.Items
             }
         }
 
+        private static void ConsumeOverclockPowder(GameItem item, GameInventory inventory)
+        {
+            if (item == null || !GeneralHelper.IsItemOwned(item))
+            {
+                return;
+            }
+
+            const string LastDayKey = "overclock_powder_last_day";
+            int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            if (RelicSaveData.GetInt(LastDayKey, -1) == today)
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_overclock_powder_limit",
+                    "神经超频粉每晚仅限生效 1 次，今晚已使用过，请勿过量吸食。"));
+                return;
+            }
+
+            bool isAuthentic = RelicStateHelper.IsAuthentic(item);
+            inventory?.Expel(item);
+            item.Destroy();
+
+            if (isAuthentic)
+            {
+                RelicSaveData.SetInt(LastDayKey, today);
+                if (PlayerStore.Instance != null)
+                {
+                    PlayerStore.Instance.visitLeftTonight += 1;
+                }
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_overclock_powder_used",
+                    "神经超频粉直冲脑海，你的精力瞬间亢奋——今晚可出门次数 +1！"));
+            }
+            else
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_overclock_powder_fake",
+                    "吸起来像劣质石灰粉，什么效果也没有。"));
+            }
+        }
+
         private static void AppendTooltip(RichTextBuilder builder, GameItem item)
         {
             if (builder == null || item == null)
@@ -179,6 +230,10 @@ namespace RelicArchive.Items
             {
                 string catText = GetCategoryLabel(block.Category);
                 builder.AddLine(LocUtil.Format("tt_sealed_info", "封存类型: {0} | {1} 阶封存", catText, (int)block.Grade), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                if (item.IsTag(RelicItemIds.TagLeylineResonant))
+                {
+                    builder.AddLine(LocUtil.Get("tt_sealed_leyline_resonant", "地脉共鸣: 切开必不出空，高档/顶级掉落权重提升"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
                 return;
             }
 
@@ -189,15 +244,31 @@ namespace RelicArchive.Items
                 int agingNights = RelicStateHelper.GetAgingNights(item);
                 string catText = GetCategoryLabel(relic.Category);
                 string tierText = GetTierLabel(relic.Tier);
-                string qualityText = GetQualityLabel(quality);
-                var qualityColor = quality == RelicQuality.Perfect
-                    ? RenderHandler.ColorPalette.LightGreen
-                    : (quality == RelicQuality.Normal
-                        ? RenderHandler.ColorPalette.LightCyan
-                        : RenderHandler.ColorPalette.LightRed);
 
                 builder.AddLine(LocUtil.Format("tt_relic_meta", "分类: {0} | 档次: {1}", catText, tierText), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
-                builder.AddLine(LocUtil.Format("tt_relic_quality", "品质: {0}", qualityText), ignoreEmpty: true, qualityColor);
+
+                if (RelicStateHelper.IsTopTier(relic))
+                {
+                    bool genuine = quality != RelicQuality.Counterfeit;
+                    string authText = genuine
+                        ? LocUtil.Get("tt_relic_auth_genuine", "真品")
+                        : LocUtil.Get("tt_relic_auth_counterfeit", "仿制");
+                    builder.AddLine(
+                        LocUtil.Format("tt_relic_auth_line", "状态: {0}", authText),
+                        ignoreEmpty: true,
+                        genuine ? RenderHandler.ColorPalette.LightGreen : RenderHandler.ColorPalette.LightRed);
+                }
+                else
+                {
+                    string qualityText = GetQualityLabel(quality);
+                    var qualityColor = quality == RelicQuality.Perfect
+                        ? RenderHandler.ColorPalette.LightGreen
+                        : (quality == RelicQuality.Normal
+                            ? RenderHandler.ColorPalette.LightCyan
+                            : RenderHandler.ColorPalette.LightRed);
+                    builder.AddLine(LocUtil.Format("tt_relic_quality", "品质: {0}", qualityText), ignoreEmpty: true, qualityColor);
+                }
+
                 if (agingNights > 0)
                 {
                     long bonus = (long)agingNights * RelicBalance.AgingValuePerNight;
@@ -219,10 +290,54 @@ namespace RelicArchive.Items
                 {
                     builder.AddLine(LocUtil.Get("tt_relic_frozen_fruit", "使用后直接食用：真品永久 +5 幸运，仿制品无效果。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
+                else if (relic.Id == RelicItemIds.IceNeuralOverclockPowder)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_overclock_powder", "使用后直接吸食：真品当晚出门次数 +1（每晚限 1 次），仿制品无效果。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.EarthLeylineCompass)
+                {
+                    int charges = RelicConsumableTargetHelper.GetRemainingCharges(item);
+                    builder.AddLine(LocUtil.Format("tt_relic_leyline_compass", "仅真品可用（剩余 {0}/{1} 次）：拖至封存块赋予「地脉共鸣」。", charges, RelicConsumableTargetHelper.DefaultCharges), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.EarthIllusionOintment)
+                {
+                    int charges = RelicConsumableTargetHelper.GetRemainingCharges(item);
+                    builder.AddLine(LocUtil.Format("tt_relic_illusion_ointment", "仅真品可用（剩余 {0}/{1} 次）：拖至待售商品赋予「幻光镀层」(+25%~30%)。", charges, RelicConsumableTargetHelper.DefaultCharges), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceQuantumDataCore)
+                {
+                    int delta = RelicAuraManager.GetQuantumEfficiencyDeltaPercent();
+                    string sign = delta >= 0 ? "+" : string.Empty;
+                    builder.AddLine(LocUtil.Format("tt_relic_quantum_aura", "唯一光环（真品持有生效）：今日全店通电机器效率 {0}{1}%。", sign, delta), ignoreEmpty: true, delta >= 0 ? RenderHandler.ColorPalette.LightGreen : RenderHandler.ColorPalette.LightRed);
+                }
+                else if (relic.Id == RelicItemIds.IceZeroGenePlant)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_zero_gene_aura", "唯一光环（真品持有生效）：每日结算 25% 概率产出 1 份随机原版食物。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.EarthLostCrown)
+                {
+                    builder.AddLine(LocUtil.Format("tt_relic_crown_aura", "唯一光环（真品持有生效）：常驻提升店铺吸引力 +{0}。", RelicAuraManager.CrownAttractivenessBonus), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.EarthImperialSeal)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_mithril_scale_aura", "唯一光环（真品持有生效）：过夜结算随机消除 0~500 信用点违禁品涉案记录。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
                 else if (relic.Id == RelicItemIds.EarthEternalFire || relic.Id == RelicItemIds.IceHighEnergyCore)
                 {
                     builder.AddLine(LocUtil.Get("tt_relic_charger_core", "完美真品似乎蕴含足以驱动特殊充能装置的能量。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
+                return;
+            }
+
+            if (item.identifier == RelicItemIds.AncientFoldingBox && FoldingBoxItem.IsLocked(item))
+            {
+                builder.AddLine(LocUtil.Get("tt_ancient_folding_box_locked", "锁定状态：需要原主人的密码或声纹才能开启。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
+                return;
+            }
+
+            if (item.identifier == RelicItemIds.SimpleFoldingBox)
+            {
+                builder.AddLine(LocUtil.Get("tt_simple_folding_box_desc", "折叠保鲜空间 (4×4)：内部食物不会变质。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 return;
             }
 

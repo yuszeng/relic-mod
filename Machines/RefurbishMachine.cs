@@ -63,6 +63,7 @@ namespace RelicArchive.Machines
             relicGrid.mayInventoryAddItemFunc = (item, inv) =>
                 item != null
                 && item.IsTag(RelicItemIds.TagRelic)
+                && !(RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition relicDef) && relicDef.Tier == RelicTier.Top)
                 && (relicGrid.childItems == null || relicGrid.childItems.Count == 0 || relicGrid.childItems.Contains(item))
                 && (prevRelicRule == null || prevRelicRule(item, inv));
             RelicMachineCommon.RefuseTurboBoosters(relicGrid);
@@ -221,6 +222,10 @@ namespace RelicArchive.Machines
                 return LocUtil.Get(RelicTextKeys.MachineRefurbIdle, "待机: 请放入待修复遗物");
             }
 
+            if (RelicCatalog.TryGetRelic(relic.identifier, out RelicDefinition relicDef) && relicDef.Tier == RelicTier.Top)
+            {
+                return LocUtil.Get("machine_refurb_err_top", "不可修复: 顶级遗物无品质分级");
+            }
             RelicQuality q = RelicStateHelper.GetQuality(relic);
             if (q == RelicQuality.Counterfeit)
             {
@@ -260,6 +265,10 @@ namespace RelicArchive.Machines
                 return false;
             }
 
+            if (RelicCatalog.TryGetRelic(relic.identifier, out RelicDefinition relicDef) && relicDef.Tier == RelicTier.Top)
+            {
+                return false;
+            }
             RelicQuality current = RelicStateHelper.GetQuality(relic);
             if (current == RelicQuality.Counterfeit || current == RelicQuality.Perfect)
             {

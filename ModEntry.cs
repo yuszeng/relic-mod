@@ -39,6 +39,7 @@ namespace RelicArchive
         public void OnEnable()
         {
             RelicGuideShapeFix.Hook();
+            RelicAuraManager.Install();
             ModHook.OnModItemDirectoryInit += OnItemDirectoryInit;
             ModHook.OnGameLoadedNormal += OnGameLoadedNormal;
             ModHook.OnNewGameStarted += OnNewGameStarted;
@@ -54,6 +55,7 @@ namespace RelicArchive
         public void OnDisable()
         {
             RelicGuideShapeFix.Unhook();
+            RelicAuraManager.Uninstall();
             ModHook.OnModItemDirectoryInit -= OnItemDirectoryInit;
             ModHook.OnGameLoadedNormal -= OnGameLoadedNormal;
             ModHook.OnNewGameStarted -= OnNewGameStarted;

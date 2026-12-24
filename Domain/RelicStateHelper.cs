@@ -75,8 +75,14 @@ namespace RelicArchive.Domain
             return GetQuality(item) != RelicQuality.Counterfeit;
         }
 
+        public static bool IsTopTier(RelicDefinition def)
+        {
+            return def != null && def.Tier == RelicTier.Top;
+        }
+
         /// <summary>
         /// 初始化或更新遗物的品质、标签、品质特性词条与做旧晚数，并同步更新 unitValue 与 lateUnitValue。
+        /// 顶级遗物取消品质分级：真品固定为 Normal（无品质倍率），仅区分真品与仿制。
         /// </summary>
         public static void ApplyState(GameItem item, RelicDefinition def, RelicQuality quality, int agingNights)
         {
@@ -85,6 +91,10 @@ namespace RelicArchive.Domain
                 return;
             }
 
+            RelicQuality effectiveQuality = IsTopTier(def) && quality != RelicQuality.Counterfeit
+                ? RelicQuality.Normal
+                : quality;
+
             item.SetGameItemType(RelicItemIds.TypeRelic);
             item.EnableTag(RelicItemIds.TagRelic);
             item.EnableTag(def.Category == RelicCategory.TechIce
@@ -92,26 +102,35 @@ namespace RelicArchive.Domain
                 : RelicItemIds.TagEarthCategory);
 
             int clampedNights = Math.Max(0, agingNights);
-            item.ModifyTag(RelicItemIds.TagQuality, t => t.Enable().SetInt((int)quality), skipValidate: true);
+            item.ModifyTag(RelicItemIds.TagQuality, t => t.Enable().SetInt((int)effectiveQuality), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagAgingNights, t => t.Enable().SetInt(clampedNights), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagCategory, t => t.Enable().SetInt((int)def.Category), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagTier, t => t.Enable().SetInt((int)def.Tier), skipValidate: true);
 
-            long multPct = RelicBalance.GetQualityMultiplierPercent(quality);
+            long multPct = RelicBalance.GetQualityMultiplierPercent(effectiveQuality);
             item.unitValue = (long)Math.Round(def.BaseValue * (multPct / 100.0), MidpointRounding.AwayFromZero);
             item.lateUnitValue = (long)clampedNights * RelicBalance.AgingValuePerNight;
 
-            SyncQualityFeature(item, quality);
-            SyncAuthenticityFeature(item, quality);
+            SyncQualityFeature(item, def, effectiveQuality);
+            SyncAuthenticityFeature(item, effectiveQuality);
             item.SyncModifiedState();
         }
 
-        private static void SyncQualityFeature(GameItem item, RelicQuality quality)
+        private static void SyncQualityFeature(GameItem item, RelicDefinition def, RelicQuality quality)
         {
+            ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
+            if (IsTopTier(def) && quality != RelicQuality.Counterfeit)
+            {
+                if (feature != null)
+                {
+                    feature.isDisabled = true;
+                }
+                return;
+            }
+
             string qualityText = GetQualityDisplay(quality);
             ItemCondition cond = GetQualityCondition(quality);
 
-            ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
             if (feature == null)
             {
                 feature = new ItemFeature(RelicItemIds.TagQuality);
@@ -120,6 +139,7 @@ namespace RelicArchive.Domain
                 item.AddItemFeature(feature);
             }
 
+            feature.isDisabled = false;
             feature.SetPublicDisplay(qualityText);
             feature.SetActualDisplay(qualityText);
             feature.SetFeatureDiscovered(true);
