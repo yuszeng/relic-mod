@@ -123,7 +123,10 @@ namespace RelicArchive.Trade
             client.acceptRetailMarkup = acceptRetailMarkup;
             client.SetBudget(budget);
             client.clientBuyingTagList.Clear();
-            client.clientBuyingTagList.Add(RelicItemIds.TypeRelic);
+            if (preference == null)
+            {
+                client.clientBuyingTagList.Add(RelicItemIds.TypeRelic);
+            }
             client.willAcceptItem = preference;
             RelicAppraisalService.SetAppraiserDevice(client, hasAppraiser);
             return client;

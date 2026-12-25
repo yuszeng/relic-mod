@@ -62,6 +62,8 @@ namespace RelicArchive.Story
             StubbornNobleQuest.RegisterClientFactory();
             ScapegoatDollStory.RegisterClientFactories();
             FoldingBoxStory.RegisterClientFactories();
+            RuinsNewsInformantStory.RegisterClientFactory();
+            RelicConsignStory.RegisterClientFactories();
         }
 
         private static void OnGenerateScheduledVisitors(StoreClientManager manager)
@@ -75,6 +77,9 @@ namespace RelicArchive.Story
 
                 int day = StoreStation.Instance.dayCounter;
                 int dow = day % 7;
+
+                // 首次安装模组：每个存档来访一次的情报贩子，播报寒星/地脉遗迹新闻
+                RuinsNewsInformantStory.TrySpawnVisitor(manager);
 
                 // 周三：旧时代研究家
                 if (dow == 3 && RelicSaveData.GetInt(ResearcherVisitDayKey, -1) != day)
@@ -99,6 +104,9 @@ namespace RelicArchive.Story
                 // 古代替罪泥偶（霍克线）与古代空间折叠匣（双人反差线）
                 ScapegoatDollStory.TrySpawnVisitors(manager, day);
                 FoldingBoxStory.TrySpawnVisitors(manager, day);
+
+                // 开窗赌石 / 代切掉包委托线
+                RelicConsignStory.TrySpawnVisitor(manager, day);
             }
             catch (Exception ex)
             {

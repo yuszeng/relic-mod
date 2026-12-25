@@ -10,9 +10,8 @@ namespace RelicArchive.Supply
     /// </summary>
     internal static class ScavengerStockPatch
     {
-        // TODO: 测试验证完成后改回正式概率 35 / 20
-        private const int FirstBlockChancePercent = 100;
-        private const int SecondBlockChancePercent = 50;
+        private const int FirstBlockChancePercent = 35;
+        private const int SecondBlockChancePercent = 20;
 
         public static void Apply(Harmony harmony)
         {

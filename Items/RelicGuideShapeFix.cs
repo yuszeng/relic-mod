@@ -49,11 +49,17 @@ namespace RelicArchive.Items
             {
                 return;
             }
-            if (!directory.factoryDictionary.TryGetValue(RelicItemIds.RelicGuide, out Func<GameItem> original))
+            WrapFactory(directory, RelicItemIds.RelicGuide);
+            WrapFactory(directory, RelicItemIds.RelicEncyclopedia);
+        }
+
+        private static void WrapFactory(ModItemDirectory directory, string itemId)
+        {
+            if (!directory.factoryDictionary.TryGetValue(itemId, out Func<GameItem> original))
             {
                 return;
             }
-            directory.Set(RelicItemIds.RelicGuide, () =>
+            directory.Set(itemId, () =>
             {
                 GameItem item = original();
                 ApplyShape(item);
@@ -85,7 +91,7 @@ namespace RelicArchive.Items
             }
             foreach (GameItem item in store.FindAllItem())
             {
-                if (item != null && item.identifier == RelicItemIds.RelicGuide)
+                if (item != null && (item.identifier == RelicItemIds.RelicGuide || item.identifier == RelicItemIds.RelicEncyclopedia))
                 {
                     ApplyShape(item);
                 }

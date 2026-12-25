@@ -22,8 +22,8 @@ cfg_machine_printer_power_per_24,制作机每24工作量耗电(kJ)
 cfg_trade_commission_reward_pct,收藏委托报酬倍率(%)
 
 # 通用提示词
-cat_tech_ice,冰块科技遗物
-cat_history_earth,土块历史收藏
+cat_tech_ice,寒星遗迹
+cat_history_earth,地脉遗迹
 tier_low,凡品
 tier_mid,精良
 tier_high,珍稀
@@ -156,7 +156,7 @@ item_relic_earth_lost_crown_desc,镶嵌着地脉枯竭前最后一批稀世宝�
 item_relic_earth_lost_crown_flavor,冠沿金箔上仍沾着洗不掉的黑灰——王朝并非败于外敌，而是在无休止的挖掘中自我燃尽。
 
 npc_relic_excavator_name,遗物挖掘师
-npc_relic_excavator_greet,周三准时开摊！刚从旧时代遗迹层撬出来几块好货，自己挑吧。
+npc_relic_excavator_greet,刚从旧时代遗迹层撬出来几块好货，自己挑吧。
 npc_relic_excavator_offer,不用全包，看上哪块拿哪块，价格公道。
 network_relic_group_title,遗物开采
 network_miner_unlock_title,雇佣矿工渠道（电话 8842）
@@ -225,10 +225,6 @@ npc_relic_researcher_name,艾琳娜
 npc_relic_researcher_greet,我正在收购冰层里封存的旧时代科技遗物。随身携带了鉴定机，需要真实样本做逆向研究。
 npc_relic_sam_name,山姆·高
 npc_relic_officer_name,上层区警官
-item_relic_showcase_name,遗物展示柜
-item_relic_showcase_desc,放入橱窗占用 3×3 格，内部提供 5×5 遗物展示空间。不提供鉴定，不改变品质与售价，内部遗物计入橱窗统计。
-item_relic_showcase_flavor,防尘玻璃与柔光灯条构成的古董展柜。
-relic_showcase_panel,展示空间 (5×5)
 item_relic_sign_name,遗物霓虹灯牌
 item_relic_sign_desc,将其放置在展示柜中，可吸引出售封存遗物的顾客
 item_relic_chip_hydroreed_filter_name,3D打印芯片 (海德拉净水器)
@@ -316,16 +312,35 @@ collector_stage_label_0,初级收藏
 collector_stage_label_1,稀有收藏
 collector_stage_label_2,顶级收藏
 collector_stage0_greet,哼，要不是听说你这间小店居然能淘到像样的遗物，本小姐才懒得下来下层区吹风呢。
-collector_stage0_task,我对那些冰冷的铁疙瘩没兴趣，只收藏从土块里挖出来的旧时代遗物，越有年代感越合我胃口。最近我正好在找一件货真价实的「{1}」，你平时要是有见到，记得帮我留一下。
+collector_stage0_task,我对那些冰冷的铁疙瘩没兴趣，只收藏从地脉遗迹出土的旧时代遗物，越有年代感越合我胃口。最近我正好在找一件货真价实的「{1}」，你平时要是有见到，记得帮我留一下。
+collector_stage0_ask,最近我正好在找一件货真价实的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，先看看你店里还有什么其他地脉遗迹藏品吧。
 collector_stage1_greet,哎呀，又见面了，小店主。
-collector_stage1_task,上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢。对了，我这几天还想收一件「{1}」，必须是正经老货，你这边有门路吗？
+collector_stage1_task,上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢。对了，我这几天还想收一件「{1}」，必须是地脉遗迹的正经老货，你这边有门路吗？
+collector_stage1_ask,对了，我这几天还想收一件「{0}」，必须是地脉遗迹的正经老货。不急着今天交货，下周我再来取，现在先看看你柜台上别的地脉遗物。
 collector_stage2_greet,啧，总往你这小店跑，搞得像是在约会一样……喂，不许偷笑，笨蛋！
-collector_stage2_task,不过说真的，只有你的遗物比较好一点，跟上层区那些仿制品完全不一样。最近还缺一件正经老货「{1}」就能凑齐我那面展柜了，要是有的话，晚上请本小姐喝一杯也不是不行哦？
+collector_stage2_task,不过说真的，只有你的地脉遗迹藏品还保留着老时代的韵味，跟上层区那些仿制品完全不一样。最近还缺一件正经老货「{1}」就能凑齐我那面展柜了，要是有的话，晚上请本小姐喝一杯也不是不行哦？
+collector_stage2_ask,最近还缺一件正经老货「{0}」就能凑齐我那面展柜了，你先替我留意着，下周我再来取。今天先逛逛你店里别的地脉遗物吧？
+collector_revisit_0_greet,又见面了，小店主。
+collector_revisit_0_ask,上周托你留意的地脉遗迹真品「{0}」，这周收到货了吗？
+collector_revisit_1_greet,哼，本小姐按约又来啦。
+collector_revisit_1_ask,上次要的那件正经老货「{0}」，这周应该替我寻到了吧？
+collector_revisit_2_greet,喂，小店主，我可是准时来验收啦。
+collector_revisit_2_ask,我那面展柜就差最后一件「{0}」了，这周拿到了吗？
+collector_all_done_1,哼，我又来淘货啦。
+collector_all_done_2,今天柜台上有什么稀罕的地脉遗迹老货，快拿出来给本小姐掌掌眼。
 collector_choice_submit,你要的那件「{0}」，我帮你留着呢
-collector_missing,噗，柜台后面空空如也嘛。我要的可是货真价实的「{0}」，仿制品可糊弄不了我的眼睛。算了，我先在店里逛逛，看看有没有别的土块真货。
+collector_choice_submit_have,你要的那件「{0}」，我帮你留着呢
+collector_missing,噗，柜台后面空空如也嘛。我要的可是货真价实的「{0}」，仿制品可糊弄不了我的眼睛。算了，我先在店里逛逛，看看有没有别的地脉遗迹真货。
+collector_success_0_a,算你有点本事嘛！成色这么干净的原装「{0}」可不多见。
+collector_success_0_b,对了，下一件我想找地脉遗迹的正经老货「{0}」，给你时间慢慢收，下周我再来取，先逛逛你的货架。
+collector_success_1_a,嗯～摸起来质感真好，越来越懂本小姐的喜好了嘛。
+collector_success_1_b,最后还差一件货真价实的「{0}」，下周我再来取货，先去柜台前慢慢挑别的地脉遗物咯。
+collector_choice_not_yet,暂时还没收到，你先在店里逛逛
+collector_not_yet_reply,切，真可惜，我还以为你肯定已经拿到了呢。
+collector_not_yet_reply_2,行吧，货真价实的「{0}」急不来，我先看看你店里有没有别的地脉遗迹藏品。
 collector_choice_refresh_btn,换个想找的目标
 collector_choice_refresh,换一个你想找的目标吧
-collector_refresh_reply,真拿你没办法，那就顺着你的意思换成原装的「{0}」好了。别想偷懒，我先看看你店里的土块遗物。
+collector_refresh_reply,真拿你没办法，那就顺着你的意思换成原装的「{0}」好了。别想偷懒，我先看看你店里的地脉遗迹遗物。
 collector_choice_note,购买普通制作技术笔记（{0}）
 collector_note_no_cash,你手头现金不足 {0}。我先看看店里的货。
 collector_note_success,笔记已经放你柜台上了，顺便看看你店里还有什么好货。
@@ -333,19 +348,33 @@ collector_choice_browse,先看看店里的货吧
 researcher_stage_label_0,初步研究
 researcher_stage_label_1,深入研究
 researcher_stage_label_2,古代技术
-researcher_stage0_greet,你好，我是附近研究所的，平时都在找冰层里封存的旧时代科技零件。我随身带着便携鉴定仪，只要是原装老货我都会按研究预算收下。
-researcher_stage0,研究所那边的老设备太缺乏有效对照组了，只有封存在极寒冰层里的旧时代零件才足够完整。最近实验刚好卡在对照组上，店里要是有原装正品的「{1}」，方便匀给我吗？
+researcher_stage0_greet,你好，我是附近研究所的，平时都在找寒星遗迹封存的旧时代科技零件。我随身带着便携鉴定仪，只要是原装老货我都会按研究预算收下。
+researcher_stage0,研究所那边的老设备太缺乏有效对照组了，只有寒星遗迹冰层里封存的旧时代零件才足够完整。最近实验刚好卡在对照组上，店里要是有原装正品的「{1}」，方便匀给我吗？
+researcher_stage0_ask,最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，我也顺便看看你柜台上有没其他寒星遗迹零件。
 researcher_stage1_greet,你好呀，店主。上次从你这儿带回去的样本数据特别干净，让我少熬了好几个通宵。
-researcher_stage1,说起来，每次来你这儿挑样本，总比在研究所里被一帮老学究盯着写报告自在多了。最近我还在找货真价实的「{1}」，顺便也看看你柜台上有没其他冰块科技件。
+researcher_stage1,说起来，每次来你这儿挑样本，总比在研究所里被一帮老学究盯着写报告自在多了。最近我还在找货真价实的「{1}」，顺便也看看你柜台上有没其他寒星遗迹科技件。
+researcher_stage1_ask,接下来我需要一件货真价实的「{0}」做深入对照，不急着今天交，下周我再过来取，先看看你店里别的寒星遗迹科技件。
 researcher_stage2_greet,忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。
-researcher_stage2,我的集水与过滤课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的冰块遗物。手头的课题就差最后一点了，要是能凑到原装的「{1}」，应该就能彻底跑通了。
+researcher_stage2,我的集水与过滤课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的寒星遗迹遗物。手头的课题就差最后一点了，要是能凑到原装的「{1}」，应该就能彻底跑通了。
+researcher_stage2_ask,手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。你先帮忙留意着，下周我再来取，现在先看看你柜台上别的寒星遗物吧。
+researcher_revisit_0_ask,你好，店主。上周拜托你留意的寒星遗迹原装样本「{0}」，这周有找到吗？
+researcher_revisit_1_ask,又见面啦，店主。上次说的那件「{0}」，这周实验室能拿到原装样品吗？
+researcher_revisit_2_ask,课题就差最后这件「{0}」就能彻底跑通了，这周有收到原装的吗？
 researcher_sam_concern,对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？
 researcher_choice_submit_btn,我这儿有原装的「{0}」
 researcher_choice_submit,你要的那件「{0}」我帮你留着呢，货真价实的老物件
-researcher_missing,唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。
+researcher_missing,唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。
 researcher_tech_unlock_msg,作为课题圆满结题的特别津贴，我额外向研究所为你申请了 {0} 信用点研究奖金。
+researcher_complete_0_a,数据核验完全吻合！这是 {0} 信用点研究拨款。
+researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。
+researcher_complete_1_a,太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。
+researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。
+researcher_complete_2_a,终于完成了……这是 {0} 信用点研究拨款，请收下。
+researcher_complete_2_b,以后我不用再为实验样本奔波了，先看看你柜台上还有什么寒星遗迹遗物吧。
+researcher_choice_not_yet,暂时还没收到，你先在店里逛逛
+researcher_choice_browse_done,先看看店里的货吧
 researcher_choice_refresh,换个研究样本
-researcher_refresh_reply,好的，我重新调整下实验清单，那就改找原装的「{0}」吧。我先看看你店里的其他冰块科技遗物。
+researcher_refresh_reply,好的，我重新调整下实验清单，那就改找原装的「{0}」吧。我先看看你店里的其他寒星遗迹遗物。
 researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。我会继承山姆·高的意志，其实最近我自己也在破解那 4 种顶级旧时代遗物的加密芯片，这批芯片我只在这里出手这一次，一共 {0} 信用点，你要接手吗？
 researcher_buy_top_btn,把那批顶级芯片全收了，{0} 信用点
 researcher_choice_buy_top_chips,这 4 种顶级加密芯片我全要了，{0} 信用点
@@ -355,22 +384,22 @@ researcher_buy_top_skip,暂时先不买
 researcher_ask_sam_top,打听山姆·高和顶级芯片的事
 researcher_rebuy_btn,再买一台遗物制作机，{0} 信用点
 researcher_unlock_fab_btn,解锁并买下遗物制作机，{0} 信用点
-researcher_rebuy_no_cash,你手头现金不足 {0} 信用点，等凑够了下次再找我拿制作机吧。我先看看柜台上的冰块遗物。
+researcher_rebuy_no_cash,你手头现金不足 {0} 信用点，等凑够了下次再找我拿制作机吧。我先看看柜台上的寒星遗物。
 researcher_rebuy_success,我把山姆·高留下的那台遗物制作机整理好放到你仓库里了。虽然是仿制设备，但请妥善保管，别再弄丢了。
 sam_betrayed_line,……（山姆·高已在拾荒场被警官带走。）
 sam_stage0_line1,老板，初次见面，我叫山姆·高！听说最近常有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
-sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我平时带些封存土块和冰块过来卖，手里还留着当年实验室流出来的遗物制作机和仿制芯片——只要付一次解锁费，我就把货源全给你摆上！
-sam_stage1_line1,又见面啦，老板！我今天照例带了些封存土块和冰块过来。
+sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我手里留着当年实验室流出来的遗物制作机和仿制芯片——只要付一次解锁费，我就把货源全给你摆上！
+sam_stage1_line1,又见面啦，老板！今天我也带了批仿制芯片过来。
 sam_stage1_line2,跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走，大概还记着我当年偷偷把她的研究数据拿去换宵夜的事吧。说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。
 sam_stage1_line3,坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，风声要是再紧点，我可能得避一避。
 sam_stage2_line1,老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。
 sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！
 sam_choice_unlock_btn,解锁遗物制作机，{0} 信用点
 sam_choice_unlock_player,花 {0} 信用点解锁遗物制作机和芯片渠道
-sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。不花这笔钱我这边就只摆土块和冰块，先挑几块吧！
+sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。等凑够了下次再来找我吧！
 sam_unlock_success,痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，随时来我这儿都能再补买。
 sam_choice_skip,先不解锁
-sam_skip_reply,先看看我今天带来的这些封存土块和冰块，挑几块带回去切着玩呗！
+sam_skip_reply,等什么时候想开仿制生产线了，下回再找我解锁呗！
 officer_greet,例行盘查。我们正在追查一批流出的旧时代加密芯片，有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？
 officer_choice_seen_btn,见过，他往拾荒场那边去了
 officer_choice_seen_player,见过，他刚往拾荒场那边去了
@@ -429,27 +458,75 @@ pager_btn_officer,呼叫：危机警官（盘查）
 pager_btn_collector,呼叫：上层区收藏家
 pager_btn_noble,呼叫：顽固贵族 / 罗兰
 item_relic_charger_machine_name,古代充能炉
-item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」，每晚可为电池充能（原版充能器的 3 倍速度）。
+item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」，或某种同样蕴含不灭热能的奇物，每晚即可为电池充能（原版充能器的 3 倍速度）。
 item_relic_charger_machine_flavor,一半铭刻着地脉魔纹，一半焊接了冷核导流管——仿佛两个失落文明在这里握了手。
 mech_btn_charge_now,极速充能
 mech_label_charger_core,能量核心
 mech_label_charger_batteries,待充电池
-mech_charger_err_no_core,请先放入完美真品「古代高能量核心」
+mech_charger_err_no_core,请先放入完美真品「古代高能量核心」或蕴含极高热能的完美奇物
 mech_charger_err_no_battery,请放入需要充电的电池
 mech_charger_err_already_full,电池电量已满，无需充能
 mech_charger_done_notify,已为 {0} 块电池极速充满电！
-mech_charger_need_core,缺少核心（需完美真品古代高能量核心）
+mech_charger_need_core,缺少核心（需完美真品高能量核心或等效热源）
 mech_charger_core_ready_empty,核心已就绪（每晚 +{0} 电量），请放入待充电池
 mech_charger_ready,核心就绪：每晚为全部 {0} 块电池各充能 +{1} 电量
 mech_charger_all_full,电池均已满电
 mech_note_charger_name,充能炉使用说明
-mech_note_charger_body,无需接入店面电网。\\n1. 核心槽仅接受完美真品「古代高能量核心」（不会消耗）。\\n2. 将待充电池放入电池区，过夜后为里面的全部可充电电池各自充能 +10 电量。
+mech_note_charger_body,无需接入店面电网。\\n1. 核心槽仅接受完美真品「古代高能量核心」，似乎也能兼容其它蕴含不灭热能的完美旧时代奇物（均不会消耗）。\\n2. 将待充电池放入电池区，过夜后为里面的全部可充电电池各自充能 +10 电量。
 tt_relic_frozen_fruit,使用后直接食用：\n真品有小概率永久 +5 幸运，仿制品无效果。
 tt_relic_charger_core,完美真品似乎蕴含足以驱动\n特殊充能装置的能量。
 msg_frozen_fruit_luck,冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！
 msg_frozen_fruit_fake,尝起来像冰块兑白水，什么也没有发生。
 machine_refurb_err_top,不可修复:\n顶级遗物无分级
 tt_sealed_leyline_resonant,地脉共鸣: 切开必不出空，高档/顶级掉落权重提升
+npc_relic_informant_name,情报贩子
+informant_news_1,老板，刚收到一条地下黑市都在传的大新闻，顺路过来给你透个底！
+informant_news_2,勘探队最近在地下深处同时发现了两处大型旧时代遗迹——封存着高科技造物的「寒星遗迹」，还有埋藏着古老王朝秘宝的「地脉遗迹」。
+informant_news_3,消息已经传开了，往后拾荒客和遗物挖掘师都会频繁带回大量封存冰块和封存土块，店里少不了这门生意。
+informant_news_4,要是想把里面的遗物完好开出来，记得从网络进货一台「遗物切开机」——把冰块或土块放进去切开，就能取出里面的旧时代遗物了！
+event_relic_auction_news,上层区古董拍卖会
+event_relic_auction_display,古董拍卖热潮
+event_relic_auction_desc,上层区私人收藏界正在举办年度古董拍卖会，各类旧时代遗物市场行情显著走高。
+event_relic_froststar_news,寒星遗迹技术解密热
+event_relic_froststar_display,寒星遗物热销
+event_relic_froststar_desc,多家研究所联合公布寒星遗迹新破译成果，寒星遗迹出土的科技遗物收购价大幅上涨。
+event_relic_leyline_news,地脉遗迹文物巡展
+event_relic_leyline_display,地脉藏品走俏
+event_relic_leyline_desc,上层区艺术馆揭幕了地脉遗迹主题特展，带动地脉遗迹出土的历史藏品身价飙升。
+event_relic_scandal_news,仿制遗物泛滥风波
+event_relic_scandal_display,遗物行情低迷
+event_relic_scandal_desc,黑市近期查获多起高仿旧时代遗物诈骗案，买家们趋于谨慎，各类遗物市场估价暂时回落。
+item_relic_encyclopedia_name,遗物收藏图鉴
+item_relic_encyclopedia_desc,记录寒星遗迹与地脉遗迹全遗物的收藏图鉴。未收录的遗物仅显示轮廓，通过切开机获得对应遗物后自动解锁。
+encyclopedia_cover_progress,已收录遗物：{0} / {1}\n\n第 2～5 页　寒星遗迹（科技遗物）\n第 6～9 页　地脉遗迹（历史收藏）\n\n未收录的遗物仅显示轮廓，通过遗物切开机获得对应遗物后自动解锁。
+encyclopedia_locked_title,???　[未收录]
+encyclopedia_locked_desc,尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。
+researcher_encyclopedia_gift,对了，初次见面，这本研究所整理的「遗物收藏图鉴」送给你——以后你用切开机开出新遗物时，里面会自动点亮对应记录。
+tt_sealed_consign_info,代切委托: {0}（预期: {1}）
+npc_relic_consign_name,开窗赌石客
+consign_offer_1,老板，听说你店里有台「遗物切开机」，能把封存块完整剖开？
+consign_offer_2,我手里这块封存块已经裂开一道缝了，找人照过——里面封着的是一件「{0}」，成色还是「{1}」的！
+consign_offer_3,我自己硬砸肯定会切坏，不如拜托你代切？过两天我来取货，成了给你 {0} 信用点手工费；万一切坏了，你按原件价值的 80% 赔我就行。
+consign_choice_accept,接下代切委托（两天后取货，手工费 {0}）
+consign_accept_reply,痛快！封存块已经放你仓库了，两天后我准时过来验货取件。
+consign_choice_decline,风险太大，暂不接单
+consign_decline_reply,行吧，那我再另找别家试试。
+consign_return_1,老板，约定取货的日子到了！我那件「{0}」（{1}）切得怎么样了？
+consign_choice_honest,老实交付真品「{0}」（收手工费 {1}）
+consign_honest_reply,成色一点没损！真不愧是专业作坊，这 {0} 信用点手工费请收好，以后有好料还找你！
+consign_choice_cheat,用贴好标签的伪装「{0}」掉包交付（收手工费 {1}）
+consign_cheat_reply,看着确实是「{0}」的品相，谢啦老板！{1} 信用点手工费放柜台上了，我先拿去出手。
+consign_choice_broken,坦白切坏了，按 80% 赔偿（-{0} 信用点）
+consign_broken_no_cash,切坏了还不赔偿？你手头现金不够 {0} 信用点，明天我再来找你结账！
+consign_broken_reply,唉，算我倒霉……这 {0} 信用点赔偿我收下了，下次可得小心点。
+consign_choice_delay,还没切好，再宽限两天
+consign_delay_reply,行，那我两天后再来一趟，别给我拖太久啊。
+consign_followup_1,老板！你上次交给我那件「{0}」根本不对劲！
+consign_followup_2,我拿去给带鉴定机的行家一照，居然是拿假标签或仿制品糊弄我的！今天你必须赔我 {0} 信用点！
+consign_choice_pay_penalty,赔钱息事宁人（-{0} 信用点）
+consign_pay_penalty_reply,算你识相！这笔账两清了，以后好自为之。
+consign_choice_refuse_penalty,拒不承认，赶他出门（降低声望）
+consign_refuse_penalty_reply,好啊，黑店老板！你等着，我这就去街面上把你的丑事全抖出来！
 tt_relic_auth_genuine,真品
 tt_relic_auth_counterfeit,仿制
 tt_relic_auth_line,状态: {0}

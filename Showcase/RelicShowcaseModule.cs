@@ -7,7 +7,7 @@ using RelicArchive.Items;
 namespace RelicArchive.Showcase
 {
     /// <summary>
-    /// 阶段 7 模块：注册遗物展示柜与遗物灯牌、安装橱窗统计补丁，并上架至商店。
+    /// 阶段 7 模块：注册遗物灯牌、安装橱窗遗物类型与灯牌吸引补丁，并上架至商店。
     /// </summary>
     public sealed class RelicShowcaseModule : IRelicModule
     {
@@ -22,7 +22,6 @@ namespace RelicArchive.Showcase
 
         public void RegisterItems(ModItemDirectory directory)
         {
-            directory.Add(RelicItemIds.RelicShowcase, RelicShowcaseItem.CreateShowcase);
             directory.Add(RelicItemIds.RelicSign, RelicShowcaseItem.CreateSign);
         }
 

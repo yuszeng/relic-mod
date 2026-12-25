@@ -44,10 +44,10 @@ namespace RelicArchive.Items
         public const string AgingMachine = "relic_aging_machine";
         public const string ChargerMachine = "relic_charger_machine";
 
-        // ---- 展示柜与灯牌 ----
-        public const string RelicShowcase = "relic_showcase";
+        // ---- 灯牌、书籍与剧情道具 ----
         public const string RelicSign = "relic_sign";
         public const string RelicGuide = "relic_guide";
+        public const string RelicEncyclopedia = "relic_encyclopedia";
         public const string StoryPager = "relic_story_pager";
 
         // ---- 研究解锁配方芯片 ----

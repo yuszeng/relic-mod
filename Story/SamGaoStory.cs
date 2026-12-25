@@ -162,7 +162,7 @@ namespace RelicArchive.Story
                 name,
                 LocUtil.Get(RelicTextKeys.SamStage0Line1, "老板，初次见面，我叫山姆·高！听说最近常有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？"),
                 "哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。",
-                "我平时带些封存土块和冰块过来卖，手里还留着当年实验室流出来的遗物制作机和仿制芯片。",
+                "我手里留着当年实验室流出来的遗物制作机和仿制芯片。",
                 "只要付一次解锁费，我就把货源全给你摆上！");
             AttachSamPostDialogue(client, tail, name, () =>
             {
@@ -176,7 +176,7 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                "又见面啦，老板！我今天照例带了些封存土块和冰块过来。",
+                "又见面啦，老板！今天我也带了批仿制芯片过来。",
                 "跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走。",
                 "说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。",
                 "坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，风声要是再紧点，我可能得避一避。");
@@ -222,10 +222,14 @@ namespace RelicArchive.Story
                 {
                     if (!RelicDialogueHelper.HasCash(unlockCost))
                     {
-                        RelicDialogueHelper.EndWithShop(
-                            unlockNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.SamUnlockNoCash, "老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。不花这笔钱我这边就只摆土块和冰块，先挑几块吧！", unlockCost)),
-                            client,
-                            onEnterShop);
+                        Dialogue noCashNode = unlockNode.NextDialogue().SetText(
+                            name,
+                            LocUtil.Format(RelicTextKeys.SamUnlockNoCash, "老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。等凑够了下次再来找我吧！", unlockCost));
+                        noCashNode.SetEndAction(delegate
+                        {
+                            onEnterShop?.Invoke();
+                            DialogUIManager.Instance?.CurrentClientLeave();
+                        });
                         return;
                     }
 
@@ -240,7 +244,7 @@ namespace RelicArchive.Story
                             unlockNode.NextDialogue(),
                             name,
                             LocUtil.Get(RelicTextKeys.SamUnlockSuccess, "痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，随时来我这儿都能再补买。"),
-                            "芯片和土块冰块我也一并给你摆柜台上了，慢慢挑！"),
+                            "仿制芯片我也一并给你摆柜台上了，慢慢挑！"),
                         client,
                         onEnterShop);
                 });
@@ -252,8 +256,12 @@ namespace RelicArchive.Story
                     skipNode.NextDialogue(),
                     name,
                     "行吧，买卖不成仁义在，先不急着上设备也没事。",
-                    LocUtil.Get(RelicTextKeys.SamSkipReply, "先看看我今天带来的这些封存土块和冰块，挑几块带回去切着玩呗！"));
-                RelicDialogueHelper.EndWithShop(skipTail, client, onEnterShop);
+                    LocUtil.Get(RelicTextKeys.SamSkipReply, "等什么时候想开仿制生产线了，下回再找我解锁呗！"));
+                skipTail.SetEndAction(delegate
+                {
+                    onEnterShop?.Invoke();
+                    DialogUIManager.Instance?.CurrentClientLeave();
+                });
             });
         }
 
@@ -314,25 +322,7 @@ namespace RelicArchive.Story
 
         private static void StockSamGoods()
         {
-            if (PlayerStore.Instance == null)
-            {
-                return;
-            }
-
-            const int samBlockCount = 3;
-            for (int i = 0; i < samBlockCount; i++)
-            {
-                var grade = RelicLootPicker.PickGrade();
-                var category = RelicLootPicker.PickCategory();
-                int price = RelicBalance.GetExcavatorPrice(grade);
-                GameItem block = RelicLootPicker.SpawnSealedBlock(category, grade, price);
-                if (block != null)
-                {
-                    PlayerStore.Instance.AddDirectSellingItemToTable(block);
-                }
-            }
-
-            if (!RelicQuestState.IsFabricatorUnlocked())
+            if (PlayerStore.Instance == null || !RelicQuestState.IsFabricatorUnlocked())
             {
                 return;
             }

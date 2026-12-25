@@ -60,19 +60,16 @@ namespace RelicArchive.Supply
                     return;
                 }
 
-                // 周三固定来访；其他日子若橱窗放置了遗物灯牌，则按 75% 概率吸引挖掘师上门供货
-                bool isWednesday = day % 7 == 3;
+                // 仅当橱窗放置「遗物灯牌」时，以 40% 概率吸引挖掘师上门供货（每次 1~2 块）
                 bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
-                if (!isWednesday)
+                if (!hasSign || UnityEngine.Random.Range(0, 100) >= 40)
                 {
-                    if (!hasSign || UnityEngine.Random.Range(0, 100) >= 75)
-                    {
-                        return;
-                    }
+                    return;
                 }
 
                 RelicSaveData.SetInt(LastVisitDayKey, day);
-                manager.TryAddClient(CreateClient(), noDuplicate: true);
+                int stockCount = UnityEngine.Random.Range(1, 3);
+                manager.TryAddClient(CreateClient(stockCount), noDuplicate: true);
             }
             catch (Exception ex)
             {
@@ -82,11 +79,13 @@ namespace RelicArchive.Supply
 
         public static StoreClient CreateClient()
         {
+            return CreateClient(UnityEngine.Random.Range(1, 3));
+        }
+
+        private static StoreClient CreateClient(int stockCount)
+        {
             string displayName = LocUtil.Get("npc_relic_excavator_name", "遗物挖掘师");
-            bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
-            string greeting = hasSign
-                ? LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，我正好刚从遗迹层撬出来几块封存货。")
-                : LocUtil.Get("npc_relic_excavator_greet", "老板，刚从遗迹层挖出来几块封存土块和冰块，顺路带过来给你瞧瞧。");
+            string greeting = LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，我正好刚从遗迹层撬出来几块封存货。");
             string offer = LocUtil.Get("npc_relic_excavator_offer", "不用全包，看上哪块拿哪块，价格都公道。");
 
             StoreClient client = new StoreClient();
@@ -107,7 +106,7 @@ namespace RelicArchive.Supply
                 .SetText(displayName, offer)
                 .SetEndAction(delegate
                 {
-                    AddExcavatorStock();
+                    AddExcavatorStock(stockCount);
                     client.OnIntroduced();
                 });
 
@@ -121,14 +120,14 @@ namespace RelicArchive.Supply
             return client;
         }
 
-        private static void AddExcavatorStock()
+        private static void AddExcavatorStock(int stockCount)
         {
             if (PlayerStore.Instance == null)
             {
                 return;
             }
 
-            for (int i = 0; i < StockCount; i++)
+            for (int i = 0; i < stockCount; i++)
             {
                 var grade = RelicLootPicker.PickGrade(SupplyChannel.Excavator);
                 var category = RelicLootPicker.PickCategory();

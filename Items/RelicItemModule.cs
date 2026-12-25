@@ -44,6 +44,7 @@ namespace RelicArchive.Items
                 harmony = new Harmony("com.relicarchive.items");
                 RelicRepairHelper.InstallPatches(harmony);
                 RelicConsumableTargetHelper.InstallPatches(harmony);
+                RelicEncyclopediaService.InstallPatches(harmony);
                 var mechMethod = AccessTools.Method(typeof(LocHelper), nameof(LocHelper.GetLocalizedMechanic), new[] { typeof(string), typeof(object[]) });
                 if (mechMethod != null)
                 {
@@ -269,6 +270,14 @@ namespace RelicArchive.Items
                 {
                     builder.AddLine(LocUtil.Get("tt_sealed_leyline_resonant", "地脉共鸣: 切开必不出空，珍稀/传世掉落权重提升"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
+                if (item.IsTag("TAG_CONSIGN_TARGET_ID"))
+                {
+                    string consignTargetId = item.ReadTagString("TAG_CONSIGN_TARGET_ID");
+                    RelicQuality consignQuality = (RelicQuality)item.ReadTagInt("TAG_CONSIGN_TARGET_QUALITY");
+                    string consignName = LocUtil.Get($"item_{consignTargetId}_name", consignTargetId);
+                    string consignQualityLabel = RelicStateHelper.GetQualityDisplay(consignQuality);
+                    builder.AddLine(LocUtil.Format("tt_sealed_consign_info", "代切委托: {0}（预期: {1}）", consignName, consignQualityLabel), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+                }
                 return;
             }
 
@@ -416,8 +425,8 @@ namespace RelicArchive.Items
         private static string GetCategoryLabel(RelicCategory category)
         {
             return category == RelicCategory.TechIce
-                ? LocUtil.Get("cat_tech_ice", "冰块科技遗物")
-                : LocUtil.Get("cat_history_earth", "土块历史收藏");
+                ? LocUtil.Get("cat_tech_ice", "寒星遗迹")
+                : LocUtil.Get("cat_history_earth", "地脉遗迹");
         }
 
         private static string GetTierLabel(RelicTier tier)

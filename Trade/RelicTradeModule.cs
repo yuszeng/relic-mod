@@ -23,12 +23,14 @@ namespace RelicArchive.Trade
             harmony = new Harmony("com.relicarchive.trade");
             RelicAppraisalService.InstallPatches(harmony);
             RelicBuyerFactory.RegisterClients();
+            RelicMarketEvents.Register();
             ModHook.OnGenerateCustomerNormal += OnGenerateCustomers;
         }
 
         public void OnDisable()
         {
             ModHook.OnGenerateCustomerNormal -= OnGenerateCustomers;
+            RelicMarketEvents.Unregister();
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }

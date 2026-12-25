@@ -65,6 +65,26 @@ namespace RelicArchive.Domain
             return RelicQuality.Normal;
         }
 
+        public static RelicQuality GetDisplayedQuality(GameItem item)
+        {
+            if (item == null)
+            {
+                return RelicQuality.Normal;
+            }
+            ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
+            if (feature != null && feature.fakeCondition != null && !string.IsNullOrEmpty(feature.fakeCondition.identifier))
+            {
+                switch (feature.fakeCondition.identifier)
+                {
+                    case "relic_quality_damaged": return RelicQuality.Damaged;
+                    case "relic_quality_counterfeit": return RelicQuality.Counterfeit;
+                    case "relic_quality_normal": return RelicQuality.Normal;
+                    case "relic_quality_perfect": return RelicQuality.Perfect;
+                }
+            }
+            return GetQuality(item);
+        }
+
         public static int GetAgingNights(GameItem item)
         {
             return item != null ? Math.Max(0, item.ReadTagInt(RelicItemIds.TagAgingNights)) : 0;
@@ -114,6 +134,7 @@ namespace RelicArchive.Domain
 
             SyncQualityFeature(item, def, effectiveQuality);
             SyncAuthenticityFeature(item, effectiveQuality);
+            SyncContrabandTag(item, effectiveQuality);
             item.SyncModifiedState();
         }
 
@@ -184,7 +205,7 @@ namespace RelicArchive.Domain
             auth.SetValueModifier(0);
         }
 
-        private static string GetQualityDisplay(RelicQuality quality)
+        public static string GetQualityDisplay(RelicQuality quality)
         {
             switch (quality)
             {
@@ -288,7 +309,20 @@ namespace RelicArchive.Domain
                 feature.SetValueModifier(realCond.modValue);
             }
 
+            SyncContrabandTag(item, effectiveQuality);
             item.SyncModifiedState();
+        }
+
+        private static void SyncContrabandTag(GameItem item, RelicQuality quality)
+        {
+            if (quality == RelicQuality.Counterfeit)
+            {
+                ContrabandHelper.InitContrabandItem(item);
+            }
+            else
+            {
+                ContrabandHelper.RemoveContrabandStatus(item);
+            }
         }
 
         private static int GetModValueFromIdentifier(string id)

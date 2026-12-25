@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
-using RelicArchive.Showcase;
 
 namespace RelicArchive.Story
 {
@@ -16,18 +15,37 @@ namespace RelicArchive.Story
 
         private const string CollectorStageKey = "collector_stage";
         private const string CollectorTargetKey = "collector_target_id";
+        private const string CollectorAssignedStageKey = "collector_assigned_stage";
+        private const string CollectorAssignedDayKey = "collector_assigned_day";
         private const string ResearcherStageKey = "researcher_stage";
         private const string ResearcherTargetKey = "researcher_target_id";
+        private const string ResearcherAssignedStageKey = "researcher_assigned_stage";
+        private const string ResearcherAssignedDayKey = "researcher_assigned_day";
         private const string MoistureUnlockedKey = "tech_moisture_unlocked";
         private const string HydroreedUnlockedKey = "tech_hydroreed_unlocked";
         private const string ResearcherSoldTopChipsKey = "researcher_sold_top_chips_once";
+        private const string ResearcherGiftedEncyclopediaKey = "researcher_gifted_encyclopedia";
         private const string FabricatorUnlockedKey = "fabricator_unlocked";
 
         public static int GetCollectorStage() => Math.Clamp(RelicSaveData.GetInt(CollectorStageKey, 0), 0, 3);
         public static void SetCollectorStage(int stage) => RelicSaveData.SetInt(CollectorStageKey, Math.Clamp(stage, 0, 3));
+        public static int GetCollectorAssignedStage() => RelicSaveData.GetInt(CollectorAssignedStageKey, -1);
+        public static int GetCollectorAssignedDay() => RelicSaveData.GetInt(CollectorAssignedDayKey, -1);
+        public static void MarkCollectorAssigned(int stage, int day)
+        {
+            RelicSaveData.SetInt(CollectorAssignedStageKey, Math.Clamp(stage, 0, 3));
+            RelicSaveData.SetInt(CollectorAssignedDayKey, day);
+        }
 
         public static int GetResearcherStage() => Math.Clamp(RelicSaveData.GetInt(ResearcherStageKey, 0), 0, 3);
         public static void SetResearcherStage(int stage) => RelicSaveData.SetInt(ResearcherStageKey, Math.Clamp(stage, 0, 3));
+        public static int GetResearcherAssignedStage() => RelicSaveData.GetInt(ResearcherAssignedStageKey, -1);
+        public static int GetResearcherAssignedDay() => RelicSaveData.GetInt(ResearcherAssignedDayKey, -1);
+        public static void MarkResearcherAssigned(int stage, int day)
+        {
+            RelicSaveData.SetInt(ResearcherAssignedStageKey, Math.Clamp(stage, 0, 3));
+            RelicSaveData.SetInt(ResearcherAssignedDayKey, day);
+        }
 
         public static bool IsMoistureLimitUnlocked() => RelicSaveData.GetBool(MoistureUnlockedKey, false);
         public static void UnlockMoistureLimit() => RelicSaveData.SetBool(MoistureUnlockedKey, true);
@@ -37,6 +55,9 @@ namespace RelicArchive.Story
 
         public static bool HasResearcherSoldTopChipsOnce() => RelicSaveData.GetBool(ResearcherSoldTopChipsKey, false);
         public static void MarkResearcherSoldTopChipsOnce() => RelicSaveData.SetBool(ResearcherSoldTopChipsKey, true);
+
+        public static bool HasResearcherGiftedEncyclopedia() => RelicSaveData.GetBool(ResearcherGiftedEncyclopediaKey, false);
+        public static void MarkResearcherGiftedEncyclopedia() => RelicSaveData.SetBool(ResearcherGiftedEncyclopediaKey, true);
 
         public static bool IsRestorationUnlocked()
         {
@@ -92,7 +113,9 @@ namespace RelicArchive.Story
         public static string GetOrRollResearcherTarget()
         {
             string current = RelicSaveData.GetString(ResearcherTargetKey, string.Empty);
-            if (!string.IsNullOrEmpty(current) && RelicCatalog.TryGetRelic(current, out _))
+            if (!string.IsNullOrEmpty(current) &&
+                RelicCatalog.TryGetRelic(current, out RelicDefinition def) &&
+                def.Category == RelicCategory.TechIce)
             {
                 return current;
             }
@@ -160,18 +183,6 @@ namespace RelicArchive.Story
                     if (item.identifier == targetId && RelicStateHelper.IsAuthentic(item))
                     {
                         return item;
-                    }
-
-                    GameGridInventory showcaseInner = RelicShowcaseItem.GetInnerGrid(item);
-                    if (showcaseInner?.childItems != null)
-                    {
-                        foreach (GameItem inner in showcaseInner.childItems)
-                        {
-                            if (inner != null && inner.identifier == targetId && RelicStateHelper.IsAuthentic(inner))
-                            {
-                                return inner;
-                            }
-                        }
                     }
                 }
             }

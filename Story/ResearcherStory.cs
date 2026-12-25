@@ -42,7 +42,8 @@ namespace RelicArchive.Story
                     name,
                     "（她今天神色格外轻松，手里端着一杯热咖啡朝你微笑。）",
                     "多亏你之前提供的最后那批关键样本，集水与过滤课题已经彻底结题了。",
-                    "现在我不用再赶实验进度啦，今天只是顺路来看看你店里有没有新到的冰块科技遗物。");
+                    "现在我不用再赶实验进度啦，今天只是顺路来看看你店里有没有新到的寒星遗迹遗物。");
+                doneTail = AppendEncyclopediaGiftIfFirstVisit(doneTail, name);
                 doneTail = AppendSimpleFoldingBoxGiftIfReady(doneTail, name);
                 if (hasAppraiser)
                 {
@@ -77,7 +78,94 @@ namespace RelicArchive.Story
                     name,
                     new[] { "这组结构数据很完整，正好能拿回去当参考。" },
                     new[] { "今天就先收这些吧，谢谢你，店主。" },
-                    "抱歉，我对土里挖出来的古董不太懂，平时只研究冰层里封存的科技造物。");
+                    "抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。");
+                client.CompleteClientCreation(false);
+                return client;
+            }
+
+            int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            int assignedStage = RelicQuestState.GetResearcherAssignedStage();
+            int assignedDay = RelicQuestState.GetResearcherAssignedDay();
+            bool isFirstAssignment = assignedStage != stage || day <= assignedDay;
+
+            if (isFirstAssignment)
+            {
+                if (assignedStage != stage)
+                {
+                    RelicQuestState.MarkResearcherAssigned(stage, day);
+                }
+
+                Dialogue assignTail;
+                if (stage == 0)
+                {
+                    assignTail = RelicDialogueHelper.ChainLines(
+                        client.mainDialogue,
+                        name,
+                        "（她推了推鼻梁上的黑框眼镜，有些拘谨地打量着柜台。）",
+                        "你好，我是附近研究所的，平时都在找寒星遗迹封存的旧时代科技零件。",
+                        LocUtil.Format("researcher_stage0_ask", "最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，我也顺便看看你柜台上有没其他寒星遗迹零件。", targetName));
+                }
+                else if (stage == 1)
+                {
+                    assignTail = RelicDialogueHelper.ChainLines(
+                        client.mainDialogue,
+                        name,
+                        "（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，眉眼柔和了许多。）",
+                        "你好呀，店主。上次从你这儿带回去的样本数据特别干净，让我少熬了好几个通宵。",
+                        LocUtil.Format("researcher_stage1_ask", "接下来我需要一件货真价实的「{0}」做深入对照，不急着今天交，下周我再过来取，先看看你店里别的寒星遗迹科技件。", targetName));
+                }
+                else
+                {
+                    assignTail = RelicDialogueHelper.ChainLines(
+                        client.mainDialogue,
+                        name,
+                        "（她轻笑着走进店里，早已没了初见时那种生人勿近的架子，神态舒展又自然。）",
+                        "忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。",
+                        LocUtil.Format("researcher_stage2_ask", "手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。你先帮忙留意着，下周我再来取，现在先看看你柜台上别的寒星遗物吧。", targetName));
+                }
+
+                int assignSamStage = RelicSaveData.GetInt(SamGaoStory.SamStoryStageKey, 0);
+                if (SamRouteState.GetStatus() == SamRouteStatus.Undecided && assignSamStage >= 3)
+                {
+                    assignTail = assignTail.NextDialogue()
+                        .SetText(name, LocUtil.Get("researcher_sam_concern", "对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？"));
+                }
+                if (hasAppraiser)
+                {
+                    assignTail = assignTail.NextDialogue().SetText(name, "另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。");
+                }
+                assignTail = AppendEncyclopediaGiftIfFirstVisit(assignTail, name);
+                assignTail = AppendSimpleFoldingBoxGiftIfReady(assignTail, name);
+
+                if (SamRouteState.GetStatus() == SamRouteStatus.Betrayed && !RelicQuestState.HasResearcherSoldTopChipsOnce())
+                {
+                    AttachSamWillTopChipsBranch(assignTail, client, name);
+                }
+
+                if (SamRouteState.GetStatus() == SamRouteStatus.Betrayed &&
+                    PlayerStore.Instance != null &&
+                    !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
+                {
+                    AttachBetrayedFabricatorBranch(assignTail, client, name);
+                }
+
+                if (assignTail.choices.Count > 0)
+                {
+                    string browseDone = LocUtil.Get("researcher_choice_browse_done", "先看看店里的货吧");
+                    RelicDialogueHelper.AddBranch(assignTail, null, browseDone, browseDone, n => RelicDialogueHelper.EndWithShop(n, client));
+                }
+                else
+                {
+                    RelicDialogueHelper.EndWithShop(assignTail, client);
+                }
+
+                client.AddBasicDialog();
+                RelicDialogueHelper.SetCustomTradeDialogues(
+                    client,
+                    name,
+                    new[] { "这组结构数据很完整，正好能拿回去当参考。" },
+                    new[] { "今天就先收这些吧，谢谢你，店主。" },
+                    "抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。");
                 client.CompleteClientCreation(false);
                 return client;
             }
@@ -88,27 +176,24 @@ namespace RelicArchive.Story
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "（她推了推鼻梁上的黑框眼镜，有些拘谨地打量着柜台。）",
-                    "你好，我是附近研究所的，平时都在找冰层里封存的旧时代科技零件。",
-                    LocUtil.Format("researcher_stage0_ask", "最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，方便匀给我吗？", targetName));
+                    "（她推了推眼镜，礼貌地朝你点头致意。）",
+                    LocUtil.Format("researcher_revisit_0_ask", "你好，店主。上周拜托你留意的寒星遗迹原装样本「{0}」，这周有找到吗？", targetName));
             }
             else if (stage == 1)
             {
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，眉眼柔和了许多。）",
-                    "你好呀，店主。上次从你这儿带回去的样本数据特别干净，让我少熬了好几个通宵。",
-                    LocUtil.Format("researcher_stage1_ask", "最近我还在找货真价实的「{0}」，顺便也看看你柜台上有没其他冰块科技件。", targetName));
+                    "（她摘下护目镜，朝你露出一抹轻松的微笑。）",
+                    LocUtil.Format("researcher_revisit_1_ask", "又见面啦，店主。上次说的那件「{0}」，这周实验室能拿到原装样品吗？", targetName));
             }
             else
             {
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "（她轻笑着走进店里，早已没了初见时那种生人勿近的架子，神态舒展又自然。）",
-                    "忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。",
-                    LocUtil.Format("researcher_stage2_ask", "手头的课题就差最后一点了，要是能凑到原装的「{0}」，应该就能彻底跑通了。", targetName));
+                    "（她轻笑着走进店里，神态舒展又自然。）",
+                    LocUtil.Format("researcher_revisit_2_ask", "课题就差最后这件「{0}」就能彻底跑通了，这周有收到原装的吗？", targetName));
             }
 
             int samStage = RelicSaveData.GetInt(SamGaoStory.SamStoryStageKey, 0);
@@ -121,6 +206,7 @@ namespace RelicArchive.Story
             {
                 tail = tail.NextDialogue().SetText(name, "另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。");
             }
+            tail = AppendEncyclopediaGiftIfFirstVisit(tail, name);
             tail = AppendSimpleFoldingBoxGiftIfReady(tail, name);
 
             RelicDialogueHelper.AddBranch(
@@ -134,7 +220,7 @@ namespace RelicArchive.Story
                     if (relic == null)
                     {
                         RelicDialogueHelper.EndWithShop(
-                            submitNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherMissing, "唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的冰块科技遗物。", targetName)),
+                            submitNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherMissing, "唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。", targetName)),
                             client);
                         return;
                     }
@@ -156,26 +242,28 @@ namespace RelicArchive.Story
                             name,
                             LocUtil.Format("researcher_complete_2_a", "终于完成了……这是 {0} 信用点研究拨款，请收下。", reward),
                             unlockMsg,
-                            LocUtil.Get("researcher_complete_2_b", "以后我不用再为实验样本奔波了，先看看你柜台上还有什么冰块科技遗物吧。"));
+                            LocUtil.Get("researcher_complete_2_b", "以后我不用再为实验样本奔波了，先看看你柜台上还有什么寒星遗迹遗物吧。"));
                         RelicDialogueHelper.EndWithShop(finalDoneTail, client);
                         return;
                     }
 
-                    RelicQuestState.SetResearcherStage(stage + 1);
+                    int nextStage = stage + 1;
+                    RelicQuestState.SetResearcherStage(nextStage);
                     string nextId = RelicQuestState.RollNewResearcherTarget();
                     string nextName = LocUtil.Get($"item_{nextId}_name", nextId);
+                    RelicQuestState.MarkResearcherAssigned(nextStage, day);
 
                     Dialogue completeTail = stage == 0
                         ? RelicDialogueHelper.ChainLines(
                             submitNode.NextDialogue(),
                             name,
                             LocUtil.Format("researcher_complete_0_a", "数据核验完全吻合！这是 {0} 信用点研究拨款。", reward),
-                            LocUtil.Format("researcher_complete_0_b", "下次我希望能看到原装的「{0}」，我先看看柜台上的其他冰块遗物。", nextName))
+                            LocUtil.Format("researcher_complete_0_b", "接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。", nextName))
                         : RelicDialogueHelper.ChainLines(
                             submitNode.NextDialogue(),
                             name,
                             LocUtil.Format("researcher_complete_1_a", "太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。", reward),
-                            LocUtil.Format("researcher_complete_1_b", "下次拜托你帮我留意货真价实的「{0}」啦，我先逛逛店里。", nextName));
+                            LocUtil.Format("researcher_complete_1_b", "最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。", nextName));
 
                     RelicDialogueHelper.EndWithShop(completeTail, client);
                 });
@@ -199,7 +287,7 @@ namespace RelicArchive.Story
                     browseNode.NextDialogue(),
                     name,
                     "没关系，这种旧时代零件本来就不好找。",
-                    "我先看看你柜台上还有没有别的冰块科技件吧。");
+                    "我先看看你柜台上还有没有别的寒星遗迹科技件吧。");
                 RelicDialogueHelper.EndWithShop(declineTail, client);
             });
 
@@ -209,7 +297,7 @@ namespace RelicArchive.Story
                 name,
                 new[] { "这组结构数据很完整，正好能拿回去当参考。" },
                 new[] { "今天就先收这些吧，谢谢你，店主。" },
-                "抱歉，我对土里挖出来的古董不太懂，平时只研究冰层里封存的科技造物。");
+                "抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。");
             client.CompleteClientCreation(false);
             return client;
         }
@@ -282,7 +370,7 @@ namespace RelicArchive.Story
                 if (!RelicDialogueHelper.HasCash(fabPrice))
                 {
                     RelicDialogueHelper.EndWithShop(
-                        buyFabNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherRebuyNoCash, "你手头现金不足 {0} 信用点，等凑够了下次再找我拿制作机吧。我先看看柜台上的冰块遗物。", fabPrice)),
+                        buyFabNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherRebuyNoCash, "你手头现金不足 {0} 信用点，等凑够了下次再找我拿制作机吧。我先看看柜台上的寒星遗物。", fabPrice)),
                         client);
                     return;
                 }
@@ -294,6 +382,22 @@ namespace RelicArchive.Story
                     buyFabNode.NextDialogue().SetText(name, LocUtil.Get(RelicTextKeys.ResearcherRebuySuccess, "我把山姆·高留下的那台遗物制作机整理好放到你仓库里了。虽然是仿制设备，但请妥善保管，别再弄丢了。")),
                     client);
             });
+        }
+
+        private static Dialogue AppendEncyclopediaGiftIfFirstVisit(Dialogue tail, string name)
+        {
+            if (RelicQuestState.HasResearcherGiftedEncyclopedia())
+            {
+                return tail;
+            }
+
+            RelicQuestState.MarkResearcherGiftedEncyclopedia();
+            RelicDialogueHelper.GiveDirectItemOrEmporium(RelicItemIds.RelicEncyclopedia);
+            return tail.NextDialogue().SetText(
+                name,
+                LocUtil.Get(
+                    "researcher_encyclopedia_gift",
+                    "对了，初次见面，这本研究所整理的「遗物收藏图鉴」送给你——以后你用切开机开出新遗物时，里面会自动点亮对应记录。"));
         }
 
         private static Dialogue AppendSimpleFoldingBoxGiftIfReady(Dialogue tail, string name)

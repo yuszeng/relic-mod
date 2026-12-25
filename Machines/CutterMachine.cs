@@ -230,7 +230,10 @@ namespace RelicArchive.Machines
 
                 int level = CutterUpgrade.GetLevel(machine);
                 bool quantumScan = RelicAuraManager.HasQuantumScanAura();
-                if (TrySpawnUniqueSpecialRelic(blockDef))
+                if (TrySpawnConsignedRelic(blockItem, level))
+                {
+                }
+                else if (TrySpawnUniqueSpecialRelic(blockDef))
                 {
                 }
                 else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan))
@@ -241,16 +244,66 @@ namespace RelicArchive.Machines
                         RelicStateHelper.ApplyState(relic, relicDef, quality, 0);
                         RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
                     }
+                    RelicCollectionTracker.MarkUnlocked(relicDef.Id);
                     ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}, leyline={leylineResonant}).");
                 }
                 else
                 {
-                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> empty block.");
+                    GameItem junk = ItemSpawner.Spawn(PickCutEmptyJunkId());
+                    if (junk != null)
+                    {
+                        RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, junk);
+                    }
+                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> empty block (spawned 1 junk).");
                 }
             }
 
             SetBatchBlockId(string.Empty);
             MachineProgressHelper.FinishProgressTypeMachine(machine);
+        }
+
+        private static string PickCutEmptyJunkId()
+        {
+            int roll = UnityEngine.Random.Range(0, 100);
+            if (roll < 35) return "junk";
+            if (roll < 65) return "glass_shard";
+            if (roll < 85) return "empty_beer_bottle";
+            return "scrap_metal";
+        }
+
+        private bool TrySpawnConsignedRelic(GameItem blockItem, int cutterLevel)
+        {
+            if (blockItem == null || !blockItem.IsTag("TAG_CONSIGN_TARGET_ID"))
+            {
+                return false;
+            }
+
+            string targetId = blockItem.ReadTagString("TAG_CONSIGN_TARGET_ID");
+            if (!RelicCatalog.TryGetRelic(targetId, out RelicDefinition targetDef))
+            {
+                return false;
+            }
+
+            int rawQuality = blockItem.ReadTagInt("TAG_CONSIGN_TARGET_QUALITY");
+            RelicQuality expectedQuality = rawQuality == (int)RelicQuality.Perfect
+                ? RelicQuality.Perfect
+                : RelicQuality.Normal;
+
+            int damageChance = RelicDropTable.GetDamageChancePercent(cutterLevel);
+            bool damaged = UnityEngine.Random.Range(0, 100) < damageChance;
+            RelicQuality actualQuality = damaged ? RelicQuality.Damaged : expectedQuality;
+
+            GameItem relic = ItemSpawner.Spawn(targetDef.Id);
+            if (relic == null)
+            {
+                return false;
+            }
+
+            RelicStateHelper.ApplyState(relic, targetDef, actualQuality, 0);
+            RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
+            RelicCollectionTracker.MarkUnlocked(targetDef.Id);
+            ModContext.Log?.Log($"Cutter opened consigned block -> {targetDef.Id} ({actualQuality}, damaged={damaged}).");
+            return true;
         }
 
         private bool TrySpawnUniqueSpecialRelic(SealedBlockDefinition blockDef)
@@ -306,6 +359,7 @@ namespace RelicArchive.Machines
                 return false;
             }
             RelicSaveData.SetBool(saveKey, true);
+            RelicCollectionTracker.MarkUnlocked(itemId);
             RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, special);
             ModContext.Log?.Log($"Cutter opened {blockId} -> {itemId} (unique).");
             return true;

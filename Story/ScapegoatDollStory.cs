@@ -2,7 +2,6 @@ using System;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
-using RelicArchive.Showcase;
 
 namespace RelicArchive.Story
 {
@@ -119,18 +118,6 @@ namespace RelicArchive.Story
                 if (item.identifier == RelicItemIds.AncientScapegoatDoll)
                 {
                     return item;
-                }
-
-                GameGridInventory inner = RelicShowcaseItem.GetInnerGrid(item);
-                if (inner?.childItems != null)
-                {
-                    foreach (GameItem innerItem in inner.childItems)
-                    {
-                        if (innerItem != null && innerItem.identifier == RelicItemIds.AncientScapegoatDoll)
-                        {
-                            return innerItem;
-                        }
-                    }
                 }
             }
 
@@ -367,7 +354,7 @@ namespace RelicArchive.Story
                 RelicItemIds.IceBlock4,
             };
 
-            const int count = 3;
+            int count = UnityEngine.Random.Range(1, 3);
             for (int i = 0; i < count; i++)
             {
                 string id = pool[UnityEngine.Random.Range(0, pool.Length)];
