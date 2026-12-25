@@ -145,5 +145,27 @@ namespace RelicArchive.Trade
             ev.negociationDatas.Add(new NegociationData(RelicItemIds.TagRelic, -25, ev.newsName, ev.displayName));
             return ev;
         }
+
+        public static void TryQueueCounterfeitScandal()
+        {
+            try
+            {
+                StoreEventManager manager = StoreStation.Instance?.storeEventManager;
+                if (manager == null)
+                {
+                    return;
+                }
+                if (manager.IsEventActiveInDay(EventCounterfeitScandalId, 0) ||
+                    manager.IsEventActiveInDay(EventCounterfeitScandalId, 1))
+                {
+                    return;
+                }
+                manager.QueueFuturEvent(CreateCounterfeitScandalEvent(), 1, IsKnown: true);
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicMarketEvents TryQueueCounterfeitScandal failed: " + ex);
+            }
+        }
     }
 }

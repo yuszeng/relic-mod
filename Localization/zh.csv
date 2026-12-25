@@ -185,7 +185,7 @@ item_relic_refurbish_machine_name,遗物修复机
 item_relic_refurbish_machine_desc,选择目标品质并点击按钮即时修复遗物（100%成功）。普通配方：废金属×2+线缆×1；完美配方：废金属×3+线缆×2+普通电子元件×1。仿制品不可修复。
 item_relic_refurbish_machine_flavor,精密修复与表层补全合一的考古修复台。
 item_relic_aging_machine_name,遗物做旧机
-item_relic_aging_machine_desc,每晚为仓内所有遗物增加 1 晚做旧（最终售价固定 +20），不改变品质与真伪，无上限且中途取出保留累计值。
+item_relic_aging_machine_desc,每晚为仓内非消耗品遗物增加 1 晚做旧（最终售价固定 +10，上限 10 晚），不改变品质与真伪，中途取出保留累计值。
 item_relic_aging_machine_flavor,模拟百年温湿度循环的古董陈化箱。
 mech_label_relic_in,遗物
 mech_label_material_parts,材料
@@ -199,7 +199,7 @@ tt_relic_quality_counterfeit,品质: 仿制
 tt_relic_quality_normal,品质: 普通
 tt_relic_quality_perfect,品质: 完美
 mech_note_aging_name,做旧机使用说明
-mech_note_aging_body,做旧机可对任意遗物进行做旧处理，每晚固定增加20信用点最终售价（不改变品质与真伪，无累计上限，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
+mech_note_aging_body,做旧机可对非消耗品遗物进行做旧处理，每晚固定增加10信用点最终售价（不改变品质与真伪，每件上限10晚，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
 type_relic_display,旧时代遗物
 restore_target_normal,修复至普通
 restore_target_perfect,修复至完美
@@ -280,7 +280,7 @@ item_relic_ancient_scapegoat_doll_name,古代替罪泥偶
 item_relic_ancient_scapegoat_doll_desc,表面涂着粗糙陶泥、底座却刻有旧时代上层区秘纹咒印的古怪泥偶，仿佛专门用来替人承接灾厄与罪责。
 item_relic_ancient_scapegoat_doll_flavor,底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。
 # 自动收口：机器状态、特殊物品与剧情对话文案
-machine_aging_header,做旧收益: +{0}/晚
+machine_aging_header,做旧收益: +{0}/晚 (上限 {1} 晚)
 machine_aging_idle,待机: 请放入任意遗物
 machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
 machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
@@ -321,7 +321,7 @@ collector_stage2_greet,啧，总往你这小店跑，搞得像是在约会一样
 collector_stage2_task,不过说真的，只有你的地脉遗迹藏品还保留着老时代的韵味，跟上层区那些仿制品完全不一样。最近还缺一件正经老货「{1}」就能凑齐我那面展柜了，要是有的话，晚上请本小姐喝一杯也不是不行哦？
 collector_stage2_ask,最近还缺一件正经老货「{0}」就能凑齐我那面展柜了，你先替我留意着，下周我再来取。今天先逛逛你店里别的地脉遗物吧？
 collector_revisit_0_greet,又见面了，小店主。
-collector_revisit_0_ask,上周托你留意的地脉遗迹真品「{0}」，这周收到货了吗？
+collector_revisit_0_ask,上次托你留意的地脉遗迹真品「{0}」，这次收到货了吗？
 collector_revisit_1_greet,哼，本小姐按约又来啦。
 collector_revisit_1_ask,上次要的那件正经老货「{0}」，这周应该替我寻到了吧？
 collector_revisit_2_greet,喂，小店主，我可是准时来验收啦。
@@ -357,7 +357,7 @@ researcher_stage1_ask,接下来我需要一件货真价实的「{0}」做深入�
 researcher_stage2_greet,忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。
 researcher_stage2,我的集水与过滤课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的寒星遗迹遗物。手头的课题就差最后一点了，要是能凑到原装的「{1}」，应该就能彻底跑通了。
 researcher_stage2_ask,手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。你先帮忙留意着，下周我再来取，现在先看看你柜台上别的寒星遗物吧。
-researcher_revisit_0_ask,你好，店主。上周拜托你留意的寒星遗迹原装样本「{0}」，这周有找到吗？
+researcher_revisit_0_ask,你好，店主。上次拜托你留意的寒星遗迹原装样本「{0}」，这次有找到吗？
 researcher_revisit_1_ask,又见面啦，店主。上次说的那件「{0}」，这周实验室能拿到原装样品吗？
 researcher_revisit_2_ask,课题就差最后这件「{0}」就能彻底跑通了，这周有收到原装的吗？
 researcher_sam_concern,对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？
@@ -457,6 +457,7 @@ pager_btn_sam,呼叫：山姆·高
 pager_btn_officer,呼叫：危机警官（盘查）
 pager_btn_collector,呼叫：上层区收藏家
 pager_btn_noble,呼叫：顽固贵族 / 罗兰
+pager_btn_consign,呼叫：代切委托人
 item_relic_charger_machine_name,古代充能炉
 item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」，或某种同样蕴含不灭热能的奇物，每晚即可为电池充能（原版充能器的 3 倍速度）。
 item_relic_charger_machine_flavor,一半铭刻着地脉魔纹，一半焊接了冷核导流管——仿佛两个失落文明在这里握了手。
@@ -503,19 +504,19 @@ encyclopedia_locked_title,???　[未收录]
 encyclopedia_locked_desc,尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。
 researcher_encyclopedia_gift,对了，初次见面，这本研究所整理的「遗物收藏图鉴」送给你——以后你用切开机开出新遗物时，里面会自动点亮对应记录。
 tt_sealed_consign_info,代切委托: {0}（预期: {1}）
-npc_relic_consign_name,开窗赌石客
+npc_relic_consign_name,代切委托人
 consign_offer_1,老板，听说你店里有台「遗物切开机」，能把封存块完整剖开？
 consign_offer_2,我手里这块封存块已经裂开一道缝了，找人照过——里面封着的是一件「{0}」，成色还是「{1}」的！
 consign_offer_3,我自己硬砸肯定会切坏，不如拜托你代切？过两天我来取货，成了给你 {0} 信用点手工费；万一切坏了，你按原件价值的 80% 赔我就行。
 consign_choice_accept,接下代切委托（两天后取货，手工费 {0}）
-consign_accept_reply,痛快！封存块已经放你仓库了，两天后我准时过来验货取件。
+consign_accept_reply,痛快！封存块已经放你柜台上了，两天后我准时过来验货取件。
 consign_choice_decline,风险太大，暂不接单
 consign_decline_reply,行吧，那我再另找别家试试。
 consign_return_1,老板，约定取货的日子到了！我那件「{0}」（{1}）切得怎么样了？
 consign_choice_honest,老实交付真品「{0}」（收手工费 {1}）
 consign_honest_reply,成色一点没损！真不愧是专业作坊，这 {0} 信用点手工费请收好，以后有好料还找你！
 consign_choice_cheat,用贴好标签的伪装「{0}」掉包交付（收手工费 {1}）
-consign_cheat_reply,看着确实是「{0}」的品相，谢啦老板！{1} 信用点手工费放柜台上了，我先拿去出手。
+consign_cheat_reply,看着确实是「{0}」的品相，谢啦老板！{1} 信用点手工费放柜台上了，我先拿回去啦！
 consign_choice_broken,坦白切坏了，按 80% 赔偿（-{0} 信用点）
 consign_broken_no_cash,切坏了还不赔偿？你手头现金不够 {0} 信用点，明天我再来找你结账！
 consign_broken_reply,唉，算我倒霉……这 {0} 信用点赔偿我收下了，下次可得小心点。

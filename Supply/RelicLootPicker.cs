@@ -44,10 +44,10 @@ namespace RelicArchive.Supply
                     return SealedGrade.Grade4;
 
                 default:
-                    // 拾荒客：45% / 35% / 17% / 3%
-                    if (roll < 45) return SealedGrade.Grade1;
-                    if (roll < 80) return SealedGrade.Grade2;
-                    if (roll < 97) return SealedGrade.Grade3;
+                    // 拾荒客：52% / 35% / 11% / 2%
+                    if (roll < 52) return SealedGrade.Grade1;
+                    if (roll < 87) return SealedGrade.Grade2;
+                    if (roll < 98) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
             }
         }

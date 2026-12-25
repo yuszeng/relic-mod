@@ -20,29 +20,17 @@ namespace RelicArchive.Items
 
         public static void InstallPatches(Harmony harmony)
         {
-            if (harmony == null)
-            {
-                return;
-            }
-
-            MethodInfo openMethod = AccessTools.Method(
-                typeof(PaperBookRegistry),
-                nameof(PaperBookRegistry.Open),
-                new[] { typeof(PaperBookRegistry.Entry) });
-
-            if (openMethod != null)
-            {
-                harmony.Patch(
-                    openMethod,
-                    prefix: new HarmonyMethod(typeof(RelicEncyclopediaService), nameof(OpenEntryPrefix)));
-            }
+            ModHook.OnGameLoadedLate -= RefreshEntryData;
+            ModHook.OnGameLoadedLate += RefreshEntryData;
+            RefreshEntryData();
         }
 
-        private static void OpenEntryPrefix(PaperBookRegistry.Entry entry)
+        public static void RefreshEntryData()
         {
             try
             {
-                if (entry == null || entry.fullId != EncyclopediaFullId || entry.data == null)
+                PaperBookRegistry.Entry entry = PaperBookRegistry.Resolve(EncyclopediaFullId);
+                if (entry == null || entry.data == null)
                 {
                     return;
                 }
@@ -52,7 +40,6 @@ namespace RelicArchive.Items
                     cachedTemplate = entry.data.Clone();
                 }
 
-                // 若上一次打开的 UI 实例仍存活，先关闭以确保每次打开都重新按最新收集状态构建
                 if (entry.open != null && entry.open.IsAlive)
                 {
                     entry.open.Close();
@@ -65,7 +52,7 @@ namespace RelicArchive.Items
             }
             catch (Exception ex)
             {
-                ModContext.Log?.Error("RelicEncyclopediaService OpenEntryPrefix failed: " + ex);
+                ModContext.Log?.Error("RelicEncyclopediaService RefreshEntryData failed: " + ex);
             }
         }
 
@@ -115,7 +102,7 @@ namespace RelicArchive.Items
                     }
 
                     string spriteId = el.sprite.Substring(SpritePrefix.Length);
-                    if (!spriteId.StartsWith("relic_", StringComparison.Ordinal))
+                    if (!IsCollectibleSprite(spriteId))
                     {
                         continue;
                     }
@@ -138,6 +125,17 @@ namespace RelicArchive.Items
                     }
                 }
             }
+        }
+
+        private static bool IsCollectibleSprite(string spriteId)
+        {
+            if (string.IsNullOrEmpty(spriteId))
+            {
+                return false;
+            }
+            return RelicCatalog.TryGetRelic(spriteId, out _)
+                || spriteId == RelicItemIds.ChargerMachine
+                || spriteId == RelicItemIds.FurnaceMachine;
         }
     }
 }

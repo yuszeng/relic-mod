@@ -13,19 +13,10 @@ namespace RelicArchive.Story
             {
                 return null;
             }
-            var inventories = new[]
+            var allItems = EmporiumEntry.Instance.GetAllOwnedItems();
+            if (allItems != null)
             {
-                EmporiumEntry.Instance.backInvinvElement,
-                EmporiumEntry.Instance.frontInvinvElement,
-                EmporiumEntry.Instance.backInvinvElementCounter,
-            };
-            foreach (var inv in inventories)
-            {
-                if (inv?.childItems == null)
-                {
-                    continue;
-                }
-                foreach (GameItem item in inv.childItems)
+                foreach (GameItem item in allItems)
                 {
                     if (item != null && predicate(item))
                     {
@@ -82,7 +73,8 @@ namespace RelicArchive.Story
             string iconItemId,
             string choiceLabel,
             string playerSpeech,
-            Action<Dialogue> onChosen)
+            Action<Dialogue> onChosen,
+            Func<bool> choiceEnabled = null)
         {
             if (parent == null)
             {
@@ -94,7 +86,7 @@ namespace RelicArchive.Story
             {
                 icon = DirectoryMaster.Item("postit");
             }
-            parent.AddChoice(icon, choiceLabel, string.Empty, replyNode, () => onChosen?.Invoke(replyNode));
+            parent.AddChoice(icon, choiceLabel, string.Empty, replyNode, () => onChosen?.Invoke(replyNode), choiceEnabled);
         }
 
         public static void EndWithShop(Dialogue node, StoreClient client, Action beforeIntroduce = null)
@@ -102,7 +94,11 @@ namespace RelicArchive.Story
             node.SetEndAction(delegate
             {
                 beforeIntroduce?.Invoke();
-                client.OnIntroduced();
+                if (client != null)
+                {
+                    client.dismissable = true;
+                    client.OnIntroduced();
+                }
             });
         }
 
@@ -155,6 +151,52 @@ namespace RelicArchive.Story
                 return;
             }
             GameItem item = DirectoryMaster.Item(itemId);
+            if (item != null)
+            {
+                GraphUtils.EmporiumTryAdd(item);
+            }
+        }
+
+        /// <summary>
+        /// 仿照原版 NPC 赠礼逻辑：优先放到前柜台桌面上（owned=true），柜台满时再回退到店铺库存。
+        /// </summary>
+        public static void GiveItemOnTableOrEmporium(string itemId)
+        {
+            if (PlayerStore.Instance == null || string.IsNullOrEmpty(itemId))
+            {
+                return;
+            }
+            GameItem item = DirectoryMaster.Item(itemId);
+            if (item == null)
+            {
+                return;
+            }
+            GiveItemOnTableOrEmporium(item, itemId);
+        }
+
+        public static void GiveItemOnTableOrEmporium(GameItem item, string fallbackItemId = null)
+        {
+            if (PlayerStore.Instance == null || item == null)
+            {
+                return;
+            }
+            if (EmporiumEntry.Instance != null &&
+                EmporiumEntry.Instance.frontInvinvElement != null &&
+                EmporiumEntry.Instance.frontInvinvElement.CanTakeAnything())
+            {
+                if (PlayerStore.Instance.TryAddDirectSellingItemToTable(item, isOwend: true))
+                {
+                    return;
+                }
+                if (!string.IsNullOrEmpty(fallbackItemId))
+                {
+                    item = DirectoryMaster.Item(fallbackItemId);
+                }
+                else
+                {
+                    return;
+                }
+            }
             if (item != null)
             {
                 GraphUtils.EmporiumTryAdd(item);

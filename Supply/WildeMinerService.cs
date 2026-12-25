@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Items;
+using RelicArchive.Story;
 
 namespace RelicArchive.Supply
 {
@@ -139,7 +140,7 @@ namespace RelicArchive.Supply
                     GameItem cutter = DirectoryMaster.Item(RelicItemIds.CutterMachine);
                     if (cutter != null)
                     {
-                        GraphUtils.EmporiumTryAdd(cutter);
+                        RelicDialogueHelper.GiveItemOnTableOrEmporium(cutter);
                     }
                 }
             }

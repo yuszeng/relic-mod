@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
+using RelicArchive.Trade;
 
 namespace RelicArchive.Story
 {
@@ -62,7 +63,9 @@ namespace RelicArchive.Story
                 int cheatDueDay = RelicSaveData.GetInt(CheatDueDayKey, day + 2);
                 if (day >= cheatDueDay)
                 {
-                    if (UnityEngine.Random.Range(0, 100) < 50)
+                    bool isUpper = RelicSaveData.GetBool(IsUpperKey, false);
+                    int catchChance = isUpper ? 85 : 75;
+                    if (UnityEngine.Random.Range(0, 100) < catchChance)
                     {
                         RelicSaveData.SetInt(VisitDayKey, day);
                         manager.TryAddClient(CreateFollowupClient(), noDuplicate: true);
@@ -94,9 +97,23 @@ namespace RelicArchive.Story
             }
         }
 
+        public static StoreClient CreateDebugClient()
+        {
+            int status = RelicSaveData.GetInt(StatusKey, 0);
+            if (status == 1)
+            {
+                return CreateReturnClient();
+            }
+            if (status == 2)
+            {
+                return CreateFollowupClient();
+            }
+            return CreateOfferClient();
+        }
+
         public static StoreClient CreateOfferClient()
         {
-            string name = LocUtil.Get("npc_relic_consign_name", "开窗赌石客");
+            string name = LocUtil.Get("npc_relic_consign_name", "代切委托人");
             bool isUpper = UnityEngine.Random.Range(0, 100) < 50;
             string spriteName = isUpper
                 ? SpriteDict.GetRandomUpperSpriteName()
@@ -113,7 +130,7 @@ namespace RelicArchive.Story
             string targetName = LocUtil.Get($"item_{targetDef.Id}_name", targetDef.Id);
             string qualityLabel = RelicStateHelper.GetQualityDisplay(expectedQuality);
             int expectedValue = ComputeExpectedValue(targetDef, expectedQuality);
-            int fee = Math.Max(80, (int)Math.Round(expectedValue * 0.30, MidpointRounding.AwayFromZero));
+            int fee = Math.Max(60, (int)Math.Round(expectedValue * 0.25, MidpointRounding.AwayFromZero));
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
@@ -121,23 +138,26 @@ namespace RelicArchive.Story
                 name,
                 LocUtil.Get("consign_offer_1", "老板，听说你店里有台「遗物切开机」，能把封存块完整剖开？"),
                 LocUtil.Format("consign_offer_2", "我手里这块封存块已经裂开一道缝了，找人照过——里面封着的是一件「{0}」，成色还是「{1}」的！", targetName, qualityLabel),
-                LocUtil.Format("consign_offer_3", "我自己硬砸肯定会切坏，不如拜托你代切？过两天我来取货，成了给你 {0} 信用点手工费；万一切坏了，你按原件价值的 80% 赔我就行。", fee));
+                LocUtil.Format("consign_offer_3", "我自己硬砸肯定会切坏，不如拜托你代切？过两天我来取货，成了给你 {0} 信用点手工费；万一切坏了须交还残件并赔原值 50%，弄丢了可要按 150% 赔！", fee));
 
             string acceptText = LocUtil.Format("consign_choice_accept", "接下代切委托（两天后取货，手工费 {0}）", fee);
             RelicDialogueHelper.AddBranch(tail, "$", acceptText, acceptText, acceptNode =>
             {
+                bool isMid = targetDef.Tier == RelicTier.Mid;
                 string blockId = targetDef.Category == RelicCategory.TechIce
-                    ? RelicItemIds.IceBlock3
-                    : RelicItemIds.EarthBlock3;
+                    ? (isMid ? RelicItemIds.IceBlock2 : RelicItemIds.IceBlock3)
+                    : (isMid ? RelicItemIds.EarthBlock2 : RelicItemIds.EarthBlock3);
                 GameItem block = ItemSpawner.Spawn(blockId);
                 if (block != null)
                 {
                     block.ModifyTag("TAG_CONSIGN_TARGET_ID", t => t.Enable().SetString(targetDef.Id), skipValidate: true);
                     block.ModifyTag("TAG_CONSIGN_TARGET_QUALITY", t => t.Enable().SetInt((int)expectedQuality), skipValidate: true);
                     block.unitValue = 0;
-                    GraphUtils.EmporiumTryAdd(block);
+                    RelicDialogueHelper.GiveItemOnTableOrEmporium(block);
                 }
 
+                RelicSaveData.SetBool(IsUpperKey, isUpper);
+                RelicSaveData.SetString(SpriteNameKey, spriteName);
                 RelicSaveData.SetInt(StatusKey, 1);
                 RelicSaveData.SetString(TargetIdKey, targetDef.Id);
                 RelicSaveData.SetInt(ExpectedQualityKey, (int)expectedQuality);
@@ -146,7 +166,7 @@ namespace RelicArchive.Story
                 RelicDialogueHelper.EndWithLeave(
                     acceptNode.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("consign_accept_reply", "痛快！封存块已经放你仓库了，两天后我准时过来验货取件。")));
+                        LocUtil.Get("consign_accept_reply", "痛快！封存块已经放你柜台上了，两天后我准时过来验货取件。")));
             });
 
             string declineText = LocUtil.Get("consign_choice_decline", "风险太大，暂不接单");
@@ -166,7 +186,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateReturnClient()
         {
-            string name = LocUtil.Get("npc_relic_consign_name", "开窗赌石客");
+            string name = LocUtil.Get("npc_relic_consign_name", "代切委托人");
             bool isUpper = RelicSaveData.GetBool(IsUpperKey, false);
             string spriteName = RelicSaveData.GetString(SpriteNameKey, string.Empty);
             StoreClient client = CreateShell(ReturnClientId, name, isUpper, spriteName);
@@ -189,8 +209,9 @@ namespace RelicArchive.Story
             string targetName = LocUtil.Get($"item_{targetDef.Id}_name", targetDef.Id);
             string qualityLabel = RelicStateHelper.GetQualityDisplay(expectedQuality);
             int expectedValue = ComputeExpectedValue(targetDef, expectedQuality);
-            int fee = Math.Max(80, (int)Math.Round(expectedValue * 0.30, MidpointRounding.AwayFromZero));
-            int compensation = Math.Max(100, (int)Math.Round(expectedValue * 0.80, MidpointRounding.AwayFromZero));
+            int fee = Math.Max(60, (int)Math.Round(expectedValue * 0.25, MidpointRounding.AwayFromZero));
+            int damagedCompensation = Math.Max(60, (int)Math.Round(expectedValue * 0.50, MidpointRounding.AwayFromZero));
+            int lostCompensation = Math.Max(150, (int)Math.Round(expectedValue * 1.50, MidpointRounding.AwayFromZero));
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
@@ -198,71 +219,114 @@ namespace RelicArchive.Story
                 name,
                 LocUtil.Format("consign_return_1", "老板，约定取货的日子到了！我那件「{0}」（{1}）切得怎么样了？", targetName, qualityLabel));
 
-            GameItem honestItem = FindHonestMatch(targetId, expectedQuality);
-            GameItem cheatItem = FindCheatMatch(targetId, expectedQuality);
-
-            if (honestItem != null)
-            {
-                string honestBtn = LocUtil.Format("consign_choice_honest", "老实交付真品「{0}」（收手工费 {1}）", targetName, fee);
-                RelicDialogueHelper.AddBranch(tail, "$", honestBtn, honestBtn, node =>
+            string deliverBtn = LocUtil.Format("consign_choice_deliver", "交付柜台上的「{0}」（收手工费 {1}）", targetName, fee);
+            RelicDialogueHelper.AddBranch(
+                tail,
+                "$",
+                deliverBtn,
+                deliverBtn,
+                node =>
                 {
-                    honestItem.Destroy();
-                    RelicDialogueHelper.GrantCash(fee);
-                    RelicSaveData.SetInt(StatusKey, 0);
-                    RelicSaveData.SetInt(CooldownDayKey, day + 3);
-                    RelicDialogueHelper.EndWithLeave(
-                        node.NextDialogue().SetText(
-                            name,
-                            LocUtil.Format("consign_honest_reply", "成色一点没损！真不愧是专业作坊，这 {0} 信用点手工费请收好，以后有好料还找你！", fee)));
-                });
-            }
+                    // 每次点击都新建独立回复节点，避免复用上次打趣节点残留的 SetNextDialogue(tail)
+                    Dialogue reply = new Dialogue();
+                    node.SetNextDialogue(reply);
 
-            if (cheatItem != null)
-            {
-                string cheatBtn = LocUtil.Format("consign_choice_cheat", "用贴好标签的伪装「{0}」掉包交付（收手工费 {1}）", targetName, fee);
-                RelicDialogueHelper.AddBranch(tail, "$", cheatBtn, cheatBtn, node =>
-                {
-                    cheatItem.Destroy();
-                    RelicDialogueHelper.GrantCash(fee);
-                    RelicSaveData.SetInt(StatusKey, 2);
-                    RelicSaveData.SetInt(CheatDueDayKey, day + 1);
-                    RelicDialogueHelper.EndWithLeave(
-                        node.NextDialogue().SetText(
-                            name,
-                            LocUtil.Format("consign_cheat_reply", "看着确实是「{0}」的品相，谢啦老板！{1} 信用点手工费放柜台上了，我先拿去出手。", qualityLabel, fee)));
-                });
-            }
+                    GameItem honestItem = FindHonestMatchOnCounter(targetId, expectedQuality);
+                    if (honestItem != null)
+                    {
+                        honestItem.Destroy();
+                        RelicDialogueHelper.GrantCash(fee);
+                        RelicSaveData.SetInt(StatusKey, 0);
+                        RelicSaveData.SetInt(CooldownDayKey, day + 3);
+                        RelicDialogueHelper.EndWithLeave(
+                            reply.SetText(
+                                name,
+                                LocUtil.Format("consign_honest_reply", "成色一点没损！真不愧是专业作坊，这 {0} 信用点手工费请收好，以后有好料还找你！", fee)));
+                        return;
+                    }
 
-            string brokenBtn = LocUtil.Format("consign_choice_broken", "坦白切坏了，按 80% 赔偿（-{0} 信用点）", compensation);
+                    GameItem cheatItem = FindCheatMatchOnCounter(targetId, expectedQuality);
+                    if (cheatItem != null)
+                    {
+                        cheatItem.Destroy();
+                        RelicDialogueHelper.GrantCash(fee);
+                        RelicSaveData.SetInt(StatusKey, 2);
+                        RelicSaveData.SetInt(CheatDueDayKey, day + 1);
+                        RelicDialogueHelper.EndWithLeave(
+                            reply.SetText(
+                                name,
+                                LocUtil.Format("consign_cheat_reply", "看着确实是「{0}」的品相，谢啦老板！{1} 信用点手工费放柜台上了，我先拿回去啦！", qualityLabel, fee)));
+                        return;
+                    }
+
+                    string banterText = HasAnyItemOnCounter()
+                        ? LocUtil.Format("consign_wrong_item_banter", "老板，你摆上来这件可不是我托你切的「{0}」（{1}）吧？别拿别的东西糊弄我呀～", targetName, qualityLabel)
+                        : LocUtil.Format("consign_missing_banter", "老板，你这柜台上怎么空空如也的，是在跟我演「皇帝的新遗物」吗？快把「{0}」（{1}）摆上来呀～", targetName, qualityLabel);
+                    reply.SetText(name, banterText).SetNextDialogue(tail);
+                });
+
+            string brokenBtn = LocUtil.Format("consign_choice_broken", "坦白切坏，交还柜台上的残件并赔 50%（-{0} 信用点）", damagedCompensation);
             RelicDialogueHelper.AddBranch(tail, null, brokenBtn, brokenBtn, node =>
             {
-                if (!RelicDialogueHelper.HasCash(compensation))
+                Dialogue reply = new Dialogue();
+                node.SetNextDialogue(reply);
+
+                GameItem damagedItem = FindDamagedMatchOnCounter(targetId);
+                if (damagedItem == null)
                 {
-                    RelicSaveData.SetInt(DueDayKey, day + 1);
-                    RelicDialogueHelper.EndWithLeave(
-                        node.NextDialogue().SetText(
-                            name,
-                            LocUtil.Format("consign_broken_no_cash", "切坏了还不赔偿？你手头现金不够 {0} 信用点，明天我再来找你结账！", compensation)));
+                    reply.SetText(
+                        name,
+                        LocUtil.Format("consign_broken_missing_item", "你说切坏了？那把切坏的「{0}」残件摆到柜台上来给我看！要是弄丢了，就按遗失 150% 赔偿！", targetName))
+                        .SetNextDialogue(tail);
                     return;
                 }
 
-                RelicDialogueHelper.SpendCash(compensation);
+                if (!RelicDialogueHelper.HasCash(damagedCompensation))
+                {
+                    RelicSaveData.SetInt(DueDayKey, day + 1);
+                    RelicDialogueHelper.EndWithLeave(
+                        reply.SetText(
+                            name,
+                            LocUtil.Format("consign_broken_no_cash", "切坏了还不赔偿？你手头现金不够 {0} 信用点，明天我再来找你结账！", damagedCompensation)));
+                    return;
+                }
+
+                damagedItem.Destroy();
+                RelicDialogueHelper.SpendCash(damagedCompensation);
                 RelicSaveData.SetInt(StatusKey, 0);
                 RelicSaveData.SetInt(CooldownDayKey, day + 3);
                 RelicDialogueHelper.EndWithLeave(
-                    node.NextDialogue().SetText(
+                    reply.SetText(
                         name,
-                        LocUtil.Format("consign_broken_reply", "唉，算我倒霉……这 {0} 信用点赔偿我收下了，下次可得小心点。", compensation)));
+                        LocUtil.Format("consign_broken_reply", "唉，残件我先收回，这 {0} 信用点赔偿我也收下了，下次手稳着点吧。", damagedCompensation)));
             });
 
-            string delayBtn = LocUtil.Get("consign_choice_delay", "还没切好，再宽限两天");
-            RelicDialogueHelper.AddBranch(tail, "postit", delayBtn, delayBtn, node =>
+            string lostBtn = LocUtil.Format("consign_choice_lost", "物件遗失/无法交付，按 150% 赔偿（-{0} 信用点，声望 -15）", lostCompensation);
+            RelicDialogueHelper.AddBranch(tail, null, lostBtn, lostBtn, node =>
             {
-                RelicSaveData.SetInt(DueDayKey, day + 2);
+                Dialogue reply = new Dialogue();
+                node.SetNextDialogue(reply);
+
+                string factionId = isUpper ? StoreReputation.FACTION_UPPER_LEVEL : StoreReputation.FACTION_LOWER_LEVEL;
+                if (!RelicDialogueHelper.HasCash(lostCompensation))
+                {
+                    StoreReputation.ModReputation(factionId, -5, notify: true);
+                    RelicSaveData.SetInt(DueDayKey, day + 1);
+                    RelicDialogueHelper.EndWithLeave(
+                        reply.SetText(
+                            name,
+                            LocUtil.Format("consign_lost_no_cash", "东西弄没了连 {0} 信用点都赔不起？明天备齐钱，不然别怪我不客气！", lostCompensation)));
+                    return;
+                }
+
+                RelicDialogueHelper.SpendCash(lostCompensation);
+                StoreReputation.ModReputation(factionId, -15, notify: true);
+                RelicSaveData.SetInt(StatusKey, 0);
+                RelicSaveData.SetInt(CooldownDayKey, day + 5);
                 RelicDialogueHelper.EndWithLeave(
-                    node.NextDialogue().SetText(
+                    reply.SetText(
                         name,
-                        LocUtil.Get("consign_delay_reply", "行，那我两天后再来一趟，别给我拖太久啊。")));
+                        LocUtil.Format("consign_lost_reply", "东西交不出来，这 {0} 信用点赔款我拿走了，以后绝不会再把好料托付给你！", lostCompensation)));
             });
 
             client.AddBasicDialog();
@@ -272,7 +336,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateFollowupClient()
         {
-            string name = LocUtil.Get("npc_relic_consign_name", "开窗赌石客");
+            string name = LocUtil.Get("npc_relic_consign_name", "代切委托人");
             bool isUpper = RelicSaveData.GetBool(IsUpperKey, false);
             string spriteName = RelicSaveData.GetString(SpriteNameKey, string.Empty);
             StoreClient client = CreateShell(FollowupClientId, name, isUpper, spriteName);
@@ -285,7 +349,7 @@ namespace RelicArchive.Story
                 ? ComputeExpectedValue(def, expectedQuality)
                 : 300;
             string targetName = LocUtil.Get($"item_{targetId}_name", targetId);
-            int penalty = Math.Max(150, expectedValue);
+            int penalty = Math.Max(150, (int)Math.Round(expectedValue * 1.30, MidpointRounding.AwayFromZero));
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
@@ -297,30 +361,42 @@ namespace RelicArchive.Story
             string payBtn = LocUtil.Format("consign_choice_pay_penalty", "赔钱息事宁人（-{0} 信用点）", penalty);
             RelicDialogueHelper.AddBranch(tail, "$", payBtn, payBtn, node =>
             {
-                int actualPay = Math.Min(PlayerStore.Instance != null ? PlayerStore.Instance.GetCash() : 0, penalty);
-                if (actualPay > 0)
+                Dialogue reply = new Dialogue();
+                node.SetNextDialogue(reply);
+
+                if (!RelicDialogueHelper.HasCash(penalty))
                 {
-                    RelicDialogueHelper.SpendCash(actualPay);
+                    reply.SetText(
+                        name,
+                        LocUtil.Format("consign_penalty_no_cash", "少装穷！手头连 {0} 信用点都不够还想打发我？没钱就别想息事宁人！", penalty))
+                        .SetNextDialogue(tail);
+                    return;
                 }
+
+                RelicDialogueHelper.SpendCash(penalty);
                 RelicSaveData.SetInt(StatusKey, 0);
-                RelicSaveData.SetInt(CooldownDayKey, day + 4);
+                RelicSaveData.SetInt(CooldownDayKey, day + 6);
                 RelicDialogueHelper.EndWithLeave(
-                    node.NextDialogue().SetText(
+                    reply.SetText(
                         name,
                         LocUtil.Get("consign_pay_penalty_reply", "算你识相！这笔账两清了，以后好自为之。")));
             });
 
-            string refuseBtn = LocUtil.Get("consign_choice_refuse_penalty", "拒不承认，赶他出门（降低声望）");
+            string refuseBtn = LocUtil.Get("consign_choice_refuse_penalty", "拒不承认，赶他出门（声望 -30，14天内不再来代切）");
             RelicDialogueHelper.AddBranch(tail, null, refuseBtn, refuseBtn, node =>
             {
                 string factionId = isUpper ? StoreReputation.FACTION_UPPER_LEVEL : StoreReputation.FACTION_LOWER_LEVEL;
-                StoreReputation.ModReputation(factionId, -15, notify: true);
+                StoreReputation.ModReputation(factionId, -30, notify: true);
+                if (UnityEngine.Random.Range(0, 100) < 50)
+                {
+                    RelicMarketEvents.TryQueueCounterfeitScandal();
+                }
                 RelicSaveData.SetInt(StatusKey, 0);
-                RelicSaveData.SetInt(CooldownDayKey, day + 5);
+                RelicSaveData.SetInt(CooldownDayKey, day + 14);
                 RelicDialogueHelper.EndWithLeave(
                     node.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("consign_refuse_penalty_reply", "好啊，黑店老板！你等着，我这就去街面上把你的丑事全抖出来！")));
+                        LocUtil.Get("consign_refuse_penalty_reply", "好啊，黑店老板！你等着，我这就去街面上把你的丑事全抖出来，看谁还敢找你代切！")));
             });
 
             client.AddBasicDialog();
@@ -336,6 +412,8 @@ namespace RelicArchive.Story
             client.spriteName = !string.IsNullOrEmpty(spriteName)
                 ? spriteName
                 : (isUpper ? SpriteDict.GetRandomUpperSpriteName() : SpriteDict.GetRandomLowerLevelSpriteName());
+            client.dismissable = false;
+            client.clientIntent = StoreClient.ClientIntent.DIALOGUE;
             client.clientFaction = isUpper ? StoreReputation.FACTION_UPPER_LEVEL : StoreReputation.FACTION_LOWER_LEVEL;
             if (isUpper)
             {
@@ -350,10 +428,13 @@ namespace RelicArchive.Story
 
         private static RelicDefinition RollConsignTarget()
         {
+            RelicTier desiredTier = UnityEngine.Random.Range(0, 100) < 50
+                ? RelicTier.Mid
+                : RelicTier.High;
             var pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.Tier == RelicTier.High)
+                if (def.Tier == desiredTier)
                 {
                     pool.Add(def);
                 }
@@ -369,50 +450,63 @@ namespace RelicArchive.Story
             return Math.Max(50, (int)Math.Round(def.BaseValue * (mult / 100.0), MidpointRounding.AwayFromZero));
         }
 
-        private static GameItem FindHonestMatch(string targetId, RelicQuality expectedQuality)
+        private static GameItem FindHonestMatchOnCounter(string targetId, RelicQuality expectedQuality)
         {
-            return FindMatchingRelic(item =>
+            return FindCounterMatchingRelic(item =>
                 item.identifier == targetId &&
                 RelicStateHelper.IsAuthentic(item) &&
                 RelicStateHelper.GetQuality(item) >= expectedQuality);
         }
 
-        private static GameItem FindCheatMatch(string targetId, RelicQuality expectedQuality)
+        private static GameItem FindDamagedMatchOnCounter(string targetId)
         {
-            return FindMatchingRelic(item =>
+            return FindCounterMatchingRelic(item =>
+                item.identifier == targetId &&
+                RelicStateHelper.IsAuthentic(item) &&
+                RelicStateHelper.GetQuality(item) == RelicQuality.Damaged);
+        }
+
+        private static GameItem FindCheatMatchOnCounter(string targetId, RelicQuality expectedQuality)
+        {
+            return FindCounterMatchingRelic(item =>
                 item.identifier == targetId &&
                 RelicStateHelper.GetDisplayedQuality(item) >= expectedQuality &&
                 (!RelicStateHelper.IsAuthentic(item) || RelicStateHelper.GetQuality(item) < expectedQuality));
         }
 
-        private static GameItem FindMatchingRelic(Func<GameItem, bool> predicate)
+        private static bool HasAnyItemOnCounter()
+        {
+            return FindCounterMatchingRelic(_ => true) != null;
+        }
+
+        private static GameItem FindCounterMatchingRelic(Func<GameItem, bool> predicate)
         {
             if (EmporiumEntry.Instance == null || predicate == null)
             {
                 return null;
             }
 
-            var inventories = new[]
+            var counters = new[]
             {
                 EmporiumEntry.Instance.backInvinvElement,
                 EmporiumEntry.Instance.frontInvinvElement,
                 EmporiumEntry.Instance.backInvinvElementCounter,
-                EmporiumEntry.Instance.showcaseElement,
             };
 
-            foreach (var inv in inventories)
+            foreach (var counter in counters)
             {
-                if (inv?.childItems == null)
+                if (counter == null)
                 {
                     continue;
                 }
-                foreach (GameItem item in inv.childItems)
+                var items = GraphUtils.FindAllChildrenType<GameItem>(counter);
+                if (items == null)
                 {
-                    if (item == null)
-                    {
-                        continue;
-                    }
-                    if (predicate(item))
+                    continue;
+                }
+                foreach (GameItem item in items)
+                {
+                    if (item != null && predicate(item))
                     {
                         return item;
                     }

@@ -38,6 +38,7 @@ namespace RelicArchive.Core
                 return item;
             }
 
+            item.useSpriteFromMod = false;
             item.SetSpriteAndShape(fallbackAtlas, fallbackSprite);
             if (gridWidth > 0 && gridHeight > 0)
             {

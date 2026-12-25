@@ -120,7 +120,7 @@ namespace RelicArchive.Machines
                     GameItem item = DirectoryMaster.Item(machineId);
                     if (item != null)
                     {
-                        GraphUtils.EmporiumTryAdd(item);
+                        RelicDialogueHelper.GiveItemOnTableOrEmporium(item);
                     }
                 }
                 ModContext.Log?.Log("Granted CutterMachine, RefurbishMachine & AgingMachine on Wilde restoration unlock.");

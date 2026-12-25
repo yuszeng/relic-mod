@@ -8,16 +8,16 @@ namespace RelicArchive.Machines
 {
     /// <summary>
     /// 做旧机（Phase 4）：
-    /// - 每晚固定为仓内所有遗物增加 1 晚做旧（最终售价 +5，不乘品质倍率）。
-    /// - 不改变品质与真伪，无累计上限，中途取出保留累计值，放回继续累计，不可安装加速模组。
+    /// - 每晚固定为仓内未达上限的非消耗品遗物增加 1 晚做旧（默认 +10，不乘品质倍率，上限 10 晚）。
+    /// - 不改变品质与真伪，中途取出保留累计值，放回继续累计，不可安装加速模组。
     /// 面板顺序（发布后不可变更）：电源(0) / 做旧仓(1) / 状态(2) / 便签(3)。
     /// </summary>
     internal static class AgingMachine
     {
         public const int Price = 500;
         private const int PowerDraw = 3;
-        private const int GridW = 9;
-        private const int GridH = 6;
+        private const int GridW = 6;
+        private const int GridH = 4;
 
         public static GameItem Create()
         {
@@ -49,6 +49,7 @@ namespace RelicArchive.Machines
             chamberGrid.mayInventoryAddItemFunc = (item, inv) =>
                 item != null
                 && item.IsTag(RelicItemIds.TagRelic)
+                && !item.IsTag(RelicItemIds.TagUseCharges)
                 && (prevRule == null || prevRule(item, inv));
             RelicMachineCommon.RefuseTurboBoosters(chamberGrid);
 
@@ -94,7 +95,7 @@ namespace RelicArchive.Machines
                     return;
                 }
 
-                List<GameItem> relics = GetRelicsInChamber();
+                List<GameItem> relics = GetAgeableRelicsInChamber();
                 if (relics.Count == 0)
                 {
                     RefreshStatus();
@@ -128,12 +129,16 @@ namespace RelicArchive.Machines
                 return;
             }
 
-            List<GameItem> relics = GetRelicsInChamber();
-            string header = LocUtil.Format(RelicTextKeys.MachineAgingHeader, "做旧收益: +{0}/晚", RelicBalance.AgingValuePerNight);
+            List<GameItem> relics = GetAgeableRelicsInChamber();
+            string header = LocUtil.Format(RelicTextKeys.MachineAgingHeader, "做旧收益: +{0}/晚 (上限 {1} 晚)", RelicBalance.AgingValuePerNight, RelicStateHelper.MaxAgingNights);
             if (relics.Count == 0)
             {
                 machine.ModifyTag(RelicMachineAnimator.AgingActiveTag, s => s.Enable().SetInt(0));
-                statusText.SetText(header + "\n" + LocUtil.Get(RelicTextKeys.MachineAgingIdle, "待机: 请放入任意遗物"));
+                bool hasAnyRelic = chamberGrid?.childItems != null && chamberGrid.childItems.Count > 0;
+                string idleLine = hasAnyRelic
+                    ? LocUtil.Get("machine_aging_maxed", "待机: 仓内遗物均已达到做旧上限")
+                    : LocUtil.Get(RelicTextKeys.MachineAgingIdle, "待机: 请放入非消耗品遗物");
+                statusText.SetText(header + "\n" + idleLine);
                 return;
             }
 
@@ -145,7 +150,7 @@ namespace RelicArchive.Machines
             statusText.SetText(header + "\n" + powerLine);
         }
 
-        private List<GameItem> GetRelicsInChamber()
+        private List<GameItem> GetAgeableRelicsInChamber()
         {
             List<GameItem> result = new List<GameItem>();
             List<GameItem> items = chamberGrid?.childItems;
@@ -155,7 +160,7 @@ namespace RelicArchive.Machines
             }
             foreach (GameItem item in items)
             {
-                if (item != null && item.IsTag(RelicItemIds.TagRelic))
+                if (RelicStateHelper.CanAgeFurther(item))
                 {
                     result.Add(item);
                 }

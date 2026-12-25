@@ -14,7 +14,7 @@ namespace RelicArchive.Machines
     /// </summary>
     internal static class CutterMachine
     {
-        public const int Price = 400;
+        public const int Price = 250;
         private const int PowerDraw = 4;
         private const int GridW = 9;
         private const int GridH = 6;
@@ -404,35 +404,84 @@ namespace RelicArchive.Machines
                 levelLine += $" [{pts}/{req}]";
             }
 
-            string speedLine = LocUtil.Format(RelicTextKeys.MachineCutterSpeed, "工作速度: {0}/天 (普通块需12 / 极寒·古雕需24)", speed);
+            string speedLine = LocUtil.Format(RelicTextKeys.MachineCutterSpeed, "工作速度: {0}/天 (普通块12 / 极寒·古雕24)", speed);
             string state = MachineProgressHelper.GetMachineState(machine);
+            bool working = state == StateWorking;
+            GameItem targetBlock = working
+                ? (FindSealedBlockById(GetBatchBlockId()) ?? FindFirstSealedBlock())
+                : FindFirstSealedBlock();
+
             string workLine;
-            if (state == StateWorking)
+            string probLine = string.Empty;
+            if (working)
             {
                 (int cur, int target) = MachineProgressHelper.GetProgress(machine);
+                string blockName = targetBlock != null
+                    ? LocUtil.Get($"item_{targetBlock.identifier}_name", targetBlock.identifier)
+                    : LocUtil.Get("machine_cutter_unknown_block", "封存块");
                 workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
-                    ? LocUtil.Format(RelicTextKeys.MachineCutterCutting, "切开中: {0}/{1}", cur, target)
-                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerProg, "缺少电力 ({0}/{1})", cur, target);
+                    ? LocUtil.Format(RelicTextKeys.MachineCutterCutting, "今晚切开: {0} ({1}/{2})", blockName, cur, target)
+                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerProg, "缺少电力: {0} ({1}/{2})", blockName, cur, target);
+                probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct);
+            }
+            else if (targetBlock != null)
+            {
+                int reqWork = RelicCatalog.TryGetSealedBlock(targetBlock.identifier, out SealedBlockDefinition def) && def.Grade == SealedGrade.Grade4
+                    ? RelicBalance.CutterWorkGrade4
+                    : RelicBalance.CutterWorkNormal;
+                string blockName = LocUtil.Get($"item_{targetBlock.identifier}_name", targetBlock.identifier);
+                workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
+                    ? LocUtil.Format(RelicTextKeys.MachineCutterReady, "今晚预计: {0} (需工作量 {1})", blockName, reqWork)
+                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerWork, "缺少电力: {0} (需工作量 {1})", blockName, reqWork);
+                probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct);
             }
             else
             {
-                GameItem next = FindFirstSealedBlock();
-                if (next != null)
-                {
-                    int reqWork = RelicCatalog.TryGetSealedBlock(next.identifier, out SealedBlockDefinition def) && def.Grade == SealedGrade.Grade4
-                        ? RelicBalance.CutterWorkGrade4
-                        : RelicBalance.CutterWorkNormal;
-                    workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
-                        ? LocUtil.Format(RelicTextKeys.MachineCutterReady, "就绪: 待切(需工作量 {0})", reqWork)
-                        : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerWork, "缺少电力 (需工作量 {0})", reqWork);
-                }
-                else
-                {
-                    workLine = LocUtil.Get(RelicTextKeys.MachineCutterIdle, "待机: 请放入封存冰块或土块");
-                }
+                workLine = LocUtil.Get(RelicTextKeys.MachineCutterIdle, "待机: 请放入封存冰块或土块");
             }
 
-            statusText.SetText(levelLine + "\n" + speedLine + "\n" + workLine);
+            string text = levelLine + "\n" + speedLine + "\n" + workLine;
+            if (!string.IsNullOrEmpty(probLine))
+            {
+                text += "\n" + probLine;
+            }
+            statusText.SetText(text);
+        }
+
+        private static string BuildCutProbabilitySummary(GameItem targetBlock, int level, int damagePct)
+        {
+            if (targetBlock == null)
+            {
+                return string.Empty;
+            }
+
+            if (targetBlock.IsTag("TAG_CONSIGN_TARGET_ID"))
+            {
+                return $"委托切开: 必定出货 (损坏率 {damagePct}%)";
+            }
+
+            if (!RelicCatalog.TryGetSealedBlock(targetBlock.identifier, out SealedBlockDefinition def))
+            {
+                return string.Empty;
+            }
+
+            bool leylineResonant = targetBlock.IsTag(RelicItemIds.TagLeylineResonant);
+            bool quantumScan = RelicAuraManager.HasQuantumScanAura();
+            int emptyPct = RelicDropTable.GetEmptyChancePercent(def.Grade, level, leylineResonant, quantumScan);
+            RelicDropTable.GetTierProbabilities(def.Grade, leylineResonant, out int lowPct, out int midPct, out int highPct, out int topPct);
+            RelicDropTable.GetQualityProbabilities(quantumScan, out _, out int baseNormalPct, out int basePerfectPct);
+
+            int effNormalPct = baseNormalPct * (100 - damagePct) / 100;
+            int effPerfectPct = basePerfectPct * (100 - damagePct) / 100;
+            int effDamagedPct = Math.Max(0, 100 - effNormalPct - effPerfectPct);
+
+            List<string> tierParts = new List<string>(4);
+            if (lowPct > 0) tierParts.Add($"凡品{lowPct}%");
+            if (midPct > 0) tierParts.Add($"精良{midPct}%");
+            if (highPct > 0) tierParts.Add($"珍稀{highPct}%");
+            if (topPct > 0) tierParts.Add($"传世{topPct}%");
+
+            return $"空块率: {emptyPct}% | 品相: 残{effDamagedPct}% 普{effNormalPct}% 完{effPerfectPct}%\n出货档次: {string.Join(" ", tierParts)}";
         }
 
         private void SyncWorkingBlockLock()

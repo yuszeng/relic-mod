@@ -18,8 +18,10 @@ namespace RelicArchive.Machines
     {
         public const int Price = 500;
         public const int BaseSpeed = 24;
-        private const int GridW = 6;
-        private const int GridH = 6;
+        private const int MaterialGridW = 9;
+        private const int MaterialGridH = 8;
+        private const int OutputGridW = 6;
+        private const int OutputGridH = 6;
 
         public static GameItem Create()
         {
@@ -27,8 +29,8 @@ namespace RelicArchive.Machines
             GameGridInventory moduleGrid = new GameGridInventory(
                 MachineHelper.DEFAULT_MODULE_BAY_CONFIG, MachineHelper.DEFAULT_MODULE_BAY_WIDTH);
             GameSlotInventory chipSlot = new GameSlotInventory();
-            GameGridInventory materialGrid = new GameGridInventory(GridW, GridH);
-            GameGridInventory outputGrid = new GameGridInventory(GridW, GridH);
+            GameGridInventory materialGrid = new GameGridInventory(MaterialGridW, MaterialGridH);
+            GameGridInventory outputGrid = new GameGridInventory(OutputGridW, OutputGridH);
             GameSlotInventory noteSlot = new GameSlotInventory();
             MachineryText statusText = new MachineryText();
 

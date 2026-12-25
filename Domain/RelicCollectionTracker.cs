@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RelicArchive.Core;
+using RelicArchive.Items;
 
 namespace RelicArchive.Domain
 {
@@ -17,7 +18,12 @@ namespace RelicArchive.Domain
             {
                 return;
             }
+            bool wasUnlocked = RelicSaveData.GetBool(KeyPrefix + relicId, false);
             RelicSaveData.SetBool(KeyPrefix + relicId, true);
+            if (!wasUnlocked)
+            {
+                RelicEncyclopediaService.RefreshEntryData();
+            }
         }
 
         public static bool IsUnlocked(string relicId)

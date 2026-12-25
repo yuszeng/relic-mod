@@ -12,10 +12,7 @@ namespace RelicArchive.Supply
     internal static class RelicExcavatorNpc
     {
         public const string ClientId = "relic_excavator";
-        private const string LastVisitDayKey = "excavator_last_visit_day";
         private const int StockCount = 3;
-
-        private static bool hooksInstalled;
 
         public static void Init()
         {
@@ -24,57 +21,10 @@ namespace RelicArchive.Supply
             {
                 StoreClientListDict.storeClientDict[ClientId] = CreateClient;
             }
-
-            if (hooksInstalled)
-            {
-                return;
-            }
-
-            ModHook.OnGenerateCustomerNormal += OnGenerateCustomers;
-            hooksInstalled = true;
         }
 
         public static void Shutdown()
         {
-            if (!hooksInstalled)
-            {
-                return;
-            }
-
-            ModHook.OnGenerateCustomerNormal -= OnGenerateCustomers;
-            hooksInstalled = false;
-        }
-
-        private static void OnGenerateCustomers(StoreClientManager manager)
-        {
-            try
-            {
-                if (manager == null || StoreStation.Instance == null)
-                {
-                    return;
-                }
-
-                int day = StoreStation.Instance.dayCounter;
-                if (RelicSaveData.GetInt(LastVisitDayKey, -1) == day)
-                {
-                    return;
-                }
-
-                // 仅当橱窗放置「遗物灯牌」时，以 40% 概率吸引挖掘师上门供货（每次 1~2 块）
-                bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
-                if (!hasSign || UnityEngine.Random.Range(0, 100) >= 40)
-                {
-                    return;
-                }
-
-                RelicSaveData.SetInt(LastVisitDayKey, day);
-                int stockCount = UnityEngine.Random.Range(1, 3);
-                manager.TryAddClient(CreateClient(stockCount), noDuplicate: true);
-            }
-            catch (Exception ex)
-            {
-                ModContext.Log?.Error("RelicExcavatorNpc OnGenerateCustomers failed: " + ex);
-            }
         }
 
         public static StoreClient CreateClient()

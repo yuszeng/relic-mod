@@ -22,7 +22,9 @@ namespace RelicArchive.Trade
         {
             harmony = new Harmony("com.relicarchive.trade");
             RelicAppraisalService.InstallPatches(harmony);
+            RelicFraudPenaltyService.InstallPatches(harmony);
             RelicBuyerFactory.RegisterClients();
+            RelicFraudPenaltyService.RegisterClientFactory();
             RelicMarketEvents.Register();
             ModHook.OnGenerateCustomerNormal += OnGenerateCustomers;
         }
@@ -38,6 +40,7 @@ namespace RelicArchive.Trade
         public void OnGameReady()
         {
             RelicBuyerFactory.RegisterClients();
+            RelicFraudPenaltyService.RegisterClientFactory();
         }
 
         private static void OnGenerateCustomers(StoreClientManager manager)
@@ -48,6 +51,9 @@ namespace RelicArchive.Trade
                 {
                     return;
                 }
+
+                // 售假事后追责回访不受橱窗是否有遗物限制
+                RelicFraudPenaltyService.TrySpawnConfrontClient(manager);
 
                 int relicCount = ShowcaseHelper.GetTypeCount(RelicItemIds.TypeRelic);
                 if (relicCount <= 0)

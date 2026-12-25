@@ -180,7 +180,7 @@ item_relic_refurbish_machine_name,Relic Restorer
 item_relic_refurbish_machine_desc,Select target quality and click Restore to repair relics immediately (100% success). Normal: Scrap Metal x2 + Wire x1; Perfect: Scrap Metal x3 + Wire x2 + Common Electronic x1. Counterfeits cannot be restored.
 item_relic_refurbish_machine_flavor,A precision archaeological restoration bench.
 item_relic_aging_machine_name,Relic Aging Chamber
-item_relic_aging_machine_desc,Adds 1 aging night (+20 flat final value) per night to all relics inside. Does not alter quality or authenticity; no cap, and progress is kept if removed.
+item_relic_aging_machine_desc,Adds 1 aging night (+10 flat final value, up to 10 nights) per night to non-consumable relics inside. Does not alter quality or authenticity; progress is kept if removed.
 item_relic_aging_machine_flavor,A controlled climate chamber simulating centuries of patina.
 mech_label_relic_in,Relic
 mech_label_material_parts,Materials
@@ -194,7 +194,7 @@ tt_relic_quality_counterfeit,Quality: Counterfeit
 tt_relic_quality_normal,Quality: Normal
 tt_relic_quality_perfect,Quality: Perfect
 mech_note_aging_name,Aging Chamber Manual
-mech_note_aging_body,做旧机可对任意遗物进行做旧处理，每晚固定增加20信用点最终售价（不改变品质与真伪，无累计上限，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
+mech_note_aging_body,做旧机可对非消耗品遗物进行做旧处理，每晚固定增加10信用点最终售价（不改变品质与真伪，每件上限10晚，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
 type_relic_display,Old-World Relic
 restore_target_normal,Restore to Normal
 restore_target_perfect,Restore to Perfect
@@ -275,7 +275,7 @@ item_relic_ancient_scapegoat_doll_name,Ancient Scapegoat Doll
 item_relic_ancient_scapegoat_doll_desc,A crude clay doll whose base bears an old-world upper-district curse seal, seemingly crafted to shift blame and misfortune.
 item_relic_ancient_scapegoat_doll_flavor,The base carving matches a miner family's heirloom badge—displaying it in the showcase may draw someone who knows its story.
 # Auto-synced keys (ZH placeholder pending EN translation)
-machine_aging_header,做旧收益: +{0}/晚
+machine_aging_header,做旧收益: +{0}/晚 (上限 {1} 晚)
 machine_aging_idle,待机: 请放入任意遗物
 machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
 machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
@@ -316,7 +316,7 @@ collector_stage2_greet,啧，每周六都准时往你这小破店跑，搞得像
 collector_stage2_task,不过说真的，只有你这儿的地脉遗迹遗物还保留着一点老时代的体温，跟上层区那些冷冰冰的复制品完全不一样。\n【{0}委托】把真品「{1}」送到我面前吧——要是办妥了，晚上请本小姐喝一杯也不是不行？
 collector_stage2_ask,最近还缺一件正经老货「{0}」就能凑齐我那面展柜了，你先替我留意着，下周我再来取。今天先逛逛你店里别的地脉遗物吧？
 collector_revisit_0_greet,又见面了，小店主。
-collector_revisit_0_ask,上周托你留意的地脉遗迹真品「{0}」，这周收到货了吗？
+collector_revisit_0_ask,上次托你留意的地脉遗迹真品「{0}」，这次收到货了吗？
 collector_revisit_1_greet,哼，本小姐按约又来啦。
 collector_revisit_1_ask,上次要的那件正经老货「{0}」，这周应该替我寻到了吧？
 collector_revisit_2_greet,喂，小店主，我可是准时来验收啦。
@@ -352,7 +352,7 @@ researcher_stage1_ask,接下来我需要一件货真价实的「{0}」做深入�
 researcher_stage2_greet,（她轻笑着走进店里，早已没了初见时那种生人勿近的学者架子，神态舒展又动人。）\n又是周三了，老实说，每周来你这里挑样本是我整周最轻松的时候——连实验室的咖啡喝起来都没你店里的空气顺口。
 researcher_stage2,我的集水与过滤课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的寒星遗迹遗物。\n【{0}任务】只要再拿到真品「{1}」，这项技术就能彻底突破瓶颈了。
 researcher_stage2_ask,手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。你先帮忙留意着，下周我再来取，现在先看看你柜台上别的寒星遗物吧。
-researcher_revisit_0_ask,你好，店主。上周拜托你留意的寒星遗迹原装样本「{0}」，这周有找到吗？
+researcher_revisit_0_ask,你好，店主。上次拜托你留意的寒星遗迹原装样本「{0}」，这次有找到吗？
 researcher_revisit_1_ask,又见面啦，店主。上次说的那件「{0}」，这周实验室能拿到原装样品吗？
 researcher_revisit_2_ask,课题就差最后这件「{0}」就能彻底跑通了，这周有收到原装的吗？
 researcher_sam_concern,对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？
@@ -452,6 +452,7 @@ pager_btn_sam,Call: Sam Gao
 pager_btn_officer,Call: Crisis Officer
 pager_btn_collector,Call: Upper-District Collector
 pager_btn_noble,Call: Stubborn Noble / Roland
+pager_btn_consign,Call: Relic Cutting Client
 item_relic_charger_machine_name,Ancient Charger
 item_relic_charger_machine_desc,Old-era charging station found inside high-grade ice blocks. Requires no shop power—insert a Perfect genuine Ancient High-Energy Core, or another Perfect relic radiating immense heat, to charge batteries overnight (3x vanilla speed).
 item_relic_charger_machine_flavor,Leyline runes meet cryo-conduits—as if two vanished civilizations shook hands here.
@@ -536,7 +537,7 @@ consign_offer_1,Boss, I heard you've got a Relic Cutter that can slice open seal
 consign_offer_2,Mine already has a crack in it—I had it scanned, and inside is a "{0}" in "{1}" condition!
 consign_offer_3,If I smash it myself I'll ruin it. Cut it for me and I'll pick it up in 2 days for a {0} credit fee; if you damage it, you compensate me 80% of its value.
 consign_choice_accept,Accept cut commission (2 days, {0} fee)
-consign_accept_reply,Deal! I've left the block in your storage—I'll be back in two days to pick it up.
+consign_accept_reply,Deal! I've left the block on your counter—I'll be back in two days to pick it up.
 consign_choice_decline,Too risky, pass
 consign_decline_reply,Fair enough, I'll try somewhere else.
 consign_return_1,Boss, it's pickup day! How did my "{0}" ({1}) turn out?

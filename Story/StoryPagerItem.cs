@@ -63,7 +63,7 @@ namespace RelicArchive.Story
 
             CustomUIBuilder builder = CustomUIManager.Instance
                 .CreateWindow(WindowId, LocUtil.Get("pager_ui_title", "剧情 NPC 呼叫器"), "overlay")
-                .SetSize(340f, 340f)
+                .SetSize(340f, 380f)
                 .SetDraggable(true);
 
             SamRouteStatus samStatus = SamRouteState.GetStatus();
@@ -92,6 +92,8 @@ namespace RelicArchive.Story
                 () => CollectorStory.CreateCollectorBuyer());
             AddCallButton(builder, LocUtil.Get("pager_btn_noble", "呼叫：顽固贵族 / 罗兰"),
                 () => StubbornNobleQuest.CreateClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_consign", "呼叫：代切委托人"),
+                () => RelicConsignStory.CreateDebugClient());
 
             builder.BeginRow();
             builder.AddFlexibleSpace();

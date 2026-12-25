@@ -16,6 +16,7 @@ namespace RelicArchive.Domain
     {
         public const string QualityFeatureCategory = "CATEGORY_RELIC_QUALITY";
         public const string AuthFeatureCategory = "CATEGORY_RELIC_AUTHENTICITY";
+        public const int MaxAgingNights = 10;
 
         public static List<ItemCondition> BuildQualityConditions()
         {
@@ -121,7 +122,7 @@ namespace RelicArchive.Domain
                 ? RelicItemIds.TagIceCategory
                 : RelicItemIds.TagEarthCategory);
 
-            int clampedNights = Math.Max(0, agingNights);
+            int clampedNights = Math.Max(0, Math.Min(MaxAgingNights, agingNights));
             item.ModifyTag(RelicItemIds.TagQuality, t => t.Enable().SetInt((int)effectiveQuality), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagAgingNights, t => t.Enable().SetInt(clampedNights), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagCategory, t => t.Enable().SetInt((int)def.Category), skipValidate: true);
@@ -271,13 +272,23 @@ namespace RelicArchive.Domain
             ApplyState(item, def, quality, GetAgingNights(item));
         }
 
+        public static bool CanAgeFurther(GameItem item)
+        {
+            if (item == null || !IsRelic(item) || item.IsTag(RelicItemIds.TagUseCharges))
+            {
+                return false;
+            }
+            return GetAgingNights(item) < MaxAgingNights;
+        }
+
         public static void AddAgingNight(GameItem item, int nights = 1)
         {
-            if (item == null || nights <= 0 || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
+            if (item == null || nights <= 0 || item.IsTag(RelicItemIds.TagUseCharges) || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {
                 return;
             }
-            ApplyState(item, def, GetQuality(item), GetAgingNights(item) + nights);
+            int nextNights = Math.Min(MaxAgingNights, GetAgingNights(item) + nights);
+            ApplyState(item, def, GetQuality(item), nextNights);
         }
 
         /// <summary>
@@ -296,7 +307,17 @@ namespace RelicArchive.Domain
                 : quality;
 
             item.unitValue = def.BaseValue;
-            item.lateUnitValue = (long)GetAgingNights(item) * RelicBalance.AgingValuePerNight;
+            if (item.IsTag(RelicItemIds.TagUseCharges))
+            {
+                int maxCharges = item.identifier == RelicItemIds.EarthLeylineGunpowder ? 4 : 3;
+                int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
+                item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
+            }
+            int clampedNights = item.IsTag(RelicItemIds.TagUseCharges)
+                ? 0
+                : Math.Max(0, Math.Min(MaxAgingNights, GetAgingNights(item)));
+            item.ModifyTag(RelicItemIds.TagAgingNights, t => t.Enable().SetInt(clampedNights), skipValidate: true);
+            item.lateUnitValue = (long)clampedNights * RelicBalance.AgingValuePerNight;
 
             ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
             if (feature != null && !(IsTopTier(def) && quality != RelicQuality.Counterfeit))

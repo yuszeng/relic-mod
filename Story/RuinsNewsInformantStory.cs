@@ -32,13 +32,19 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateClient()
         {
-            string name = LocUtil.Get("npc_relic_informant_name", "情报贩子");
+            string name = LocHelper.GetLocalizedClientName("name_the_mentor");
+            if (string.IsNullOrEmpty(name))
+            {
+                name = LocUtil.Get("npc_relic_informant_name", "导师");
+            }
             StoreClient client = new StoreClient();
             client.identifier = ClientId;
             client.displayName = name;
-            client.spriteName = SpriteDict.GetRandomLowerLevelSpriteName();
+            client.spriteName = "mentor";
             client.clientFaction = "FACTION_LOWER_LEVEL";
             StoreClientFactionSetup.InitLowerLevelCitizen(client);
+            client.dismissable = false;
+            client.clientIntent = StoreClient.ClientIntent.DIALOGUE;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,

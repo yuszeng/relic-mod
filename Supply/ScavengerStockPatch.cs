@@ -10,8 +10,8 @@ namespace RelicArchive.Supply
     /// </summary>
     internal static class ScavengerStockPatch
     {
-        private const int FirstBlockChancePercent = 35;
-        private const int SecondBlockChancePercent = 20;
+        private const int FirstBlockChancePercent = 50;
+        private const int SecondBlockChancePercent = 30;
 
         public static void Apply(Harmony harmony)
         {

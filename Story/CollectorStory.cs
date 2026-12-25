@@ -34,6 +34,7 @@ namespace RelicArchive.Story
             // 全部三阶段委托已完成：固定台词，不再索要委托，也不再弹出选项
             if (stage >= 3)
             {
+                client.dismissable = true;
                 Dialogue doneTail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
@@ -57,6 +58,7 @@ namespace RelicArchive.Story
             }
 
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            client.dismissable = false;
             int assignedStage = RelicQuestState.GetCollectorAssignedStage();
             int assignedDay = RelicQuestState.GetCollectorAssignedDay();
             bool isFirstAssignment = assignedStage != stage || day <= assignedDay;
@@ -104,6 +106,9 @@ namespace RelicArchive.Story
                 {
                     assignTail = assignTail.NextDialogue().SetText(name, "对了，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。");
                 }
+                assignTail = assignTail.NextDialogue().SetText(
+                    name,
+                    LocUtil.Get("collector_assign_browse", "对了，你店里现在还有别的地脉遗迹藏品吗？本小姐也可以顺便收购一点。"));
 
                 RelicDialogueHelper.EndWithShop(assignTail, client);
                 client.AddBasicDialog();
@@ -124,7 +129,7 @@ namespace RelicArchive.Story
                     client.mainDialogue,
                     name,
                     LocUtil.Get("collector_revisit_0_greet", "又见面了，小店主。"),
-                    LocUtil.Format("collector_revisit_0_ask", "上周托你留意的地脉遗迹真品「{0}」，这周收到货了吗？", targetName));
+                    LocUtil.Format("collector_revisit_0_ask", "上次托你留意的地脉遗迹真品「{0}」，这次收到货了吗？", targetName));
             }
             else if (stage == 1)
             {

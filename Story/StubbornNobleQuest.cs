@@ -44,8 +44,13 @@ namespace RelicArchive.Story
         private const string StoryIdxKey = "stubborn_story_idx";
         private const string TycoonIntroDoneKey = "stubborn_tycoon_intro_done";
         private const string LastVisitDayKey = "stubborn_last_visit_day";
+        private const string NextVisitDayKey = "stubborn_next_visit_day";
+        private const string Stage1MetKey = "stubborn_stage1_met";
+        private const string Stage2MetKey = "stubborn_stage2_met";
 
         private const int DustReward = 1500;
+        private const int RevisitCooldownDays = 2;
+        private const int DeferCooldownDays = 3;
 
         public static int GetStage() => RelicSaveData.GetInt(StageKey, 0);
         public static void SetStage(int stage) => RelicSaveData.SetInt(StageKey, stage);
@@ -87,6 +92,11 @@ namespace RelicArchive.Story
                 return;
             }
 
+            if (day < RelicSaveData.GetInt(NextVisitDayKey, 0))
+            {
+                return;
+            }
+
             int chance = (stage >= 2 && stage <= 4) ? 55 : 35;
             if (UnityEngine.Random.Range(0, 100) >= chance)
             {
@@ -94,7 +104,22 @@ namespace RelicArchive.Story
             }
 
             RelicSaveData.SetInt(LastVisitDayKey, day);
+            RelicSaveData.SetInt(NextVisitDayKey, day + RevisitCooldownDays);
             manager.TryAddClient(CreateClient(), noDuplicate: true);
+        }
+
+        private static void SetVisitCooldown(int days)
+        {
+            if (StoreStation.Instance == null || days <= 0)
+            {
+                return;
+            }
+            int targetDay = StoreStation.Instance.dayCounter + days;
+            int currentNextDay = RelicSaveData.GetInt(NextVisitDayKey, 0);
+            if (targetDay > currentNextDay)
+            {
+                RelicSaveData.SetInt(NextVisitDayKey, targetDay);
+            }
         }
 
         public static StoreClient CreateClient()
@@ -159,11 +184,23 @@ namespace RelicArchive.Story
             client.clientBuyingTagList.Add("SUBSTANCE");
             client.clientBuyingTagList.Add("WINE");
 
-            Dialogue stage1Tail = RelicDialogueHelper.ChainLines(
-                client.mainDialogue,
-                name,
-                "咳……店主，我最近打听到一件独特遗物叫「古代特殊幻尘」，听说吸一口就能爽翻天！",
-                LocUtil.Format("noble_stage1_ask", "你帮我留意收购一份，成了我直接给你 {0} 信用点丰厚报酬！", DustReward));
+            bool metBefore = RelicSaveData.GetBool(Stage1MetKey, false);
+            client.mainDialogue.SetStartAction(delegate
+            {
+                RelicSaveData.SetBool(Stage1MetKey, true);
+            });
+
+            Dialogue stage1Tail = metBefore
+                ? RelicDialogueHelper.ChainLines(
+                    client.mainDialogue,
+                    name,
+                    LocUtil.Get("noble_stage1_revisit_line1", "老板，上次我说的那件「古代特殊幻尘」有消息了吗？"),
+                    LocUtil.Format("noble_stage1_revisit_ask", "弄到了我直接给你 {0} 信用点，别让我等太久啊！", DustReward))
+                : RelicDialogueHelper.ChainLines(
+                    client.mainDialogue,
+                    name,
+                    "咳……店主，我最近打听到一件独特遗物叫「古代特殊幻尘」，听说吸一口就能爽翻天！",
+                    LocUtil.Format("noble_stage1_ask", "你帮我留意收购一份，成了我直接给你 {0} 信用点丰厚报酬！", DustReward));
 
             string submitText = LocUtil.Get(RelicTextKeys.NobleStage1ChoiceSubmit, "我这里有你要的「古代特殊幻尘」");
             RelicDialogueHelper.AddBranch(stage1Tail, "$", submitText, submitText, submitNode =>
@@ -171,6 +208,7 @@ namespace RelicArchive.Story
                 GameItem dust = RelicDialogueHelper.FindEmporiumItem(item => item.identifier == RelicItemIds.AncientDreamDust);
                 if (dust == null)
                 {
+                    SetVisitCooldown(DeferCooldownDays);
                     RelicDialogueHelper.EndWithShop(
                         submitNode.NextDialogue().SetText(name, LocUtil.Get(RelicTextKeys.NobleStage1Missing, "你这儿还没有「古代特殊幻尘」啊……行吧，我先随便挑点别的。")),
                         client);
@@ -197,7 +235,10 @@ namespace RelicArchive.Story
                 LocUtil.Get(RelicTextKeys.NobleStage1ChoiceWait, "还没收到，先看看店里的货"),
                 waitNode =>
                 {
-                    RelicDialogueHelper.EndWithShop(waitNode, client);
+                    SetVisitCooldown(DeferCooldownDays);
+                    RelicDialogueHelper.EndWithShop(
+                        waitNode.NextDialogue().SetText(name, LocUtil.Get("noble_stage1_wait_reply", "行吧，那我先看看你柜台上别的货。")),
+                        client);
                 });
 
             client.AddBasicDialog();
@@ -217,13 +258,24 @@ namespace RelicArchive.Story
                 budget: 50);
             client.clientBuyingTagList.Add("FOOD");
 
-            Dialogue stage2Tail = RelicDialogueHelper.ChainLines(
-                client.mainDialogue,
-                name,
-                "店主……是我啊！救救我……我已经饿了好几天了！",
-                "这到底是怎么回事？！我吸了那包古代特殊幻尘后，整个人居然变成了女生……",
-                "我爸妈根本不认得我，直接把我赶出家门了！",
-                "这身宽松的男装还是我逃出来时穿的……求你给口吃的吧……");
+            bool metBefore = RelicSaveData.GetBool(Stage2MetKey, false);
+            client.mainDialogue.SetStartAction(delegate
+            {
+                RelicSaveData.SetBool(Stage2MetKey, true);
+            });
+
+            Dialogue stage2Tail = metBefore
+                ? RelicDialogueHelper.ChainLines(
+                    client.mainDialogue,
+                    name,
+                    LocUtil.Get("noble_stage2_revisit_line1", "店主……还是我……我已经快饿晕了，你店里现在有能填饱肚子的食物了吗？"))
+                : RelicDialogueHelper.ChainLines(
+                    client.mainDialogue,
+                    name,
+                    "店主……是我啊！救救我……我已经饿了好几天了！",
+                    "这到底是怎么回事？！我吸了那包古代特殊幻尘后，整个人居然变成了女生……",
+                    "我爸妈根本不认得我，直接把我赶出家门了！",
+                    "这身宽松的男装还是我逃出来时穿的……求你给口吃的吧……");
 
             RelicDialogueHelper.AddBranch(
                 stage2Tail,
@@ -235,6 +287,7 @@ namespace RelicArchive.Story
                     GameItem food = RelicDialogueHelper.FindEmporiumItem(item => item.IsGameItemType("FOOD"));
                     if (food == null)
                     {
+                        SetVisitCooldown(DeferCooldownDays);
                         RelicDialogueHelper.EndWithShop(
                             giveFoodNode.NextDialogue().SetText(name, LocUtil.Get(RelicTextKeys.NobleStage2NoFood, "你店里好像也没有吃的……我先在附近再找找看。")),
                             client);
@@ -259,6 +312,7 @@ namespace RelicArchive.Story
                 passNode =>
                 {
                     SetStage(3);
+                    SetVisitCooldown(DeferCooldownDays);
                     RelicDialogueHelper.EndWithShop(
                         passNode.NextDialogue().SetText(name, LocUtil.Get(RelicTextKeys.NobleStage2PassReply, "……好吧，不强求你了。我先去拾荒场碰碰运气，自己找点吃的吧。")),
                         client);
@@ -381,6 +435,7 @@ namespace RelicArchive.Story
                 {
                     RelicPortraitRegistry.SwitchLiveClientSprite(client, RelicPortraitRegistry.RolandCourtesan);
                     RelicSaveData.SetInt(StoryIdxKey, 1);
+                    client.dismissable = true;
                     client.OnIntroduced();
                 });
             }
@@ -508,6 +563,7 @@ namespace RelicArchive.Story
             }
 
             client.clientIntent = intent;
+            client.dismissable = GetStage() >= 6;
             client.isOfferWholesale = false;
             client.isBargainAvailable = false;
             client.acceptRetailMarkup = false;

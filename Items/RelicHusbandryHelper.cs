@@ -104,12 +104,13 @@ namespace RelicArchive.Items
             int target = isGood ? GoodTargetNights : BadTargetNights;
             bool isMature = progress >= target;
 
-            modSpriteKey = isGood
+            string baseKey = isGood
                 ? (isMature ? SpriteGiantMature : SpriteGiantGrowing)
                 : (isMature ? SpriteMutantMature : SpriteMutantGrowing);
 
             string sex = rat.GetTagReadonly("ANIMAL_SEXE_TAG").GetString() == "MALE" ? "m" : "f";
             string deadSuffix = HusbandryHelper.IsAnimalDead(rat) ? "_d" : string.Empty;
+            modSpriteKey = baseKey + deadSuffix;
             fallbackSprite = "rat_xxl_" + sex + deadSuffix;
         }
 
@@ -151,8 +152,8 @@ namespace RelicArchive.Items
                 modSpriteKey,
                 "Items/items_husbandry",
                 fallbackSprite,
-                0,
-                0);
+                4,
+                2);
 
             if (rat.parentInventory == null
                 || rat.parentInventory.CheckInventorySlotStillValid(rat, rat.modifiedShape, rat.modifiedState))
@@ -163,31 +164,44 @@ namespace RelicArchive.Items
 
             if (allowRelocate && rat.parentInventory is GameGridInventory grid && grid.inventoryShape != null)
             {
+                List<(int x, int y)> candidates = new List<(int, int)>();
                 for (int y = 0; y < grid.inventoryShape.height; y++)
                 {
                     for (int x = 0; x < grid.inventoryShape.width; x++)
                     {
-                        GridShape tempShape = new GridShapeBuilder(rat.modifiedShape).SetPosition(x, y).Build();
-                        SlotMarker marker = grid.TryInventorySlot(rat, tempShape);
-                        if (marker.numTransfer > 0)
-                        {
-                            marker.TryAcceptOnce();
-                            rat.SyncModifiedState();
-                            return true;
-                        }
+                        candidates.Add((x, y));
+                    }
+                }
+                for (int i = candidates.Count - 1; i > 0; i--)
+                {
+                    int j = UnityEngine.Random.Range(0, i + 1);
+                    (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
+                }
+
+                foreach (var c in candidates)
+                {
+                    GridShape tempShape = new GridShapeBuilder(rat.modifiedShape).SetPosition(c.x, c.y).Build();
+                    SlotMarker marker = grid.TryInventorySlot(rat, tempShape);
+                    if (marker.numTransfer > 0)
+                    {
+                        marker.TryAcceptOnce();
+                        rat.SyncModifiedState();
+                        return true;
                     }
                 }
             }
 
-            // 鼠笼剩余空间不足：安全回退旧体型与贴图，避免重叠或卡死
+            // 鼠笼剩余空间不足或非鼠笼容器：安全回退旧体型与贴图，避免重叠或卡死
             if (prevUseMod)
             {
                 rat.SetSpriteAndShapeFromMod(prevAtlas, prevSprite);
             }
             else if (!string.IsNullOrEmpty(prevAtlas) && !string.IsNullOrEmpty(prevSprite))
             {
+                rat.useSpriteFromMod = false;
                 rat.SetSpriteAndShape(prevAtlas, prevSprite);
             }
+            rat.useSpriteFromMod = prevUseMod;
             if (prevShape != null)
             {
                 rat.SetShape(prevShape);
@@ -198,9 +212,25 @@ namespace RelicArchive.Items
 
         public static void SyncLoadedMutantRat(GameItem item)
         {
-            if (IsMutantRat(item) && Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth)) >= 1)
+            if (!IsMutantRat(item))
+            {
+                return;
+            }
+
+            if (Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth)) >= 1)
             {
                 TryApplyMutantRatAppearance(item, allowRelocate: true);
+            }
+            else if (item.useSpriteFromMod || item.spriteAtlasPath == ModContext.ModId)
+            {
+                item.useSpriteFromMod = false;
+                item.spriteAtlasPath = "Items/items_husbandry";
+                string animalSprite = HusbandryHelper.GetAnimalSprite(item);
+                if (!string.IsNullOrEmpty(animalSprite))
+                {
+                    item.SetSpriteAndShape("Items/items_husbandry", animalSprite);
+                    item.SyncModifiedState();
+                }
             }
         }
 
@@ -208,6 +238,11 @@ namespace RelicArchive.Items
         {
             if (!IsMutantRat(gameItem) || Math.Max(0, gameItem.ReadTagInt(RelicItemIds.TagMutantGrowth)) < 1)
             {
+                if (gameItem != null && (gameItem.useSpriteFromMod || gameItem.spriteAtlasPath == ModContext.ModId))
+                {
+                    gameItem.useSpriteFromMod = false;
+                    gameItem.spriteAtlasPath = "Items/items_husbandry";
+                }
                 return true;
             }
 
@@ -224,6 +259,7 @@ namespace RelicArchive.Items
 
             bool isGood = UnityEngine.Random.Range(0, 100) < 50;
             rat.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(0), skipValidate: true);
+            rat.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(0f));
             rat.EnableTag("ANIMAL_NEUTERED_TAG", skipValidate: true);
 
             if (isGood)
@@ -258,8 +294,8 @@ namespace RelicArchive.Items
                 RelicItemIds.MutantMeat,
                 "Items/items_food",
                 "raw_meat",
-                0,
-                0);
+                3,
+                2);
 
             item.shortDescription = LocUtil.Get(
                 "item_relic_mutant_meat_desc",
@@ -295,81 +331,108 @@ namespace RelicArchive.Items
 
         private static void HandleHungerPostfix(GameItem item)
         {
-            if (item == null)
+            if (item == null || !IsMutantRat(item))
             {
                 return;
             }
 
-            float extraMultiplier = 0f;
-            if (item.IsTag(RelicItemIds.TagMutantGood))
-            {
-                extraMultiplier = 0.5f; // 总计 1.5 倍
-            }
-            else if (item.IsTag(RelicItemIds.TagMutantBad))
-            {
-                extraMultiplier = 2.0f; // 总计 3.0 倍
-            }
-
-            if (extraMultiplier <= 0f)
-            {
-                return;
-            }
-
-            float rate = GeneticHelper.GetCurrentStat(item, "ANIMAL_HUNGER_RATE_TAG");
-            float currentHunger = item.GetTagReadonly("ANIMAL_HUNGER_TAG").GetFloat();
-            float nextHunger = Mathf.Max(0f, currentHunger - rate * extraMultiplier);
-            item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(nextHunger));
+            // 变异鼠每晚入夜饱食度归零，必须每晚喂食（或由畸变鼠吞噬同类补回饱食度）
+            item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(0f));
         }
 
         private static void TryFeedPostfix(GameItem item, GameInventory inventory)
         {
-            if (item == null || !item.IsTag(RelicItemIds.TagMutantBad) || HusbandryHelper.IsAnimalDead(item))
+            if (item == null || !IsMutantRat(item) || HusbandryHelper.IsAnimalDead(item))
             {
                 return;
             }
 
+            float maxHunger = HusbandryHelper.GetMaxHunger(item);
+            float requiredRatio = item.IsTag(RelicItemIds.TagMutantBad) ? 0.70f : 0.50f;
+            float requiredHunger = maxHunger * requiredRatio;
             float currentHunger = item.GetTagReadonly("ANIMAL_HUNGER_TAG").GetFloat();
-            if (currentHunger > 0f)
-            {
-                return;
-            }
 
-            // 饲料不足：尝试吞噬同笼内 1 只其他活体老鼠
-            GameItem victim = null;
-            if (inventory?.childItems != null)
+            // 原版 TryFeed 每晚只吃 1 份食物；若单份热量不足，继续吃笼内其他食物直到满足最低食量
+            if (currentHunger < requiredHunger && inventory?.childItems != null)
             {
+                List<GameItem> extraFoods = new List<GameItem>();
                 foreach (GameItem child in inventory.childItems)
                 {
                     if (child != null
-                        && child != item
-                        && child.IsTag("ANIMAL_ITEM_TAG")
-                        && !HusbandryHelper.IsAnimalDead(child)
-                        && child.GetTagReadonly("ANIMAL_SPECIES_TAG").GetString() == "ANIMAL_RAT")
+                        && !GutterflowPelletHelper.IsPellet(child)
+                        && !IndustrialFishFeedHelper.IsFeed(child)
+                        && child.IsTag("CALORIE_VALUE_TAG")
+                        && !child.IsTag("CANNED_FOOD_TAG"))
                     {
-                        victim = child;
+                        extraFoods.Add(child);
+                    }
+                }
+
+                foreach (GameItem food in extraFoods)
+                {
+                    if (currentHunger >= requiredHunger)
+                    {
                         break;
                     }
+                    string meatType = food.GetTagReadonly("MEAT_TYPE_TAG").GetString();
+                    string species = item.GetTagReadonly("ANIMAL_SPECIES_TAG").GetString();
+                    if (!string.IsNullOrEmpty(meatType) && meatType.Equals(species))
+                    {
+                        HusbandryHelper.CheckCannibalism(item, species, food.IsTag("ANIMAL_PRION_TAG"));
+                    }
+                    float calories = food.GetTagReadonly("CALORIE_VALUE_TAG").GetInt();
+                    food.Destroy();
+                    currentHunger = Mathf.Min(maxHunger, currentHunger + calories);
+                    item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(currentHunger));
                 }
             }
 
-            if (victim != null)
+            if (currentHunger >= requiredHunger)
             {
-                inventory.Expel(victim);
-                victim.Destroy();
-                float maxHunger = HusbandryHelper.GetMaxHunger(item);
-                float restored = Mathf.Min(maxHunger, maxHunger * 0.6f);
-                item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(restored));
-                item.DisableTag("ANIMAL_IS_STARVING_TAG");
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_mutant_rat_cannibalized",
-                    "笼内饲料不足，畸变实验鼠直接吞噬了同笼的 1 只活体老鼠以维持存活！"));
                 return;
             }
 
-            // 单笼且断粮：大幅扣除健康度（2 晚内饿死）
-            float curHealth = item.GetTagReadonly("ANIMAL_HEALTH_TAG").GetFloat();
-            float nextHealth = Mathf.Max(0f, curHealth - 55f);
-            item.ModifyTag("ANIMAL_HEALTH_TAG", state => state.SetFloat(nextHealth));
+            // 畸变鼠食量不足：尝试吞噬同笼内 1 只其他活体老鼠
+            if (item.IsTag(RelicItemIds.TagMutantBad))
+            {
+                GameItem victim = null;
+                if (inventory?.childItems != null)
+                {
+                    foreach (GameItem child in inventory.childItems)
+                    {
+                        if (child != null
+                            && child != item
+                            && child.IsTag("ANIMAL_ITEM_TAG")
+                            && !HusbandryHelper.IsAnimalDead(child)
+                            && child.GetTagReadonly("ANIMAL_SPECIES_TAG").GetString() == "ANIMAL_RAT")
+                        {
+                            victim = child;
+                            break;
+                        }
+                    }
+                }
+
+                if (victim != null)
+                {
+                    inventory.Expel(victim);
+                    victim.Destroy();
+                    float restored = Mathf.Min(maxHunger, maxHunger * 0.75f);
+                    item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(restored));
+                    item.DisableTag("ANIMAL_IS_STARVING_TAG");
+                    StoreUIManager.Instance?.Notify(LocUtil.Get(
+                        "msg_mutant_rat_cannibalized",
+                        "笼内饲料不足，畸变实验鼠直接吞噬了同笼的 1 只活体老鼠以维持存活！"));
+                    return;
+                }
+            }
+
+            // 未吃够最低食量也未吞噬同类：当晚直接饿死并翻面
+            HusbandryHelper.OnAnimalDead(item);
+            TryApplyMutantRatAppearance(item, allowRelocate: false);
+            item.SyncModifiedState();
+            StoreUIManager.Instance?.Notify(LocUtil.Get(
+                "msg_mutant_rat_starved_dead",
+                "变异实验鼠因当晚食量不足，已直接饥饿死亡！"));
         }
 
         private static void OnAnimalItemDayEndPostfix(GameItem item)
@@ -390,6 +453,7 @@ namespace RelicArchive.Items
                 if (nextOverdue >= target + MatureOverdueKillNights)
                 {
                     HusbandryHelper.OnAnimalDead(item);
+                    TryApplyMutantRatAppearance(item, allowRelocate: false);
                     item.SyncModifiedState();
                     StoreUIManager.Instance?.Notify(LocUtil.Get(
                         "msg_mutant_rat_overdue_dead",

@@ -37,6 +37,11 @@ namespace RelicArchive.Story
 
             if (stage >= 3)
             {
+                bool hasPendingEvents =
+                    !RelicQuestState.HasResearcherGiftedEncyclopedia() ||
+                    (FoldingBoxStory.GetStage() == 2 && !FoldingBoxStory.HasElenaGiftedSimpleBox()) ||
+                    (SamRouteState.GetStatus() == SamRouteStatus.Betrayed && !RelicQuestState.HasResearcherSoldTopChipsOnce());
+                client.dismissable = !hasPendingEvents;
                 Dialogue doneTail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
@@ -65,7 +70,10 @@ namespace RelicArchive.Story
                 if (doneTail.choices.Count > 0)
                 {
                     string browseDone = LocUtil.Get("researcher_choice_browse_done", "先看看店里的货吧");
-                    RelicDialogueHelper.AddBranch(doneTail, null, browseDone, browseDone, n => RelicDialogueHelper.EndWithShop(n, client));
+                    RelicDialogueHelper.AddBranch(doneTail, null, browseDone, browseDone, n =>
+                        RelicDialogueHelper.EndWithShop(
+                            n.NextDialogue().SetText(name, LocUtil.Get("researcher_browse_reply", "好的，那我先看看你柜台上有什么好东西。")),
+                            client));
                 }
                 else
                 {
@@ -90,6 +98,7 @@ namespace RelicArchive.Story
 
             if (isFirstAssignment)
             {
+                client.dismissable = false;
                 if (assignedStage != stage)
                 {
                     RelicQuestState.MarkResearcherAssigned(stage, day);
@@ -136,6 +145,9 @@ namespace RelicArchive.Story
                 }
                 assignTail = AppendEncyclopediaGiftIfFirstVisit(assignTail, name);
                 assignTail = AppendSimpleFoldingBoxGiftIfReady(assignTail, name);
+                assignTail = assignTail.NextDialogue().SetText(
+                    name,
+                    LocUtil.Get("researcher_assign_browse", "对了，你店里现在还有别的寒星遗迹遗物吗？我也可以顺便收购一点。"));
 
                 if (SamRouteState.GetStatus() == SamRouteStatus.Betrayed && !RelicQuestState.HasResearcherSoldTopChipsOnce())
                 {
@@ -152,7 +164,10 @@ namespace RelicArchive.Story
                 if (assignTail.choices.Count > 0)
                 {
                     string browseDone = LocUtil.Get("researcher_choice_browse_done", "先看看店里的货吧");
-                    RelicDialogueHelper.AddBranch(assignTail, null, browseDone, browseDone, n => RelicDialogueHelper.EndWithShop(n, client));
+                    RelicDialogueHelper.AddBranch(assignTail, null, browseDone, browseDone, n =>
+                        RelicDialogueHelper.EndWithShop(
+                            n.NextDialogue().SetText(name, LocUtil.Get("researcher_browse_reply", "好的，那我先看看你柜台上有什么好东西。")),
+                            client));
                 }
                 else
                 {
@@ -171,13 +186,14 @@ namespace RelicArchive.Story
             }
 
             Dialogue tail;
+            client.dismissable = false;
             if (stage == 0)
             {
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
                     "（她推了推眼镜，礼貌地朝你点头致意。）",
-                    LocUtil.Format("researcher_revisit_0_ask", "你好，店主。上周拜托你留意的寒星遗迹原装样本「{0}」，这周有找到吗？", targetName));
+                    LocUtil.Format("researcher_revisit_0_ask", "你好，店主。上次拜托你留意的寒星遗迹原装样本「{0}」，这次有找到吗？", targetName));
             }
             else if (stage == 1)
             {
@@ -391,13 +407,20 @@ namespace RelicArchive.Story
                 return tail;
             }
 
-            RelicQuestState.MarkResearcherGiftedEncyclopedia();
-            RelicDialogueHelper.GiveDirectItemOrEmporium(RelicItemIds.RelicEncyclopedia);
             return tail.NextDialogue().SetText(
                 name,
                 LocUtil.Get(
                     "researcher_encyclopedia_gift",
-                    "对了，初次见面，这本研究所整理的「遗物收藏图鉴」送给你——以后你用切开机开出新遗物时，里面会自动点亮对应记录。"));
+                    "对了，初次见面，这本研究所整理的「遗物收藏图鉴」送给你——以后你用切开机开出新遗物时，里面会自动点亮对应记录。"))
+                .SetStartAction(delegate
+                {
+                    if (RelicQuestState.HasResearcherGiftedEncyclopedia())
+                    {
+                        return;
+                    }
+                    RelicQuestState.MarkResearcherGiftedEncyclopedia();
+                    RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.RelicEncyclopedia);
+                });
         }
 
         private static Dialogue AppendSimpleFoldingBoxGiftIfReady(Dialogue tail, string name)
@@ -407,10 +430,18 @@ namespace RelicArchive.Story
                 return tail;
             }
 
-            FoldingBoxStory.MarkElenaGiftedSimpleBox();
-            RelicDialogueHelper.GiveDirectItemOrEmporium(RelicItemIds.SimpleFoldingBox);
+            Dialogue firstLine = tail.NextDialogue();
+            firstLine.SetStartAction(delegate
+            {
+                if (FoldingBoxStory.HasElenaGiftedSimpleBox())
+                {
+                    return;
+                }
+                FoldingBoxStory.MarkElenaGiftedSimpleBox();
+                RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.SimpleFoldingBox);
+            });
             return RelicDialogueHelper.ChainLines(
-                tail.NextDialogue(),
+                firstLine,
                 name,
                 LocUtil.Get("elena_folding_box_gift_1", "对了！前几天那位脾气很冲的上层区贵族，居然把你归还的「古代空间折叠匣」无偿借给我研究了！"),
                 LocUtil.Get("elena_folding_box_gift_2", "我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 4×4 保鲜空间，食物放进去不会变质哦。"));

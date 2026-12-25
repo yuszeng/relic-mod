@@ -107,9 +107,9 @@
         },
         {
           "type": "image",
-          "x": 82,
+          "x": 104.5,
           "y": 92,
-          "w": 150,
+          "w": 105,
           "h": 105,
           "sprite": "relic_archive:relic_cutter_machine",
           "fit": "fit"

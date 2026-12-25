@@ -47,6 +47,11 @@ namespace RelicArchive.Showcase
                 {
                     harmony.Patch(typeDisplayMethod, prefix: new HarmonyMethod(typeof(RelicShowcasePatches), nameof(GetTypeDisplayNamePrefix)));
                 }
+
+                if (TypeHelper.ALL_TYPES_LIST != null && !TypeHelper.ALL_TYPES_LIST.Contains(RelicItemIds.TypeRelic))
+                {
+                    TypeHelper.ALL_TYPES_LIST.Add(RelicItemIds.TypeRelic);
+                }
             }
             catch (Exception ex)
             {
@@ -64,7 +69,7 @@ namespace RelicArchive.Showcase
             bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
             if (hasSign)
             {
-                __result.Add((RelicExcavatorNpc.ClientId, 75, RelicItemIds.RelicSign));
+                __result.Add((RelicExcavatorNpc.ClientId, 40, RelicItemIds.RelicSign));
             }
         }
 

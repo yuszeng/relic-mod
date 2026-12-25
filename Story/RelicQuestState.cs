@@ -160,27 +160,12 @@ namespace RelicArchive.Story
                 return null;
             }
 
-            var inventories = new[]
+            var allItems = EmporiumEntry.Instance.GetAllOwnedItems();
+            if (allItems != null)
             {
-                EmporiumEntry.Instance.backInvinvElement,
-                EmporiumEntry.Instance.frontInvinvElement,
-                EmporiumEntry.Instance.backInvinvElementCounter,
-                EmporiumEntry.Instance.showcaseElement,
-            };
-
-            foreach (var inv in inventories)
-            {
-                if (inv?.childItems == null)
+                foreach (GameItem item in allItems)
                 {
-                    continue;
-                }
-                foreach (GameItem item in inv.childItems)
-                {
-                    if (item == null)
-                    {
-                        continue;
-                    }
-                    if (item.identifier == targetId && RelicStateHelper.IsAuthentic(item))
+                    if (item != null && item.identifier == targetId && RelicStateHelper.IsAuthentic(item))
                     {
                         return item;
                     }
@@ -196,6 +181,19 @@ namespace RelicArchive.Story
             {
                 return 0;
             }
+
+            // 按真实品质与真实做旧计算委托奖金，防止对残缺真品贴假标签套利
+            if (RelicCatalog.TryGetRelic(relic.identifier, out RelicDefinition def))
+            {
+                RelicQuality trueQuality = RelicStateHelper.GetQuality(relic);
+                int mult = RelicStateHelper.IsTopTier(def) && trueQuality != RelicQuality.Counterfeit
+                    ? 100
+                    : RelicBalance.GetQualityMultiplierPercent(trueQuality);
+                long baseVal = relic.unitValue > 0 ? relic.unitValue : def.BaseValue;
+                long trueValue = (long)Math.Round(baseVal * (mult / 100.0), MidpointRounding.AwayFromZero) + relic.lateUnitValue;
+                return (long)Math.Round(trueValue * (RelicBalance.CommissionRewardPercent / 100.0), MidpointRounding.AwayFromZero);
+            }
+
             long normalValue = relic.GetCurrentValue(
                 useRetailMarkup: false,
                 withChild: true,

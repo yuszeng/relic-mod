@@ -65,7 +65,7 @@ namespace RelicArchive.Core
             excavatorPrice3 = DefineInt(config, "supply.excavator_price_3", 156, 1, 2000, SectionSupply);
             excavatorPrice4 = DefineInt(config, "supply.excavator_price_4", 300, 1, 5000, SectionSupply);
 
-            minerUnlockCost = DefineInt(config, "supply.miner_unlock_cost", 500, 0, 10000, SectionSupply);
+            minerUnlockCost = DefineInt(config, "supply.miner_unlock_cost", 350, 0, 10000, SectionSupply);
             minerHireCost = DefineInt(config, "supply.miner_hire_cost", 100, 0, 5000, SectionSupply);
 
             multDamagedPct = DefineInt(config, "quality.mult_damaged_pct", 60, 10, 200, SectionQuality);
@@ -78,8 +78,8 @@ namespace RelicArchive.Core
             cutterWorkGrade4 = DefineInt(config, "machine.cutter_work_grade4", 24, 1, 200, SectionMachine);
             refurbishWork = DefineInt(config, "machine.refurbish_work", 12, 1, 200, SectionMachine);
             printerPowerPer24Work = DefineInt(config, "machine.printer_power_per_24", 8, 1, 100, SectionMachine);
-            restorationUnlockCost = DefineInt(config, "machine.restoration_unlock_cost", 1500, 0, 20000, SectionMachine);
-            fabricatorUnlockCost = DefineInt(config, "machine.fabricator_unlock_cost", 1000, 0, 20000, SectionMachine);
+            restorationUnlockCost = DefineInt(config, "machine.restoration_unlock_cost", 1000, 0, 20000, SectionMachine);
+            fabricatorUnlockCost = DefineInt(config, "machine.fabricator_unlock_cost", 800, 0, 20000, SectionMachine);
 
             commissionRewardPct = DefineInt(config, "trade.commission_reward_pct", 125, 100, 300, SectionTrade);
             normalBuyerBudget = DefineInt(config, "trade.normal_buyer_budget", 300, 50, 5000, SectionTrade);

@@ -389,6 +389,7 @@ namespace RelicArchive.Story
                 StoreClientFactionSetup.InitLowerLevelCitizen(client);
             }
             client.clientIntent = intent;
+            client.dismissable = false;
             client.isOfferWholesale = false;
             client.isBargainAvailable = false;
             client.acceptRetailMarkup = false;

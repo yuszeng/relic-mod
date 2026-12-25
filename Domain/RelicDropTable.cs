@@ -19,29 +19,74 @@ namespace RelicArchive.Domain
         {
             switch (machineLevel)
             {
-                case 0: return 25;
-                case 1: return 15;
+                case 0: return 22;
+                case 1: return 12;
                 case 2: return 5;
+                default: return 0;
+            }
+        }
+
+        public static int GetEmptyChancePercent(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
+        {
+            if (leylineResonant || quantumScan || machineLevel >= 3)
+            {
+                return 0;
+            }
+
+            switch (grade)
+            {
+                case SealedGrade.Grade1: return 25;
+                case SealedGrade.Grade2: return 15;
+                case SealedGrade.Grade3: return 5;
                 default: return 0;
             }
         }
 
         public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
         {
-            if (leylineResonant || quantumScan || machineLevel >= 3)
+            int emptyPct = GetEmptyChancePercent(grade, machineLevel, leylineResonant, quantumScan);
+            return emptyPct > 0 && Rng.Next(100) < emptyPct;
+        }
+
+        public static void GetTierProbabilities(
+            SealedGrade grade,
+            bool leylineResonant,
+            out int lowPct,
+            out int midPct,
+            out int highPct,
+            out int topPct)
+        {
+            lowPct = 0;
+            midPct = 0;
+            highPct = 0;
+            topPct = 0;
+
+            if (leylineResonant)
             {
-                return false;
+                switch (grade)
+                {
+                    case SealedGrade.Grade1:
+                        lowPct = 60; midPct = 40; return;
+                    case SealedGrade.Grade2:
+                        lowPct = 30; midPct = 50; highPct = 20; return;
+                    case SealedGrade.Grade3:
+                        lowPct = 10; midPct = 35; highPct = 47; topPct = 8; return;
+                    default:
+                        midPct = 5; highPct = 65; topPct = 30; return;
+                }
             }
 
-            int emptyPct;
             switch (grade)
             {
-                case SealedGrade.Grade1: emptyPct = 60; break;
-                case SealedGrade.Grade2: emptyPct = 45; break;
-                case SealedGrade.Grade3: emptyPct = 25; break;
-                default: emptyPct = 10; break;
+                case SealedGrade.Grade1:
+                    lowPct = 100; return;
+                case SealedGrade.Grade2:
+                    lowPct = 75; midPct = 25; return;
+                case SealedGrade.Grade3:
+                    lowPct = 25; midPct = 55; highPct = 18; topPct = 2; return;
+                default:
+                    midPct = 20; highPct = 72; topPct = 8; return;
             }
-            return Rng.Next(100) < emptyPct;
         }
 
         public static RelicTier RollTier(SealedGrade grade, bool leylineResonant = false)
@@ -52,20 +97,17 @@ namespace RelicArchive.Domain
                 switch (grade)
                 {
                     case SealedGrade.Grade1:
-                        if (roll < 500) return RelicTier.Low;
-                        if (roll < 900) return RelicTier.Mid;
-                        return RelicTier.High;
+                        return roll < 600 ? RelicTier.Low : RelicTier.Mid;
 
                     case SealedGrade.Grade2:
-                        if (roll < 250) return RelicTier.Low;
-                        if (roll < 700) return RelicTier.Mid;
-                        if (roll < 950) return RelicTier.High;
-                        return RelicTier.Top;
+                        if (roll < 300) return RelicTier.Low;
+                        if (roll < 800) return RelicTier.Mid;
+                        return RelicTier.High;
 
                     case SealedGrade.Grade3:
-                        if (roll < 50) return RelicTier.Low;
-                        if (roll < 350) return RelicTier.Mid;
-                        if (roll < 850) return RelicTier.High;
+                        if (roll < 100) return RelicTier.Low;
+                        if (roll < 450) return RelicTier.Mid;
+                        if (roll < 920) return RelicTier.High;
                         return RelicTier.Top;
 
                     default:
@@ -81,12 +123,12 @@ namespace RelicArchive.Domain
                     return RelicTier.Low;
 
                 case SealedGrade.Grade2:
-                    return roll < 700 ? RelicTier.Low : RelicTier.Mid;
+                    return roll < 750 ? RelicTier.Low : RelicTier.Mid;
 
                 case SealedGrade.Grade3:
-                    if (roll < 200) return RelicTier.Low;
-                    if (roll < 750) return RelicTier.Mid;
-                    if (roll < 975) return RelicTier.High;
+                    if (roll < 250) return RelicTier.Low;
+                    if (roll < 800) return RelicTier.Mid;
+                    if (roll < 980) return RelicTier.High;
                     return RelicTier.Top;
 
                 default:
@@ -125,12 +167,19 @@ namespace RelicArchive.Domain
             return pool[Rng.Next(pool.Count)];
         }
 
+        public static void GetQualityProbabilities(bool quantumScan, out int damagedPct, out int normalPct, out int perfectPct)
+        {
+            damagedPct = quantumScan ? 30 : 40;
+            normalPct = quantumScan ? 55 : 45;
+            perfectPct = 15;
+        }
+
         public static RelicQuality RollNormalQuality(bool quantumScan = false)
         {
+            GetQualityProbabilities(quantumScan, out int damagedPct, out int normalPct, out _);
             int roll = Rng.Next(100);
-            int damagedCap = quantumScan ? 40 : 50;
-            if (roll < damagedCap) return RelicQuality.Damaged;
-            if (roll < 90) return RelicQuality.Normal;
+            if (roll < damagedPct) return RelicQuality.Damaged;
+            if (roll < damagedPct + normalPct) return RelicQuality.Normal;
             return RelicQuality.Perfect;
         }
 
