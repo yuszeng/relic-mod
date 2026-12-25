@@ -10,8 +10,7 @@ namespace RelicArchive.Machines
     /// 古代地脉熔炉：
     /// - 直接从高阶封存土块（3 阶 / 4 阶）中开出，无需接入店面电网。
     /// - 核心槽仅接受「完美品质」的真品「永恒之火」（正统驱动）或隐藏兼容「古代高能量核心」（不消耗）。
-    /// - 过夜自动熔炼：容量 10×4、速度为原版熔炉 3 倍（每晚最多 3 批），熔炼矿石/废金属有 25% 概率额外多产 1 份成品；
-    /// - 专属「遗物回炉」：可将残缺金属遗物或仿制遗物投入回炉，稳定产出废金属/金属锭并有概率析出真品「古代精密金属零件」。
+    /// - 高性能原版熔炉：容量 10×4、速度为原版熔炉 3 倍（每晚最多 3 批），自带基础纯度加成且熔炼矿石/废金属有 25% 概率额外多产 1 份成品。
     /// </summary>
     internal static class AncientFurnaceMachine
     {
@@ -19,25 +18,6 @@ namespace RelicArchive.Machines
         public const int MaxBatchesPerNight = 3;
         private const int GridW = 10;
         private const int GridH = 4;
-
-        private static readonly HashSet<string> MetalRelicIds = new HashSet<string>
-        {
-            RelicItemIds.IceElecComp,
-            RelicItemIds.IceEnergyCell,
-            RelicItemIds.IceMetalPart,
-            RelicItemIds.IceAlloyIngot,
-            RelicItemIds.IceMechHand,
-            RelicItemIds.IceMechHeart,
-            RelicItemIds.IceHighEnergyCore,
-            RelicItemIds.EarthCoin,
-            RelicItemIds.EarthOreLantern,
-            RelicItemIds.EarthPocketWatch,
-            RelicItemIds.EarthRoyalGoldCoin,
-            RelicItemIds.EarthBronzeVessel,
-            RelicItemIds.EarthGoldStatue,
-            RelicItemIds.EarthImperialSeal,
-            RelicItemIds.EarthLostCrown,
-        };
 
         public static GameItem Create()
         {
@@ -123,28 +103,7 @@ namespace RelicArchive.Machines
             }
 
             string matId = MaterialCompactorHelper.MaterialIdOf(item);
-            if (matId == "scrap_metal" || matId == "common_ore" || matId == "flux_agent" || matId == "advanced_flux_agent")
-            {
-                return true;
-            }
-
-            return IsRecyclableRelic(item);
-        }
-
-        public static bool IsRecyclableRelic(GameItem item)
-        {
-            if (!RelicStateHelper.IsRelic(item))
-            {
-                return false;
-            }
-
-            RelicQuality quality = RelicStateHelper.GetQuality(item);
-            if (quality == RelicQuality.Counterfeit)
-            {
-                return true;
-            }
-
-            return quality == RelicQuality.Damaged && MetalRelicIds.Contains(item.identifier);
+            return matId == "scrap_metal" || matId == "common_ore" || matId == "flux_agent" || matId == "advanced_flux_agent";
         }
     }
 
@@ -187,7 +146,7 @@ namespace RelicArchive.Machines
 
                 for (int batch = 0; batch < AncientFurnaceMachine.MaxBatchesPerNight; batch++)
                 {
-                    if (!TrySmeltVanillaBatch() && !TryRecycleRelicBatch())
+                    if (!TrySmeltVanillaBatch())
                     {
                         break;
                     }
@@ -265,89 +224,6 @@ namespace RelicArchive.Machines
             return true;
         }
 
-        private bool TryRecycleRelicBatch()
-        {
-            GameItem target = FindFirstRecyclableRelic();
-            if (target == null)
-            {
-                return false;
-            }
-
-            bool isHighOrTop = false;
-            if (RelicCatalog.TryGetRelic(target.identifier, out RelicDefinition def))
-            {
-                isHighOrTop = def.Tier == RelicTier.High || def.Tier == RelicTier.Top;
-            }
-
-            inputGrid.Expel(target);
-            target.Destroy();
-
-            if (isHighOrTop)
-            {
-                GameItem ingot = DirectoryMaster.Item("metal_ingot");
-                if (ingot != null)
-                {
-                    IngotPurityHelper.InitIngotItem(ingot);
-                    IngotPurityHelper.SetPurity(ingot, "INGOT_PURITY_HIGH");
-                    RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, ingot);
-                }
-
-                if (UnityEngine.Random.Range(0, 100) < 60)
-                {
-                    SpawnAuthenticMetalPart();
-                }
-            }
-            else
-            {
-                int scrapCount = UnityEngine.Random.Range(2, 4);
-                for (int i = 0; i < scrapCount; i++)
-                {
-                    GameItem scrap = DirectoryMaster.Item("scrap_metal");
-                    if (scrap != null)
-                    {
-                        RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, scrap);
-                    }
-                }
-
-                if (UnityEngine.Random.Range(0, 100) < 25)
-                {
-                    SpawnAuthenticMetalPart();
-                }
-            }
-
-            return true;
-        }
-
-        private void SpawnAuthenticMetalPart()
-        {
-            GameItem part = ItemSpawner.Spawn(RelicItemIds.IceMetalPart);
-            if (part == null)
-            {
-                return;
-            }
-            if (RelicCatalog.TryGetRelic(RelicItemIds.IceMetalPart, out RelicDefinition partDef))
-            {
-                RelicStateHelper.ApplyState(part, partDef, RelicQuality.Normal, 0);
-            }
-            RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, part);
-        }
-
-        private GameItem FindFirstRecyclableRelic()
-        {
-            if (inputGrid?.childItems == null)
-            {
-                return null;
-            }
-            foreach (GameItem item in inputGrid.childItems)
-            {
-                if (AncientFurnaceMachine.IsRecyclableRelic(item))
-                {
-                    return item;
-                }
-            }
-            return null;
-        }
-
         private bool CanOutputItem(GameItem probe)
         {
             var prev = outputGrid.mayInventoryAddItemFunc;
@@ -378,7 +254,7 @@ namespace RelicArchive.Machines
             {
                 statusText.SetText(LocUtil.Format(
                     "mech_furnace_core_ready_empty",
-                    "火核已就绪（每晚最多 {0} 批），请放入矿石/废金属或待回炉遗物",
+                    "火核已就绪（每晚最多 {0} 批），请放入矿石或废金属",
                     AncientFurnaceMachine.MaxBatchesPerNight));
                 return;
             }

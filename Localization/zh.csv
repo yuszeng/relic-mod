@@ -573,8 +573,8 @@ item_relic_mutant_meat_name,变异肉
 item_relic_mutant_meat_desc,从畸变实验鼠身上切下的异常鲜肉，富含诡异的高能蛋白，但带有强烈的违禁病原体气息。
 item_relic_mutant_meat_flavor,黑市老饕愿意为其支付高价，但一旦被警官搜出便是铁证。
 item_relic_furnace_machine_name,古代地脉熔炉
-item_relic_furnace_machine_desc,无需电网的古代熔炉。放入完美真品永恒之火后，每晚可高速熔炼 3 批矿石（25% 额外产出），或将残缺金属/仿制遗物回炉析出零件。
-item_relic_furnace_machine_flavor,炉壁上刻满了耐火地脉铭文，只要核心不灭，炉膛便能将一切废铁与赝品重铸。
+item_relic_furnace_machine_desc,无需电网的高性能古代熔炉。放入完美真品永恒之火后，每晚可高速熔炼 3 批矿石/废金属（25% 额外产出）。
+item_relic_furnace_machine_flavor,炉壁上刻满了耐火地脉铭文，只要核心不灭，炉膛便能昼夜不息地精炼金属。
 item_feature_leyline_charged_ammo,地脉装药
 item_feature_mutant_meat_prion,朊病毒/畸变病原体
 tt_relic_leyline_gunpowder,仅真品可用：\n放入压弹机火药槽可压制 4 次子弹（每次耗 1 次耐久），\n产出附带「地脉装药」词条的高价弹药。
@@ -589,9 +589,14 @@ msg_cryo_catalyst_purified,古代低温催化剂析出了瓶中的重金属、�
 msg_syringe_mutant_good,注射成功！实验鼠发生良性基因变异「巨硕」（已绝育），需连续喂饱 3 晚方可达至成熟。
 msg_syringe_mutant_bad,警告！实验鼠发生恶性基因「畸变」：已彻底绝育并被列为活体违禁品，需喂饱 4 晚成熟！
 msg_mutant_rat_cannibalized,笼内饲料不足，畸变实验鼠直接吞噬了同笼的 1 只活体老鼠以维持存活！
+msg_mutant_rat_cage_full,鼠笼空间不足，变异鼠暂时无法继续变大，请清理或扩容鼠笼！
+msg_mutant_rat_overdue_dead,变异鼠成熟后超过 2 天未屠宰，已衰竭死亡（尸体无法切出肉类）！
+tt_mutant_dead_unusable,[变异鼠·已死亡] 肉质已腐败，屠宰无法切出任何肉类
+tt_mutant_good_mature_countdown,[巨硕·成熟] 屠宰可产出 ×2 优质大肉（{0} 晚内不杀将死亡）
+tt_mutant_bad_mature_countdown,[畸变·成熟] 屠宰可产出 ×3 变异肉 / 活体违禁品（{0} 晚内不杀将死亡）
 mech_label_furnace_core,地脉火核
 mech_furnace_need_core,缺少火核（需完美真品永恒之火）
-mech_furnace_core_ready_empty,火核已就绪（每晚最多 {0} 批），请放入矿石/废金属或待回炉遗物
+mech_furnace_core_ready_empty,火核已就绪（每晚最多 {0} 批），请放入矿石或废金属
 mech_furnace_ready,待熔炼物料 {0} 件（每晚最多 {1} 批，25% 额外产出）
 mech_note_furnace_name,古代地脉熔炉使用说明
-mech_note_furnace_body,无需接入店面电网。在火核槽放入完美真品的「永恒之火」（或隐藏兼容「古代高能量核心」），即可每晚自动高速熔炼矿石（25% 概率额外多产 1 锭）或将残缺金属遗物、仿制遗物回炉分解为废金属、金属锭与真品金属零件。
+mech_note_furnace_body,无需接入店面电网。在火核槽放入完美真品的「永恒之火」（或隐藏兼容「古代高能量核心」），即可每晚自动高速熔炼最多 3 批矿石/废金属，且有 25% 概率额外多产 1 锭。

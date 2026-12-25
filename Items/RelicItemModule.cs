@@ -80,6 +80,7 @@ namespace RelicArchive.Items
                 foreach (GameItem item in items)
                 {
                     RelicStateHelper.NormalizeSavedRelic(item);
+                    RelicHusbandryHelper.SyncLoadedMutantRat(item);
                 }
             }
             var parked = HiddenStashHelper.GetParkedItems();
@@ -88,6 +89,7 @@ namespace RelicArchive.Items
                 foreach (GameItem item in parked)
                 {
                     RelicStateHelper.NormalizeSavedRelic(item);
+                    RelicHusbandryHelper.SyncLoadedMutantRat(item);
                 }
             }
         }

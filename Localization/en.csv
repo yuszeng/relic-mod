@@ -568,8 +568,8 @@ item_relic_mutant_meat_name,Mutant Meat
 item_relic_mutant_meat_desc,Bizarre high-protein meat carved from an aberrant rat. Valuable on the black market, but flagged as bio-contraband.
 item_relic_mutant_meat_flavor,Gourmands pay top credit for it—just don't let an inspector catch you with it.
 item_relic_furnace_machine_name,Ancient Leyline Furnace
-item_relic_furnace_machine_desc,Grid-free ancient furnace. Powered by a Perfect Authentic Eternal Fire, it smelts 3 batches per night (+25% bonus ingot chance) or recycles damaged metal/counterfeit relics.
-item_relic_furnace_machine_flavor,Etched with heat-warding leyline runes that reduce scrap and forgeries alike to pure metal.
+item_relic_furnace_machine_desc,Grid-free high-performance ancient furnace. Powered by a Perfect Authentic Eternal Fire, it smelts up to 3 batches of ore or scrap per night (+25% bonus ingot chance).
+item_relic_furnace_machine_flavor,Etched with heat-warding leyline runes that refine ore and scrap endlessly as long as the core burns.
 item_feature_leyline_charged_ammo,Leyline Charged
 item_feature_mutant_meat_prion,Prion / Aberrant Pathogen
 tt_relic_leyline_gunpowder,Authentic only:\nLoad into Ammo Press powder grid for 4 reloads (1 charge per round),\nproducing high-value Leyline Charged ammunition.
@@ -584,9 +584,14 @@ msg_cryo_catalyst_purified,Ancient Cryo Catalyst purged the impurities while pre
 msg_syringe_mutant_good,Injection succeeded! The rat developed the benign Giant mutation (sterilized)—feed for 3 nights to mature.
 msg_syringe_mutant_bad,Warning! Aberrant mutation triggered: sterilized, flagged as living contraband, and requires 4 nights of feeding!
 msg_mutant_rat_cannibalized,Out of feed! The aberrant rat devoured a cage mate to survive!
+msg_mutant_rat_cage_full,Not enough cage space! The mutant rat could not grow larger—clear space or upgrade the cage.
+msg_mutant_rat_overdue_dead,A mature mutant rat died from organ failure after 2 days without being butchered (its corpse yields no meat)!
+tt_mutant_dead_unusable,[Mutant Rat · Dead] Spoiled tissue yields no meat when butchered
+tt_mutant_good_mature_countdown,[Giant · Mature] Butchers for 2x quality meat (dies in {0} night(s) if not butchered)
+tt_mutant_bad_mature_countdown,[Aberrant · Mature] Butchers for 3x Mutant Meat / live contraband (dies in {0} night(s) if not butchered)
 mech_label_furnace_core,Leyline Core
 mech_furnace_need_core,Missing core (requires Perfect Authentic Eternal Fire)
-mech_furnace_core_ready_empty,Core ready (up to {0} batches/night)—insert ore, scrap, or recyclable relics
+mech_furnace_core_ready_empty,Core ready (up to {0} batches/night)—insert ore or scrap metal
 mech_furnace_ready,{0} item(s) queued (up to {1} batches/night, 25% bonus output)
 mech_note_furnace_name,Ancient Leyline Furnace Manual
-mech_note_furnace_body,Requires no store grid power. Insert a Perfect Authentic Eternal Fire (or High-Energy Core) to smelt up to 3 batches per night with a 25% bonus ingot chance, or recycle damaged metal and counterfeit relics into scrap, ingots, and authentic metal parts.
+mech_note_furnace_body,Requires no store grid power. Insert a Perfect Authentic Eternal Fire (or High-Energy Core) to automatically smelt up to 3 batches of ore or scrap metal per night with a 25% bonus ingot chance.
