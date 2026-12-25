@@ -84,8 +84,9 @@ namespace RelicArchive.Items
                 return;
             }
 
-            bool isGood = UnityEngine.Random.Range(0, 100) < 60;
+            bool isGood = UnityEngine.Random.Range(0, 100) < 50;
             rat.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(0), skipValidate: true);
+            rat.EnableTag("ANIMAL_NEUTERED_TAG", skipValidate: true);
 
             if (isGood)
             {
@@ -94,7 +95,7 @@ namespace RelicArchive.Items
                 AudioManager.Instance?.Play3("repair");
                 StoreUIManager.Instance?.Notify(LocUtil.Get(
                     "msg_syringe_mutant_good",
-                    "注射成功！实验鼠发生良性基因变异「巨硕」，需连续喂饱 3 晚方可达至成熟。"));
+                    "注射成功！实验鼠发生良性基因变异「巨硕」（已绝育），需连续喂饱 3 晚方可达至成熟。"));
             }
             else
             {
@@ -129,7 +130,7 @@ namespace RelicArchive.Items
                 "item_relic_mutant_meat_flavor",
                 "黑市老饕愿意为其支付高价，但一旦被警官搜出便是铁证。");
 
-            item.unitValue = 230L;
+            item.unitValue = 215L;
             item.SetGameItemType("FOOD");
             item.SetGameItemType("LUXURY_ITEM");
             FoodItemHelper.InitFoodItem(item, 1500, isCanned: false, isMeat: true);
@@ -201,7 +202,11 @@ namespace RelicArchive.Items
             {
                 foreach (GameItem child in inventory.childItems)
                 {
-                    if (child != null && child != item && child.IsTag("ANIMAL_ITEM_TAG") && !HusbandryHelper.IsAnimalDead(child))
+                    if (child != null
+                        && child != item
+                        && child.IsTag("ANIMAL_ITEM_TAG")
+                        && !HusbandryHelper.IsAnimalDead(child)
+                        && child.GetTagReadonly("ANIMAL_SPECIES_TAG").GetString() == "ANIMAL_RAT")
                     {
                         victim = child;
                         break;
@@ -253,7 +258,7 @@ namespace RelicArchive.Items
 
         private static void CanMatePostfix(GameItem item, ref bool __result)
         {
-            if (__result && item != null && item.IsTag(RelicItemIds.TagMutantBad))
+            if (__result && IsMutantRat(item))
             {
                 __result = false;
             }
@@ -261,8 +266,7 @@ namespace RelicArchive.Items
 
         private static bool OnPregnantPrefix(GameItem female, GameItem male)
         {
-            if ((female != null && female.IsTag(RelicItemIds.TagMutantBad)) ||
-                (male != null && male.IsTag(RelicItemIds.TagMutantBad)))
+            if (IsMutantRat(female) || IsMutantRat(male))
             {
                 return false;
             }

@@ -11,7 +11,7 @@ namespace RelicArchive.Items
     /// - 古代地脉罗盘（真品，3次）：拖至未切开的封存冰块/土块，附加「地脉共鸣」标记。
     /// - 古代幻光魔膏（真品，3次）：拖至任意待售商品，附加「幻光镀层」特性（估价/卖价 +25%~30%）。
     /// - 古代低温催化剂（真品，3次）：拖至装有液体的容器瓶，清除 80%~100% 固定黑名单杂质。
-    /// - 古代基因催长针（真品，单次）：拖至活体老鼠注射，即时显性 60% 巨硕 / 40% 畸变。
+    /// - 古代基因催长针（真品，单次）：拖至活体老鼠注射，即时显性 50% 巨硕 / 50% 畸变。
     /// </summary>
     internal static class RelicConsumableTargetHelper
     {
@@ -328,6 +328,10 @@ namespace RelicArchive.Items
                 return;
             }
             item.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(next), skipValidate: true);
+            if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def) && defaultCharges > 0)
+            {
+                item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)next / defaultCharges));
+            }
             item.SyncModifiedState();
         }
     }

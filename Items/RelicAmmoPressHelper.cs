@@ -197,9 +197,13 @@ namespace RelicArchive.Items
             }
         }
 
-        private static void PlaceOutputFinalizer()
+        private static void PlaceOutputFinalizer(GameItem press)
         {
             pendingLeylineOutput = false;
+            if (press != null && press.IsTag(TagPressLeylinePending))
+            {
+                press.DisableTag(TagPressLeylinePending, skipValidate: true);
+            }
         }
 
         private static void PlaceOrSpillPrefix(GameItem made)
@@ -256,7 +260,7 @@ namespace RelicArchive.Items
             }
 
             ammo.EnableTag(RelicItemIds.TagLeylineChargedAmmo, skipValidate: true);
-            long bonus = Math.Max(ammo.unitValue, 80L);
+            long bonus = Math.Max(80L, (long)Math.Round(ammo.unitValue * 0.5));
             ammo.unitValue += bonus;
             AttachLeylineFeature(ammo);
             ammo.SyncModifiedState();

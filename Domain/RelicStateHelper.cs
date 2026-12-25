@@ -130,6 +130,12 @@ namespace RelicArchive.Domain
             // unitValue 固定为基础价值，品质倍率完全交由 ItemFeature / ItemCondition.modValue 计算，
             // 这样真品不会二次叠乘，且使用标签机伪造标签时可正确按 fakeCondition.modValue 浮夸预估价。
             item.unitValue = def.BaseValue;
+            if (item.IsTag(RelicItemIds.TagUseCharges))
+            {
+                int maxCharges = item.identifier == RelicItemIds.EarthLeylineGunpowder ? 4 : 3;
+                int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
+                item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
+            }
             item.lateUnitValue = (long)clampedNights * RelicBalance.AgingValuePerNight;
 
             SyncQualityFeature(item, def, effectiveQuality);

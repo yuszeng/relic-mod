@@ -564,10 +564,10 @@ item_relic_earth_leyline_gunpowder_name,古代地脉火药
 item_relic_earth_leyline_gunpowder_desc,掺有地脉晶尘的古老推进药粉。真品可放入压弹机火药槽压制 4 次子弹，产出高价「地脉装药」弹药。
 item_relic_earth_leyline_gunpowder_flavor,抓起一把就能感受到指尖传来的微弱魔矿震颤，点着时的火光呈幽蓝紫色。
 item_relic_ice_cryo_catalyst_name,古代低温催化剂
-item_relic_ice_cryo_catalyst_desc,超低温相分离催化棒。真品可用 3 次，拖至装液体的容器瓶，清除 80%~100% 重金属、氯与污染物杂质，保留有效成分。
+item_relic_ice_cryo_catalyst_desc,超低温相分离催化棒。真品可用 3 次，拖至装液体的容器瓶，清除 80%~100% 重金属、氯、有机废物与污染物杂质，保留有效成分。
 item_relic_ice_cryo_catalyst_flavor,表面凝结着永不融化的冰霜，仿佛能把一切污秽冻结并剥离出液体之外。
 item_relic_ice_growth_syringe_name,古代基因催长针
-item_relic_ice_growth_syringe_desc,激进的旧时代基因诱导剂（单次）。真品拖至活体老鼠注射，即时显性 60% 良性「巨硕」或 40% 恶性「畸变」。
+item_relic_ice_growth_syringe_desc,激进的旧时代基因诱导剂（单次）。真品拖至活体老鼠注射，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」。
 item_relic_ice_growth_syringe_flavor,玻璃管内流动着淡绿色的荧光液体，标签上的生物危害标志已被岁月磨去大半。
 item_relic_mutant_meat_name,变异肉
 item_relic_mutant_meat_desc,从畸变实验鼠身上切下的异常鲜肉，富含诡异的高能蛋白，但带有强烈的违禁病原体气息。
@@ -578,15 +578,15 @@ item_relic_furnace_machine_flavor,炉壁上刻满了耐火地脉铭文，只要�
 item_feature_leyline_charged_ammo,地脉装药
 item_feature_mutant_meat_prion,朊病毒/畸变病原体
 tt_relic_leyline_gunpowder,仅真品可用：\n放入压弹机火药槽可压制 4 次子弹（每次耗 1 次耐久），\n产出附带「地脉装药」词条的高价弹药。
-tt_relic_cryo_catalyst,仅真品可用：\n拖至装液体的容器瓶，清除 80%~100% 重金属/氯/污染物杂质，\n严密保留药物有效成分与溶剂。
-tt_relic_growth_syringe,单次消耗品（仅真品可用）：\n拖至活体老鼠注射，即时显性 60% 良性「巨硕」或 40% 恶性「畸变」。
+tt_relic_cryo_catalyst,仅真品可用：\n拖至装液体的容器瓶，清除 80%~100% 重金属/氯/有机废物/污染物杂质，\n严密保留药物有效成分与溶剂。
+tt_relic_growth_syringe,单次消耗品（仅真品可用）：\n拖至活体老鼠注射，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」。
 tt_mutant_good_mature,[巨硕·成熟] 屠宰可产出 ×2 优质大肉
 tt_mutant_good_growing,[巨硕·育肥中 {0}/{1}] 每日食量 1.5 倍
 tt_mutant_bad_mature,[畸变·成熟] 屠宰可产出 ×3 变异肉（活体违禁品）
 tt_mutant_bad_growing,[畸变·育肥中 {0}/{1}] 食量 3 倍 / 断粮将吞噬同类（活体违禁品）
-msg_cryo_catalyst_clean,瓶内不含重金属、氯或污染物杂质，无需提纯（未消耗次数）。
-msg_cryo_catalyst_purified,古代低温催化剂析出了瓶中的重金属与污染物杂质，有效成分完整保留！
-msg_syringe_mutant_good,注射成功！实验鼠发生良性基因变异「巨硕」，需连续喂饱 3 晚方可达至成熟。
+msg_cryo_catalyst_clean,瓶内不含重金属、氯、有机废物或污染物杂质，无需提纯（未消耗次数）。
+msg_cryo_catalyst_purified,古代低温催化剂析出了瓶中的重金属、有机废物与污染物杂质，有效成分完整保留！
+msg_syringe_mutant_good,注射成功！实验鼠发生良性基因变异「巨硕」（已绝育），需连续喂饱 3 晚方可达至成熟。
 msg_syringe_mutant_bad,警告！实验鼠发生恶性基因「畸变」：已彻底绝育并被列为活体违禁品，需喂饱 4 晚成熟！
 msg_mutant_rat_cannibalized,笼内饲料不足，畸变实验鼠直接吞噬了同笼的 1 只活体老鼠以维持存活！
 mech_label_furnace_core,地脉火核
