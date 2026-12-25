@@ -31,12 +31,18 @@ namespace RelicArchive.Core
             if (loadedMod != null && loadedMod.Sprites != null && loadedMod.Sprites.ContainsKey(modSpriteKey))
             {
                 item.SetSpriteAndShapeFromMod(ModId, modSpriteKey);
-                item.SetShape(new GridShapeBuilder(gridWidth, gridHeight).SetDataFill(gridWidth, gridHeight, 1));
+                if (gridWidth > 0 && gridHeight > 0)
+                {
+                    item.SetShape(new GridShapeBuilder(gridWidth, gridHeight).SetDataFill(gridWidth, gridHeight, 1));
+                }
                 return item;
             }
 
             item.SetSpriteAndShape(fallbackAtlas, fallbackSprite);
-            item.SetShape(new GridShapeBuilder(gridWidth, gridHeight).SetDataFill(gridWidth, gridHeight, 1));
+            if (gridWidth > 0 && gridHeight > 0)
+            {
+                item.SetShape(new GridShapeBuilder(gridWidth, gridHeight).SetDataFill(gridWidth, gridHeight, 1));
+            }
             return item;
         }
     }

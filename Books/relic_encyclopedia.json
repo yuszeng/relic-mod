@@ -615,7 +615,7 @@
           "y": 218,
           "w": 38,
           "h": 38,
-          "sprite": "relic_archive:relic_charger_machine",
+          "sprite": "relic_archive:relic_ice_growth_syringe",
           "fit": "fit"
         },
         {
@@ -626,7 +626,7 @@
           "autoHeight": false,
           "fontSize": 10.5,
           "align": "left",
-          "text": "古代充能炉　[特殊装置]",
+          "text": "古代基因催长针　[精良]",
           "style": "subheader"
         },
         {
@@ -637,7 +637,37 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：高阶冰块有概率开出；无需电网，放入完美高能量核心（或某种蕴含惊人热能的完美奇物）后，每晚为电池区内的全部电池各充能 +10 电量。\n介绍：一半铭刻着地脉魔纹，一半焊接了冷核导流管的神秘供能装置。"
+          "text": "功能：真品对活体老鼠注射（单次），即时显性 60% 良性「巨硕」或 40% 恶性「畸变」（绝育/活体违禁/暴食同类/产变异肉）。\n介绍：封存在零下低温安瓿中的旧时代激进基因诱导剂。"
+        },
+        {
+          "type": "image",
+          "x": 23,
+          "y": 294,
+          "w": 38,
+          "h": 38,
+          "sprite": "relic_archive:relic_ice_cryo_catalyst",
+          "fit": "fit"
+        },
+        {
+          "x": 68,
+          "y": 288,
+          "w": 223,
+          "h": 16,
+          "autoHeight": false,
+          "fontSize": 10.5,
+          "align": "left",
+          "text": "古代低温催化剂　[珍稀]",
+          "style": "subheader"
+        },
+        {
+          "x": 68,
+          "y": 305,
+          "w": 223,
+          "h": 54,
+          "autoHeight": false,
+          "fontSize": 8.3,
+          "align": "left",
+          "text": "功能：真品可用 3 次，拖至装有液体的容器瓶，清除 80%~100% 重金属、氯与污染物杂质，且保留全部有效成分与溶剂。\n介绍：利用超低温相分离结晶的原理精确剥离有毒杂质的古代催化棒。"
         }
       ]
     },
@@ -1152,6 +1182,112 @@
           "fontSize": 8.3,
           "align": "left",
           "text": "功能：真品持有时，常驻提升店铺吸引力 +150。\n介绍：镶嵌着地脉枯竭前最后一批稀世宝石的失落王朝王冠。"
+        },
+        {
+          "type": "image",
+          "x": 23,
+          "y": 294,
+          "w": 38,
+          "h": 38,
+          "sprite": "relic_archive:relic_earth_leyline_gunpowder",
+          "fit": "fit"
+        },
+        {
+          "x": 68,
+          "y": 288,
+          "w": 223,
+          "h": 16,
+          "autoHeight": false,
+          "fontSize": 10.5,
+          "align": "left",
+          "text": "古代地脉火药　[精良]",
+          "style": "subheader"
+        },
+        {
+          "x": 68,
+          "y": 305,
+          "w": 223,
+          "h": 54,
+          "autoHeight": false,
+          "fontSize": 8.3,
+          "align": "left",
+          "text": "功能：真品可放入压弹机火药槽压制 4 次子弹（每次消耗 1 次耐久），产出附带「地脉装药」词条的高价弹药。\n介绍：掺有地脉晶尘的古老炼金推进药粉，爆发力远超现代无烟火药。"
+        }
+      ]
+    },
+    {
+      "name": "特殊古代装置",
+      "elements": [
+        {
+          "x": 23,
+          "y": 30,
+          "w": 268,
+          "h": 22,
+          "autoHeight": false,
+          "fontSize": 15,
+          "align": "left",
+          "text": "特殊古代装置",
+          "style": "header"
+        },
+        {
+          "type": "image",
+          "x": 23,
+          "y": 66,
+          "w": 38,
+          "h": 38,
+          "sprite": "relic_archive:relic_charger_machine",
+          "fit": "fit"
+        },
+        {
+          "x": 68,
+          "y": 60,
+          "w": 223,
+          "h": 16,
+          "autoHeight": false,
+          "fontSize": 10.5,
+          "align": "left",
+          "text": "古代充能炉　[特殊装置]",
+          "style": "subheader"
+        },
+        {
+          "x": 68,
+          "y": 77,
+          "w": 223,
+          "h": 54,
+          "autoHeight": false,
+          "fontSize": 8.3,
+          "align": "left",
+          "text": "功能：高阶冰块有概率开出；无需电网，放入完美高能量核心（或永恒之火）后，每晚为电池区内的全部电池各充能 +10 电量。\n介绍：一半铭刻着地脉魔纹，一半焊接了冷核导流管的神秘供能装置。"
+        },
+        {
+          "type": "image",
+          "x": 23,
+          "y": 142,
+          "w": 38,
+          "h": 38,
+          "sprite": "relic_archive:relic_furnace_machine",
+          "fit": "fit"
+        },
+        {
+          "x": 68,
+          "y": 136,
+          "w": 223,
+          "h": 16,
+          "autoHeight": false,
+          "fontSize": 10.5,
+          "align": "left",
+          "text": "古代地脉熔炉　[特殊装置]",
+          "style": "subheader"
+        },
+        {
+          "x": 68,
+          "y": 153,
+          "w": 223,
+          "h": 54,
+          "autoHeight": false,
+          "fontSize": 8.3,
+          "align": "left",
+          "text": "功能：高阶土块有概率开出；无需电网，放入完美永恒之火（或高能量核心）后，每晚高速熔炼 3 批矿石（25% 额外产出）或将残缺金属/仿制遗物回炉析出零件。\n介绍：以地脉余烬为核心驱动的古代高炉，炉膛内壁铭刻着耐高温符文。"
         }
       ]
     }

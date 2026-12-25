@@ -78,6 +78,9 @@ namespace RelicArchive.Items
 
             int total = RelicCatalog.Relics.Count;
             int unlockedCount = RelicCollectionTracker.CountUnlocked(RelicCatalog.Relics);
+            int specialTotal = 2;
+            int specialUnlocked = (RelicCollectionTracker.IsUnlocked(RelicItemIds.ChargerMachine) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.FurnaceMachine) ? 1 : 0);
 
             foreach (PaperPageData page in data.pages)
             {
@@ -98,9 +101,11 @@ namespace RelicArchive.Items
                     {
                         el.text = LocUtil.Format(
                             "encyclopedia_cover_progress",
-                            "已收录遗物：{0} / {1}\n\n第 2～5 页　寒星遗迹（科技遗物）\n第 6～9 页　地脉遗迹（历史收藏）\n\n未收录的遗物仅显示轮廓，通过遗物切开机获得对应遗物后自动解锁。",
+                            "已收录遗物：{0} / {1}　|　特殊装置：{2} / {3}\n\n第 2～5 页　寒星遗迹（16 件科技遗物）\n第 6～9 页　地脉遗迹（16 件历史收藏）\n第 10 页　特殊古代装置（充能炉 / 熔炉）\n\n未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。",
                             unlockedCount,
-                            total);
+                            total,
+                            specialUnlocked,
+                            specialTotal);
                         continue;
                     }
 

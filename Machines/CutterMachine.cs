@@ -308,8 +308,21 @@ namespace RelicArchive.Machines
 
         private bool TrySpawnUniqueSpecialRelic(SealedBlockDefinition blockDef)
         {
-            if (blockDef.Id == RelicItemIds.EarthBlock4)
+            if (blockDef.Id == RelicItemIds.EarthBlock3)
             {
+                if (!RelicSaveData.GetBool("relic_furnace_machine_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 15)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.FurnaceMachine, "relic_furnace_machine_dropped", blockDef.Id);
+                }
+            }
+            else if (blockDef.Id == RelicItemIds.EarthBlock4)
+            {
+                if (!RelicSaveData.GetBool("relic_furnace_machine_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 35)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.FurnaceMachine, "relic_furnace_machine_dropped", blockDef.Id);
+                }
                 if (StubbornNobleQuest.GetStage() == 1 &&
                     !RelicSaveData.GetBool("ancient_dream_dust_dropped", false) &&
                     UnityEngine.Random.Range(0, 100) < 35)

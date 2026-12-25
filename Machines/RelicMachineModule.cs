@@ -54,6 +54,7 @@ namespace RelicArchive.Machines
             directory.Add(RelicItemIds.FabricatorMachine, FabricatorMachine.Create);
             directory.Add(RelicItemIds.AgingMachine, AgingMachine.Create);
             directory.Add(RelicItemIds.ChargerMachine, ChargerMachine.Create);
+            directory.Add(RelicItemIds.FurnaceMachine, AncientFurnaceMachine.Create);
         }
 
         public void OnGameReady()

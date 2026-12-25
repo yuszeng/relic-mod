@@ -1,0 +1,391 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using RelicArchive.Core;
+using UnityEngine;
+
+namespace RelicArchive.Items
+{
+    /// <summary>
+    /// 古代基因催长针、变异鼠（巨硕/畸变）、鼠笼过夜吞噬与警官搜查补丁，以及「变异肉」派生肉类定义。
+    /// </summary>
+    internal static class RelicHusbandryHelper
+    {
+        public const int GoodTargetNights = 3;
+        public const int BadTargetNights = 4;
+        public const string MutantMeatFeatureId = "relic_mutant_meat_prion";
+
+        public static void InstallPatches(Harmony harmony)
+        {
+            if (harmony == null)
+            {
+                return;
+            }
+
+            try
+            {
+                var handleHunger = AccessTools.Method(typeof(HusbandryHelper), nameof(HusbandryHelper.HandleHunger), new[] { typeof(GameItem) });
+                var tryFeed = AccessTools.Method(typeof(HusbandryHelper), nameof(HusbandryHelper.TryFeed), new[] { typeof(GameItem), typeof(GameInventory) });
+                var onDayEnd = AccessTools.Method(typeof(HusbandryHelper), nameof(HusbandryHelper.OnAnimalItemDayEnd), new[] { typeof(GameItem), typeof(GameInventory) });
+                var canMate = AccessTools.Method(typeof(HusbandryHelper), nameof(HusbandryHelper.CanMate), new[] { typeof(GameItem) });
+                var onPregnant = AccessTools.Method(typeof(HusbandryHelper), nameof(HusbandryHelper.OnPregnant), new[] { typeof(GameItem), typeof(GameItem) });
+                var createButcherCuts = AccessTools.Method(typeof(HusbandryHelper), nameof(HusbandryHelper.CreateButcherCuts), new[] { typeof(GameItem) });
+                var createTooltip = AccessTools.Method(typeof(HusbandryHelper), nameof(HusbandryHelper.CreateItemTooltip), new[] { typeof(RichTextBuilder), typeof(GameItem) });
+                var recursiveInspect = AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.RecursiveInspect), new[] { typeof(GameItem), typeof(List<GameItem>), typeof(List<GameItem>) });
+
+                if (handleHunger != null)
+                {
+                    harmony.Patch(handleHunger, postfix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(HandleHungerPostfix)));
+                }
+                if (tryFeed != null)
+                {
+                    harmony.Patch(tryFeed, postfix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(TryFeedPostfix)));
+                }
+                if (onDayEnd != null)
+                {
+                    harmony.Patch(onDayEnd, postfix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(OnAnimalItemDayEndPostfix)));
+                }
+                if (canMate != null)
+                {
+                    harmony.Patch(canMate, postfix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(CanMatePostfix)));
+                }
+                if (onPregnant != null)
+                {
+                    harmony.Patch(onPregnant, prefix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(OnPregnantPrefix)));
+                }
+                if (createButcherCuts != null)
+                {
+                    harmony.Patch(createButcherCuts, prefix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(CreateButcherCutsPrefix)));
+                }
+                if (createTooltip != null)
+                {
+                    harmony.Patch(createTooltip, postfix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(CreateAnimalTooltipPostfix)));
+                }
+                if (recursiveInspect != null)
+                {
+                    harmony.Patch(recursiveInspect, postfix: new HarmonyMethod(typeof(RelicHusbandryHelper), nameof(RecursiveInspectPostfix)));
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicHusbandryHelper InstallPatches failed: " + ex);
+            }
+        }
+
+        public static bool IsMutantRat(GameItem item)
+        {
+            return item != null && (item.IsTag(RelicItemIds.TagMutantGood) || item.IsTag(RelicItemIds.TagMutantBad));
+        }
+
+        public static void InjectGrowthSyringe(GameItem rat)
+        {
+            if (rat == null)
+            {
+                return;
+            }
+
+            bool isGood = UnityEngine.Random.Range(0, 100) < 60;
+            rat.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(0), skipValidate: true);
+
+            if (isGood)
+            {
+                rat.EnableTag(RelicItemIds.TagMutantGood, skipValidate: true);
+                rat.SyncModifiedState();
+                AudioManager.Instance?.Play3("repair");
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_syringe_mutant_good",
+                    "注射成功！实验鼠发生良性基因变异「巨硕」，需连续喂饱 3 晚方可达至成熟。"));
+            }
+            else
+            {
+                rat.EnableTag(RelicItemIds.TagMutantBad, skipValidate: true);
+                rat.EnableTag("ANIMAL_NEUTERED_TAG", skipValidate: true);
+                ContrabandHelper.InitContrabandItem(rat, 2);
+                rat.SyncModifiedState();
+                AudioManager.Instance?.Play3("repair");
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_syringe_mutant_bad",
+                    "警告！实验鼠发生恶性基因「畸变」：已彻底绝育并被列为活体违禁品，需喂饱 4 晚成熟！"));
+            }
+        }
+
+        public static GameItem CreateMutantMeat()
+        {
+            GameItem item = ItemDirectory.CreateEmptyItem()
+                .SetName(LocUtil.Get("item_relic_mutant_meat_name", "变异肉"));
+
+            ModContext.ApplySpriteWithFallback(
+                item,
+                RelicItemIds.MutantMeat,
+                "Items/items_food",
+                "raw_meat",
+                0,
+                0);
+
+            item.shortDescription = LocUtil.Get(
+                "item_relic_mutant_meat_desc",
+                "从畸变实验鼠身上切下的异常鲜肉，富含诡异的高能蛋白，但带有强烈的违禁病原体气息。");
+            item.flavorText = LocUtil.Get(
+                "item_relic_mutant_meat_flavor",
+                "黑市老饕愿意为其支付高价，但一旦被警官搜出便是铁证。");
+
+            item.unitValue = 230L;
+            item.SetGameItemType("FOOD");
+            item.SetGameItemType("LUXURY_ITEM");
+            FoodItemHelper.InitFoodItem(item, 1500, isCanned: false, isMeat: true);
+            FoodItemHelper.InitFreshFood(item, 10);
+            AudioHelper.InitFoodAudio(item);
+            ContrabandHelper.InitContrabandItem(item, 2);
+
+            item.EnableTag("ANIMAL_PRION_TAG");
+            ItemFeature feature = new ItemFeature(ItemFeature.FeatureType.Special);
+            feature.identifier = MutantMeatFeatureId;
+            feature.category = MutantMeatFeatureId;
+            feature.valueStage = ItemFeature.ValueStage.Innate;
+            string featDisplay = LocUtil.Get("item_feature_mutant_meat_prion", "朊病毒/畸变病原体");
+            feature.SetPublicDisplay(featDisplay);
+            feature.SetActualDisplay(featDisplay);
+            feature.isFeatureMatch = true;
+            feature.isExposable = false;
+            feature.SetPreExposedValueMod(0);
+            item.AddItemFeature(feature);
+
+            item.SyncModifiedState();
+            return item;
+        }
+
+        private static void HandleHungerPostfix(GameItem item)
+        {
+            if (item == null)
+            {
+                return;
+            }
+
+            float extraMultiplier = 0f;
+            if (item.IsTag(RelicItemIds.TagMutantGood))
+            {
+                extraMultiplier = 0.5f; // 总计 1.5 倍
+            }
+            else if (item.IsTag(RelicItemIds.TagMutantBad))
+            {
+                extraMultiplier = 2.0f; // 总计 3.0 倍
+            }
+
+            if (extraMultiplier <= 0f)
+            {
+                return;
+            }
+
+            float rate = GeneticHelper.GetCurrentStat(item, "ANIMAL_HUNGER_RATE_TAG");
+            float currentHunger = item.GetTagReadonly("ANIMAL_HUNGER_TAG").GetFloat();
+            float nextHunger = Mathf.Max(0f, currentHunger - rate * extraMultiplier);
+            item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(nextHunger));
+        }
+
+        private static void TryFeedPostfix(GameItem item, GameInventory inventory)
+        {
+            if (item == null || !item.IsTag(RelicItemIds.TagMutantBad) || HusbandryHelper.IsAnimalDead(item))
+            {
+                return;
+            }
+
+            float currentHunger = item.GetTagReadonly("ANIMAL_HUNGER_TAG").GetFloat();
+            if (currentHunger > 0f)
+            {
+                return;
+            }
+
+            // 饲料不足：尝试吞噬同笼内 1 只其他活体老鼠
+            GameItem victim = null;
+            if (inventory?.childItems != null)
+            {
+                foreach (GameItem child in inventory.childItems)
+                {
+                    if (child != null && child != item && child.IsTag("ANIMAL_ITEM_TAG") && !HusbandryHelper.IsAnimalDead(child))
+                    {
+                        victim = child;
+                        break;
+                    }
+                }
+            }
+
+            if (victim != null)
+            {
+                inventory.Expel(victim);
+                victim.Destroy();
+                float maxHunger = HusbandryHelper.GetMaxHunger(item);
+                float restored = Mathf.Min(maxHunger, maxHunger * 0.6f);
+                item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(restored));
+                item.DisableTag("ANIMAL_IS_STARVING_TAG");
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_mutant_rat_cannibalized",
+                    "笼内饲料不足，畸变实验鼠直接吞噬了同笼的 1 只活体老鼠以维持存活！"));
+                return;
+            }
+
+            // 单笼且断粮：大幅扣除健康度（2 晚内饿死）
+            float curHealth = item.GetTagReadonly("ANIMAL_HEALTH_TAG").GetFloat();
+            float nextHealth = Mathf.Max(0f, curHealth - 55f);
+            item.ModifyTag("ANIMAL_HEALTH_TAG", state => state.SetFloat(nextHealth));
+        }
+
+        private static void OnAnimalItemDayEndPostfix(GameItem item)
+        {
+            if (item == null || HusbandryHelper.IsAnimalDead(item) || !IsMutantRat(item))
+            {
+                return;
+            }
+
+            if (item.IsTag("ANIMAL_IS_STARVING_TAG") || item.GetTagReadonly("ANIMAL_HUNGER_TAG").GetFloat() <= 0f)
+            {
+                return;
+            }
+
+            int target = item.IsTag(RelicItemIds.TagMutantGood) ? GoodTargetNights : BadTargetNights;
+            int current = Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth));
+            if (current < target)
+            {
+                int next = current + 1;
+                item.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(next), skipValidate: true);
+                item.SyncModifiedState();
+            }
+        }
+
+        private static void CanMatePostfix(GameItem item, ref bool __result)
+        {
+            if (__result && item != null && item.IsTag(RelicItemIds.TagMutantBad))
+            {
+                __result = false;
+            }
+        }
+
+        private static bool OnPregnantPrefix(GameItem female, GameItem male)
+        {
+            if ((female != null && female.IsTag(RelicItemIds.TagMutantBad)) ||
+                (male != null && male.IsTag(RelicItemIds.TagMutantBad)))
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private static bool CreateButcherCutsPrefix(GameItem gameItem, ref List<GameItem> __result)
+        {
+            if (gameItem == null)
+            {
+                return true;
+            }
+
+            if (gameItem.IsTag(RelicItemIds.TagMutantGood))
+            {
+                int progress = Math.Max(0, gameItem.ReadTagInt(RelicItemIds.TagMutantGrowth));
+                string speciesId = gameItem.GetTagReadonly("ANIMAL_SPECIES_TAG").GetString();
+                var cuts = new List<GameItem>();
+
+                if (progress >= GoodTargetNights)
+                {
+                    for (int i = 0; i < 2; i++)
+                    {
+                        cuts.Add(SpawnVanillaRatMeat("raw_meat", speciesId));
+                    }
+                }
+                else
+                {
+                    string cutId = progress >= 1 ? "raw_meat" : "small_raw_meat";
+                    cuts.Add(SpawnVanillaRatMeat(cutId, speciesId));
+                }
+
+                __result = cuts;
+                return false;
+            }
+
+            if (gameItem.IsTag(RelicItemIds.TagMutantBad))
+            {
+                int progress = Math.Max(0, gameItem.ReadTagInt(RelicItemIds.TagMutantGrowth));
+                int count = progress >= BadTargetNights ? 3 : (progress >= 2 ? 2 : 1);
+                var cuts = new List<GameItem>(count);
+                for (int i = 0; i < count; i++)
+                {
+                    GameItem meat = ItemSpawner.Spawn(RelicItemIds.MutantMeat);
+                    if (meat != null)
+                    {
+                        cuts.Add(meat);
+                    }
+                }
+
+                __result = cuts;
+                return false;
+            }
+
+            return true;
+        }
+
+        private static GameItem SpawnVanillaRatMeat(string itemId, string speciesId)
+        {
+            GameItem meat = ItemSpawner.Spawn(itemId);
+            if (meat != null && !string.IsNullOrEmpty(speciesId))
+            {
+                meat.ModifyTag("MEAT_TYPE_TAG", state => state.Enable().SetString(speciesId));
+            }
+            return meat;
+        }
+
+        private static void CreateAnimalTooltipPostfix(RichTextBuilder builder, GameItem item)
+        {
+            if (builder == null || item == null)
+            {
+                return;
+            }
+
+            if (item.IsTag(RelicItemIds.TagMutantGood))
+            {
+                int progress = Math.Min(GoodTargetNights, Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth)));
+                string line = progress >= GoodTargetNights
+                    ? LocUtil.Get("tt_mutant_good_mature", "[巨硕·成熟] 屠宰可产出 ×2 优质大肉")
+                    : LocUtil.Format("tt_mutant_good_growing", "[巨硕·育肥中 {0}/{1}] 每日食量 1.5 倍", progress, GoodTargetNights);
+                builder.AddLine(line, ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+            }
+            else if (item.IsTag(RelicItemIds.TagMutantBad))
+            {
+                int progress = Math.Min(BadTargetNights, Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth)));
+                string line = progress >= BadTargetNights
+                    ? LocUtil.Get("tt_mutant_bad_mature", "[畸变·成熟] 屠宰可产出 ×3 变异肉（活体违禁品）")
+                    : LocUtil.Format("tt_mutant_bad_growing", "[畸变·育肥中 {0}/{1}] 食量 3 倍 / 断粮将吞噬同类（活体违禁品）", progress, BadTargetNights);
+                builder.AddLine(line, ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
+            }
+        }
+
+        private static void RecursiveInspectPostfix(GameItem gameItem, List<GameItem> contraband, List<GameItem> concealed)
+        {
+            if (gameItem == null || contraband == null || !gameItem.IsTag("CAGE_TAG") || ContrabandHelper.IsBlockSearchContainer(gameItem))
+            {
+                return;
+            }
+
+            GameGridInventory cageInv = AnimalCage.GetCageInventory(gameItem);
+            if (cageInv?.childItems == null)
+            {
+                return;
+            }
+
+            foreach (GameItem child in cageInv.childItems)
+            {
+                if (child == null)
+                {
+                    continue;
+                }
+                if (ContrabandHelper.InspectItem(child))
+                {
+                    if (!contraband.Contains(child))
+                    {
+                        contraband.Add(child);
+                    }
+                }
+                else if (ContrabandHelper.IsConcealedFromInspection(child) && concealed != null && !concealed.Contains(child))
+                {
+                    concealed.Add(child);
+                }
+            }
+        }
+    }
+}

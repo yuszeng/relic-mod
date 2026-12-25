@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Domain;
+using UnityEngine;
 
 namespace RelicArchive.Items
 {
@@ -9,11 +10,22 @@ namespace RelicArchive.Items
     /// 常规遗物拖拽目标机制：
     /// - 古代地脉罗盘（真品，3次）：拖至未切开的封存冰块/土块，附加「地脉共鸣」标记。
     /// - 古代幻光魔膏（真品，3次）：拖至任意待售商品，附加「幻光镀层」特性（估价/卖价 +25%~30%）。
+    /// - 古代低温催化剂（真品，3次）：拖至装有液体的容器瓶，清除 80%~100% 固定黑名单杂质。
+    /// - 古代基因催长针（真品，单次）：拖至活体老鼠注射，即时显性 60% 巨硕 / 40% 畸变。
     /// </summary>
     internal static class RelicConsumableTargetHelper
     {
         public const int DefaultCharges = 3;
         public const string IllusionFeatureId = "relic_illusion_coating";
+
+        private static readonly string[] CryoBlacklistLiquids =
+        {
+            "heavy_metal",
+            "chemical_contaminant",
+            "physical_contaminant",
+            "organic_waste",
+            "chlorine",
+        };
 
         public static void InstallPatches(Harmony harmony)
         {
@@ -47,7 +59,7 @@ namespace RelicArchive.Items
             }
         }
 
-        public static int GetRemainingCharges(GameItem item)
+        public static int GetRemainingCharges(GameItem item, int defaultCharges = DefaultCharges)
         {
             if (item == null)
             {
@@ -55,7 +67,7 @@ namespace RelicArchive.Items
             }
             if (!item.IsTag(RelicItemIds.TagUseCharges))
             {
-                return DefaultCharges;
+                return defaultCharges;
             }
             return Math.Max(0, item.ReadTagInt(RelicItemIds.TagUseCharges));
         }
@@ -71,6 +83,8 @@ namespace RelicArchive.Items
 
         private static bool IsCompass(GameItem item) => item != null && item.identifier == RelicItemIds.EarthLeylineCompass;
         private static bool IsOintment(GameItem item) => item != null && item.identifier == RelicItemIds.EarthIllusionOintment;
+        private static bool IsCryoCatalyst(GameItem item) => item != null && item.identifier == RelicItemIds.IceCryoCatalyst;
+        private static bool IsGrowthSyringe(GameItem item) => item != null && item.identifier == RelicItemIds.IceGrowthSyringe;
 
         private static bool CanUseCompassOn(GameItem compass, GameItem target)
         {
@@ -99,6 +113,31 @@ namespace RelicArchive.Items
                 && target.unitValue > 0;
         }
 
+        private static bool CanUseCryoCatalystOn(GameItem catalyst, GameItem target)
+        {
+            return IsCryoCatalyst(catalyst)
+                && GeneralHelper.IsItemOwned(catalyst)
+                && RelicStateHelper.IsAuthentic(catalyst)
+                && GetRemainingCharges(catalyst) > 0
+                && target != null
+                && GeneralHelper.IsItemOwned(target)
+                && target.IsTag("LIQUID_CONTAINER_TAG")
+                && !WaterHelper.IsEmpty(target);
+        }
+
+        private static bool CanUseGrowthSyringeOn(GameItem syringe, GameItem target)
+        {
+            return IsGrowthSyringe(syringe)
+                && GeneralHelper.IsItemOwned(syringe)
+                && RelicStateHelper.IsAuthentic(syringe)
+                && target != null
+                && GeneralHelper.IsItemOwned(target)
+                && target.IsTag("ANIMAL_ITEM_TAG")
+                && !HusbandryHelper.IsAnimalDead(target)
+                && target.GetTagReadonly("ANIMAL_SPECIES_TAG").GetString() == "ANIMAL_RAT"
+                && !RelicHusbandryHelper.IsMutantRat(target);
+        }
+
         private static void MayTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
             if (__result || __instance == null || targetItem == null)
@@ -110,6 +149,14 @@ namespace RelicArchive.Items
                 __result = true;
             }
             else if (IsOintment(__instance) && GeneralHelper.IsItemOwned(targetItem) && !targetItem.IsGameItemType("MACHINE") && !targetItem.IsTag("CONTAINER_TAG"))
+            {
+                __result = true;
+            }
+            else if (IsCryoCatalyst(__instance) && targetItem.IsTag("LIQUID_CONTAINER_TAG"))
+            {
+                __result = true;
+            }
+            else if (IsGrowthSyringe(__instance) && targetItem.IsTag("ANIMAL_ITEM_TAG"))
             {
                 __result = true;
             }
@@ -127,6 +174,14 @@ namespace RelicArchive.Items
                 {
                     __result = true;
                 }
+            }
+            else if (IsCryoCatalyst(__instance) && targetItem != null && targetItem.IsTag("LIQUID_CONTAINER_TAG"))
+            {
+                __result = CanUseCryoCatalystOn(__instance, targetItem);
+            }
+            else if (IsGrowthSyringe(__instance) && targetItem != null && targetItem.IsTag("ANIMAL_ITEM_TAG"))
+            {
+                __result = CanUseGrowthSyringeOn(__instance, targetItem);
             }
         }
 
@@ -184,12 +239,88 @@ namespace RelicArchive.Items
                 return false;
             }
 
+            if (IsCryoCatalyst(__instance) && targetItem != null && targetItem.IsTag("LIQUID_CONTAINER_TAG"))
+            {
+                if (!CanUseCryoCatalystOn(__instance, targetItem))
+                {
+                    return false;
+                }
+
+                int totalRemoved = PurifyBlacklistLiquids(targetItem);
+                if (totalRemoved <= 0)
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get(
+                        "msg_cryo_catalyst_clean",
+                        "瓶内不含重金属、氯或污染物杂质，无需提纯（未消耗次数）。"));
+                    return false;
+                }
+
+                ConsumeCharge(__instance);
+                AudioManager.Instance?.Play3("repair");
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_cryo_catalyst_purified",
+                    "古代低温催化剂析出了瓶中的重金属与污染物杂质，有效成分完整保留！"));
+                return false;
+            }
+
+            if (IsGrowthSyringe(__instance) && targetItem != null && targetItem.IsTag("ANIMAL_ITEM_TAG"))
+            {
+                if (!CanUseGrowthSyringeOn(__instance, targetItem))
+                {
+                    return false;
+                }
+
+                __instance.parentInventory?.Expel(__instance);
+                __instance.Destroy();
+                RelicHusbandryHelper.InjectGrowthSyringe(targetItem);
+                return false;
+            }
+
             return true;
         }
 
-        private static void ConsumeCharge(GameItem item)
+        private static int PurifyBlacklistLiquids(GameItem container)
         {
-            int next = GetRemainingCharges(item) - 1;
+            int totalRemoved = 0;
+            foreach (string liquidId in CryoBlacklistLiquids)
+            {
+                string partTag = Liquid.GetCurrentPartFromId(liquidId);
+                if (string.IsNullOrEmpty(partTag))
+                {
+                    continue;
+                }
+
+                int current = container.ReadTagInt(partTag);
+                if (current <= 0)
+                {
+                    continue;
+                }
+
+                float ratio = UnityEngine.Random.Range(0.80f, 1.00f);
+                int remove = Mathf.Max(1, Mathf.RoundToInt(current * ratio));
+                if (remove > current)
+                {
+                    remove = current;
+                }
+
+                int next = current - remove;
+                container.ModifyTag(partTag, s => s.Enable().SetInt(next));
+                totalRemoved += remove;
+            }
+
+            if (totalRemoved > 0)
+            {
+                WaterFeatureHelper.UpdateWaterFeature(container, isExpose: false);
+                WaterHelper.UpdateWaterBottleSound(container);
+                container.SyncModifiedState();
+            }
+
+            return totalRemoved;
+        }
+
+        internal static void ConsumeCharge(GameItem item, int defaultCharges = DefaultCharges)
+        {
+            int next = GetRemainingCharges(item, defaultCharges) - 1;
             if (next <= 0)
             {
                 item.parentInventory?.Expel(item);

@@ -26,6 +26,10 @@ namespace RelicArchive.Items
         public const string TagIllusionBonusPct = "RELIC_ILLUSION_BONUS_PCT_INT";
         public const string TagUseCharges = "RELIC_USE_CHARGES_INT";
         public const string TagFoldingBoxLocked = "RELIC_FOLDING_BOX_LOCKED_TAG";
+        public const string TagLeylineChargedAmmo = "RELIC_LEYLINE_CHARGED_AMMO_TAG";
+        public const string TagMutantGood = "RELIC_MUTANT_GOOD";
+        public const string TagMutantBad = "RELIC_MUTANT_BAD";
+        public const string TagMutantGrowth = "RELIC_MUTANT_GROWTH_INT";
 
         // ---- 8 种封存物品 ----
         public const string IceBlock1 = "relic_ice_block_1";
@@ -37,12 +41,13 @@ namespace RelicArchive.Items
         public const string EarthBlock3 = "relic_earth_block_3";
         public const string EarthBlock4 = "relic_earth_block_4";
 
-        // ---- 机器（5 台） ----
+        // ---- 机器（6 台） ----
         public const string CutterMachine = "relic_cutter_machine";
         public const string RefurbishMachine = "relic_refurbish_machine";
         public const string FabricatorMachine = "relic_fabricator_machine";
         public const string AgingMachine = "relic_aging_machine";
         public const string ChargerMachine = "relic_charger_machine";
+        public const string FurnaceMachine = "relic_furnace_machine";
 
         // ---- 灯牌、书籍与剧情道具 ----
         public const string RelicSign = "relic_sign";
@@ -63,8 +68,9 @@ namespace RelicArchive.Items
         public const string AncientFoldingBox = "relic_ancient_folding_box";
         public const string SimpleFoldingBox = "relic_simple_folding_box";
         public const string AncientScapegoatDoll = "relic_ancient_scapegoat_doll";
+        public const string MutantMeat = "relic_mutant_meat";
 
-        // ---- 14 种冰块科技遗物（4 低 / 4 中 / 4 高 / 2 顶） ----
+        // ---- 16 种冰块科技遗物（4 低 / 5 中 / 5 高 / 2 顶） ----
         public const string IceElecComp = "relic_ice_elec_comp";
         public const string IceEnergyCell = "relic_ice_energy_cell";
         public const string IceMetalPart = "relic_ice_metal_part";
@@ -73,14 +79,16 @@ namespace RelicArchive.Items
         public const string IceBionicEye = "relic_ice_bionic_eye";
         public const string IceMemoryChip = "relic_ice_memory_chip";
         public const string IceMechHeart = "relic_ice_mech_heart";
+        public const string IceGrowthSyringe = "relic_ice_growth_syringe";
         public const string IceFrozenFruit = "relic_ice_frozen_fruit";
         public const string IceNeuralLink = "relic_ice_neural_link";
         public const string IceNeuralOverclockPowder = "relic_ice_neural_overclock_powder";
         public const string IceHighEnergyCore = "relic_ice_high_energy_core";
+        public const string IceCryoCatalyst = "relic_ice_cryo_catalyst";
         public const string IceZeroGenePlant = "relic_ice_zero_gene_plant";
         public const string IceQuantumDataCore = "relic_ice_quantum_data_core";
 
-        // ---- 15 种土块历史收藏品（4 低 / 3 中 / 6 高 / 2 顶） ----
+        // ---- 16 种土块历史收藏品（4 低 / 4 中 / 6 高 / 2 顶） ----
         public const string EarthCoin = "relic_earth_coin";
         public const string EarthSupplyVoucher = "relic_earth_supply_voucher";
         public const string EarthHistDoc = "relic_earth_hist_doc";
@@ -88,6 +96,7 @@ namespace RelicArchive.Items
         public const string EarthPocketWatch = "relic_earth_pocket_watch";
         public const string EarthAstroCrystal = "relic_earth_astro_crystal";
         public const string EarthMinePact = "relic_earth_mine_pact";
+        public const string EarthLeylineGunpowder = "relic_earth_leyline_gunpowder";
         public const string EarthLeylineCompass = "relic_earth_leyline_compass";
         public const string EarthRoyalGoldCoin = "relic_earth_royal_gold_coin";
         public const string EarthBronzeVessel = "relic_earth_bronze_vessel";

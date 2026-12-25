@@ -32,6 +32,7 @@ namespace RelicArchive.Items
 
             directory.Add(RelicItemIds.RepairedEnergyCell, RelicRepairHelper.CreateRepairedEnergyCell);
             directory.Add(RelicItemIds.RepairedNeuralModule, RelicRepairHelper.CreateRepairedNeuralModule);
+            directory.Add(RelicItemIds.MutantMeat, RelicHusbandryHelper.CreateMutantMeat);
         }
 
         public void OnEnable()
@@ -44,6 +45,8 @@ namespace RelicArchive.Items
                 harmony = new Harmony("com.relicarchive.items");
                 RelicRepairHelper.InstallPatches(harmony);
                 RelicConsumableTargetHelper.InstallPatches(harmony);
+                RelicAmmoPressHelper.InstallPatches(harmony);
+                RelicHusbandryHelper.InstallPatches(harmony);
                 RelicEncyclopediaService.InstallPatches(harmony);
                 var mechMethod = AccessTools.Method(typeof(LocHelper), nameof(LocHelper.GetLocalizedMechanic), new[] { typeof(string), typeof(object[]) });
                 if (mechMethod != null)
@@ -168,9 +171,15 @@ namespace RelicArchive.Items
                 item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
                 item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeOverclockPowder(curItem, curInv);
             }
-            else if (def.Id == RelicItemIds.EarthLeylineCompass || def.Id == RelicItemIds.EarthIllusionOintment)
+            else if (def.Id == RelicItemIds.EarthLeylineCompass
+                || def.Id == RelicItemIds.EarthIllusionOintment
+                || def.Id == RelicItemIds.IceCryoCatalyst)
             {
                 RelicConsumableTargetHelper.InitCharges(item, RelicConsumableTargetHelper.DefaultCharges);
+            }
+            else if (def.Id == RelicItemIds.EarthLeylineGunpowder)
+            {
+                RelicConsumableTargetHelper.InitCharges(item, RelicAmmoPressHelper.MaxCharges);
             }
 
             return item;
@@ -350,6 +359,20 @@ namespace RelicArchive.Items
                     AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_illusion_ointment", "仅真品可用：\n拖至待售商品赋予「幻光镀层」(+25%~30%)。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
+                else if (relic.Id == RelicItemIds.EarthLeylineGunpowder)
+                {
+                    AppendUseCountTooltip(builder, item, RelicAmmoPressHelper.MaxCharges);
+                    builder.AddLine(LocUtil.Get("tt_relic_leyline_gunpowder", "仅真品可用：\n放入压弹机火药槽可压制 4 次子弹（每次耗 1 次耐久），\n产出附带「地脉装药」词条的高价弹药。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceCryoCatalyst)
+                {
+                    AppendUseCountTooltip(builder, item);
+                    builder.AddLine(LocUtil.Get("tt_relic_cryo_catalyst", "仅真品可用：\n拖至装液体的容器瓶，清除 80%~100% 重金属/氯/污染物杂质，\n严密保留药物有效成分与溶剂。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceGrowthSyringe)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_growth_syringe", "单次消耗品（仅真品可用）：\n拖至活体老鼠注射，即时显性 60% 良性「巨硕」或 40% 恶性「畸变」。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
                 else if (relic.Id == RelicItemIds.IceQuantumDataCore)
                 {
                     builder.AddLine(LocUtil.Format("tt_relic_quantum_aura", "传世特性（真品持有生效）：\n切开冰块与土块永不切空（任意等级切开机均生效），\n且完美品质基础出率 +{0}%。", RelicAuraManager.QuantumPerfectBonusPercent), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
@@ -401,10 +424,9 @@ namespace RelicArchive.Items
             }
         }
 
-        private static void AppendUseCountTooltip(RichTextBuilder builder, GameItem item)
+        private static void AppendUseCountTooltip(RichTextBuilder builder, GameItem item, int maxCharges = RelicConsumableTargetHelper.DefaultCharges)
         {
-            int charges = RelicConsumableTargetHelper.GetRemainingCharges(item);
-            int maxCharges = RelicConsumableTargetHelper.DefaultCharges;
+            int charges = RelicConsumableTargetHelper.GetRemainingCharges(item, maxCharges);
             builder.Add(LocHelper.GetLocalizedMechanic("mech_use_count_use_left"), RenderHandler.ColorPalette.LightCyan);
             builder.AddProgressBar((float)charges / maxCharges, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
             builder.AddLine($"({charges}/{maxCharges})", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
