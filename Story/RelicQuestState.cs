@@ -29,7 +29,7 @@ namespace RelicArchive.Story
         private const string BatteryPackerUnlockedKey = "battery_packer_unlocked";
         private const string ResearcherSoldBlueprintKey = "researcher_sold_blueprint";
         private const string ResearcherSoldBatteryJuiceKey = "researcher_sold_battery_juice";
-        private const string ResearcherPackerReadyDayKey = "researcher_packer_ready_day";
+        private const string ResearcherPackerReadyKey = "researcher_packer_ready";
         private const string LeylineInfuserUnlockedKey = "leyline_infuser_unlocked";
 
         public static int GetCollectorStage() => Math.Clamp(RelicSaveData.GetInt(CollectorStageKey, 0), 0, 3);
@@ -81,8 +81,8 @@ namespace RelicArchive.Story
         public static bool HasResearcherSoldBatteryJuice() => RelicSaveData.GetBool(ResearcherSoldBatteryJuiceKey, false);
         public static void MarkResearcherSoldBatteryJuice() => RelicSaveData.SetBool(ResearcherSoldBatteryJuiceKey, true);
 
-        public static int GetResearcherPackerReadyDay() => RelicSaveData.GetInt(ResearcherPackerReadyDayKey, -1);
-        public static void SetResearcherPackerReadyDay(int day) => RelicSaveData.SetInt(ResearcherPackerReadyDayKey, day);
+        public static bool IsResearcherPackerReady() => RelicSaveData.GetBool(ResearcherPackerReadyKey, false);
+        public static void MarkResearcherPackerReady() => RelicSaveData.SetBool(ResearcherPackerReadyKey, true);
 
         public static bool IsLeylineInfuserUnlocked() => RelicSaveData.GetBool(LeylineInfuserUnlockedKey, false);
         public static void UnlockLeylineInfuser() => RelicSaveData.SetBool(LeylineInfuserUnlockedKey, true);
@@ -149,6 +149,10 @@ namespace RelicArchive.Story
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
                 if (def.Category != RelicCategory.TechIce)
+                {
+                    continue;
+                }
+                if (def.Id == RelicItemIds.IceBatteryBlueprint || def.Id == RelicItemIds.IceBatteryJuice)
                 {
                     continue;
                 }

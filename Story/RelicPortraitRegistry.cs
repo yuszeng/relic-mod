@@ -117,7 +117,7 @@ namespace RelicArchive.Story
                 Vector2 pivot = sample.pivot / sample.rect.size;
                 if (source.texture != null)
                 {
-                    source.texture.filterMode = FilterMode.Point;
+                    source.texture.filterMode = FilterMode.Bilinear;
                 }
                 return Sprite.Create(source.texture, source.rect, pivot, ppu);
             }

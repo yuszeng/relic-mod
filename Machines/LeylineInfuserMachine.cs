@@ -25,8 +25,8 @@ namespace RelicArchive.Machines
         {
             GameSlotInventory coreSlot = new GameSlotInventory();
             GameSlotInventory dewSlot = new GameSlotInventory();
-            GameGridInventory inputGrid = new GameGridInventory(6, 4);
-            GameGridInventory outputGrid = new GameGridInventory(4, 3);
+            GameGridInventory inputGrid = new GameGridInventory(8, 5);
+            GameGridInventory outputGrid = new GameGridInventory(6, 4);
             GameSlotInventory noteSlot = new GameSlotInventory();
             MachineryText statusText = new MachineryText(null, 6, TMPro.HorizontalAlignmentOptions.Left, false).SetFillWidth(false);
             MachineryButton reforgeButton = new MachineryButton(LocUtil.Get("mech_btn_infuse", "地脉重铸"));
@@ -246,17 +246,22 @@ namespace RelicArchive.Machines
             }
         }
 
-        private static RelicQuality RollOutputQuality(RelicTier tier, bool perfectCore)
+        private static RelicQuality RollOutputQuality(RelicTier outputTier, List<GameItem> inputs)
         {
-            if (tier == RelicTier.Top)
+            if (outputTier == RelicTier.Top || inputs == null || inputs.Count < 3)
             {
                 return RelicQuality.Normal;
             }
-            if (perfectCore)
+
+            int[] ranks = new int[3];
+            for (int i = 0; i < 3; i++)
             {
-                return RelicQuality.Normal;
+                RelicQuality q = RelicStateHelper.GetQuality(inputs[i]);
+                ranks[i] = q == RelicQuality.Perfect ? 2 : (q == RelicQuality.Normal ? 1 : 0);
             }
-            return UnityEngine.Random.Range(0, 100) < 50 ? RelicQuality.Damaged : RelicQuality.Normal;
+            Array.Sort(ranks);
+            int median = ranks[1];
+            return median == 2 ? RelicQuality.Perfect : (median == 1 ? RelicQuality.Normal : RelicQuality.Damaged);
         }
 
         private static RelicDefinition PickOutputDefinition(
@@ -412,7 +417,7 @@ namespace RelicArchive.Machines
                     RelicConsumableTargetHelper.ConsumeCharge(dew);
                 }
 
-                RelicQuality outQuality = RollOutputQuality(outputTier, perfectCore);
+                RelicQuality outQuality = RollOutputQuality(outputTier, inputs);
                 GameItem spawned = ItemSpawner.Spawn(picked.Id);
                 if (spawned != null)
                 {
@@ -465,25 +470,21 @@ namespace RelicArchive.Machines
             bool hasDew = LeylineInfuserMachine.IsValidDew(dew);
             List<GameItem> inputs = FindThreeSameTierInputs(out RelicTier matchedTier);
 
-            string header = LocUtil.Get(
-                "machine_leyline_infuser_header",
-                "免电 3 合 1 同阶重铸（消耗 3 件同档次真品与 1 次晶露）");
-
             if (!hasCore)
             {
-                statusText.SetText(header + "\n" + LocUtil.Get("machine_leyline_infuser_nocore", "待机: 请放入真品「重铸台核心」"));
+                statusText.SetText(LocUtil.Get("machine_leyline_infuser_nocore", "待机: 请放入真品「重铸台核心」"));
                 return;
             }
 
             if (!hasDew)
             {
-                statusText.SetText(header + "\n" + LocUtil.Get("machine_leyline_infuser_nodew", "待机: 请放入真品「古代聚灵晶露」"));
+                statusText.SetText(LocUtil.Get("machine_leyline_infuser_nodew", "待机: 请放入真品「古代聚灵晶露」"));
                 return;
             }
 
             if (inputs.Count < 3)
             {
-                statusText.SetText(header + "\n" + LocUtil.Get(
+                statusText.SetText(LocUtil.Get(
                     "machine_leyline_infuser_notarget",
                     "待机: 请放入 3 件同档次真品遗物"));
                 return;
@@ -495,7 +496,7 @@ namespace RelicArchive.Machines
                 ? LocUtil.Get("machine_leyline_infuser_perfect_core", "（完美核心加成中）")
                 : string.Empty;
 
-            statusText.SetText(header + "\n" + LocUtil.Format(
+            statusText.SetText(LocUtil.Format(
                 "machine_leyline_infuser_ready",
                 "就绪: 3 件[{0}] → 1 件[{1}] | 晶露剩余 {2} 次 {3}",
                 GetTierDisplayName(matchedTier),

@@ -172,7 +172,7 @@ namespace RelicArchive.Story
                     yield return targetId;
                 }
             }
-            else if (stage >= 3 && !RelicQuestState.IsBatteryPackerUnlocked() && RelicQuestState.GetResearcherPackerReadyDay() < 0)
+            else if (stage >= 3 && !RelicQuestState.IsBatteryPackerUnlocked() && !RelicQuestState.IsResearcherPackerReady())
             {
                 if (!RelicQuestState.HasResearcherSoldBlueprint())
                 {

@@ -44,14 +44,14 @@ namespace RelicArchive.Story
                 client.clientIntent = StoreClient.ClientIntent.SELLNBUY;
             }
 
+            string wrongText = LocUtil.Get("researcher_trade_wrong", "抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。");
+            AttachPackerMaterialListener(client, name, wrongText);
+
             if (stage >= 3)
             {
-                int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-                int readyDay = RelicQuestState.GetResearcherPackerReadyDay();
                 bool packerUnlocked = RelicQuestState.IsBatteryPackerUnlocked();
-                bool isDeliveringPacker = !packerUnlocked && readyDay >= 0 && today >= readyDay;
-                bool isWaitingPacker = !packerUnlocked && readyDay >= 0 && today < readyDay;
-                bool isCollectingPacker = !packerUnlocked && readyDay < 0;
+                bool packerReady = RelicQuestState.IsResearcherPackerReady();
+                bool isDeliveringPacker = !packerUnlocked && packerReady;
 
                 bool hasPendingEvents =
                     isDeliveringPacker ||
@@ -63,8 +63,7 @@ namespace RelicArchive.Story
                 Dialogue doneTail;
                 if (isDeliveringPacker)
                 {
-                    Dialogue firstDeliverLine = client.mainDialogue.NextDialogue();
-                    firstDeliverLine.SetStartAction(delegate
+                    client.mainDialogue.SetStartAction(delegate
                     {
                         if (RelicQuestState.IsBatteryPackerUnlocked())
                         {
@@ -75,27 +74,18 @@ namespace RelicArchive.Story
                         RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.BatteryPackerMachine);
                     });
                     doneTail = RelicDialogueHelper.ChainLines(
-                        firstDeliverLine,
+                        client.mainDialogue,
                         name,
                         LocUtil.Get("researcher_packer_deliver_1", "久等了，店主！我终于把「古代电池封装机」复原出来了。"),
                         LocUtil.Get("researcher_packer_deliver_2", "机器已经放你店里了，接上电源放入破损电池（仿品也行）和冷核注能液，就能封装出满电的古代能量电池。"),
                         LocUtil.Get("researcher_packer_deliver_3", "要是以后不小心弄丢了，也能去博士那儿补购。今天顺便看看你店里的寒星遗物吧。"));
-                }
-                else if (isWaitingPacker)
-                {
-                    int daysLeft = Math.Max(1, readyDay - today);
-                    doneTail = RelicDialogueHelper.ChainLines(
-                        client.mainDialogue,
-                        name,
-                        LocUtil.Format("researcher_packer_waiting_1", "封装机还在研究所里做最后调试，大概再过 {0} 天就能带给你。", daysLeft),
-                        LocUtil.Get("researcher_packer_waiting_2", "今天先顺路看看你柜台上的寒星遗物吧。"));
                 }
                 else
                 {
                     doneTail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        LocUtil.Get("researcher_done_daily_1", "多亏你之前提供的样本，集水与过滤课题已经彻底结题了。"),
+                        LocUtil.Get("researcher_done_daily_1", "多亏你之前提供的样本，寒星遗迹的对照课题已经彻底结题了。"),
                         LocUtil.Get("researcher_done_daily_2", "今天只是顺路过来看看，柜台上有新收的寒星遗迹遗物吗？"));
                 }
 
@@ -107,70 +97,6 @@ namespace RelicArchive.Story
                 }
                 doneTail = AppendSamInheritanceIfBetrayed(doneTail, name);
                 RelicDialogueHelper.EndWithShop(doneTail, client, stockElenaSamGoods);
-
-                string wrongText = LocUtil.Get("researcher_trade_wrong", "抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。");
-                if (isCollectingPacker)
-                {
-                    client.onItemBought = (Action<GameItem, int>)Delegate.Combine(
-                        client.onItemBought,
-                        (Action<GameItem, int>)((soldItem, _) =>
-                        {
-                            if (soldItem == null || RelicQuestState.IsBatteryPackerUnlocked() || RelicQuestState.GetResearcherPackerReadyDay() >= 0)
-                            {
-                                return;
-                            }
-                            if (!RelicStateHelper.IsAuthentic(soldItem))
-                            {
-                                return;
-                            }
-
-                            bool newlySold = false;
-                            string soldId = soldItem.identifier;
-                            if (soldId == RelicItemIds.IceBatteryBlueprint && !RelicQuestState.HasResearcherSoldBlueprint())
-                            {
-                                RelicQuestState.MarkResearcherSoldBlueprint();
-                                newlySold = true;
-                            }
-                            else if (soldId == RelicItemIds.IceBatteryJuice && !RelicQuestState.HasResearcherSoldBatteryJuice())
-                            {
-                                RelicQuestState.MarkResearcherSoldBatteryJuice();
-                                newlySold = true;
-                            }
-
-                            if (!newlySold)
-                            {
-                                return;
-                            }
-
-                            bool hasBp = RelicQuestState.HasResearcherSoldBlueprint();
-                            bool hasJuice = RelicQuestState.HasResearcherSoldBatteryJuice();
-                            if (hasBp && hasJuice)
-                            {
-                                int curDay = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : today;
-                                RelicQuestState.SetResearcherPackerReadyDay(curDay + 7);
-                                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                                    "msg_researcher_packer_collected_all",
-                                    "艾琳娜已集齐「古代电池原型图」与「古代冷核注能液」，将于 7 天后来访并交付「古代电池封装机」！"));
-                                RelicDialogueHelper.SetCustomTradeDialogues(
-                                    client,
-                                    name,
-                                    new[] { LocUtil.Get("researcher_packer_collected_accept", "太好了！蓝图参数和冷核注能液这下彻底齐了，我这就回研究所着手复原「古代电池封装机」！") },
-                                    new[] { LocUtil.Get("researcher_packer_collected_done", "两样关键材料都到手了，我得赶紧回去调试，大约一周后把封装机给你带过来！") },
-                                    wrongText);
-                            }
-                            else
-                            {
-                                string soldItemName = LocUtil.Get($"item_{soldId}_name", soldId);
-                                string missingId = hasBp ? RelicItemIds.IceBatteryJuice : RelicItemIds.IceBatteryBlueprint;
-                                string missingName = LocUtil.Get($"item_{missingId}_name", missingId);
-                                StoreUIManager.Instance?.Notify(LocUtil.Format(
-                                    "msg_researcher_packer_collected_one",
-                                    "艾琳娜已收下真品「{0}」（封装机材料 1/2），还差真品「{1}」。",
-                                    soldItemName,
-                                    missingName));
-                            }
-                        }));
-                }
 
                 client.AddBasicDialog();
                 RelicDialogueHelper.SetCustomTradeDialogues(
@@ -369,6 +295,81 @@ namespace RelicArchive.Story
                 "抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。");
             client.CompleteClientCreation(false);
             return client;
+        }
+
+        private static void AttachPackerMaterialListener(StoreClient client, string name, string wrongText)
+        {
+            if (client == null || RelicQuestState.IsBatteryPackerUnlocked() || RelicQuestState.IsResearcherPackerReady())
+            {
+                return;
+            }
+
+            client.onItemBought = (Action<GameItem, int>)Delegate.Combine(
+                client.onItemBought,
+                (Action<GameItem, int>)((soldItem, _) =>
+                {
+                    if (soldItem == null
+                        || RelicQuestState.GetResearcherStage() < 3
+                        || RelicQuestState.IsBatteryPackerUnlocked()
+                        || RelicQuestState.IsResearcherPackerReady()
+                        || !RelicStateHelper.IsAuthentic(soldItem))
+                    {
+                        return;
+                    }
+
+                    bool newlySold = false;
+                    string soldId = soldItem.identifier;
+                    if (soldId == RelicItemIds.IceBatteryBlueprint && !RelicQuestState.HasResearcherSoldBlueprint())
+                    {
+                        RelicQuestState.MarkResearcherSoldBlueprint();
+                        newlySold = true;
+                    }
+                    else if (soldId == RelicItemIds.IceBatteryJuice && !RelicQuestState.HasResearcherSoldBatteryJuice())
+                    {
+                        RelicQuestState.MarkResearcherSoldBatteryJuice();
+                        newlySold = true;
+                    }
+
+                    if (!newlySold)
+                    {
+                        return;
+                    }
+
+                    bool hasBp = RelicQuestState.HasResearcherSoldBlueprint();
+                    bool hasJuice = RelicQuestState.HasResearcherSoldBatteryJuice();
+                    if (hasBp && hasJuice)
+                    {
+                        RelicQuestState.MarkResearcherPackerReady();
+                        StoreUIManager.Instance?.Notify(LocUtil.Get(
+                            "msg_researcher_packer_collected_all",
+                            "艾琳娜已集齐「古代电池原型图」与「古代冷核注能液」，下次来访时将交付「古代电池封装机」！"));
+                        RelicDialogueHelper.SetCustomTradeDialogues(
+                            client,
+                            name,
+                            new[] { LocUtil.Get("researcher_packer_collected_accept", "太好了！蓝图和冷核注能液这下彻底集齐了，我这就回研究所复原「古代电池封装机」！") },
+                            new[] { LocUtil.Get("researcher_packer_collected_done", "两样关键材料都集齐了，我得赶紧回去调试，下次来就把「古代电池封装机」给你带过来！") },
+                            wrongText);
+                        client.acceptDealDialoguePlayed = false;
+                    }
+                    else
+                    {
+                        string soldItemName = LocUtil.Get($"item_{soldId}_name", soldId);
+                        string missingId = hasBp ? RelicItemIds.IceBatteryJuice : RelicItemIds.IceBatteryBlueprint;
+                        string missingName = LocUtil.Get($"item_{missingId}_name", missingId);
+                        StoreUIManager.Instance?.Notify(LocUtil.Format(
+                            "msg_researcher_packer_collected_one",
+                            "艾琳娜已收下真品「{0}」（封装机材料 1/2），还差真品「{1}」。",
+                            soldItemName,
+                            missingName));
+                        RelicDialogueHelper.SetCustomTradeDialogues(
+                            client,
+                            name,
+                            new[] { LocUtil.Format("researcher_packer_one_accept", "太好了，这就是我要的真品「{0}」！还差一件真品「{1}」就集齐了，凑齐后我就能着手复原封装机。", soldItemName, missingName) },
+                            new[] { LocUtil.Format("researcher_packer_one_done", "今天先收到这件「{0}」，要是开出真品「{1}」记得留给我哦！", soldItemName, missingName) },
+                            wrongText);
+                        client.acceptDealDialoguePlayed = false;
+                    }
+                }));
         }
 
         private static int GetScaledResearcherBudget(int stage)
