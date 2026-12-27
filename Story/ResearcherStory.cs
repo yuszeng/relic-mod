@@ -142,16 +142,14 @@ namespace RelicArchive.Story
 
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
             int assignedStage = RelicQuestState.GetResearcherAssignedStage();
-            int assignedDay = RelicQuestState.GetResearcherAssignedDay();
-            bool isFirstAssignment = assignedStage != stage || day <= assignedDay;
+            bool isFirstAssignment = assignedStage != stage;
 
             if (isFirstAssignment)
             {
                 client.dismissable = false;
-                if (assignedStage != stage)
-                {
-                    RelicQuestState.MarkResearcherAssigned(stage, day);
-                }
+                client.mainDialogue.startAction = (Action)Delegate.Combine(
+                    client.mainDialogue.startAction,
+                    (Action)(() => RelicQuestState.MarkResearcherAssigned(stage, day)));
 
                 Dialogue assignTail;
                 if (stage == 0)

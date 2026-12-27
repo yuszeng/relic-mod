@@ -479,6 +479,30 @@ namespace RelicArchive.Items
                 {
                     builder.AddLine(LocUtil.Get("tt_relic_charger_core", "完美真品似乎蕴含足以驱动\n特殊充能装置的能量。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
+                else if (relic.Id == RelicItemIds.AncientSoulDice
+                    && Story.SwapDiceStory.GetStage() == 5
+                    && Story.SwapDiceStory.IsDiceReturned())
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_swap_dice_ability", "互换功能: 拖至任意非传世遗物，可进行真品与仿制品双向转换（假转真为残缺真品）"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.LightGreen);
+                    int remaining = Story.SwapDiceStory.GetDiceCooldownRemainingDays();
+                    if (remaining <= 0)
+                    {
+                        builder.AddLine(
+                            LocUtil.Get("tt_swap_dice_ready", "充能状态: 已就绪（每 4 天可用 1 次）"),
+                            ignoreEmpty: true,
+                            RenderHandler.ColorPalette.LightCyan);
+                    }
+                    else
+                    {
+                        builder.AddLine(
+                            LocUtil.Format("tt_swap_dice_cooldown", "充能状态: 充能中（还需 {0} 天）", remaining),
+                            ignoreEmpty: true,
+                            RenderHandler.ColorPalette.Yellow);
+                    }
+                }
                 return;
             }
 

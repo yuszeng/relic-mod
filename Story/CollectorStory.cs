@@ -130,18 +130,16 @@ namespace RelicArchive.Story
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
             client.dismissable = false;
             int assignedStage = RelicQuestState.GetCollectorAssignedStage();
-            int assignedDay = RelicQuestState.GetCollectorAssignedDay();
-            bool isFirstAssignment = assignedStage != stage || day <= assignedDay;
+            bool isFirstAssignment = assignedStage != stage;
 
             string targetId = RelicQuestState.GetOrRollCollectorTarget();
             string targetName = LocUtil.Get($"item_{targetId}_name", targetId);
 
             if (isFirstAssignment)
             {
-                if (assignedStage != stage)
-                {
-                    RelicQuestState.MarkCollectorAssigned(stage, day);
-                }
+                client.mainDialogue.startAction = (Action)Delegate.Combine(
+                    client.mainDialogue.startAction,
+                    (Action)(() => RelicQuestState.MarkCollectorAssigned(stage, day)));
 
                 Dialogue assignTail;
                 if (stage == 0)
