@@ -8,15 +8,15 @@ using RelicArchive.Items;
 namespace RelicArchive.Story
 {
     /// <summary>
-    /// 超古代互换骰子五阶段支线（希尔薇 × 露比）：
-    /// - Stage 0（Day >= 8 且拥有切开机，未持有骰子前）：希尔薇与露比各自作为常规客人来访 1~2 次混脸熟。
+    /// 超古代互换骰子双结局支线（希尔薇 × 露比）：
+    /// - Stage 0（Day >= 8，未持有骰子前）：希尔薇与露比各自最多来访 2 次混脸熟；露比为免费食物捐赠二选一。
     /// - Stage 1（持有超古代互换骰子后）：希尔薇上门出 1500 信用点买走骰子。
-    /// - Stage 2（买走后 2~3 天）：辣妹身体·希尔薇魂（RubySylvieSoul），惊慌拘谨只买食物（80~150）。
-    /// - Stage 3（Stage 2 后 1~2 天）：大小姐身体·露比魂（SylvieRubySoul），痞气得意收违禁品与烟酒（2600~3000）。
-    /// - Stage 4（Stage 3 后 2 天）：Part1 希尔薇魂再次来买食物倾诉；次日 Part2 露比魂带骰子摊牌三选一：
-    ///   - A 线（帮希尔薇换回）：永久吸引力 +80；希尔薇定期收遗物（2600，0% 鉴定仪）。
-    ///   - B 线（与露比共犯销毁）：永久吸引力 +100；露比（大小姐身）定期收遗物与违禁品（3200，0% 鉴定仪），次日额外来 1 名上层豪客。
-    ///   - C 线（周末互换协议，保留骰子）：+0 吸引力；归还骰子并解锁「命运置换」（每 3 天冷却，同文明同档次真品随机互换且保留品质）；两人轮流常驻（35% 概率反差彩蛋）。
+    /// - Stage 2（买走后 2 天）：辣妹身体·希尔薇魂，预算 80-150，只买食物。
+    /// - Stage 3（Stage 2 后 1 天）：大小姐身体·露比魂，预算 2600-3000，收购食物与遗物（拒收违禁品/烟/酒）。
+    /// - Stage 4 Part 1（Stage 3 后 2 天）：希尔薇魂再次来买食物（90-160），告知明天摊牌。
+    /// - Stage 4 Part 2（次日二选一）：
+    ///   - A 线（stage = 5，归还双方身体）：取回骰子并解锁每 4 天冷却的真假双向转换；两人每 3 天轮流来访。
+    ///   - B 线（stage = 6，销毁骰子）：露比魂（大小姐身）每 4 天（day % 4 == 2）来访，并同步召唤 1 名上层区豪客。
     /// </summary>
     internal static class SwapDiceStory
     {
@@ -30,11 +30,13 @@ namespace RelicArchive.Story
         private const string RubyVisitDayKey = "swap_dice_ruby_visit_day";
         private const string SylvieIntroCountKey = "swap_dice_sylvie_intro_cnt";
         private const string RubyIntroCountKey = "swap_dice_ruby_intro_cnt";
-        private const string EndingBExtraDayKey = "swap_dice_ending_b_extra_day";
-        private const string EndingCTurnKey = "swap_dice_ending_c_turn";
+        private const string EndingATurnKey = "swap_dice_ending_a_turn";
+        private const string EndingASylvieFirstKey = "swap_dice_ending_a_sylvie_first";
+        private const string EndingARubyFirstKey = "swap_dice_ending_a_ruby_first";
+        private const string EndingBRubyFirstKey = "swap_dice_ending_b_ruby_first";
         private const string DiceSwapCooldownDayKey = "swap_dice_swap_cooldown_day";
         private const int DiceBuyPrice = 1500;
-        private const int DiceSwapCooldownDays = 3;
+        private const int DiceSwapCooldownDays = 4;
 
         private static bool patchesInstalled;
 
@@ -146,7 +148,7 @@ namespace RelicArchive.Story
                 return;
             }
 
-            // Stage 1 -> 买走骰子后 2~3 天，辣妹身·希尔薇魂来访
+            // Stage 1 -> 买走骰子后 2 天，辣妹身·希尔薇魂来访
             if (stage == 1 && day >= stageDay + 2)
             {
                 if (RelicSaveData.GetInt(RubyVisitDayKey, -1) != day)
@@ -157,7 +159,7 @@ namespace RelicArchive.Story
                 return;
             }
 
-            // Stage 2 -> Stage 2 后 1~2 天，大小姐身·露比魂来访
+            // Stage 2 -> Stage 2 后 1 天，大小姐身·露比魂来访
             if (stage == 2 && day >= stageDay + 1)
             {
                 if (RelicSaveData.GetInt(SylvieVisitDayKey, -1) != day)
@@ -168,7 +170,7 @@ namespace RelicArchive.Story
                 return;
             }
 
-            // Stage 3 -> Stage 3 后 2 天，希尔薇魂再次来访倾诉心声
+            // Stage 3 -> Stage 3 后 2 天，希尔薇魂再次来访
             if (stage == 3 && day >= stageDay + 2)
             {
                 if (RelicSaveData.GetInt(RubyVisitDayKey, -1) != day)
@@ -190,50 +192,33 @@ namespace RelicArchive.Story
                 return;
             }
 
-            // Ending A (stage == 5): 希尔薇定期微服私访收遗物
-            if (stage == 5)
+            // Ending A (stage == 5): 希尔薇与露比每 3 天轮流来访 1 次
+            if (stage == 5 && day % 3 == 0)
             {
-                if (day % 4 == 1 && RelicSaveData.GetInt(SylvieVisitDayKey, -1) != day)
-                {
-                    RelicSaveData.SetInt(SylvieVisitDayKey, day);
-                    manager.TryAddClient(CreateSylvieClient(), noDuplicate: true);
-                }
-                return;
-            }
-
-            // Ending B (stage == 6): 露比（大小姐身）定期豪爽扫货，且次日额外触发 1 名上层区豪客
-            if (stage == 6)
-            {
-                int extraDay = RelicSaveData.GetInt(EndingBExtraDayKey, -1);
-                if (extraDay == day)
-                {
-                    RelicSaveData.SetInt(EndingBExtraDayKey, -1);
-                    manager.TryAddClient(CreateUpperRichGuest(), noDuplicate: false);
-                }
-                if (day % 4 == 2 && RelicSaveData.GetInt(SylvieVisitDayKey, -1) != day)
-                {
-                    RelicSaveData.SetInt(SylvieVisitDayKey, day);
-                    RelicSaveData.SetInt(EndingBExtraDayKey, day + 1);
-                    manager.TryAddClient(CreateSylvieClient(), noDuplicate: true);
-                }
-                return;
-            }
-
-            // Ending C (stage == 7): 希尔薇与露比轮流常驻来访
-            if (stage == 7 && day % 3 == 0)
-            {
-                bool sylvieTurn = RelicSaveData.GetInt(EndingCTurnKey, 0) == 0;
+                bool sylvieTurn = RelicSaveData.GetInt(EndingATurnKey, 0) == 0;
                 if (sylvieTurn && RelicSaveData.GetInt(SylvieVisitDayKey, -1) != day)
                 {
                     RelicSaveData.SetInt(SylvieVisitDayKey, day);
-                    RelicSaveData.SetInt(EndingCTurnKey, 1);
+                    RelicSaveData.SetInt(EndingATurnKey, 1);
                     manager.TryAddClient(CreateSylvieClient(), noDuplicate: true);
                 }
                 else if (!sylvieTurn && RelicSaveData.GetInt(RubyVisitDayKey, -1) != day)
                 {
                     RelicSaveData.SetInt(RubyVisitDayKey, day);
-                    RelicSaveData.SetInt(EndingCTurnKey, 0);
+                    RelicSaveData.SetInt(EndingATurnKey, 0);
                     manager.TryAddClient(CreateRubyClient(), noDuplicate: true);
+                }
+                return;
+            }
+
+            // Ending B (stage == 6): 露比魂（大小姐身）定期扫货，并当天同步触发 1 名上层区豪客
+            if (stage == 6)
+            {
+                if (day % 4 == 2 && RelicSaveData.GetInt(SylvieVisitDayKey, -1) != day)
+                {
+                    RelicSaveData.SetInt(SylvieVisitDayKey, day);
+                    manager.TryAddClient(CreateSylvieClient(), noDuplicate: true);
+                    manager.TryAddClient(CreateUpperRichGuest(), noDuplicate: false);
                 }
             }
         }
@@ -263,10 +248,6 @@ namespace RelicArchive.Story
             {
                 return BuildEndingBRubyInSylvie();
             }
-            if (stage == 7)
-            {
-                return BuildEndingCSylvieBody();
-            }
 
             return BuildStage0Sylvie();
         }
@@ -284,9 +265,9 @@ namespace RelicArchive.Story
             {
                 return BuildStage4Part1SylvieInRubyBody(day);
             }
-            if (stage == 7)
+            if (stage == 5)
             {
-                return BuildEndingCRubyBody();
+                return BuildEndingARuby();
             }
 
             return BuildStage0Ruby();
@@ -314,6 +295,28 @@ namespace RelicArchive.Story
                 if (all[i] != null && all[i].identifier == RelicItemIds.AncientSoulDice)
                 {
                     return all[i];
+                }
+            }
+            return null;
+        }
+
+        private static GameItem FindOwnedFoodItem()
+        {
+            if (EmporiumEntry.Instance == null)
+            {
+                return null;
+            }
+            var all = EmporiumEntry.Instance.GetAllOwnedItems();
+            if (all == null)
+            {
+                return null;
+            }
+            for (int i = 0; i < all.Count; i++)
+            {
+                GameItem item = all[i];
+                if (item != null && IsFoodItem(item))
+                {
+                    return item;
                 }
             }
             return null;
@@ -348,7 +351,10 @@ namespace RelicArchive.Story
             client.isBargainAvailable = false;
             client.acceptRetailMarkup = acceptMarkup;
             client.tradeReputationMultiplier = 0.0;
-            client.SetBudget(budget);
+            if (budget > 0)
+            {
+                client.SetBudget(budget);
+            }
             client.clientBuyingTagList.Clear();
 
             if (acceptRule != null)
@@ -366,13 +372,13 @@ namespace RelicArchive.Story
             return item != null && (item.IsGameItemType("FOOD") || item.IsTag("FOOD_TAG"));
         }
 
-        private static bool IsContrabandOrVice(GameItem item)
+        private static bool IsFoodOrRelicNonContraband(GameItem item)
         {
-            return item != null && (ContrabandHelper.IsContraband(item)
-                || item.IsGameItemType("ALCOHOL")
-                || item.IsGameItemType("SMOKE")
-                || item.IsTag("ALCOHOL_TAG")
-                || item.IsTag("SMOKE_TAG"));
+            if (item == null || ContrabandHelper.IsContraband(item))
+            {
+                return false;
+            }
+            return IsFoodItem(item) || RelicStateHelper.IsRelic(item);
         }
 
         private static StoreClient BuildStage0Sylvie()
@@ -382,11 +388,12 @@ namespace RelicArchive.Story
             int budget = UnityEngine.Random.Range(900, 1301);
             StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, RelicStateHelper.IsRelic);
 
-            Dialogue tail = RelicDialogueHelper.ChainLines(
-                client.mainDialogue,
-                name,
-                LocUtil.Get("swap_s0_sylvie_1", "（她轻轻理了理丝绸披肩，声音清冷而优雅。）"),
-                LocUtil.Get("swap_s0_sylvie_2", "听说下层区这家小店偶尔能淘到些有意思的旧时代物件，我路过进来看看。"));
+            int introCount = RelicSaveData.GetInt(SylvieIntroCountKey, 1);
+            string line = introCount <= 1
+                ? LocUtil.Get("swap_s0_sylvie_first", "听说下层区有家小店偶尔能淘到些有意思的旧时代物件，我路过进来看看。")
+                : LocUtil.Get("swap_s0_sylvie_repeat", "又见面了，店主。上次带回去的那件旧物摆在琴房里很合适，今天有新货吗？");
+
+            Dialogue tail = RelicDialogueHelper.ChainLines(client.mainDialogue, name, line);
             RelicDialogueHelper.EndWithShop(tail, client);
             client.AddBasicDialog();
             RelicDialogueHelper.SetCustomTradeDialogues(
@@ -403,22 +410,50 @@ namespace RelicArchive.Story
         {
             string name = LocUtil.Get("npc_swap_ruby_name", "露比");
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RubyNormal, SpriteDict.GetRandomLowerLevelSpriteName());
-            int budget = UnityEngine.Random.Range(220, 421);
-            StoreClient client = CreateShell(RubyClientId, name, sprite, isUpper: false, budget: budget, ContrabandHelper.IsContraband, acceptMarkup: false);
+            StoreClient client = CreateShell(RubyClientId, name, sprite, isUpper: false, budget: 0, _ => false, acceptMarkup: false);
 
-            Dialogue tail = RelicDialogueHelper.ChainLines(
-                client.mainDialogue,
-                name,
-                LocUtil.Get("swap_s0_ruby_1", "（她嚼着口香糖，元气满满地趴在柜台边东张西望。）"),
-                LocUtil.Get("swap_s0_ruby_2", "哟老板！我手头紧，有没有什么便宜带劲的违禁品小玩意儿？"));
-            RelicDialogueHelper.EndWithShop(tail, client);
+            int introCount = RelicSaveData.GetInt(RubyIntroCountKey, 1);
+            string line = introCount <= 1
+                ? LocUtil.Get("swap_s0_ruby_first", "老板，打扰一下……我叫露比，这两天实在手头紧得揭不开锅了，你店里有没有多余的吃的能接济一点？以后有钱了我一定报答你！")
+                : LocUtil.Get("swap_s0_ruby_repeat", "老板，真不好意思又厚着脸皮来了……上次那口吃的救了我大命，整条街只有你愿意搭理我。今天还有多余的吃的吗？");
+
+            Dialogue tail = RelicDialogueHelper.ChainLines(client.mainDialogue, name, line);
+
+            string yesLabel = LocUtil.Get("swap_s0_ruby_donate_yes", "免费送她一份食物");
+            RelicDialogueHelper.AddBranch(tail, "$", yesLabel, yesLabel, node =>
+            {
+                GameItem food = FindOwnedFoodItem();
+                if (food != null)
+                {
+                    food.parentInventory?.Expel(food);
+                    food.Destroy();
+                    node.NextDialogue().SetText(
+                        name,
+                        LocUtil.Get("swap_s0_ruby_donate_thanks", "太谢谢你了老板！这份人情我露比记心里了，以后发达了一定回来照顾你生意！"));
+                }
+                else
+                {
+                    node.NextDialogue().SetText(
+                        name,
+                        LocUtil.Get("swap_s0_ruby_donate_none", "没关系没关系，老板你平时生意也不容易，我再去别处想想办法。"));
+                }
+            });
+
+            string noLabel = LocUtil.Get("swap_s0_ruby_donate_no", "店里暂时没有多余的食物");
+            RelicDialogueHelper.AddBranch(tail, null, noLabel, noLabel, node =>
+            {
+                node.NextDialogue().SetText(
+                    name,
+                    LocUtil.Get("swap_s0_ruby_donate_none", "没关系没关系，老板你平时生意也不容易，我再去别处想想办法。"));
+            });
+
             client.AddBasicDialog();
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { LocUtil.Get("swap_s0_ruby_accept", "哈哈，这东西够味儿！谢啦老板！") },
-                new[] { LocUtil.Get("swap_s0_ruby_done", "兜里没几个子儿了，先溜啦！") },
-                LocUtil.Get("swap_s0_ruby_wrong", "太正经的东西我可玩不来，我要找违禁品。"));
+                new[] { LocUtil.Get("swap_s0_ruby_donate_thanks", "太谢谢你了老板！这份人情我露比记心里了，以后发达了一定回来照顾你生意！") },
+                new[] { LocUtil.Get("swap_s0_ruby_donate_none", "没关系没关系，老板你平时生意也不容易，我再去别处想想办法。") },
+                LocUtil.Get("swap_s0_ruby_donate_none", "没关系没关系，老板你平时生意也不容易，我再去别处想想办法。"));
             client.CompleteClientCreation(false);
             return client;
         }
@@ -434,8 +469,7 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("swap_s1_1", "（希尔薇的视线一下子落在你柜台后的「超古代互换骰子」上，罕见地露出一丝好奇。）"),
-                LocUtil.Format("swap_s1_2", "店主，这枚石制骰子纹路很特别，我很喜欢——我出 {0} 信用点买下它，如何？", DiceBuyPrice));
+                LocUtil.Format("swap_s1_1", "店主，柜台里那枚刻着奇异纹路的石骰子很特别，我挺喜欢的。我出 {0} 信用点买下它，如何？", DiceBuyPrice));
 
             string sellChoice = LocUtil.Format("swap_s1_choice_sell", "成交，{0} 信用点归你了", DiceBuyPrice);
             RelicDialogueHelper.AddBranch(tail, "$", sellChoice, sellChoice, node =>
@@ -465,6 +499,12 @@ namespace RelicArchive.Story
             });
 
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("swap_s0_sylvie_accept", "做工还算精致，就收下摆在琴房吧。") },
+                new[] { LocUtil.Get("swap_s0_sylvie_done", "今天就先这样，下次有新鲜玩意儿我再来。") },
+                LocUtil.Get("swap_s0_sylvie_wrong", "我对这些没兴趣，我只看旧时代遗物。"));
             client.CompleteClientCreation(false);
             return client;
         }
@@ -480,9 +520,8 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("swap_s2_1", "（顶着下层辣妹外貌的少女神情惊慌又拘谨，双手紧紧攥着衣角，压低声音靠近柜台。）"),
-                LocUtil.Get("swap_s2_2", "店、店主！是我，希尔薇……前天我在街角和那个叫露比的女孩撞在一起，手里那枚骰子突然闪了一下，结果我们就互换身体了！"),
-                LocUtil.Get("swap_s2_3", "她这副身体饿得快晕过去了，我身上又没带多少零钱……能先卖我点吃的吗？求你帮忙留意一下怎么换回来！"));
+                LocUtil.Get("swap_s2_1", "店、店主！是我，希尔薇……前天我在街角不小心和露比撞在一起，手里那枚骰子突然亮了一下，再睁眼我们就换了身体！"),
+                LocUtil.Get("swap_s2_2", "她这副身体饿得快站不住了，我身上也没带多少零钱……能先卖我点吃的吗？这骰子是从你店里买走的，求你一定帮我想想办法。"));
 
             RelicDialogueHelper.EndWithShop(tail, client, () =>
             {
@@ -507,15 +546,14 @@ namespace RelicArchive.Story
             string name = LocUtil.Get("npc_swap_ruby_in_sylvie_name", "“希尔薇”（露比）");
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieRubySoul, SpriteDict.GetRandomUpperFemaleSpriteName());
             int budget = UnityEngine.Random.Range(2600, 3001);
-            StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, IsContrabandOrVice);
+            StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, IsFoodOrRelicNonContraband);
             client.dismissable = false;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("swap_s3_1", "（这位优雅的“名媛”大摇大摆地晃进店里，把名牌手包往柜台上一甩，露出痞气的笑容。）"),
-                LocUtil.Get("swap_s3_2", "嘿嘿，老板，认出来没？我是露比！那天撞了一下直接住进大别墅了，衣柜里全是高定，黑卡随便刷，简直爽翻了！"),
-                LocUtil.Get("swap_s3_3", "不过那大小姐估计哭鼻子找你告状了吧？别急着站队啊老板——今天我来照顾你生意，违禁品和好烟好酒有多少我收多少！"));
+                LocUtil.Get("swap_s3_1", "嘿嘿，老板，听出我声音没？是我，露比！那天撞了一下，我直接住进了上层大别墅，卡里钱怎么花都花不完。"),
+                LocUtil.Get("swap_s3_2", "以前穷得揭不开锅时只有你肯接济我，今天总算有钱了！你店里好吃的和好看的旧时代遗物，我都想挑几件！"));
 
             RelicDialogueHelper.EndWithShop(tail, client, () =>
             {
@@ -528,9 +566,9 @@ namespace RelicArchive.Story
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { LocUtil.Get("swap_s3_accept", "爽快！有钱花的感觉真他妈棒！") },
-                new[] { LocUtil.Get("swap_s3_done", "过两天再来看你态度咯，老板～") },
-                LocUtil.Get("swap_s3_wrong", "本大爷现在只收违禁品和烟酒，正经东西滚一边去！"));
+                new[] { LocUtil.Get("swap_s3_accept", "爽快！谢啦老板！") },
+                new[] { LocUtil.Get("swap_s3_done", "过两天再来看你，老板！") },
+                LocUtil.Get("swap_s3_wrong", "我现在只买好吃的和正经旧时代遗物，违禁品可不要。"));
             client.CompleteClientCreation(false);
             return client;
         }
@@ -546,9 +584,8 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("swap_s4p1_1", "（希尔薇再次匆匆跑进店里，眼圈微红却强撑着礼貌。）"),
-                LocUtil.Get("swap_s4p1_2", "店主……我这两天虽然狼狈，却第一次不用被家族礼仪和日程表喘不过气地逼着走；不过，我还是想回到自己的生活里。"),
-                LocUtil.Get("swap_s4p1_3", "我听说露比明天会带着那枚骰子来找你摊牌……无论你做什么决定，我都会记住你的恩情。先卖我一点食物吧。"));
+                LocUtil.Get("swap_s4p1_1", "店主，又来打扰你了……这两天虽然狼狈，却是我第一次不用被家族礼仪和日程表压得喘不过气。可这毕竟不是我的人生，我还是想回去。"),
+                LocUtil.Get("swap_s4p1_2", "露比托人带话，说骰子既然是从你这儿买走的，明天她会带着骰子来听你的意思。不管你怎么选，我都谢谢你这几天的照应。先卖我一点食物吧。"));
 
             RelicDialogueHelper.EndWithShop(tail, client, () =>
             {
@@ -558,66 +595,85 @@ namespace RelicArchive.Story
                 }
             });
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("swap_s2_accept", "太谢谢你了……我先垫垫肚子。") },
+                new[] { LocUtil.Get("swap_s2_done", "明天就麻烦店主帮我们做个主了……") },
+                LocUtil.Get("swap_s2_wrong", "我现在只想买点食物填饱肚子，别的东西真的吃不下……"));
             client.CompleteClientCreation(false);
             return client;
         }
 
         private static StoreClient BuildStage4Choice(int day)
         {
-            string name = LocUtil.Get("npc_swap_ruby_in_sylvie_name", "“希尔薇”（露比）");
+            string rubySpeaker = LocUtil.Get("npc_swap_ruby_in_sylvie_name", "“希尔薇”（露比）");
+            string sylvieSpeaker = LocUtil.Get("npc_swap_sylvie_name", "希尔薇");
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieRubySoul, SpriteDict.GetRandomUpperFemaleSpriteName());
-            StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: 2800, RelicStateHelper.IsRelic);
+            StoreClient client = CreateShell(SylvieClientId, rubySpeaker, sprite, isUpper: true, budget: 2000, IsFoodOrRelicNonContraband);
             client.dismissable = false;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
-                name,
-                LocUtil.Get("swap_s4p2_1", "（露比晃着手里的「超古代互换骰子」，斜靠在柜台前挑眉看你。）"),
-                LocUtil.Get("swap_s4p2_2", "老板，那大小姐昨天来哭诉过了吧？骰子在我这儿，你拿个主意：是帮她换回去、跟我一起砸了这骰子各过各的，还是……你有更好的点子？"));
+                rubySpeaker,
+                LocUtil.Get("swap_s4p2_1", "老板，今天我不是来乱花钱的。这枚骰子本来就是从你店里买走的，整条街只有你懂这些旧时代物件，也只有你以前在我最落魄的时候帮过我。"),
+                LocUtil.Get("swap_s4p2_2", "实话跟你说，这两天我心里挺纠结的。一方面我怕这古董哪天反噬把我弹回出租屋，另一方面占着大小姐的身子我也睡不踏实。你是原货主，这事儿我尊重你的意见——是按规矩换回去，还是干脆当场砸了它断绝隐患？"));
 
-            string choiceA = LocUtil.Get("swap_choice_a", "A：帮希尔薇换回身体（归还双方身体）");
+            string choiceA = LocUtil.Get("swap_choice_a", "A：劝露比换回身体（归还双方身体，取回骰子）");
             RelicDialogueHelper.AddBranch(tail, "$", choiceA, choiceA, node =>
             {
                 SetStage(5, day);
-                Dialogue after = RelicDialogueHelper.ChainLines(
-                    node.NextDialogue(),
-                    name,
-                    LocUtil.Get("swap_ending_a_1", "切，真是个老好人啊……行吧，既然你都这么说了，我就按规则把身体还给她。"),
-                    LocUtil.Get("swap_ending_a_2", "（骰子发出一阵柔和的微光，随后化作尘埃消散。希尔薇很快恢复了清冷优雅的姿态，向你深深鞠了一躬。）"),
-                    LocUtil.Get("swap_ending_a_3", "谢谢你，店主。我会用上层区的人脉替你的小店美言几句——以后我也会常来微服私访。（永久店铺吸引力 +80）"));
-                RelicDialogueHelper.EndWithShop(after, client);
+                RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.AncientSoulDice);
+                StoreUIManager.Instance?.Notify(LocUtil.Get(
+                    "msg_swap_dice_unlocked_a",
+                    "已取回「超古代互换骰子」：每 4 天可拖至任意非传世遗物，进行真品与仿制品的双向转换（假转真为残缺真品）。"));
+
+                client.willAcceptItem = RelicStateHelper.IsRelic;
+                RelicDialogueHelper.SetCustomTradeDialogues(
+                    client,
+                    sylvieSpeaker,
+                    new[] { LocUtil.Get("swap_s0_sylvie_accept", "做工还算精致，就收下摆在琴房吧。") },
+                    new[] { LocUtil.Get("swap_s0_sylvie_done", "今天就先这样，下次有新鲜玩意儿我再来。") },
+                    LocUtil.Get("swap_s0_sylvie_wrong", "我对这些没兴趣，我只看旧时代遗物。"));
+
+                Dialogue d1 = node.NextDialogue().SetText(
+                    rubySpeaker,
+                    LocUtil.Get("swap_ending_a_1", "……唉，我就知道老板你心软，其实我也早觉得偷来的人生睡不踏实。行吧，听你的，把身体还给大小姐。"));
+                Dialogue d2 = d1.NextDialogue().SetText(
+                    sylvieSpeaker,
+                    LocUtil.Get("swap_ending_a_2", "……我回来了。刚才在换回来之前，我跟露比说好了，会帮她在商行安排一份体面的工作，也算谢谢她没把我的家拆了。"));
+                Dialogue d3 = d2.NextDialogue().SetText(
+                    sylvieSpeaker,
+                    LocUtil.Get("swap_ending_a_3", "至于这枚「超古代互换骰子」，放在外面实在太危险了。我们俩都信得过你，还是交回给店主妥善保管吧。以后我和露比都会常来照顾你生意的。"));
+                RelicDialogueHelper.EndWithShop(d3, client);
             });
 
-            string choiceB = LocUtil.Get("swap_choice_b", "B：与露比共犯，彻底销毁骰子");
+            string choiceB = LocUtil.Get("swap_choice_b", "B：支持露比销毁骰子（断绝隐患）");
             RelicDialogueHelper.AddBranch(tail, null, choiceB, choiceB, node =>
             {
                 SetStage(6, day);
-                RelicDialogueHelper.SetCustomTradeDialogues(client, name,
-                    new[] { LocUtil.Get("swap_ending_b_accept", "哈哈哈，够痛快！") },
-                    new[] { LocUtil.Get("swap_ending_b_done", "明天我还叫几个上层大款朋友过来捧场！") });
-                client.willAcceptItem = item => RelicStateHelper.IsRelic(item) || ContrabandHelper.IsContraband(item);
-                Dialogue after = RelicDialogueHelper.ChainLines(
-                    node.NextDialogue(),
-                    name,
-                    LocUtil.Get("swap_ending_b_1", "哈哈！就知道老板你是明白人！这破骰子留着也是祸害，砸了干脆！"),
-                    LocUtil.Get("swap_ending_b_2", "（她一脚将骰子碾得粉碎。）以后我就是真正的“希尔薇”了——你放心，你的铺子我罩着，明儿就叫上层区那帮阔佬来照顾你！（永久店铺吸引力 +100）"));
-                RelicDialogueHelper.EndWithShop(after, client);
-            });
+                RelicDialogueHelper.SetCustomTradeDialogues(
+                    client,
+                    rubySpeaker,
+                    new[] { LocUtil.Get("swap_ending_b_accept", "爽快！谢啦老板！") },
+                    new[] { LocUtil.Get("swap_ending_b_done", "过两天我还叫上层区的朋友一起来捧场！") },
+                    LocUtil.Get("swap_s3_wrong", "我现在只买好吃的和正经旧时代遗物，违禁品可不要。"));
 
-            string choiceC = LocUtil.Get("swap_choice_c", "C：提议「周末互换协议」，保留骰子");
-            RelicDialogueHelper.AddBranch(tail, null, choiceC, choiceC, node =>
-            {
-                SetStage(7, day);
-                RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.AncientSoulDice);
                 Dialogue after = RelicDialogueHelper.ChainLines(
                     node.NextDialogue(),
-                    name,
-                    LocUtil.Get("swap_ending_c_1", "……哈？平时各自归位，周末用骰子轮流体验彼此的人生？你这店主脑子转得真够鬼的！"),
-                    LocUtil.Get("swap_ending_c_2", "行，这协议我替大小姐应下了！这枚「超古代互换骰子」就交给你保管（解锁「命运置换」：每 3 天可拖至任意常规真品遗物，随机互换为同文明同档次另一件遗物）。"));
+                    rubySpeaker,
+                    LocUtil.Get("swap_ending_b_1", "呼……听你这么说，我心里这块石头总算落地了。既然你也觉得留着它早晚出事，那今天就当着你的面彻底砸个粉碎！"),
+                    LocUtil.Get("swap_ending_b_2", "放心吧老板，真希尔薇那边我会悄悄托人塞一笔够她衣食无忧的安顿费。至于你这小店——以后我常带着大把预算来买好吃的和遗物，顺带把上层区的熟客也一起带过来捧场！"));
                 RelicDialogueHelper.EndWithShop(after, client);
             });
 
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                rubySpeaker,
+                new[] { LocUtil.Get("swap_s3_accept", "爽快！谢啦老板！") },
+                new[] { LocUtil.Get("swap_s3_done", "下次再来看你，老板！") },
+                LocUtil.Get("swap_s3_wrong", "我现在只买好吃的和正经旧时代遗物，违禁品可不要。"));
             client.CompleteClientCreation(false);
             return client;
         }
@@ -626,13 +682,76 @@ namespace RelicArchive.Story
         {
             string name = LocUtil.Get("npc_swap_sylvie_name", "希尔薇");
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieNormal, SpriteDict.GetRandomUpperFemaleSpriteName());
-            StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: 2600, RelicStateHelper.IsRelic);
-            Dialogue tail = RelicDialogueHelper.ChainLines(
-                client.mainDialogue,
-                name,
-                LocUtil.Get("swap_end_a_visit", "（希尔薇摘下墨镜朝你微微一笑。）今天又抽空溜下来逛逛，看看你新收的旧时代遗物。"));
+            int budget = UnityEngine.Random.Range(1400, 1801);
+            StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, RelicStateHelper.IsRelic);
+
+            string line;
+            if (!RelicSaveData.GetBool(EndingASylvieFirstKey, false))
+            {
+                RelicSaveData.SetBool(EndingASylvieFirstKey, true);
+                line = LocUtil.Get("swap_end_a_sylvie_first", "已经安顿好露比的工作了，顺便自己也抽空溜下来透透气。今天柜台上有新收的旧时代遗物吗？");
+            }
+            else if (UnityEngine.Random.Range(0, 2) == 0)
+            {
+                line = LocUtil.Get("swap_end_a_sylvie_daily_1", "又抽空下来逛逛，看看你最近收了什么好东西。");
+            }
+            else
+            {
+                line = LocUtil.Get("swap_end_a_sylvie_daily_2", "上层区的拍卖行太沉闷了，还是来你这儿淘旧物轻松些。");
+            }
+
+            Dialogue tail = RelicDialogueHelper.ChainLines(client.mainDialogue, name, line);
             RelicDialogueHelper.EndWithShop(tail, client);
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("swap_s0_sylvie_accept", "做工还算精致，就收下摆在琴房吧。") },
+                new[] { LocUtil.Get("swap_s0_sylvie_done", "今天就先这样，下次有新鲜玩意儿我再来。") },
+                LocUtil.Get("swap_s0_sylvie_wrong", "我对这些没兴趣，我只看旧时代遗物。"));
+            client.CompleteClientCreation(false);
+            return client;
+        }
+
+        private static StoreClient BuildEndingARuby()
+        {
+            string name = LocUtil.Get("npc_swap_ruby_name", "露比");
+            string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RubyNormal, SpriteDict.GetRandomLowerLevelSpriteName());
+            int budget = UnityEngine.Random.Range(450, 701);
+            StoreClient client = CreateShell(
+                RubyClientId,
+                name,
+                sprite,
+                isUpper: false,
+                budget: budget,
+                item => item != null && !ContrabandHelper.IsContraband(item)
+                    && (IsFoodItem(item) || item.unitValue <= 150 || RelicStateHelper.IsRelic(item)),
+                acceptMarkup: false);
+
+            string line;
+            if (!RelicSaveData.GetBool(EndingARubyFirstKey, false))
+            {
+                RelicSaveData.SetBool(EndingARubyFirstKey, true);
+                line = LocUtil.Get("swap_end_a_ruby_first", "老板！希尔薇真给我介绍了份好工作，今天发第一笔薪水，特意来你这儿买点吃的和小玩意儿庆祝一下！");
+            }
+            else if (UnityEngine.Random.Range(0, 2) == 0)
+            {
+                line = LocUtil.Get("swap_end_a_ruby_daily_1", "老板我又来啦！今天手头宽裕，快把好吃的和实惠小物件摆出来！");
+            }
+            else
+            {
+                line = LocUtil.Get("swap_end_a_ruby_daily_2", "刚和希尔薇喝完下午茶，顺路来你这儿转转，有新鲜货没？");
+            }
+
+            Dialogue tail = RelicDialogueHelper.ChainLines(client.mainDialogue, name, line);
+            RelicDialogueHelper.EndWithShop(tail, client);
+            client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("swap_end_a_ruby_accept", "嘿嘿，这个真不错！谢啦老板！") },
+                new[] { LocUtil.Get("swap_end_a_ruby_done", "下次发薪水再来看你，老板！") },
+                LocUtil.Get("swap_end_a_ruby_wrong", "太贵或者违禁的东西我可不碰，我只挑吃的和平价小玩意儿、遗物。"));
             client.CompleteClientCreation(false);
             return client;
         }
@@ -641,90 +760,41 @@ namespace RelicArchive.Story
         {
             string name = LocUtil.Get("npc_swap_ruby_in_sylvie_name", "“希尔薇”（露比）");
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieRubySoul, SpriteDict.GetRandomUpperFemaleSpriteName());
+            int budget = UnityEngine.Random.Range(1000, 2001);
             StoreClient client = CreateShell(
                 SylvieClientId,
                 name,
                 sprite,
                 isUpper: true,
-                budget: 3200,
-                item => RelicStateHelper.IsRelic(item) || ContrabandHelper.IsContraband(item));
-            Dialogue tail = RelicDialogueHelper.ChainLines(
-                client.mainDialogue,
-                name,
-                LocUtil.Get("swap_end_b_visit", "老板！本大小姐又来扫货啦——遗物和违禁品全都要，明儿还给你带大金主来！"));
+                budget: budget,
+                IsFoodOrRelicNonContraband);
+
+            string line;
+            if (!RelicSaveData.GetBool(EndingBRubyFirstKey, false))
+            {
+                RelicSaveData.SetBool(EndingBRubyFirstKey, true);
+                line = LocUtil.Get("swap_end_b_ruby_first", "老板，安顿费我已经托人悄悄送过去了。今天我带着预算来兑现承诺——好吃的和旧时代遗物通通摆出来，后面还有位上层区的朋友跟着来逛呢！");
+            }
+            else if (UnityEngine.Random.Range(0, 2) == 0)
+            {
+                line = LocUtil.Get("swap_end_b_ruby_daily_1", "老板！我又揣着预算来扫货了，好吃的和压箱底的遗物都拿出来吧！");
+            }
+            else
+            {
+                line = LocUtil.Get("swap_end_b_ruby_daily_2", "上层宴会上的点心华而不实，还是你这儿的食物和老物件合我胃口，今天顺路也叫了位阔佬朋友来捧场！");
+            }
+
+            Dialogue tail = RelicDialogueHelper.ChainLines(client.mainDialogue, name, line);
             RelicDialogueHelper.EndWithShop(tail, client);
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("swap_ending_b_accept", "爽快！谢啦老板！") },
+                new[] { LocUtil.Get("swap_ending_b_done", "过两天我还叫上层区的朋友一起来捧场！") },
+                LocUtil.Get("swap_s3_wrong", "我现在只买好吃的和正经旧时代遗物，违禁品可不要。"));
             client.CompleteClientCreation(false);
             return client;
-        }
-
-        private static StoreClient BuildEndingCSylvieBody()
-        {
-            bool swapped = RNG.Roll(35);
-            if (swapped)
-            {
-                string name = LocUtil.Get("npc_swap_ruby_in_sylvie_name", "“希尔薇”（露比）");
-                string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieRubySoul, SpriteDict.GetRandomUpperFemaleSpriteName());
-                StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: 2600, IsContrabandOrVice);
-                Dialogue tail = RelicDialogueHelper.ChainLines(
-                    client.mainDialogue,
-                    name,
-                    LocUtil.Get("swap_end_c_sylvie_swapped", "嘘——今天周末协议生效中！我是露比，趁着顶这张脸赶紧来扫点违禁品和烟酒！"));
-                RelicDialogueHelper.EndWithShop(tail, client);
-                client.AddBasicDialog();
-                client.CompleteClientCreation(false);
-                return client;
-            }
-            else
-            {
-                string name = LocUtil.Get("npc_swap_sylvie_name", "希尔薇");
-                string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieNormal, SpriteDict.GetRandomUpperFemaleSpriteName());
-                int budget = UnityEngine.Random.Range(1100, 1451);
-                StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, RelicStateHelper.IsRelic);
-                Dialogue tail = RelicDialogueHelper.ChainLines(
-                    client.mainDialogue,
-                    name,
-                    LocUtil.Get("swap_end_c_sylvie_normal", "今天一切如常，过来看看你柜台上的旧时代遗物。"));
-                RelicDialogueHelper.EndWithShop(tail, client);
-                client.AddBasicDialog();
-                client.CompleteClientCreation(false);
-                return client;
-            }
-        }
-
-        private static StoreClient BuildEndingCRubyBody()
-        {
-            bool swapped = RNG.Roll(35);
-            if (swapped)
-            {
-                string name = LocUtil.Get("npc_swap_sylvie_in_ruby_name", "“露比”（希尔薇）");
-                string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RubySylvieSoul, SpriteDict.GetRandomLowerLevelSpriteName());
-                int budget = UnityEngine.Random.Range(240, 421);
-                StoreClient client = CreateShell(RubyClientId, name, sprite, isUpper: false, budget: budget, item => IsFoodItem(item) || RelicStateHelper.IsRelic(item));
-                Dialogue tail = RelicDialogueHelper.ChainLines(
-                    client.mainDialogue,
-                    name,
-                    LocUtil.Get("swap_end_c_ruby_swapped", "（她略带羞赧地压低帽檐）今天正好轮到我换到这边体验一天……顺便买点吃的和小遗物。"));
-                RelicDialogueHelper.EndWithShop(tail, client);
-                client.AddBasicDialog();
-                client.CompleteClientCreation(false);
-                return client;
-            }
-            else
-            {
-                string name = LocUtil.Get("npc_swap_ruby_name", "露比");
-                string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RubyNormal, SpriteDict.GetRandomLowerLevelSpriteName());
-                int budget = UnityEngine.Random.Range(300, 501);
-                StoreClient client = CreateShell(RubyClientId, name, sprite, isUpper: false, budget: budget, ContrabandHelper.IsContraband, acceptMarkup: false);
-                Dialogue tail = RelicDialogueHelper.ChainLines(
-                    client.mainDialogue,
-                    name,
-                    LocUtil.Get("swap_end_c_ruby_normal", "哟老板！今天我本尊来逛街啦，有没有新鲜违禁品？"));
-                RelicDialogueHelper.EndWithShop(tail, client);
-                client.AddBasicDialog();
-                client.CompleteClientCreation(false);
-                return client;
-            }
         }
 
         public static StoreClient CreateUpperRichGuest()
@@ -736,44 +806,60 @@ namespace RelicArchive.Story
                 name,
                 sprite,
                 isUpper: true,
-                budget: 2600,
-                item => RelicStateHelper.IsRelic(item) || item.unitValue >= 100);
+                budget: 0, // 沿用 InitUpperLevelCitizen 原版默认预算
+                item => item != null
+                    && !ContrabandHelper.IsContraband(item)
+                    && (item.IsGameItemType("LUXURY_ITEM") || item.unitValue >= 150 || RelicStateHelper.IsRelic(item)));
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
                 LocUtil.Get("swap_rich_guest_greet", "听说希尔薇小姐常来这家小店捧场，我也特意下来挑几件体面的藏品！"));
             RelicDialogueHelper.EndWithShop(tail, client);
             client.AddBasicDialog();
+            RelicDialogueHelper.SetCustomTradeDialogues(
+                client,
+                name,
+                new[] { LocUtil.Get("swap_rich_guest_accept", "成色不错，就按这个价收下了。") },
+                new[] { LocUtil.Get("swap_rich_guest_done", "今天收获颇丰，下次有机会再来。") },
+                LocUtil.Get("swap_rich_guest_wrong", "我只看体面的奢侈品和高价藏品。"));
             client.CompleteClientCreation(false);
             return client;
         }
 
-        // ---- C 线「命运置换」骰子拖拽功能 ----
+        // ---- A 线「超古代互换骰子」真假双向转换（GetStage() == 5，4 天冷却） ----
         private static bool IsSwapDice(GameItem item)
         {
             return item != null && item.identifier == RelicItemIds.AncientSoulDice;
         }
 
-        private static bool CanDestinySwap(GameItem dice, GameItem target)
+        private static bool CanSwapAuthenticity(GameItem dice, GameItem target)
         {
-            return GetStage() == 7
-                && IsSwapDice(dice)
-                && GeneralHelper.IsItemOwned(dice)
-                && target != null
-                && target != dice
-                && GeneralHelper.IsItemOwned(target)
-                && RelicStateHelper.IsRelic(target)
-                && RelicStateHelper.IsAuthentic(target)
-                && RelicCatalog.TryGetRelic(target.identifier, out _);
+            if (GetStage() != 5
+                || !IsSwapDice(dice)
+                || !GeneralHelper.IsItemOwned(dice)
+                || target == null
+                || target == dice
+                || !GeneralHelper.IsItemOwned(target)
+                || !RelicStateHelper.IsRelic(target))
+            {
+                return false;
+            }
+            if (!RelicCatalog.TryGetRelic(target.identifier, out RelicDefinition def))
+            {
+                return false;
+            }
+            return def.Tier != RelicTier.Top;
         }
 
         private static void MayTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (__result || GetStage() != 7 || !IsSwapDice(__instance) || targetItem == null)
+            if (__result || GetStage() != 5 || !IsSwapDice(__instance) || targetItem == null)
             {
                 return;
             }
-            if (RelicStateHelper.IsRelic(targetItem) && RelicCatalog.TryGetRelic(targetItem.identifier, out _))
+            if (RelicStateHelper.IsRelic(targetItem)
+                && RelicCatalog.TryGetRelic(targetItem.identifier, out RelicDefinition def)
+                && def.Tier != RelicTier.Top)
             {
                 __result = true;
             }
@@ -781,20 +867,20 @@ namespace RelicArchive.Story
 
         private static void CanTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (GetStage() == 7 && IsSwapDice(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem))
+            if (GetStage() == 5 && IsSwapDice(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem))
             {
-                __result = CanDestinySwap(__instance, targetItem);
+                __result = CanSwapAuthenticity(__instance, targetItem);
             }
         }
 
         private static bool OnTargetPrefix(GameItem __instance, GameItem targetItem)
         {
-            if (GetStage() != 7 || !IsSwapDice(__instance) || targetItem == null || !RelicStateHelper.IsRelic(targetItem))
+            if (GetStage() != 5 || !IsSwapDice(__instance) || targetItem == null || !RelicStateHelper.IsRelic(targetItem))
             {
                 return true;
             }
 
-            if (!CanDestinySwap(__instance, targetItem))
+            if (!CanSwapAuthenticity(__instance, targetItem))
             {
                 return false;
             }
@@ -807,7 +893,7 @@ namespace RelicArchive.Story
                 int left = DiceSwapCooldownDays - daysSince;
                 StoreUIManager.Instance?.Notify(LocUtil.Format(
                     "msg_swap_dice_cooldown",
-                    "「命运置换」冷却中，还需等待 {0} 天。",
+                    "「超古代互换骰子」冷却中，还需等待 {0} 天。",
                     left));
                 return false;
             }
@@ -817,44 +903,36 @@ namespace RelicArchive.Story
                 return false;
             }
 
-            var pool = new List<RelicDefinition>();
-            foreach (RelicDefinition candidate in RelicCatalog.Relics)
+            bool wasAuthentic = RelicStateHelper.IsAuthentic(targetItem);
+            int agingNights = RelicStateHelper.GetAgingNights(targetItem);
+            RelicQuality nextQuality = wasAuthentic ? RelicQuality.Counterfeit : RelicQuality.Damaged;
+
+            if (!wasAuthentic && targetItem.IsTag(RelicItemIds.TagUseCharges))
             {
-                if (candidate.Category == def.Category && candidate.Tier == def.Tier && candidate.Id != def.Id)
-                {
-                    pool.Add(candidate);
-                }
-            }
-            if (pool.Count == 0)
-            {
-                return false;
+                int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(targetItem, RelicQuality.Damaged);
+                RelicConsumableTargetHelper.InitCharges(targetItem, maxCharges);
             }
 
-            RelicDefinition picked = pool[UnityEngine.Random.Range(0, pool.Count)];
-            RelicQuality originalQuality = RelicStateHelper.GetQuality(targetItem);
-            GameInventory inv = targetItem.parentInventory;
-            inv?.Expel(targetItem);
-            targetItem.Destroy();
-
-            GameItem swapped = ItemSpawner.Spawn(picked.Id);
-            if (swapped != null)
-            {
-                GeneralHelper.SetItemOwned(swapped, true);
-                RelicStateHelper.ApplyState(swapped, picked, originalQuality, 0);
-                RelicCollectionTracker.MarkUnlocked(picked.Id);
-                if (inv == null || GraphUtils.TryAcceptAll(inv, swapped) <= 0)
-                {
-                    GraphUtils.EmporiumTryAdd(swapped);
-                }
-            }
+            RelicStateHelper.ApplyState(targetItem, def, nextQuality, agingNights);
+            targetItem.SyncModifiedState();
 
             RelicSaveData.SetInt(DiceSwapCooldownDayKey, today);
             AudioManager.Instance?.Play3("scanner_activate");
-            StoreUIManager.Instance?.Notify(LocUtil.Format(
-                "msg_swap_dice_success",
-                "命运骰子转动！「{0}」已置换为「{1}」（保留原品质）。",
-                LocUtil.Get($"item_{def.Id}_name", def.Id),
-                LocUtil.Get($"item_{picked.Id}_name", picked.Id)));
+            string itemName = LocUtil.Get($"item_{def.Id}_name", def.Id);
+            if (wasAuthentic)
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Format(
+                    "msg_swap_dice_to_fake",
+                    "命运骰子转动！「{0}」已转化为仿制品！",
+                    itemName));
+            }
+            else
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Format(
+                    "msg_swap_dice_to_real",
+                    "命运骰子转动！「{0}」已转化为残缺真品！",
+                    itemName));
+            }
             return false;
         }
     }

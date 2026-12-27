@@ -63,9 +63,9 @@ namespace RelicArchive.Story
                         name,
                         LocUtil.Get(
                             "collector_infuser_ask",
-                            "顺便一提，本小姐最近在家族藏谱里找到了「古代地脉注能仪」的复原法门——只要你凑齐真品「注能台核心」和真品「古代聚灵晶露」交给我，我就帮你把这台宝贝做出来！"));
+                            "顺便一提，本小姐最近在家族藏谱里找到了「古代地脉重铸仪」的复原法门——只要你凑齐真品「重铸台核心」和真品「古代聚灵晶露」交给我，我就帮你把这台宝贝做出来！"));
 
-                    string infuserSubmitLabel = LocUtil.Get("collector_infuser_choice_submit", "我凑齐了「注能台核心」和「古代聚灵晶露」（解锁注能仪）");
+                    string infuserSubmitLabel = LocUtil.Get("collector_infuser_choice_submit", "我凑齐了「重铸台核心」和「古代聚灵晶露」（解锁重铸仪）");
                     RelicDialogueHelper.AddBranch(doneTail, "$", infuserSubmitLabel, infuserSubmitLabel, submitNode =>
                     {
                         GameItem conduit = RelicQuestState.FindAuthenticOwnedRelic(RelicItemIds.EarthInfusionConduit);
@@ -79,6 +79,7 @@ namespace RelicArchive.Story
                             return;
                         }
 
+                        RelicQuality submittedCoreQuality = RelicStateHelper.GetQuality(conduit);
                         conduit.parentInventory?.Expel(conduit);
                         conduit.Destroy();
                         dew.parentInventory?.Expel(dew);
@@ -86,13 +87,19 @@ namespace RelicArchive.Story
 
                         RelicQuestState.UnlockLeylineInfuser();
                         RelicCollectionTracker.MarkUnlocked(RelicItemIds.LeylineInfuserMachine);
-                        RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.LeylineInfuserMachine);
+                        GameItem reforger = ItemSpawner.Spawn(RelicItemIds.LeylineInfuserMachine);
+                        if (reforger != null)
+                        {
+                            GeneralHelper.SetItemOwned(reforger, true);
+                            Machines.LeylineInfuserMachine.PreinstallCore(reforger, submittedCoreQuality);
+                            RelicDialogueHelper.GiveItemOnTableOrEmporium(reforger, RelicItemIds.LeylineInfuserMachine);
+                        }
 
                         Dialogue unlocked = RelicDialogueHelper.ChainLines(
                             submitNode.NextDialogue(),
                             name,
-                            LocUtil.Get("collector_infuser_done_1", "哼，算你本事！这台「古代地脉注能仪」已经照着藏谱替你调校好了，直接放你店里啦！"),
-                            LocUtil.Get("collector_infuser_done_2", "放入真品「注能台核心」后，消耗「古代聚灵晶露」点击按钮就能立刻为罗盘、魔膏、催化剂、晶砂或地脉火药增加耐久（丢失可在博士处复购）！"));
+                            LocUtil.Get("collector_infuser_done_1", "哼，算你本事！这台「古代地脉重铸仪」已经照着藏谱替你调校好了，你提交的那颗「重铸台核心」也已经预装在槽里啦！"),
+                            LocUtil.Get("collector_infuser_done_2", "免接电网！放入真品「古代聚灵晶露」和 3 件多余真品遗物，点击「地脉重铸」就能 3 合 1 炼成全新真品遗物（丢失可在博士处复购）！"));
                         RelicDialogueHelper.EndWithShop(unlocked, client);
                     });
 

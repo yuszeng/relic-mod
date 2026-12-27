@@ -425,37 +425,25 @@ namespace RelicArchive.Items
                 else if (relic.Id == RelicItemIds.IceBatteryJuice)
                 {
                     AppendUseCountTooltip(builder, item);
-                    builder.AddLine(LocUtil.Get("tt_relic_battery_juice", "仅真品可用（残缺1/普通2/完美3次）：\n拖至「损坏的古代能源电池」（真仿均可），\n消耗 1 次与电池直接生成 1 块满电「古代能量电池」。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
-                }
-                else if (relic.Id == RelicItemIds.IceStarProjector)
-                {
-                    builder.AddLine(LocUtil.Get("tt_relic_star_projector", "橱窗展示加成（仅真品生效）：\n摆入店铺橱窗时，每件额外提供 +20 店铺吸引力（上限 +60）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_battery_juice", "仅真品可用（残缺1/普通2/完美3次）：\n拖至未满电的「古代能量电池」应急补电 +120 kJ，\n或放入「古代电池封装机」修复破损电池。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceBatteryBlueprint)
                 {
                     builder.AddLine(LocUtil.Get("tt_relic_battery_blueprint", "关键研究遗物（仅真品可用）：\n艾琳娜正在寻找的量产工艺蓝图，可用于解锁「古代电池封装机」。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
-                else if (relic.Id == RelicItemIds.IceWeatherBlackbox)
-                {
-                    builder.AddLine(LocUtil.Get("tt_relic_weather_blackbox", "高做旧收益遗物：\n放入做旧机时享受 ×1.5 做旧增值倍率。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
-                }
-                else if (relic.Id == RelicItemIds.EarthLeylineCenser)
-                {
-                    builder.AddLine(LocUtil.Get("tt_relic_leyline_censer", "高做旧收益遗物：\n放入做旧机时享受 ×2.0 做旧增值倍率。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
-                }
                 else if (relic.Id == RelicItemIds.EarthAgingSand)
                 {
                     AppendUseCountTooltip(builder, item);
-                    builder.AddLine(LocUtil.Get("tt_relic_aging_sand", "仅真品可用（残缺2/普通3/完美4次）：\n拖至未满 10 晚的非消耗品遗物上，\n立刻增加 +3/+4/+5 晚做旧（按晶砂品质，封顶 10 晚）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_aging_sand", "仅真品可用（残缺2/普通3/完美4次）：\n拖至未满 10 晚的非消耗品遗物上，\n立刻增加 +2/+3/+4 晚做旧（按晶砂品质，封顶 10 晚）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthSpiritDew)
                 {
                     AppendUseCountTooltip(builder, item);
-                    builder.AddLine(LocUtil.Get("tt_relic_spirit_dew", "仅真品可用（残缺2/普通3/完美4次）：\n拖至罗盘/魔膏/催化剂/晶砂/火药上，\n为其恢复 +1 次耐久（火药恢复 +20 次，不超过品质上限）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_spirit_dew", "仅真品可用（残缺2/普通3/完美4次）：\n「古代地脉重铸仪」专用炼成触媒（每次重铸消耗 1 次）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthInfusionConduit)
                 {
-                    builder.AddLine(LocUtil.Get("tt_relic_infusion_conduit", "关键炼成遗物（仅真品可用）：\n伊芙琳正在寻找的地脉核心组件，可用于解锁「古代地脉注能仪」。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_infusion_conduit", "关键炼成遗物（仅真品可用）：\n伊芙琳正在寻找的「古代地脉重铸仪」常驻核心组件，\n完美品质可大幅提升重铸品质并有 35% 概率不消耗晶露。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthLeylineGunpowder)
                 {

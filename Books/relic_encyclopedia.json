@@ -257,7 +257,7 @@
           "autoHeight": false,
           "fontSize": 10.5,
           "align": "left",
-          "text": "古代地脉注能仪　[特殊装置]",
+          "text": "古代地脉重铸仪　[特殊装置]",
           "style": "subheader",
           "loc": "enc_relic_leyline_infuser_machine_title"
         },
@@ -269,7 +269,7 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：伊芙琳追加线解锁；免电使用，放入真品「注能台核心」并消耗「古代聚灵晶露」，点击按钮立刻为罗盘/魔膏/催化剂/晶砂/火药增加耐久（+1 次，火药 +20）。\n介绍：以注能台核心调谐聚灵晶露、即时激发地脉灵力的古代炼成仪。",
+          "text": "功能：伊芙琳追加线解锁；免电 3 合 1 积分重铸，常驻真品「重铸台核心」并消耗「古代聚灵晶露」与 3 件真品遗物，立即炼成 1 件全新真品遗物。\n介绍：以重铸台核心汇聚地脉灵力、将冗余遗物重铸新生的古代炼成仪。",
           "loc": "enc_relic_leyline_infuser_machine_desc"
         }
       ]

@@ -103,16 +103,7 @@ namespace RelicArchive.Domain
             {
                 return minPerNight;
             }
-            double mult = 1.0;
-            if (def.Id == RelicItemIds.EarthLeylineCenser)
-            {
-                mult = 2.0;
-            }
-            else if (def.Id == RelicItemIds.IceWeatherBlackbox)
-            {
-                mult = 1.5;
-            }
-            return Math.Max(minPerNight, (long)Math.Round(def.BaseValue * (ratePct / 100.0) * mult, MidpointRounding.AwayFromZero));
+            return Math.Max(minPerNight, (long)Math.Round(def.BaseValue * (ratePct / 100.0), MidpointRounding.AwayFromZero));
         }
 
         public static bool IsTopTier(RelicDefinition def)

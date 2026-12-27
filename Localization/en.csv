@@ -201,7 +201,7 @@ tt_relic_quality_counterfeit,Quality: Counterfeit
 tt_relic_quality_normal,Quality: Normal
 tt_relic_quality_perfect,Quality: Perfect
 mech_note_aging_name,Aging Chamber Manual
-mech_note_aging_body,Ages non-consumable relics overnight, adding +3% BaseValue per night (min +5 credits/night, up to 10 nights) without altering quality or authenticity. Progress is kept if removed. Requires power; no module slots.
+mech_note_aging_body,[Aging Chamber Notes]\n- While powered, insert non-consumable relics to build patina overnight (max 10 nights per relic). Progress is kept if removed.\n- Upgrade: Drag any genuine Common Leyline relic onto the machine shell to expand capacity and increase nightly value gain (max Lv.2, 10x6 bay / +5% per night).
 type_relic_display,Old-World Relic
 type_relic_ice_display,Froststar Relic
 type_relic_earth_display,Leyline Relic
@@ -1019,56 +1019,52 @@ sam_idle_gossip_2,"Hey boss, you've got all the gear and chips already, so I cam
 sam_idle_gossip_3,"Just making my rounds~ Since you've collected all the chips, I won't clutter your counter.\nSay, has my old colleague been in a better mood lately? She used to scowl all day, and now she drops by your little shop all the time."
 
 item_relic_ice_battery_juice_name,Ancient Cryo-Core Electrolyte
-item_relic_ice_battery_juice_desc,High-purity cryo-core electrolyte sealed in frost-proof glass that reactivates damaged old-world energy cells.
+item_relic_ice_battery_juice_desc,High-purity cryo-core electrolyte sealed in frost-proof glass; provides emergency charge to Ancient Energy Cells and fuels the Ancient Battery Packer.
 item_relic_ice_battery_juice_flavor,Fine frost clings to the glass; when shaken, a faint cyan glow swirls inside.
 item_relic_ice_star_projector_name,Old-World Star-Track Projector
-item_relic_ice_star_projector_desc,A precision optical projector that casts old-world star charts in your showcase window, drawing curious customers.
+item_relic_ice_star_projector_desc,A precision optical relic that casts old-world star charts indoors. Purely collectible.
 item_relic_ice_star_projector_flavor,Even in the sunless lower level, it lets passersby gaze at the stars for a moment.
 item_relic_ice_battery_blueprint_name,Ancient Battery Prototype Blueprint
 item_relic_ice_battery_blueprint_desc,Encrypted blueprint manuscripts detailing automated old-world high-density battery packaging.
 item_relic_ice_battery_blueprint_flavor,Key technical data Elena has been searching for to restore mass-packaging equipment.
 item_relic_ice_weather_blackbox_name,Froststar Weather Blackbox
-item_relic_ice_weather_blackbox_desc,Pressure-resistant recorder preserving Froststar-era climate logs; aging greatly boosts its research value.
-item_relic_ice_weather_blackbox_flavor,It survived glacial crushing intact, and patina only deepens its historical weight.
+item_relic_ice_weather_blackbox_desc,Pressure-resistant recorder preserving Froststar-era climate logs. A rare old-world scientific relic.
+item_relic_ice_weather_blackbox_flavor,It survived glacial crushing intact, its worn casing bearing witness to the years.
 item_relic_earth_leyline_censer_name,Ancient Leyline Censer
-item_relic_earth_leyline_censer_desc,A bronze censer etched with spirit-gathering runes whose value surges dramatically with aging patina.
+item_relic_earth_leyline_censer_desc,A bronze censer etched with spirit-gathering runes, prized by collectors of Leyline antiques.
 item_relic_earth_leyline_censer_flavor,The ashes are long cold, yet a faint warmth lingers in the bronze.
 item_relic_earth_aging_sand_name,Ancient Aging Crystal Sand
-item_relic_earth_aging_sand_desc,Alchemical sand infused with time-accelerating motes; sprinkle on non-consumable relics to age them instantly.
+item_relic_earth_aging_sand_desc,Alchemical sand infused with time-accelerating motes; sprinkle on non-consumable relics to add 2/3/4 aging nights.
 item_relic_earth_aging_sand_flavor,What flows through this hourglass is not sand, but compressed years.
 item_relic_earth_spirit_dew_name,Ancient Spirit-Gathering Dew
-item_relic_earth_spirit_dew_desc,Clear dew condensed from leyline mana that restores durability charges to consumable relics.
-item_relic_earth_spirit_dew_flavor,A single drop awakens the depleted mana circuits inside ancient tools.
-item_relic_earth_infusion_conduit_name,Infuser Pedestal Core
-item_relic_earth_infusion_conduit_desc,A masterwork pedestal core from old-world alchemical workshops designed to focus leyline embers.
-item_relic_earth_infusion_conduit_flavor,Evelyn's family archive mentions this exact core for automated tuning.
-tt_relic_battery_juice,Genuine only (1/2/3 uses by quality):\nDrag onto a Damaged Ancient Energy Cell (genuine or counterfeit) to produce 1 full Ancient Energy Cell.
-tt_relic_star_projector,Showcase Bonus (genuine only):\nEach one displayed in your showcase grants +20 Shop Attractiveness (up to +60).
+item_relic_earth_spirit_dew_desc,Clear dew condensed from leyline mana; dedicated catalyst for the Ancient Leyline Reforger.
+item_relic_earth_spirit_dew_flavor,Pure leyline energy is sealed inside each crystal drop, ready to spark rebirth.
+item_relic_earth_infusion_conduit_name,Reforger Pedestal Core
+item_relic_earth_infusion_conduit_desc,A masterwork pedestal core from old-world alchemical workshops; permanent core for the Ancient Leyline Reforger.
+item_relic_earth_infusion_conduit_flavor,Evelyn's family archive mentions this exact core for leyline reforging.
+tt_relic_battery_juice,Genuine only (1/2/3 uses by quality):\nDrag onto a non-full Ancient Energy Cell for +120 kJ emergency charge,\nor load into the Ancient Battery Packer.
 tt_relic_battery_blueprint,Key Research Relic (genuine only):\nBlueprint sought by Elena to unlock the Ancient Battery Packer.
-tt_relic_weather_blackbox,High Aging Yield:\nReceives x1.5 aging value multiplier in the Aging Machine.
-tt_relic_leyline_censer,High Aging Yield:\nReceives x2.0 aging value multiplier in the Aging Machine.
-tt_relic_aging_sand,Genuine only (2/3/4 uses by quality):\nDrag onto a non-consumable relic (<10 nights) to add +3/+4/+5 aging nights immediately (cap 10).
-tt_relic_spirit_dew,Genuine only (2/3/4 uses by quality):\nDrag onto Compass/Ointment/Catalyst/Aging Sand/Gunpowder to restore +1 charge (+20 for Gunpowder, up to quality cap).
-tt_relic_infusion_conduit,Key Alchemy Relic (genuine only):\nComponent sought by Evelyn to unlock the Ancient Leyline Infuser.
-msg_battery_juice_applied,Cryo-Core Electrolyte reactivated the damaged cell into a full Ancient Energy Cell!
-msg_spirit_dew_applied,Ancient Spirit Dew infused "{0}", restoring +{1} use(s)!
+tt_relic_aging_sand,Genuine only (2/3/4 uses by quality):\nDrag onto a non-consumable relic (<10 nights) to add +2/+3/+4 aging nights immediately (cap 10).
+tt_relic_spirit_dew,Genuine only (2/3/4 uses by quality):\nDedicated catalyst for the Ancient Leyline Reforger (1 use per reforge).
+tt_relic_infusion_conduit,Key Alchemy Relic (genuine only):\nPermanent core component for the Ancient Leyline Reforger.\nPerfect quality greatly boosts output quality with a 35% chance to spare dew.
+msg_battery_juice_applied,Cryo-Core Electrolyte gave "{0}" +{1} kJ emergency charge ({2}/{3} kJ)!
 msg_aging_sand_applied,Ancient Aging Sand settled on "{0}", immediately adding {1} aging night(s)!
 enc_relic_ice_battery_juice_title,Ancient Cryo-Core Electrolyte  [Fine]
-enc_relic_ice_battery_juice_desc,"Use: Genuine has 1/2/3 uses (Damaged/Normal/Perfect); drag onto a Damaged Energy Cell (any authenticity) to create 1 full Ancient Energy Cell.\nInfo: High-purity cryo-core electrolyte sealed in frost-proof glass."
+enc_relic_ice_battery_juice_desc,"Use: Genuine has 1/2/3 uses (Damaged/Normal/Perfect); drag onto a non-full Ancient Energy Cell for +120 kJ emergency charge, or use in the Ancient Battery Packer.\nInfo: High-purity cryo-core electrolyte sealed in frost-proof glass."
 enc_relic_ice_star_projector_title,Old-World Star-Track Projector  [Fine]
-enc_relic_ice_star_projector_desc,"Use: Genuine displayed in your showcase grants +20 Shop Attractiveness each (cap +60).\nInfo: Precision optical projector that casts old-world star charts."
+enc_relic_ice_star_projector_desc,"Use: Pure collectible relic with no passive bonus.\nInfo: Precision optical projector that casts old-world star charts."
 enc_relic_ice_battery_blueprint_title,Ancient Battery Prototype Blueprint  [Rare]
 enc_relic_ice_battery_blueprint_desc,"Use: Deliver genuine with Cryo-Core Electrolyte to Elena to unlock the Ancient Battery Packer.\nInfo: Encrypted blueprint detailing automated battery packaging."
 enc_relic_ice_weather_blackbox_title,Froststar Weather Blackbox  [Rare]
-enc_relic_ice_weather_blackbox_desc,"Use: Gains x1.5 aging value multiplier in the Aging Machine.\nInfo: Pressure-resistant recorder preserving Froststar-era climate logs."
+enc_relic_ice_weather_blackbox_desc,"Use: Pure collectible relic with no passive bonus.\nInfo: Pressure-resistant recorder preserving Froststar-era climate logs."
 enc_relic_earth_leyline_censer_title,Ancient Leyline Censer  [Fine]
-enc_relic_earth_leyline_censer_desc,"Use: Gains x2.0 aging value multiplier in the Aging Machine.\nInfo: Bronze censer etched with spirit-gathering runes."
+enc_relic_earth_leyline_censer_desc,"Use: Pure collectible relic with no passive bonus.\nInfo: Bronze censer etched with spirit-gathering runes."
 enc_relic_earth_aging_sand_title,Ancient Aging Crystal Sand  [Fine]
-enc_relic_earth_aging_sand_desc,"Use: Genuine has 2/3/4 uses; drag onto a non-consumable relic to add +3/+4/+5 aging nights (cap 10).\nInfo: Alchemical sand infused with time-accelerating motes."
+enc_relic_earth_aging_sand_desc,"Use: Genuine has 2/3/4 uses; drag onto a non-consumable relic to add +2/+3/+4 aging nights (cap 10).\nInfo: Alchemical sand infused with time-accelerating motes."
 enc_relic_earth_spirit_dew_title,Ancient Spirit-Gathering Dew  [Fine]
-enc_relic_earth_spirit_dew_desc,"Use: Genuine has 2/3/4 uses; drag onto Compass/Ointment/Catalyst/Sand/Gunpowder to restore +1 use (+20 Gunpowder).\nInfo: Clear dew condensed from leyline mana."
-enc_relic_earth_infusion_conduit_title,Infuser Pedestal Core  [Rare]
-enc_relic_earth_infusion_conduit_desc,"Use: Deliver genuine with Spirit Dew to Evelyn to unlock the Ancient Leyline Infuser.\nInfo: Core pedestal component from old-world alchemical workshops."
+enc_relic_earth_spirit_dew_desc,"Use: Genuine has 2/3/4 uses; dedicated catalyst for the Ancient Leyline Reforger.\nInfo: Clear dew condensed from leyline mana."
+enc_relic_earth_infusion_conduit_title,Reforger Pedestal Core  [Rare]
+enc_relic_earth_infusion_conduit_desc,"Use: Deliver genuine with Spirit Dew to Evelyn to unlock the Ancient Leyline Reforger.\nInfo: Permanent core pedestal component from old-world alchemical workshops."
 machine_aging_header_v2,Lv.{0}/{1} | Bay {2}×{3} | +{4}%/night (min +{5}, max {6} nights)
 machine_aging_upgrade_max,Upgrade: Max Level
 machine_aging_upgrade_progress,Upgrade: {0}/{1} (drag genuine Earth Common relics)
@@ -1079,76 +1075,81 @@ npc_swap_ruby_in_sylvie_name,"Sylvie" (Ruby)
 npc_swap_rich_guest_name,Upper-Level Tycoon
 pager_btn_swap_sylvie,Call: Sylvie (Swap Dice)
 pager_btn_swap_ruby,Call: Ruby (Swap Dice)
-swap_s0_sylvie_1,(She adjusts her silk shawl gracefully, speaking in a cool, composed voice.)
-swap_s0_sylvie_2,I heard this little shop in the lower level sometimes turns up interesting old-world pieces. Just stopping by to look.
-swap_s0_sylvie_accept,Fine craftsmanship. It'll look lovely in my music room.
-swap_s0_sylvie_done,That's all for today. I'll come by again when you have fresh pieces.
-swap_s0_sylvie_wrong,No interest in that—I'm only looking for old-world relics.
-swap_s0_ruby_1,(She chews gum cheerfully, leaning over your counter to peek at everything.)
-swap_s0_ruby_2,Yo boss! I'm strapped for cash—got any cheap, spicy contraband trinkets?
-swap_s0_ruby_accept,Haha, now that's got a kick! Thanks, boss!
-swap_s0_ruby_done,Pocket's empty, gotta bounce!
-swap_s0_ruby_wrong,Too square for me—I only want contraband.
-swap_s1_1,(Sylvie's gaze locks onto the Ancient Swap Dice behind your counter with a rare spark of curiosity.)
-swap_s1_2,"Shopkeeper, the carvings on that stone die are fascinating—I'll buy it from you for {0} Credits. Deal?"
+swap_s0_sylvie_first,"I heard a little shop in the lower level sometimes carries interesting old-world pieces, so I stopped by to look."
+swap_s0_sylvie_repeat,"Good to see you again, shopkeeper. That last piece looks lovely in my music room. Anything new today?"
+swap_s0_sylvie_accept,"Fine craftsmanship. It'll look lovely in my music room."
+swap_s0_sylvie_done,"That's all for today. I'll come by again when you have fresh pieces."
+swap_s0_sylvie_wrong,"No interest in that—I'm only looking for old-world relics."
+swap_s0_ruby_first,"Excuse me, boss... I'm Ruby. Things are super tight lately and I can barely afford a meal. Do you have any spare food to share? I'll pay you back once I'm on my feet!"
+swap_s0_ruby_repeat,"Sorry to bother you again, boss... That last meal really saved me—you're the only one on this street who bothered helping. Got any spare food today?"
+swap_s0_ruby_donate_yes,Give her a free food item
+swap_s0_ruby_donate_thanks,"Thank you so much, boss! I won't forget this—when I make it big, I'm coming back to support your shop!"
+swap_s0_ruby_donate_no,No spare food right now
+swap_s0_ruby_donate_none,"It's okay, boss. Business isn't easy either. I'll figure something out elsewhere."
+swap_s1_1,"Shopkeeper, that stone die with the strange carvings behind your counter is quite special. I'll buy it for {0} Credits. What do you say?"
 swap_s1_choice_sell,Deal—{0} Credits and it's yours
-swap_s1_sold,"Thank you, I'll treasure it. Let me browse your other relics while I'm here."
+swap_s1_sold,"Thank you, I'll take good care of it. Let me browse your other relics while I'm here."
 swap_s1_choice_keep,Not selling this die right now—feel free to browse
-swap_s1_keep,What a shame... I'll pick out some other relics then.
-swap_s2_1,(Looking like a lower-level punk girl, she clutches her hem nervously and whispers across the counter.)
-swap_s2_2,"S-Shopkeeper! It's me, Sylvie... Two days ago I bumped into that girl Ruby on the corner, the die flashed, and we swapped bodies!"
-swap_s2_3,"This body is starving and I barely have any change on me... Could you sell me some food? Please help me figure out how to switch back!"
-swap_s2_accept,Thank you so much... I need to eat something right away.
-swap_s2_done,I'm counting on you, shopkeeper. I'll come back in a couple of days...
-swap_s2_wrong,I just need food right now—I can't stomach anything else...
-swap_s3_1,(The elegant heiress struts in, tosses a designer handbag onto the counter, and flashes a roguish grin.)
-swap_s3_2,"Hehe, recognize me, boss? It's Ruby! One bump and I'm living in a mansion with couture closets and unlimited black cards—living the dream!"
-swap_s3_3,"Guess the princess came crying to you, huh? Don't pick sides too fast, boss—today I'm buying all the contraband, booze, and smokes you've got!"
-swap_s3_accept,Sweet! Being filthy rich feels amazing!
-swap_s3_done,Catch you in a couple days to see where you stand, boss~
-swap_s3_wrong,I'm only buying contraband, booze, and smokes right now!
-swap_s4p1_1,(Sylvie hurries back into your shop, eyes red-rimmed yet still trying to keep her poise.)
-swap_s4p1_2,"Shopkeeper... As chaotic as these days were, it was the first time I wasn't suffocating under family etiquette. Still, I want my own life back."
-swap_s4p1_3,"Ruby plans to bring the die here tomorrow for a final showdown... Whatever you decide, I'll remember your kindness. Sell me a bite to eat first."
-swap_s4p2_1,(Ruby leans against the counter, tossing the Ancient Swap Dice in one hand with a smirk.)
-swap_s4p2_2,"Boss, the princess cried to you yesterday, didn't she? I've got the die right here. Your call: help her swap back, smash it with me, or... got a smarter idea?"
-swap_choice_a,A: Help Sylvie swap back (restore both bodies)
-swap_ending_a_1,"Tch, what a bleeding heart... Fine, if you say so, I'll hand her body back."
-swap_ending_a_2,(The die emits a soft glow and crumbles to dust. Sylvie soon regains her composed grace and bows deeply to you.)
-swap_ending_a_3,"Thank you, shopkeeper. I'll put in a good word for your shop up top—and I'll visit incognito often. (Permanent Shop Attractiveness +80)"
-swap_choice_b,B: Side with Ruby and destroy the die
-swap_ending_b_1,"Haha! Knew you were my kind of boss! That cursed die's nothing but trouble—smash it!"
-swap_ending_b_2,(She stomps the die to dust.) "From now on I'm the real 'Sylvie'—don't worry, I've got your back and I'll send upper-level bigwigs your way! (Permanent Shop Attractiveness +100)"
-swap_ending_b_accept,Hahaha, now that's decisive!
-swap_ending_b_done,I'll bring some rich upper-level friends tomorrow!
-swap_choice_c,C: Propose a "Weekend Swap Pact" and keep the die
-swap_ending_c_1,"...Huh? Live our own lives on weekdays and swap for fun on weekends? You're a sly one, boss!"
-swap_ending_c_2,"Deal, I'll accept on the princess's behalf! Keep the Ancient Swap Dice—unlocked 'Destiny Swap' (drag onto a genuine relic every 3 days to swap for another of same origin & tier, keeping quality)."
-swap_end_a_visit,(Sylvie lowers her sunglasses with a gentle smile.) Stopped by again to see what new old-world relics you've found.
-swap_end_b_visit,"Boss! Time for another shopping spree—relics and contraband, I want it all! Bringing a big spender tomorrow too!"
-swap_end_c_sylvie_swapped,"Shh—Weekend Pact is on! It's Ruby, sneaking out in this face to grab contraband and booze!"
-swap_end_c_sylvie_normal,Business as usual today. Let's see what old-world relics are on your counter.
-swap_end_c_ruby_swapped,(She tugs her cap down shyly.) It's my turn to walk in her shoes today... just picking up some food and a small relic.
-swap_end_c_ruby_normal,Yo boss! I'm here in my own skin today—got any fresh contraband?
-swap_rich_guest_greet,I heard Lady Sylvie frequents this shop, so I came down to pick up a few respectable pieces!
-msg_swap_dice_cooldown,"Destiny Swap" is on cooldown ({0} day(s) remaining).
-msg_swap_dice_success,The dice rolled! "{0}" swapped into "{1}" (original quality preserved).
+swap_s1_keep,"What a shame... I'll pick out some other relics then."
+swap_s2_1,"S-Shopkeeper! It's me, Sylvie... Two days ago I bumped into Ruby on the corner, that die flashed, and when I opened my eyes we'd swapped bodies!"
+swap_s2_2,"This body is starving and I barely have any change... Could you sell me some food? That die came from your shop—please help me figure this out."
+swap_s2_accept,"Thank you so much... I need to eat something right away."
+swap_s2_done,"I'm counting on you, shopkeeper. I'll come back in a couple of days..."
+swap_s2_wrong,"I just need food right now—I can't stomach anything else..."
+swap_s3_1,"Hehe, recognize my voice, boss? It's Ruby! One bump and I'm living in an upper-level mansion with money to burn."
+swap_s3_2,"You were the only one who helped me when I was broke. Now I'm loaded—show me all your tasty food and nice old-world relics!"
+swap_s3_accept,"Awesome! Thanks, boss!"
+swap_s3_done,"Catch you in a couple of days, boss!"
+swap_s3_wrong,"I'm only buying tasty food and legit old-world relics—no contraband."
+swap_s4p1_1,"Sorry to bother you again, shopkeeper... Chaotic as these days were, it was the first time I wasn't suffocating under family etiquette and schedules. Still, this isn't my life—I want to go back."
+swap_s4p1_2,"Ruby sent word that since the die came from your shop, she'll bring it tomorrow to hear your thoughts. Whatever you choose, thank you for looking after me. Sell me a bite to eat first."
+swap_s4p2_1,"Boss, I'm not here to spend recklessly today. That die came from your shop originally—you're the only one here who understands old-world things, and the only one who helped me when I had nothing."
+swap_s4p2_2,"Honestly, I'm torn. I'm worried this antique might backfire and bounce me back to my tiny rental, and taking someone else's life keeps me up at night. You were the original owner, so I respect your call: swap back properly, or smash it right here to end the risk?"
+swap_choice_a,"A: Convince Ruby to swap back (restore both bodies, reclaim the die)"
+swap_ending_a_1,"...Sigh, I knew you were soft-hearted, boss. Truth is, a stolen life never lets me sleep easy anyway. Fine, I'll follow your lead and give her body back."
+swap_ending_a_2,"...I'm back. Before we switched, I promised Ruby a decent job at the trading house—thanks for not wrecking my home, at least."
+swap_ending_a_3,"As for this Ancient Swap Dice, it's far too dangerous to leave out there. We both trust you, shopkeeper, so please keep it safe. Ruby and I will both visit often."
+swap_choice_b,"B: Support Ruby in destroying the die (end the risk)"
+swap_ending_b_1,"Phew... hearing you say that takes a weight off my chest. If you think keeping it only invites trouble, then I'll smash it to pieces right in front of you!"
+swap_ending_b_2,"Don't worry, boss—I'll quietly send the real Sylvie enough to live comfortably. As for your shop, I'll be back often with plenty of cash for food and relics, and I'll bring upper-level regulars too!"
+swap_ending_b_accept,"Awesome! Thanks, boss!"
+swap_ending_b_done,"I'll bring some upper-level friends next time!"
+swap_end_a_sylvie_first,"I got Ruby settled into her new job and slipped down for some fresh air. Any new old-world relics on the counter today?"
+swap_end_a_sylvie_daily_1,"Stopped by again to see what interesting things you've found lately."
+swap_end_a_sylvie_daily_2,"The upper-level auctions are so stuffy. Hunting old relics here is much more relaxing."
+swap_end_a_ruby_first,"Boss! Sylvie really got me a great job! Just got my first paycheck and came straight here to celebrate with food and little trinkets!"
+swap_end_a_ruby_daily_1,"I'm back, boss! Got plenty of spare cash today—bring out the good food and affordable trinkets!"
+swap_end_a_ruby_daily_2,"Just had afternoon tea with Sylvie and swung by to see if you've got anything fresh."
+swap_end_a_ruby_accept,"Hehe, this is great! Thanks, boss!"
+swap_end_a_ruby_done,"I'll come back again on payday, boss!"
+swap_end_a_ruby_wrong,"No contraband or crazy pricey stuff—just food, affordable trinkets, and relics."
+swap_end_b_ruby_first,"Boss, I quietly sent the settlement money over. Today I'm keeping my promise with a big budget—bring out the food and relics! An upper-level friend is right behind me!"
+swap_end_b_ruby_daily_1,"Boss! Brought a fresh budget to shop—show me the good food and your finest relics!"
+swap_end_b_ruby_daily_2,"Banquet desserts up top are all show. Your food and old-world pieces suit me way better, and I brought a rich friend along today!"
+swap_rich_guest_greet,"I heard Lady Sylvie frequents this shop, so I came down to pick up a few respectable pieces!"
+swap_rich_guest_accept,"Good quality. I'll take it at that price."
+swap_rich_guest_done,"A fruitful visit today. I'll stop by again."
+swap_rich_guest_wrong,"I'm only interested in respectable luxuries and high-value collectibles."
+msg_swap_dice_unlocked_a,"Reclaimed the Ancient Swap Dice: every 4 days, drag onto any non-Top relic to toggle between authentic and counterfeit (fake to real becomes Damaged)."
+msg_swap_dice_cooldown,"Ancient Swap Dice is on cooldown ({0} day(s) remaining)."
+msg_swap_dice_to_real,"The dice rolled! \"{0}\" transformed into a Damaged authentic relic!"
+msg_swap_dice_to_fake,"The dice rolled! \"{0}\" transformed into a counterfeit relic!"
 item_relic_battery_packer_machine_name,Ancient Battery Packer
 item_relic_battery_packer_machine_desc,Powered: insert Damaged Ancient Energy Cells (genuine or counterfeit) and consume 1 Ancient Cryo-Core Electrolyte use to repair into a full normal Ancient Energy Cell (3 nights each; 2 nights with Omnipotent Module).
 item_relic_battery_packer_machine_flavor,An automated packaging terminal from a Froststar energy workshop.
-item_relic_leyline_infuser_machine_name,Ancient Leyline Infuser
-item_relic_leyline_infuser_machine_desc,Grid-free: insert a genuine Infuser Pedestal Core and consume Ancient Spirit-Gathering Dew to instantly restore uses to genuine consumable relics (+1 use; +20 for Gunpowder) on button press.
-item_relic_leyline_infuser_machine_flavor,An ancient alchemical infuser that channels Spirit-Gathering Dew through a pedestal core.
+item_relic_leyline_infuser_machine_name,Ancient Leyline Reforger
+item_relic_leyline_infuser_machine_desc,"Grid-free: keep a genuine Reforger Pedestal Core installed, consume Ancient Spirit-Gathering Dew and 3 genuine relics, and press Reforge to craft 1 new genuine relic."
+item_relic_leyline_infuser_machine_flavor,An ancient alchemical reforger that channels leyline energy through a pedestal core to forge surplus relics anew.
 mech_label_packer_input,Damaged Cells
 mech_label_packer_juice,Electrolyte
 mech_label_infuser_core,Pedestal Core
 mech_label_infuser_dew,Spirit Dew
-mech_label_infuser_target,Target Relic
-mech_btn_infuse,Infuse Now
+mech_label_reforger_input,Ingredients
+mech_btn_infuse,Reforge
 mech_note_battery_packer_name,Packer Guide
-mech_note_battery_packer_body,1. Connect power and place Damaged Ancient Energy Cells (genuine or counterfeit) in the input bay.\n2. Place genuine Ancient Cryo-Core Electrolyte in the electrolyte bay (1 use per cell).\n3. Produces 1 full normal Ancient Energy Cell every 3 nights (2 nights with Omnipotent Module).
-mech_note_leyline_infuser_name,Infuser Guide
-mech_note_leyline_infuser_body,1. Grid-free. Insert a genuine Infuser Pedestal Core into the core slot (not consumed).\n2. Place genuine Ancient Spirit-Gathering Dew in the dew slot, and a non-full genuine Compass, Ointment, Catalyst, Aging Sand, or Gunpowder in the target slot.\n3. Press Infuse Now to immediately consume 1 dew use and restore +1 use (+20 for Gunpowder).
+mech_note_battery_packer_body,[Elena's Packer Memo]\n- Connect power or insert a battery to run; supports performance/efficiency modules (Omnipotent Module cuts time to 2 nights).\n- Left bay: Damaged Ancient Energy Cells (both genuine and counterfeit shells accepted).\n- Right bay: genuine Ancient Cryo-Core Electrolyte (1 use per cell). Outputs a full Ancient Energy Cell.
+mech_note_leyline_infuser_name,Reforger Guide
+mech_note_leyline_infuser_body,[Evelyn's Reforger Notes]\n- Grid-free! Keep 1 genuine Reforger Pedestal Core in the core slot (not consumed) and place genuine Ancient Spirit-Gathering Dew in the dew slot.\n- Load 3 surplus genuine relics (no counterfeits) and press Reforge to consume 1 dew use and forge 1 new genuine relic.\n- Higher-tier inputs yield rarer outputs: 3 Rare guarantees Legendary; 3 Legendary yields max 10 aging nights. A Perfect core boosts output quality and may spare the dew.
 machine_battery_packer_header,Speed: {0}/night ({1} per cell) | Power: {2} kJ/night
 machine_battery_packer_working,Packaging: {0}/{1}
 machine_battery_packer_nopower,No Power: Paused ({0}/{1})
@@ -1156,13 +1157,14 @@ machine_battery_packer_ready,Ready: Packaging starts tonight ({0} cell(s) queued
 machine_battery_packer_nojuice,No Electrolyte: Insert genuine Ancient Cryo-Core Electrolyte
 machine_battery_packer_nopower_idle,No Power: Connect battery or grid
 machine_battery_packer_idle,Idle: Insert Damaged Ancient Energy Cells
-machine_leyline_infuser_header,Grid-Free Instant Infuse: 1 Spirit Dew (+1 use / Gunpowder +20)
-machine_leyline_infuser_nocore,Idle: Insert genuine Infuser Pedestal Core
+machine_leyline_infuser_header,Grid-Free 3-to-1 Reforge (uses first 3 genuine relics & 1 dew)
+machine_leyline_infuser_nocore,Idle: Insert genuine Reforger Pedestal Core
 machine_leyline_infuser_nodew,Idle: Insert genuine Ancient Spirit-Gathering Dew
-machine_leyline_infuser_notarget,Idle: Insert a non-full rechargeable genuine relic
-machine_leyline_infuser_full,Full Charges: Please remove relic
-machine_leyline_infuser_ready,Ready: Press Infuse Now ({0} dew use(s) left)
-msg_leyline_infuser_recharged,Ancient Leyline Infuser consumed 1 Spirit Dew use and immediately restored +{1} use(s) to "{0}"!
+machine_leyline_infuser_notarget,Idle: Insert at least 3 genuine relics ({0}/3)
+machine_leyline_infuser_perfect_core,(Perfect Core bonus active)
+machine_leyline_infuser_ready,Ready: Est. score {0} | {1} dew use(s) left {2}
+msg_leyline_infuser_recharged,Reforge complete! Consumed 3 relics and 1 dew use to craft "{0}"!
+msg_leyline_infuser_recharged_saved,Reforge complete! Crafted "{0}" (Perfect Core resonance spared the dew!).
 researcher_packer_ask,"By the way, if you gather a genuine 'Ancient Battery Prototype Blueprint' and 'Ancient Cryo-Core Electrolyte', bring them to me—I can assemble the Ancient Battery Packer for you!"
 researcher_packer_choice_submit,Hand over Blueprint & Cryo-Core Electrolyte (Unlock Battery Packer)
 researcher_packer_missing,"Hmm... looks like you're still missing one of the genuine pieces. Let me browse your Froststar relics first."
@@ -1170,14 +1172,14 @@ researcher_packer_done_1,"Wonderful! The blueprint and electrolyte match perfect
 researcher_packer_done_2,"Just connect power, feed in Damaged Ancient Energy Cells (even counterfeit ones) and Cryo-Core Electrolyte to repair them into normal Ancient Energy Cells; you can also rebuy it from the Doctor if lost."
 researcher_packer_choice_later,Still gathering them—feel free to browse
 researcher_packer_later,"No rush. Let me look at the Froststar relics on your counter."
-collector_infuser_ask,"Oh, and I found the restoration method for the 'Ancient Leyline Infuser' in my family archives—bring me a genuine 'Infuser Pedestal Core' and 'Ancient Spirit-Gathering Dew' and I'll have it made for you!"
-collector_infuser_choice_submit,Hand over Core & Spirit Dew (Unlock Leyline Infuser)
+collector_infuser_ask,"Oh, and I found the restoration method for the 'Ancient Leyline Reforger' in my family archives—bring me a genuine 'Reforger Pedestal Core' and 'Ancient Spirit-Gathering Dew' and I'll have it made for you!"
+collector_infuser_choice_submit,Hand over Core & Spirit Dew (Unlock Leyline Reforger)
 collector_infuser_missing,"Hmph, don't try to fool me—you're still missing one of the genuine pieces! Let's see what else you have."
-collector_infuser_done_1,"Hmph, not bad! This Ancient Leyline Infuser has been tuned to perfection and placed right in your shop!"
-collector_infuser_done_2,"Insert a genuine Infuser Pedestal Core, consume Spirit-Gathering Dew, and press the button to immediately recharge your Compass, Ointment, Catalyst, Aging Sand, or Gunpowder (rebuyable from the Doctor if lost)!"
+collector_infuser_done_1,"Hmph, not bad! This Ancient Leyline Reforger has been tuned to perfection, and the Reforger Pedestal Core you gave me is already pre-installed!"
+collector_infuser_done_2,"No power needed! Load genuine Spirit-Gathering Dew and 3 surplus genuine relics, then press Reforge to craft a brand-new genuine relic (rebuyable from the Doctor if lost)!"
 collector_infuser_choice_later,Not ready yet—feel free to browse
 collector_infuser_later,"Tch, hurry up then. Let me inspect your other Leyline antiques."
 enc_relic_battery_packer_machine_title,Ancient Battery Packer  [Special Device]
 enc_relic_battery_packer_machine_desc,"Use: Unlocked via Elena's follow-up quest; powered, repairs Damaged Energy Cells (genuine or counterfeit) using 1 Cryo-Core Electrolyte use into normal Ancient Energy Cells every 3 nights (2 nights with Omnipotent Module).\nInfo: Automated packaging terminal from a Froststar workshop."
-enc_relic_leyline_infuser_machine_title,Ancient Leyline Infuser  [Special Device]
-enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free. Insert a genuine Infuser Pedestal Core, consume Spirit Dew, and press the button to instantly restore +1 use (+20 Gunpowder).\nInfo: Ancient alchemical infuser powered by a pedestal core."
+enc_relic_leyline_infuser_machine_title,Ancient Leyline Reforger  [Special Device]
+enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 point reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 genuine relics to forge 1 new genuine relic.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."

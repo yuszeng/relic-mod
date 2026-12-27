@@ -128,72 +128,30 @@ namespace RelicArchive.Items
         private static bool IsCryoCatalyst(GameItem item) => item != null && item.identifier == RelicItemIds.IceCryoCatalyst;
         private static bool IsGrowthSyringe(GameItem item) => item != null && item.identifier == RelicItemIds.IceGrowthSyringe;
         private static bool IsBatteryJuice(GameItem item) => item != null && item.identifier == RelicItemIds.IceBatteryJuice;
-        private static bool IsSpiritDew(GameItem item) => item != null && item.identifier == RelicItemIds.EarthSpiritDew;
         private static bool IsAgingSand(GameItem item) => item != null && item.identifier == RelicItemIds.EarthAgingSand;
 
-        internal static bool IsRechargeableConsumableId(string id)
-        {
-            return id == RelicItemIds.EarthLeylineCompass
-                || id == RelicItemIds.EarthIllusionOintment
-                || id == RelicItemIds.IceCryoCatalyst
-                || id == RelicItemIds.EarthAgingSand
-                || id == RelicItemIds.EarthLeylineGunpowder;
-        }
-
-        internal static bool CanRechargeBySpiritDew(GameItem target)
-        {
-            if (target == null || !GeneralHelper.IsItemOwned(target) || !RelicStateHelper.IsAuthentic(target))
-            {
-                return false;
-            }
-            if (!IsRechargeableConsumableId(target.identifier))
-            {
-                return false;
-            }
-            int max = GetMaxChargesForQuality(target, RelicStateHelper.GetQuality(target));
-            int cur = GetRemainingCharges(target, max);
-            return cur < max;
-        }
-
-        internal static int RechargeConsumableRelic(GameItem target)
-        {
-            if (!CanRechargeBySpiritDew(target))
-            {
-                return 0;
-            }
-            int max = GetMaxChargesForQuality(target, RelicStateHelper.GetQuality(target));
-            int cur = GetRemainingCharges(target, max);
-            int add = target.identifier == RelicItemIds.EarthLeylineGunpowder ? 20 : 1;
-            int next = Math.Min(max, cur + add);
-            target.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(next), skipValidate: true);
-            if (RelicCatalog.TryGetRelic(target.identifier, out RelicDefinition def) && max > 0)
-            {
-                target.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)next / max));
-            }
-            target.SyncModifiedState();
-            return next - cur;
-        }
+        private const int BatteryJuiceChargeAmount = 120;
+        private const int RepairedBatteryMaxCharge = 300;
 
         private static bool CanUseBatteryJuiceOn(GameItem juice, GameItem target)
         {
-            return IsBatteryJuice(juice)
-                && GeneralHelper.IsItemOwned(juice)
-                && RelicStateHelper.IsAuthentic(juice)
-                && GetRemainingCharges(juice, 2) > 0
-                && target != null
-                && GeneralHelper.IsItemOwned(target)
-                && target.identifier == RelicItemIds.IceEnergyCell;
-        }
-
-        private static bool CanUseSpiritDewOn(GameItem dew, GameItem target)
-        {
-            return IsSpiritDew(dew)
-                && GeneralHelper.IsItemOwned(dew)
-                && RelicStateHelper.IsAuthentic(dew)
-                && GetRemainingCharges(dew) > 0
-                && target != null
-                && target != dew
-                && CanRechargeBySpiritDew(target);
+            if (!IsBatteryJuice(juice)
+                || !GeneralHelper.IsItemOwned(juice)
+                || !RelicStateHelper.IsAuthentic(juice)
+                || GetRemainingCharges(juice, 2) <= 0
+                || target == null
+                || !GeneralHelper.IsItemOwned(target)
+                || target.identifier != RelicItemIds.RepairedEnergyCell)
+            {
+                return false;
+            }
+            int max = target.ReadTagInt("power_source_item_max_energy");
+            int cur = target.ReadTagInt("power_source_item_energy");
+            if (max <= 0)
+            {
+                max = RepairedBatteryMaxCharge;
+            }
+            return cur < max;
         }
 
         private static bool CanUseAgingSandOn(GameItem sand, GameItem target)
@@ -282,11 +240,7 @@ namespace RelicArchive.Items
             {
                 __result = true;
             }
-            else if (IsBatteryJuice(__instance) && targetItem.identifier == RelicItemIds.IceEnergyCell)
-            {
-                __result = true;
-            }
-            else if (IsSpiritDew(__instance) && IsRechargeableConsumableId(targetItem.identifier))
+            else if (IsBatteryJuice(__instance) && targetItem.identifier == RelicItemIds.RepairedEnergyCell)
             {
                 __result = true;
             }
@@ -317,13 +271,9 @@ namespace RelicArchive.Items
             {
                 __result = CanUseGrowthSyringeOn(__instance, targetItem);
             }
-            else if (IsBatteryJuice(__instance) && targetItem != null && targetItem.identifier == RelicItemIds.IceEnergyCell)
+            else if (IsBatteryJuice(__instance) && targetItem != null && targetItem.identifier == RelicItemIds.RepairedEnergyCell)
             {
                 __result = CanUseBatteryJuiceOn(__instance, targetItem);
-            }
-            else if (IsSpiritDew(__instance) && targetItem != null && IsRechargeableConsumableId(targetItem.identifier))
-            {
-                __result = CanUseSpiritDewOn(__instance, targetItem);
             }
             else if (IsAgingSand(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem) && !targetItem.IsTag(RelicItemIds.TagUseCharges))
             {
@@ -436,52 +386,42 @@ namespace RelicArchive.Items
                 return false;
             }
 
-            if (IsBatteryJuice(__instance) && targetItem != null && targetItem.identifier == RelicItemIds.IceEnergyCell)
+            if (IsBatteryJuice(__instance) && targetItem != null && targetItem.identifier == RelicItemIds.RepairedEnergyCell)
             {
                 if (!CanUseBatteryJuiceOn(__instance, targetItem))
                 {
                     return false;
                 }
 
-                GameInventory targetInv = targetItem.parentInventory;
-                targetInv?.Expel(targetItem);
-                targetItem.Destroy();
-                ConsumeCharge(__instance, 2);
-
-                GameItem repaired = ItemSpawner.Spawn(RelicItemIds.RepairedEnergyCell);
-                if (repaired != null)
+                int max = targetItem.ReadTagInt("power_source_item_max_energy");
+                if (max <= 0)
                 {
-                    GeneralHelper.SetItemOwned(repaired, true);
-                    if (targetInv == null || GraphUtils.TryAcceptAll(targetInv, repaired) <= 0)
-                    {
-                        GraphUtils.EmporiumTryAdd(repaired);
-                    }
+                    max = RepairedBatteryMaxCharge;
                 }
-                AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_battery_juice_applied",
-                    "古代冷核注能液瞬间激活了破损电池，直接凝聚出 1 块满电的「古代能量电池」！"));
-                return false;
-            }
-
-            if (IsSpiritDew(__instance) && targetItem != null && IsRechargeableConsumableId(targetItem.identifier))
-            {
-                if (!CanUseSpiritDewOn(__instance, targetItem))
+                else if (max > RepairedBatteryMaxCharge)
+                {
+                    max = RepairedBatteryMaxCharge;
+                }
+                int cur = Math.Max(0, targetItem.ReadTagInt("power_source_item_energy"));
+                int next = Math.Min(max, cur + BatteryJuiceChargeAmount);
+                int added = next - cur;
+                if (added <= 0)
                 {
                     return false;
                 }
 
-                int restored = RechargeConsumableRelic(targetItem);
-                if (restored > 0)
-                {
-                    ConsumeCharge(__instance);
-                    AudioManager.Instance?.Play3("repair");
-                    StoreUIManager.Instance?.Notify(LocUtil.Format(
-                        "msg_spirit_dew_applied",
-                        "古代聚灵晶露渗入「{0}」，已恢复 +{1} 次可用次数！",
-                        targetItem.name,
-                        restored));
-                }
+                targetItem.ModifyTag("power_source_item_energy", state => state.Enable().SetInt(next), skipValidate: true);
+                PowerHelper.UpdateEnergyCreditSprite(targetItem);
+                targetItem.SyncModifiedState();
+                ConsumeCharge(__instance, 2);
+                AudioManager.Instance?.Play3("repair");
+                StoreUIManager.Instance?.Notify(LocUtil.Format(
+                    "msg_battery_juice_applied",
+                    "古代冷核注能液为「{0}」应急补电 +{1} kJ（当前 {2}/{3} kJ）！",
+                    targetItem.name,
+                    added,
+                    next,
+                    max));
                 return false;
             }
 
@@ -493,7 +433,7 @@ namespace RelicArchive.Items
                 }
 
                 RelicQuality sandQuality = RelicStateHelper.GetQuality(__instance);
-                int addNights = sandQuality == RelicQuality.Damaged ? 3 : (sandQuality == RelicQuality.Perfect ? 5 : 4);
+                int addNights = sandQuality == RelicQuality.Damaged ? 2 : (sandQuality == RelicQuality.Perfect ? 4 : 3);
                 int before = RelicStateHelper.GetAgingNights(targetItem);
                 RelicStateHelper.AddAgingNight(targetItem, addNights);
                 int actualAdded = RelicStateHelper.GetAgingNights(targetItem) - before;
