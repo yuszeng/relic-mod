@@ -86,6 +86,7 @@ namespace RelicArchive.Items
 
                     if (el.id == "encyclopedia_progress")
                     {
+                        el.loc = null;
                         el.text = LocUtil.Format(
                             "encyclopedia_cover_progress",
                             "已收录遗物：{0} / {1}　|　特殊装置：{2} / {3}\n\n第 2～5 页　寒星遗迹（16 件科技遗物）\n第 6～9 页　地脉遗迹（16 件历史收藏）\n第 10 页　特殊古代装置（充能炉 / 熔炉）\n\n未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。",
@@ -114,10 +115,12 @@ namespace RelicArchive.Items
                     {
                         if (i + 1 < page.elements.Count && page.elements[i + 1] != null && page.elements[i + 1].IsText)
                         {
+                            page.elements[i + 1].loc = "encyclopedia_locked_title";
                             page.elements[i + 1].text = LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
                         }
                         if (i + 2 < page.elements.Count && page.elements[i + 2] != null && page.elements[i + 2].IsText)
                         {
+                            page.elements[i + 2].loc = "encyclopedia_locked_desc";
                             page.elements[i + 2].text = LocUtil.Get(
                                 "encyclopedia_locked_desc",
                                 "尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。");

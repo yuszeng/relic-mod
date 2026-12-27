@@ -91,7 +91,8 @@
           "fontSize": 21,
           "align": "center",
           "text": "遗物收藏图鉴",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_cover_title"
         },
         {
           "x": 23,
@@ -103,7 +104,8 @@
           "align": "center",
           "text": "寒星遗迹 × 地脉遗迹 · 全遗物档案",
           "style": "caption",
-          "color": "#2a5f6e"
+          "color": "#2a5f6e",
+          "loc": "enc_cover_subtitle"
         },
         {
           "type": "image",
@@ -139,7 +141,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "寒星遗迹遗物（一）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p2_header"
         },
         {
           "type": "image",
@@ -159,7 +162,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代电子组件　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_elec_comp_title"
         },
         {
           "x": 68,
@@ -169,7 +173,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：集齐 5 个真品组件与 5 个真品金属零件后，可修复电池或神经模块；也可用于升级切开机。\n介绍：旧时代通用电路模组，民用义体与温室设备的标准备件。"
+          "text": "功能：集齐 5 个真品组件与 5 个真品金属零件后，可修复电池或神经模块；也可用于升级切开机。\n介绍：旧时代通用电路模组，民用义体与温室设备的标准备件。",
+          "loc": "enc_relic_ice_elec_comp_desc"
         },
         {
           "type": "image",
@@ -189,7 +194,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "损坏的古代能源电池　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_energy_cell_title"
         },
         {
           "x": 68,
@@ -199,7 +205,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：消耗 5 个组件与 5 个零件修复为 300 kJ「古代能量电池」（每晚自充能 +10 kJ）。\n介绍：高密度旧时代储能单元，几乎每户人家都会备上几块。"
+          "text": "功能：消耗 5 个组件与 5 个零件修复为 300 kJ「古代能量电池」（每晚自充能 +10 kJ）。\n介绍：高密度旧时代储能单元，几乎每户人家都会备上几块。",
+          "loc": "enc_relic_ice_energy_cell_desc"
         },
         {
           "type": "image",
@@ -219,7 +226,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代精密金属零件　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_metal_part_title"
         },
         {
           "x": 68,
@@ -229,7 +237,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：修复「损坏的古代能源电池」与「损坏的古代全能模组」的必需材料（每次消耗 5 个）。\n介绍：公差极小的旧时代机械轴承与齿轮组件，常见于义肢与农机。"
+          "text": "功能：修复「损坏的古代能源电池」与「损坏的古代全能模组」的必需材料（每次消耗 5 个）。\n介绍：公差极小的旧时代机械轴承与齿轮组件，常见于义肢与农机。",
+          "loc": "enc_relic_ice_metal_part_desc"
         },
         {
           "type": "image",
@@ -249,7 +258,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代合金锭　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_alloy_ingot_title"
         },
         {
           "x": 68,
@@ -259,7 +269,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规科技遗物，可做旧增值或出售。\n介绍：旧时代超高强度复合轻合金坯料，专门用于锻造民用义肢骨架与极寒温室框架。"
+          "text": "功能：常规科技遗物，可做旧增值或出售。\n介绍：旧时代超高强度复合轻合金坯料，专门用于锻造民用义肢骨架与极寒温室框架。",
+          "loc": "enc_relic_ice_alloy_ingot_desc"
         }
       ]
     },
@@ -275,7 +286,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "寒星遗迹遗物（二）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p3_header"
         },
         {
           "type": "image",
@@ -295,7 +307,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代机械手　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_mech_hand_title"
         },
         {
           "x": 68,
@@ -305,7 +318,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：指节内置微型力反馈传感器的仿生义肢，在当时已是司空见惯的替换件。"
+          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：指节内置微型力反馈传感器的仿生义肢，在当时已是司空见惯的替换件。",
+          "loc": "enc_relic_ice_mech_hand_desc"
         },
         {
           "type": "image",
@@ -325,7 +339,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代仿生义眼　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_bionic_eye_title"
         },
         {
           "x": 68,
@@ -335,7 +350,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：集成热成像与生物扫描镜片的替换眼球，连接着加密神经排线。"
+          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：集成热成像与生物扫描镜片的替换眼球，连接着加密神经排线。",
+          "loc": "enc_relic_ice_bionic_eye_desc"
         },
         {
           "type": "image",
@@ -355,7 +371,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代记忆芯片　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_memory_chip_title"
         },
         {
           "x": 68,
@@ -365,7 +382,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：插入脑机接口后可存储自身记忆、也能读取他人记忆片段的微型芯片。"
+          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：插入脑机接口后可存储自身记忆、也能读取他人记忆片段的微型芯片。",
+          "loc": "enc_relic_ice_memory_chip_desc"
         },
         {
           "type": "image",
@@ -385,7 +403,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代机械心脏　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_mech_heart_title"
         },
         {
           "x": 68,
@@ -395,7 +414,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：钛合金封装的高阶人造血泵核心，外壳刻着完整的市民身份编号。"
+          "text": "功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：钛合金封装的高阶人造血泵核心，外壳刻着完整的市民身份编号。",
+          "loc": "enc_relic_ice_mech_heart_desc"
         }
       ]
     },
@@ -411,7 +431,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "寒星遗迹遗物（三）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p4_header"
         },
         {
           "type": "image",
@@ -431,7 +452,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代转基因果实　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_frozen_fruit_title"
         },
         {
           "x": 68,
@@ -441,7 +463,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：右键食用，真品有小概率永久 +5 幸运，仿制品无效果。\n介绍：极寒温室培育出的高阶基因作物，果皮晶莹剔透，内部封存着鲜活能量。"
+          "text": "功能：右键食用，真品有小概率永久 +5 幸运，仿制品无效果。\n介绍：极寒温室培育出的高阶基因作物，果皮晶莹剔透，内部封存着鲜活能量。",
+          "loc": "enc_relic_ice_frozen_fruit_desc"
         },
         {
           "type": "image",
@@ -461,7 +484,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "损坏的古代全能模组　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_neural_link_title"
         },
         {
           "x": 68,
@@ -471,7 +495,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：消耗 5 个组件与 5 个零件修复为全能机器模组（性能/效率/质量 +50%）。\n介绍：带有微型冷却鳍片与金手指的旧时代神经桥接器。"
+          "text": "功能：消耗 5 个组件与 5 个零件修复为全能机器模组（性能/效率/质量 +50%）。\n介绍：带有微型冷却鳍片与金手指的旧时代神经桥接器。",
+          "loc": "enc_relic_ice_neural_link_desc"
         },
         {
           "type": "image",
@@ -491,7 +516,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代神经超频粉　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_neural_overclock_powder_title"
         },
         {
           "x": 68,
@@ -501,7 +527,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：右键使用，真品使当晚出门次数 +1（每晚限 1 次）。\n介绍：封装在微型高压安瓿中的旧时代神经兴奋剂，可短暂突破疲劳阈值。"
+          "text": "功能：右键使用，真品使当晚出门次数 +1（每晚限 1 次）。\n介绍：封装在微型高压安瓿中的旧时代神经兴奋剂，可短暂突破疲劳阈值。",
+          "loc": "enc_relic_ice_neural_overclock_powder_desc"
         },
         {
           "type": "image",
@@ -521,7 +548,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代高能量核心　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_high_energy_core_title"
         },
         {
           "x": 68,
@@ -531,7 +559,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：完美真品可作为「古代充能炉」的驱动核心（不消耗）。\n介绍：封装严密的旧时代微型反应堆芯，曾用来驱动整座温室或大型中枢。"
+          "text": "功能：完美真品可作为「古代充能炉」的驱动核心（不消耗）。\n介绍：封装严密的旧时代微型反应堆芯，曾用来驱动整座温室或大型中枢。",
+          "loc": "enc_relic_ice_high_energy_core_desc"
         }
       ]
     },
@@ -547,7 +576,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "寒星遗迹遗物（四）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p5_header"
         },
         {
           "type": "image",
@@ -567,7 +597,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代零号基因原株　[传世]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_zero_gene_plant_title"
         },
         {
           "x": 68,
@@ -577,7 +608,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品持有时，每日结算 25% 概率在仓库产出 1 份随机原版食物。\n介绍：封存在绝对零度培养皿中的植物母体，所有极寒作物基因均源自于此。"
+          "text": "功能：真品持有时，每日结算 25% 概率在仓库产出 1 份随机原版食物。\n介绍：封存在绝对零度培养皿中的植物母体，所有极寒作物基因均源自于此。",
+          "loc": "enc_relic_ice_zero_gene_plant_desc"
         },
         {
           "type": "image",
@@ -597,7 +629,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代量子数据核心　[传世]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_quantum_data_core_title"
         },
         {
           "x": 68,
@@ -607,7 +640,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品持有时，切开冰块与土块永不切空（任意等级切开机均生效），且完美品质基础出率 +10%。\n介绍：封存着海量市民意识备份与最终撤离日志的量子存储核心。"
+          "text": "功能：真品持有时，切开冰块与土块永不切空（任意等级切开机均生效），且完美品质基础出率 +10%。\n介绍：封存着海量市民意识备份与最终撤离日志的量子存储核心。",
+          "loc": "enc_relic_ice_quantum_data_core_desc"
         },
         {
           "type": "image",
@@ -627,7 +661,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代基因催长针　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_growth_syringe_title"
         },
         {
           "x": 68,
@@ -637,7 +672,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品对活体老鼠注射（单次），注射后均绝育，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」（活体违禁/暴食同类/产变异肉）。\n介绍：封存在零下低温安瓿中的旧时代激进基因诱导剂。"
+          "text": "功能：真品对活体老鼠注射（单次），注射后均绝育，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」（活体违禁/暴食同类/产变异肉）。\n介绍：封存在零下低温安瓿中的旧时代激进基因诱导剂。",
+          "loc": "enc_relic_ice_growth_syringe_desc"
         },
         {
           "type": "image",
@@ -657,7 +693,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代低温催化剂　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_ice_cryo_catalyst_title"
         },
         {
           "x": 68,
@@ -667,7 +704,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品可用 3 次，拖至装有液体的容器瓶，清除 80%~100% 重金属、氯、有机废物与污染物杂质，且保留全部有效成分与溶剂。\n介绍：利用超低温相分离结晶的原理精确剥离有毒杂质的古代催化棒。"
+          "text": "功能：真品可用 3 次，拖至装有液体的容器瓶，清除 80%~100% 重金属、氯、有机废物与污染物杂质，且保留全部有效成分与溶剂。\n介绍：利用超低温相分离结晶的原理精确剥离有毒杂质的古代催化棒。",
+          "loc": "enc_relic_ice_cryo_catalyst_desc"
         }
       ]
     },
@@ -683,7 +721,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "地脉遗迹遗物（一）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p6_header"
         },
         {
           "type": "image",
@@ -703,7 +742,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代文明货币　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_coin_title"
         },
         {
           "x": 68,
@@ -713,7 +753,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：掺有微弱魔矿粉末的旧王朝流通硬币，成色越纯越能驱散微尘。"
+          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：掺有微弱魔矿粉末的旧王朝流通硬币，成色越纯越能驱散微尘。",
+          "loc": "enc_relic_earth_coin_desc"
         },
         {
           "type": "image",
@@ -733,7 +774,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代魔石矿灯　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_ore_lantern_title"
         },
         {
           "x": 68,
@@ -743,7 +785,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：不用油电、仅靠碎魔晶自发光的铁框矿工提灯，至今仍泛着微弱暖光。"
+          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：不用油电、仅靠碎魔晶自发光的铁框矿工提灯，至今仍泛着微弱暖光。",
+          "loc": "enc_relic_earth_ore_lantern_desc"
         },
         {
           "type": "image",
@@ -763,7 +806,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代物资兑换凭证　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_supply_voucher_title"
         },
         {
           "x": 68,
@@ -773,7 +817,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：王室矿务司印制的金属配给凭证，正面压印着矿井工号与精矿份额。"
+          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：王室矿务司印制的金属配给凭证，正面压印着矿井工号与精矿份额。",
+          "loc": "enc_relic_earth_supply_voucher_desc"
         },
         {
           "type": "image",
@@ -793,7 +838,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代历史文书　[凡品]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_hist_doc_title"
         },
         {
           "x": 68,
@@ -803,7 +849,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：密封保存的矿脉勘探奏折与宫廷起居手稿，纸页边缘留有王室火漆残痕。"
+          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：密封保存的矿脉勘探奏折与宫廷起居手稿，纸页边缘留有王室火漆残痕。",
+          "loc": "enc_relic_earth_hist_doc_desc"
         }
       ]
     },
@@ -819,7 +866,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "地脉遗迹遗物（二）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p7_header"
         },
         {
           "type": "image",
@@ -839,7 +887,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代机械怀表　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_pocket_watch_title"
         },
         {
           "x": 68,
@@ -849,7 +898,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：黄铜雕花翻盖怀表，不靠电力、仅凭发条与微型魔石维持走时与星象刻度。"
+          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：黄铜雕花翻盖怀表，不靠电力、仅凭发条与微型魔石维持走时与星象刻度。",
+          "loc": "enc_relic_earth_pocket_watch_desc"
         },
         {
           "type": "image",
@@ -869,7 +919,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代星象魔晶　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_astro_crystal_title"
         },
         {
           "x": 68,
@@ -879,7 +930,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：宫廷占星师用来推演地脉盛衰与魔法潮汐的多面水晶球。"
+          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：宫廷占星师用来推演地脉盛衰与魔法潮汐的多面水晶球。",
+          "loc": "enc_relic_earth_astro_crystal_desc"
         },
         {
           "type": "image",
@@ -899,7 +951,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代矿脉契约石板　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_mine_pact_title"
         },
         {
           "x": 68,
@@ -909,7 +962,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：刻有王室火漆印与矿主血脉担保的玄武岩契约板，背面注有采掘权限。"
+          "text": "功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：刻有王室火漆印与矿主血脉担保的玄武岩契约板，背面注有采掘权限。",
+          "loc": "enc_relic_earth_mine_pact_desc"
         },
         {
           "type": "image",
@@ -929,7 +983,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代地脉罗盘　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_leyline_compass_title"
         },
         {
           "x": 68,
@@ -939,7 +994,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品可用 3 次，拖至封存块赋予「地脉共鸣」（切开必不出空且高阶权重提升）。\n介绍：以秘银和魔晶指针驱动的探矿罗盘，能直接感应地下魔力泉眼。"
+          "text": "功能：真品可用 3 次，拖至封存块赋予「地脉共鸣」（切开必不出空且高阶权重提升）。\n介绍：以秘银和魔晶指针驱动的探矿罗盘，能直接感应地下魔力泉眼。",
+          "loc": "enc_relic_earth_leyline_compass_desc"
         }
       ]
     },
@@ -955,7 +1011,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "地脉遗迹遗物（三）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p8_header"
         },
         {
           "type": "image",
@@ -975,7 +1032,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代王室金币　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_royal_gold_coin_title"
         },
         {
           "x": 68,
@@ -985,7 +1043,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：末代王朝为筹措镇压矿灾与维持结界的军费急铸的纯金纪念币。"
+          "text": "功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：末代王朝为筹措镇压矿灾与维持结界的军费急铸的纯金纪念币。",
+          "loc": "enc_relic_earth_royal_gold_coin_desc"
         },
         {
           "type": "image",
@@ -1005,7 +1064,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代青铜祭器　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_bronze_vessel_title"
         },
         {
           "x": 68,
@@ -1015,7 +1075,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：铭刻镇压地脉符文的古代青铜礼器，器壁厚重如钟。"
+          "text": "功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：铭刻镇压地脉符文的古代青铜礼器，器壁厚重如钟。",
+          "loc": "enc_relic_earth_bronze_vessel_desc"
         },
         {
           "type": "image",
@@ -1035,7 +1096,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代幻光魔膏　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_illusion_ointment_title"
         },
         {
           "x": 68,
@@ -1045,7 +1107,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品可用 3 次，拖至待售商品赋予「幻光镀层」（估价临时提升 +25%~30%）。\n介绍：散发着珍珠光泽的旧时代炼金镀层膏剂，能折射出奢华质感。"
+          "text": "功能：真品可用 3 次，拖至待售商品赋予「幻光镀层」（估价临时提升 +25%~30%）。\n介绍：散发着珍珠光泽的旧时代炼金镀层膏剂，能折射出奢华质感。",
+          "loc": "enc_relic_earth_illusion_ointment_desc"
         },
         {
           "type": "image",
@@ -1065,7 +1128,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代黄金雕像　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_gold_statue_title"
         },
         {
           "x": 68,
@@ -1075,7 +1139,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：供奉地火与矿脉神祇的纯金微缩神像，工艺繁复华丽。"
+          "text": "功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：供奉地火与矿脉神祇的纯金微缩神像，工艺繁复华丽。",
+          "loc": "enc_relic_earth_gold_statue_desc"
         }
       ]
     },
@@ -1091,7 +1156,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "地脉遗迹遗物（四）",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p9_header"
         },
         {
           "type": "image",
@@ -1111,7 +1177,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "永恒之火　[珍稀]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_eternal_fire_title"
         },
         {
           "x": 68,
@@ -1121,7 +1188,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：完美真品似乎蕴含足以驱动特殊古代供能装置的炽热能量。\n介绍：封存在黑曜石秘银灯盏中的不灭地脉魔火，传说由地脉最后一口灵气凝成。"
+          "text": "功能：完美真品似乎蕴含足以驱动特殊古代供能装置的炽热能量。\n介绍：封存在黑曜石秘银灯盏中的不灭地脉魔火，传说由地脉最后一口灵气凝成。",
+          "loc": "enc_relic_earth_eternal_fire_desc"
         },
         {
           "type": "image",
@@ -1141,7 +1209,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代秘银天平　[传世]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_imperial_seal_title"
         },
         {
           "x": 68,
@@ -1151,7 +1220,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品持有时，过夜结算随机消除 0~500 信用点违禁品涉案记录。\n介绍：以秘银铸成、至今仍保持绝对平衡的旧时代审判天平。"
+          "text": "功能：真品持有时，过夜结算随机消除 0~500 信用点违禁品涉案记录。\n介绍：以秘银铸成、至今仍保持绝对平衡的旧时代审判天平。",
+          "loc": "enc_relic_earth_imperial_seal_desc"
         },
         {
           "type": "image",
@@ -1171,7 +1241,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代失落文明王冠　[传世]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_lost_crown_title"
         },
         {
           "x": 68,
@@ -1181,7 +1252,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品持有时，常驻提升店铺吸引力 +150。\n介绍：镶嵌着地脉枯竭前最后一批稀世宝石的失落王朝王冠。"
+          "text": "功能：真品持有时，常驻提升店铺吸引力 +150。\n介绍：镶嵌着地脉枯竭前最后一批稀世宝石的失落王朝王冠。",
+          "loc": "enc_relic_earth_lost_crown_desc"
         },
         {
           "type": "image",
@@ -1201,7 +1273,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代地脉火药　[精良]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_earth_leyline_gunpowder_title"
         },
         {
           "x": 68,
@@ -1211,7 +1284,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：真品可放入压弹机火药槽压制 4 次子弹（每次消耗 1 次耐久），产出附带「地脉装药」词条的高价弹药。\n介绍：掺有地脉晶尘的古老炼金推进药粉，爆发力远超现代无烟火药。"
+          "text": "功能：真品可放入压弹机火药槽压制 4 次子弹（每次消耗 1 次耐久），产出附带「地脉装药」词条的高价弹药。\n介绍：掺有地脉晶尘的古老炼金推进药粉，爆发力远超现代无烟火药。",
+          "loc": "enc_relic_earth_leyline_gunpowder_desc"
         }
       ]
     },
@@ -1227,7 +1301,8 @@
           "fontSize": 15,
           "align": "left",
           "text": "特殊古代装置",
-          "style": "header"
+          "style": "header",
+          "loc": "enc_p10_header"
         },
         {
           "type": "image",
@@ -1247,7 +1322,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代充能炉　[特殊装置]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_charger_machine_title"
         },
         {
           "x": 68,
@@ -1257,7 +1333,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：高阶冰块有概率开出；无需电网，放入完美高能量核心（或永恒之火）后，每晚为电池区内的全部电池各充能 +10 电量。\n介绍：一半铭刻着地脉魔纹，一半焊接了冷核导流管的神秘供能装置。"
+          "text": "功能：高阶冰块有概率开出；无需电网，放入完美高能量核心（或永恒之火）后，每晚为电池区内的全部电池各充能（基础 +10/晚）；可拖入真品古代合金锭升级扩容与提速。\n介绍：一半铭刻着地脉魔纹，一半焊接了冷核导流管的神秘供能装置。",
+          "loc": "enc_relic_charger_machine_desc"
         },
         {
           "type": "image",
@@ -1277,7 +1354,8 @@
           "fontSize": 10.5,
           "align": "left",
           "text": "古代地脉熔炉　[特殊装置]",
-          "style": "subheader"
+          "style": "subheader",
+          "loc": "enc_relic_furnace_machine_title"
         },
         {
           "x": 68,
@@ -1287,7 +1365,8 @@
           "autoHeight": false,
           "fontSize": 8.3,
           "align": "left",
-          "text": "功能：高阶土块有概率开出；无需电网，放入完美永恒之火（或高能量核心）后，每晚高速熔炼 3 批矿石/废金属（25% 额外产出）。\n介绍：以地脉余烬为核心驱动的古代高炉，炉膛内壁铭刻着耐高温符文。"
+          "text": "功能：高阶土块有概率开出；无需电网，放入完美永恒之火（或高能量核心）后，每晚高速熔炼 3 次矿石/废金属（额外产出 +1，纯度规则同原版）。\n介绍：以地脉余烬为核心驱动的古代高炉，炉膛内壁铭刻着耐高温符文。",
+          "loc": "enc_relic_furnace_machine_desc"
         }
       ]
     }

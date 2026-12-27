@@ -64,17 +64,16 @@ namespace RelicArchive.Machines
             noteSlot.mayInventoryAddItemFunc = (item, _) =>
                 item != null && (item.identifier == "postit" || item.IsTag("GUIDE_PAPER_TAG"));
 
-            bool synced = false;
-            machine.onOneSecondItemFunc += (item, _, __) =>
+            void SyncNote()
             {
-                if (synced)
-                {
-                    return;
-                }
-                synced = true;
-
                 string title = LocUtil.Get(titleKey, string.Empty);
-                string body = LocUtil.Get(bodyKey, string.Empty).Replace("\\n", "\n");
+                string rawBody = LocUtil.Get(bodyKey, string.Empty)
+                    .Replace("\\\\n", "\n")
+                    .Replace("\\n", "\n")
+                    .Replace("<i>", string.Empty)
+                    .Replace("</i>", string.Empty);
+                SplitGuideNoteText(rawBody, out string shortDesc, out string flavor);
+
                 GameItem existing = noteSlot.childItem;
                 if (existing == null)
                 {
@@ -82,7 +81,8 @@ namespace RelicArchive.Machines
                     if (note != null)
                     {
                         note.name = title;
-                        note.flavorText = body;
+                        note.shortDescription = shortDesc;
+                        note.flavorText = flavor;
                         note.SetGameItemType("DOCUMENT");
                         note.EnableTag("IMPORTANT_TAG");
                         note.EnableTag("MACHINE_MANUAL_TAG");
@@ -92,12 +92,51 @@ namespace RelicArchive.Machines
                     return;
                 }
 
-                if (existing.identifier == "postit" && existing.name == title
-                    && existing.IsTag("MACHINE_MANUAL_TAG") && existing.flavorText != body)
+                if (existing.identifier == "postit" && existing.name == title && existing.IsTag("MACHINE_MANUAL_TAG"))
                 {
-                    existing.flavorText = body;
+                    existing.shortDescription = shortDesc;
+                    existing.flavorText = flavor;
                 }
+            }
+
+            SyncNote();
+
+            bool synced = false;
+            machine.onOneSecondItemFunc += (item, _, __) =>
+            {
+                if (synced)
+                {
+                    return;
+                }
+                synced = true;
+                SyncNote();
             };
+        }
+
+        private static void SplitGuideNoteText(string rawBody, out string shortDesc, out string flavor)
+        {
+            if (string.IsNullOrEmpty(rawBody))
+            {
+                shortDesc = string.Empty;
+                flavor = string.Empty;
+                return;
+            }
+
+            int idx = rawBody.IndexOf("[模组影响]:", StringComparison.Ordinal);
+            if (idx < 0)
+            {
+                idx = rawBody.IndexOf("[Module Impact]:", StringComparison.Ordinal);
+            }
+
+            if (idx >= 0)
+            {
+                shortDesc = rawBody.Substring(0, idx).Trim();
+                flavor = rawBody.Substring(idx).Trim();
+                return;
+            }
+
+            shortDesc = rawBody.Trim();
+            flavor = string.Empty;
         }
 
         public static void RefuseTurboBoosters(GameGridInventory grid)

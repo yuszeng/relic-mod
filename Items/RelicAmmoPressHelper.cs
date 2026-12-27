@@ -7,18 +7,16 @@ namespace RelicArchive.Items
 {
     /// <summary>
     /// 古代地脉火药与原版压弹机（MachineAmmoPress / AmmoPressHelper）联动补丁：
-    /// - 仅真品「古代地脉火药」可放入压弹机火药槽，提供 4 次压弹耐久。
-    /// - 每次成功压制子弹消耗 1 次耐久（4 次耗尽后销毁）。
-    /// - 产出的子弹/弹药盒附加「地脉装药」词条，单价显著提升（+100% 或至少 +80），并保留原版弹药类型。
+    /// - 仅真品「古代地脉火药」可放入压弹机火药槽，提供 45/60/75 次压弹耐久（残缺/普通/完美，普通同原版 60 次）。
+    /// - 每次压制消耗对应火药耐久（耗尽后销毁）。
+    /// - 产出的子弹/弹药盒附加「地脉装药」词条，单价提升 +25%（至少 +3），并保留原版弹药类型。
     /// </summary>
     internal static class RelicAmmoPressHelper
     {
-        public const int MaxCharges = 4;
+        public const int MaxCharges = 60;
         public const string LeylineAmmoFeatureId = "relic_leyline_charged_ammo";
         private const string TagPressLeylinePending = "RELIC_PRESS_LEYLINE_PENDING_TAG";
 
-        private static bool consumingLeylineInCurrentRound;
-        private static bool consumedLeylineThisRound;
         private static bool pendingLeylineOutput;
 
         public static void InstallPatches(Harmony harmony)
@@ -145,25 +143,12 @@ namespace RelicArchive.Items
                 return true;
             }
 
-            if (consumingLeylineInCurrentRound)
-            {
-                if (!consumedLeylineThisRound)
-                {
-                    consumedLeylineThisRound = true;
-                    RelicConsumableTargetHelper.ConsumeCharge(component, MaxCharges);
-                }
-                return false;
-            }
-
             RelicConsumableTargetHelper.ConsumeCharge(component, MaxCharges);
             return false;
         }
 
         private static void StartRoundPrefix(GameItem press, AmmoPressHelper.Round round)
         {
-            consumingLeylineInCurrentRound = true;
-            consumedLeylineThisRound = false;
-
             if (press == null)
             {
                 return;
@@ -184,8 +169,6 @@ namespace RelicArchive.Items
 
         private static void StartRoundFinalizer()
         {
-            consumingLeylineInCurrentRound = false;
-            consumedLeylineThisRound = false;
         }
 
         private static void PlaceOutputPrefix(GameItem press)
@@ -260,7 +243,7 @@ namespace RelicArchive.Items
             }
 
             ammo.EnableTag(RelicItemIds.TagLeylineChargedAmmo, skipValidate: true);
-            long bonus = Math.Max(80L, (long)Math.Round(ammo.unitValue * 0.5));
+            long bonus = Math.Max(3L, (long)Math.Round(ammo.unitValue * 0.25));
             ammo.unitValue += bonus;
             AttachLeylineFeature(ammo);
             ammo.SyncModifiedState();

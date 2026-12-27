@@ -15,7 +15,7 @@ namespace RelicArchive.Items
     {
         public const int RepairedBatteryEnergy = 300;
         public const int RepairedBatteryBandwidth = 20;
-        public const int RepairedBatterySelfChargePerNight = 10;
+        public const int RepairedBatterySelfChargePerNight = 3;
         public const int RepairedModuleBonusPct = 50;
         public const int RequiredRepairCount = 5;
         private const string TagRepairComps = "relic_repair_comp_count";
@@ -73,7 +73,7 @@ namespace RelicArchive.Items
             item.SetShape(new GridShapeBuilder(1, 2).SetDataFill(1, 2, 1));
             item.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedEnergyCell}_desc",
-                "经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +10 kJ 电量。");
+                "经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +3 kJ 电量。");
             item.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedEnergyCell}_flavor",
                 "指示灯重新亮起沉稳的幽蓝光芒，内部微型冷核仍在缓慢自发聚能。");
@@ -121,7 +121,22 @@ namespace RelicArchive.Items
         private static bool IsRepairComponent(GameItem item)
         {
             return item != null &&
-                   (item.identifier == RelicItemIds.IceElecComp || item.identifier == RelicItemIds.IceMetalPart);
+                   (item.identifier == RelicItemIds.IceElecComp
+                    || item.identifier == RelicItemIds.IceMetalPart
+                    || item.identifier == RelicItemIds.CompactedElecComp
+                    || item.identifier == RelicItemIds.CompactedMetalPart);
+        }
+
+        private static bool IsElecComponent(GameItem item)
+        {
+            return item != null
+                && (item.identifier == RelicItemIds.IceElecComp || item.identifier == RelicItemIds.CompactedElecComp);
+        }
+
+        private static bool IsMetalComponent(GameItem item)
+        {
+            return item != null
+                && (item.identifier == RelicItemIds.IceMetalPart || item.identifier == RelicItemIds.CompactedMetalPart);
         }
 
         private static string GetRepairedOutputId(GameItem target)
@@ -143,7 +158,15 @@ namespace RelicArchive.Items
 
         private static bool IsGenuine(GameItem item)
         {
-            return item != null && RelicStateHelper.GetQuality(item) != RelicQuality.Counterfeit;
+            if (item == null)
+            {
+                return false;
+            }
+            if (RelicCompactorHelper.IsCompactedPack(item))
+            {
+                return RelicCompactorHelper.GetCount(item) > 0;
+            }
+            return RelicStateHelper.GetQuality(item) != RelicQuality.Counterfeit;
         }
 
         private static bool ResolveRepairPair(GameItem source, GameItem target, out GameItem componentItem, out GameItem relicTarget)
@@ -177,13 +200,14 @@ namespace RelicArchive.Items
         {
             if (ResolveRepairPair(__instance, targetItem, out GameItem compItem, out GameItem relicTarget))
             {
-                if (!IsGenuine(compItem) || !IsGenuine(relicTarget))
+                if (!GeneralHelper.IsItemOwned(compItem) || !GeneralHelper.IsItemOwned(relicTarget)
+                    || !IsGenuine(compItem) || !IsGenuine(relicTarget))
                 {
                     __result = false;
                     return;
                 }
                 (int comps, int parts) = GetRepairProgress(relicTarget);
-                __result = compItem.identifier == RelicItemIds.IceElecComp
+                __result = IsElecComponent(compItem)
                     ? comps < RequiredRepairCount
                     : parts < RequiredRepairCount;
             }
@@ -202,7 +226,8 @@ namespace RelicArchive.Items
                 return true;
             }
 
-            if (!IsGenuine(compItem) || !IsGenuine(relicTarget))
+            if (!GeneralHelper.IsItemOwned(compItem) || !GeneralHelper.IsItemOwned(relicTarget)
+                || !IsGenuine(compItem) || !IsGenuine(relicTarget))
             {
                 return false;
             }
@@ -210,7 +235,7 @@ namespace RelicArchive.Items
             try
             {
                 (int comps, int parts) = GetRepairProgress(relicTarget);
-                if (compItem.identifier == RelicItemIds.IceElecComp)
+                if (IsElecComponent(compItem))
                 {
                     if (comps >= RequiredRepairCount)
                     {
@@ -219,7 +244,7 @@ namespace RelicArchive.Items
                     comps++;
                     relicTarget.ModifyTag(TagRepairComps, s => s.Enable().SetInt(comps), skipValidate: true);
                 }
-                else if (compItem.identifier == RelicItemIds.IceMetalPart)
+                else if (IsMetalComponent(compItem))
                 {
                     if (parts >= RequiredRepairCount)
                     {
@@ -233,7 +258,14 @@ namespace RelicArchive.Items
                     return false;
                 }
 
-                compItem.Destroy();
+                if (RelicCompactorHelper.IsCompactedPack(compItem))
+                {
+                    RelicCompactorHelper.ConsumeOneUnit(compItem);
+                }
+                else
+                {
+                    compItem.Destroy();
+                }
 
                 if (comps < RequiredRepairCount || parts < RequiredRepairCount)
                 {

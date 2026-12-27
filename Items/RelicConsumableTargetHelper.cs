@@ -59,6 +59,31 @@ namespace RelicArchive.Items
             }
         }
 
+        public static int GetMaxChargesForQuality(GameItem item, RelicQuality quality)
+        {
+            if (item != null && item.identifier == RelicItemIds.EarthLeylineGunpowder)
+            {
+                switch (quality)
+                {
+                    case RelicQuality.Damaged:
+                        return 45;
+                    case RelicQuality.Perfect:
+                        return 75;
+                    default:
+                        return RelicAmmoPressHelper.MaxCharges;
+                }
+            }
+            switch (quality)
+            {
+                case RelicQuality.Damaged:
+                    return Math.Max(1, DefaultCharges - 1);
+                case RelicQuality.Perfect:
+                    return DefaultCharges + 1;
+                default:
+                    return DefaultCharges;
+            }
+        }
+
         public static int GetRemainingCharges(GameItem item, int defaultCharges = DefaultCharges)
         {
             if (item == null)
@@ -110,7 +135,8 @@ namespace RelicArchive.Items
                 && !target.IsTag(RelicItemIds.TagIllusionCoating)
                 && !target.IsGameItemType("MACHINE")
                 && !target.IsTag("CONTAINER_TAG")
-                && target.unitValue > 0;
+                && target.unitValue > 0
+                && target.unitValue <= 500;
         }
 
         private static bool CanUseCryoCatalystOn(GameItem catalyst, GameItem target)
@@ -206,7 +232,20 @@ namespace RelicArchive.Items
 
             if (IsOintment(__instance) && CanUseOintmentOn(__instance, targetItem))
             {
-                int bonusPct = UnityEngine.Random.Range(25, 31);
+                RelicQuality quality = RelicStateHelper.GetQuality(__instance);
+                int bonusPct;
+                switch (quality)
+                {
+                    case RelicQuality.Damaged:
+                        bonusPct = UnityEngine.Random.Range(10, 16);
+                        break;
+                    case RelicQuality.Perfect:
+                        bonusPct = UnityEngine.Random.Range(22, 31);
+                        break;
+                    default:
+                        bonusPct = UnityEngine.Random.Range(15, 21);
+                        break;
+                }
                 targetItem.EnableTag(RelicItemIds.TagIllusionCoating, skipValidate: true);
                 targetItem.ModifyTag(RelicItemIds.TagIllusionBonusPct, t => t.Enable().SetInt(bonusPct), skipValidate: true);
 
@@ -246,7 +285,7 @@ namespace RelicArchive.Items
                     return false;
                 }
 
-                int totalRemoved = PurifyBlacklistLiquids(targetItem);
+                int totalRemoved = PurifyBlacklistLiquids(targetItem, RelicStateHelper.GetQuality(__instance));
                 if (totalRemoved <= 0)
                 {
                     StoreUIManager.Instance?.Notify(LocUtil.Get(
@@ -270,16 +309,17 @@ namespace RelicArchive.Items
                     return false;
                 }
 
+                RelicQuality syringeQuality = RelicStateHelper.GetQuality(__instance);
                 __instance.parentInventory?.Expel(__instance);
                 __instance.Destroy();
-                RelicHusbandryHelper.InjectGrowthSyringe(targetItem);
+                RelicHusbandryHelper.InjectGrowthSyringe(targetItem, syringeQuality);
                 return false;
             }
 
             return true;
         }
 
-        private static int PurifyBlacklistLiquids(GameItem container)
+        private static int PurifyBlacklistLiquids(GameItem container, RelicQuality quality)
         {
             int totalRemoved = 0;
             foreach (string liquidId in CryoBlacklistLiquids)
@@ -296,7 +336,19 @@ namespace RelicArchive.Items
                     continue;
                 }
 
-                float ratio = UnityEngine.Random.Range(0.80f, 1.00f);
+                float ratio;
+                switch (quality)
+                {
+                    case RelicQuality.Damaged:
+                        ratio = UnityEngine.Random.Range(0.60f, 0.80f);
+                        break;
+                    case RelicQuality.Perfect:
+                        ratio = 1.00f;
+                        break;
+                    default:
+                        ratio = UnityEngine.Random.Range(0.80f, 0.95f);
+                        break;
+                }
                 int remove = Mathf.Max(1, Mathf.RoundToInt(current * ratio));
                 if (remove > current)
                 {
@@ -328,9 +380,13 @@ namespace RelicArchive.Items
                 return;
             }
             item.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(next), skipValidate: true);
-            if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def) && defaultCharges > 0)
+            if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {
-                item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)next / defaultCharges));
+                int maxForQuality = GetMaxChargesForQuality(item, RelicStateHelper.GetQuality(item));
+                if (maxForQuality > 0)
+                {
+                    item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)next / maxForQuality));
+                }
             }
             item.SyncModifiedState();
         }

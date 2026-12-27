@@ -14,6 +14,8 @@ namespace RelicArchive.Showcase
         private static readonly string[] ShopItemIds =
         {
             RelicItemIds.RelicSign,
+            RelicItemIds.RelicBuySign,
+            RelicItemIds.RelicScanner,
         };
 
         private Harmony harmony;
@@ -23,18 +25,24 @@ namespace RelicArchive.Showcase
         public void RegisterItems(ModItemDirectory directory)
         {
             directory.Add(RelicItemIds.RelicSign, RelicShowcaseItem.CreateSign);
+            directory.Add(RelicItemIds.RelicBuySign, RelicShowcaseItem.CreateBuySign);
+            directory.Add(RelicItemIds.RelicScanner, RelicScannerHelper.CreateScanner);
         }
 
         public void OnEnable()
         {
             harmony = new Harmony("com.relicarchive.showcase");
             RelicShowcasePatches.InstallPatches(harmony);
+            RelicScannerHelper.InstallPatches(harmony);
             ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItems;
+            ModHook.OnLeavingStoreEarly += RelicScannerHelper.CloseWindow;
         }
 
         public void OnDisable()
         {
             ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItems;
+            ModHook.OnLeavingStoreEarly -= RelicScannerHelper.CloseWindow;
+            RelicScannerHelper.CloseWindow();
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }

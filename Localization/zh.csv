@@ -122,8 +122,8 @@ item_relic_earth_hist_doc_name,古代历史文书
 item_relic_earth_hist_doc_desc,密封保存的矿脉勘探奏折与宫廷起居手稿。
 item_relic_earth_hist_doc_flavor,字里行间反复提到：“下层矿道越来越烫，魔晶却越挖越亮，陛下下令继续深掘。”
 item_relic_earth_leyline_compass_name,古代地脉罗盘
-item_relic_earth_leyline_compass_desc,以秘银和魔晶指针驱动的探矿罗盘，能直接感应地下魔力泉眼的流向。
-item_relic_earth_leyline_compass_flavor,指针死死卡在代表“地脉狂乱”的红区，仿佛直到埋入土中前都没停过震颤。
+item_relic_earth_leyline_compass_desc,以秘银与魔晶指针铸成的旧时代地脉法器，能将地脉魔力注入封存块内部，直接嬗变重构其中封存的物质，使平凡土石与残件蜕变为更高阶的古老遗物。
+item_relic_earth_leyline_compass_flavor,在旧时代的地脉秘术面前，封存块里的东西从来不是一成不变的——只要魔力足够汹涌，尘土亦能重塑为珍宝。
 item_relic_earth_pocket_watch_name,古代机械怀表
 item_relic_earth_pocket_watch_desc,黄铜雕花翻盖怀表，不靠电力、仅凭发条与微型魔石维持走时与星象刻度。
 item_relic_earth_pocket_watch_flavor,表盖内侧刻着一行小字：“地火已逼近第三矿层，愿时计停在平安之时。”
@@ -158,18 +158,24 @@ item_relic_earth_lost_crown_flavor,冠沿金箔上仍沾着洗不掉的黑灰—
 npc_relic_excavator_name,遗物挖掘师
 npc_relic_excavator_greet,刚从旧时代遗迹层撬出来几块好货，自己挑吧。
 npc_relic_excavator_offer,不用全包，看上哪块拿哪块，价格公道。
-network_relic_group_title,遗物开采
-network_miner_unlock_title,雇佣矿工渠道（电话 8842）
-network_miner_unlock_desc,向王尔德打通旧时代矿工队联络线。解锁后拨打 8842 即可支付 100 雇人外出挖矿，1 天后派人带货上门出售。
-npc_relic_miner_crew_name,遗物矿工队
-phone_miner_cooldown,兄弟，人手还在遗迹深层挖着呢，再等 {0} 天就有结果。
-phone_miner_pending,这趟活已经在路上了，明早清点完就给你送店里去。
-phone_miner_greet,喂？王尔德介绍的老板吧，我们随时能下井，单趟劳务费 {0}。
-phone_miner_choice_hire,雇人挖矿（支付 {0}）
-phone_miner_choice_hangup,先挂了
+network_relic_group_title,遗物勘探
+network_miner_unlock_title,雇佣勘探队渠道（电话 8842）
+network_miner_unlock_desc,向王尔德打通旧时代遗迹勘探队联络线。解锁后立即配发切开机与名片，拨打 8842 即可雇队前往寒星与地脉遗迹打捞封存块；累计雇佣满 500 后可升级重装编队。
+npc_relic_miner_crew_name,遗物勘探队
+phone_miner_cooldown,兄弟，队里刚从遗迹撤出来还在整备呢，再等 {0} 天才能再出发。
+phone_miner_pending,这趟的货已经在路上了，送货员马上就到你店里。
+phone_miner_intro1,喂？王尔德介绍来的老板吧？
+phone_miner_intro2,我们专跑寒星冰渊和地脉深层，给钱就下井捞封存块，两天后给你送店里。
+phone_miner_regular1,喂？又想进一批遗迹货了？
+phone_miner_ask,说说吧，这趟要派队去一趟吗？
+phone_miner_ask_heavy,老主顾了，这趟按普通小队走，还是直接上重装编队？
+phone_miner_choice_hire,派一支普通勘探队，{0} 信用点（3~5 块，2 天后送达）。
+phone_miner_choice_hire_heavy,上重装勘探编队，{0} 信用点（5~7 块高档货，2 天后送达）。
+phone_miner_choice_hangup,没事了，先挂了。
 phone_miner_no_cash,老板，你手头现金不够 {0} 啊，凑齐了再打来。
-phone_miner_hired_ok,钱收到了！我们这就带家伙下井，1 天后派人把挖到的货送到你柜台挑。
-phone_miner_bye,行，需要下井随时拨 8842。
+phone_miner_hired_ok,收到，人手这就动身，两天后把货给你送店里。
+phone_miner_hired_heavy_ok,行，重装编队这就直插遗迹核心区，两天后准时送货上门。
+phone_miner_bye,行，要货再打。
 item_relic_cutter_machine_name,遗物切开机
 item_relic_cutter_machine_desc,用于切开封存冰块与土块，取出内部封存的旧时代遗物。可拖入电子元件或线缆升级，降低切开损坏率。
 item_relic_cutter_machine_flavor,精密激光与低温震荡结合的考古工具。
@@ -178,11 +184,11 @@ mech_label_material,封存物
 mech_label_output,输出
 mech_label_status,状态
 mech_note_cutter_name,切开机使用说明
-mech_note_cutter_body,切开机可将封存冰块或土块切开，取出内部封存的旧时代遗物。普通封存块工作量为12，极寒晶核与鎏金浮雕封存块为24。拖入电子元件或线缆可升级至Lv.3，将损坏率降为0%并消除切空概率。需要能量充足的电源。此机器可通过模组进行升级。\\n<i>[模组影响]:\\n效率: 功耗\\n性能: 每晚工作量（可跨块连切）\\n质量: 无影响</i>
+mech_note_cutter_body,通电后按从上到下、从左到右顺序切开封存冰块或土块（普通块工作量 12，极寒/古雕块 24）。升级需 4/8/12 点：Lv.0~2 可用线缆、电子元件(+1)或真品古代电子组件(+3)；Lv.2→3 仅接受真品古代电子组件或其整理盒(+3)。满级损坏率 0%（代切委托保留 5%），空块率减半。此机器可通过模组进行升级。\n[模组影响]:\n  效率: 功耗\n  性能: 每晚工作量（可跨块连切）\n  质量: 无影响
 courier_miner_empty,老板抱歉，这趟矿道塌了，一块像样的封存物都没挖出来！
-courier_miner_deliver,老板，矿工队这趟挖到 {0} 件封存货，全摆柜台上了，你挑着买吧！
+courier_miner_deliver,老板，勘探队这趟从寒星和地脉遗迹抢运回来 {0} 件封存货，全摆柜台上了，你挑着收吧！
 item_relic_refurbish_machine_name,遗物修复机
-item_relic_refurbish_machine_desc,选择目标品质并点击按钮即时修复遗物（100%成功）。普通配方：废金属×2+线缆×1；完美配方：废金属×3+线缆×2+普通电子元件×1。仿制品不可修复。
+item_relic_refurbish_machine_desc,选择目标品质后按工作量修复遗物（100%成功）。普通配方(0/1)晚：废金属×2+线缆×1；完美配方(0/2)晚：废金属×3+线缆×2+普通电子元件×1（高阶遗物额外消耗真品古代合金锭×1）。仿制品不可修复。
 item_relic_refurbish_machine_flavor,精密修复与表层补全合一的考古修复台。
 item_relic_aging_machine_name,遗物做旧机
 item_relic_aging_machine_desc,每晚为仓内非消耗品遗物增加 1 晚做旧（最终售价固定 +10，上限 10 晚），不改变品质与真伪，中途取出保留累计值。
@@ -191,16 +197,19 @@ mech_label_relic_in,遗物
 mech_label_material_parts,材料
 mech_label_aging_chamber,做旧仓
 mech_note_refurbish_name,修复机使用说明
-mech_note_refurbish_body,修复机可将残缺或普通品质的遗物即时修复至普通或完美品质（100%成功，仿制品与完美品质不可修复）。需要废金属、线缆与电子元件作为耗材，在状态栏选择目标品质后点击开始修复。需要能量充足的电源。此机器无法通过模组进行升级。
+mech_note_refurbish_body,修复机可将残缺或普通品质的遗物按工作量修复至普通或完美品质（100%成功，仿制品、完美品质与顶级遗物不可修复；修复至普通(0/1)晚，修复至完美(0/2)晚，高阶遗物升至完美额外消耗1个真品古代合金锭）。支持原版压缩材料，工作期间不可切换目标品质。需要能量充足的电源。此机器无法通过模组进行升级。
 mech_label_control,操作
 mech_btn_restore,开始修复
+mech_btn_cancel_restore,取消修复
 tt_relic_quality_damaged,品质: 残缺
 tt_relic_quality_counterfeit,品质: 仿制
 tt_relic_quality_normal,品质: 普通
 tt_relic_quality_perfect,品质: 完美
 mech_note_aging_name,做旧机使用说明
-mech_note_aging_body,做旧机可对非消耗品遗物进行做旧处理，每晚固定增加10信用点最终售价（不改变品质与真伪，每件上限10晚，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
+mech_note_aging_body,做旧机可对非消耗品遗物进行做旧处理，每晚增加3%基础价值（保底+5信用点/晚，上限10晚；不改变品质与真伪，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
 type_relic_display,旧时代遗物
+type_relic_ice_display,寒星遗迹藏品
+type_relic_earth_display,地脉遗迹藏品
 restore_target_normal,修复至普通
 restore_target_perfect,修复至完美
 item_relic_fabricator_machine_name,遗物制作机
@@ -208,10 +217,21 @@ item_relic_fabricator_machine_desc,插入遗物芯片与对应材料即可制造
 item_relic_fabricator_machine_flavor,经过逆向改造的精密复刻打印台，能复现旧时代器物的形制。
 mech_label_chip,芯片
 mech_note_fabricator_name,制作机使用说明
-mech_note_fabricator_body,制作机可根据放入的遗物制作芯片与通用材料，自动制造对应的仿制遗物（芯片不会消耗）。工作量为24至96，需要能量充足的电源。此机器可通过模组进行升级。\\n<i>[模组影响]:\\n效率: 功耗\\n性能: 每晚制造进度\\n质量: 无影响</i>
+mech_note_fabricator_body,通电后插入遗物制作芯片与对应材料（支持直接放入原版压缩材料），即可自动连续制造对应的仿制遗物，芯片不会消耗（工作量 24~96）。此机器可通过模组进行升级。\n[模组影响]:\n  效率: 功耗\n  性能: 每晚制造进度\n  质量: 无影响
 mech_fabricator_cancel_confirm,确定要取消当前制造吗？已消耗的材料不会退还。
 item_relic_chip_fmt,遗物制作芯片 ({0})
 item_relic_chip_desc,放入遗物制作机即可制造对应仿制遗物。购买后不会消耗，可重复使用。
+item_relic_programmable_chip_name,可编程遗物制作芯片
+item_relic_programmable_chip_desc,带有存储器的空白遗物制作芯片。拖到其他遗物制作芯片上可扫描收录配方，点击此芯片可选择或切换当前激活的遗物配方。
+tt_relic_prog_chip_active,当前配方: {0}
+tt_relic_prog_chip_blank,当前无激活配方
+tt_relic_prog_chip_memory,已收录配方: {0}
+ui_relic_prog_chip_memory_title,已收录遗物配方: {0}
+ui_relic_prog_chip_active,已激活
+ui_relic_prog_chip_btn_delete,删除
+ui_relic_prog_chip_btn_scan_all,扫描全部已有遗物芯片
+ui_relic_prog_chip_unknown,未知配方 ({0})
+mech_fab_prog_chip_blank,待机 | 速度: {0}/晚 | 耗电: {1}kJ\n集成芯片尚未激活配方，请点击芯片选择配方。
 tt_chip_meta,仿制目标: {0} | {1}
 tt_chip_sam_blocked,当前剧情路线禁止制造顶级遗物
 npc_relic_buyer_normal_name,古玩散客
@@ -225,18 +245,18 @@ npc_relic_researcher_name,艾琳娜
 npc_relic_researcher_greet,我正在收购冰层里封存的旧时代科技遗物。随身携带了鉴定机，需要真实样本做逆向研究。
 npc_relic_sam_name,山姆·高
 npc_relic_officer_name,上层区警官
-item_relic_sign_name,遗物霓虹灯牌
-item_relic_sign_desc,将其放置在展示柜中，可吸引出售封存遗物的顾客
+item_relic_sign_name,封块霓虹灯牌
+item_relic_sign_desc,将其放置在橱窗中，可吸引出售封存冰块与土块的挖掘师
 item_relic_chip_hydroreed_filter_name,3D打印芯片 (海德拉净水器)
 item_relic_chip_hydroreed_filter_desc,古代水培过滤技术复现芯片。放入原版 3D 打印机即可打印原版海德拉净水器。
 item_relic_repaired_energy_cell_name,古代能量电池
-item_relic_repaired_energy_cell_desc,经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +10 kJ 电量。
+item_relic_repaired_energy_cell_desc,经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +3 kJ 电量。
 item_relic_repaired_energy_cell_flavor,指示灯重新亮起沉稳的幽蓝光芒，内部微型冷核仍在缓慢自发聚能。
 item_relic_repaired_neural_module_name,古代全能系统模组
 item_relic_repaired_neural_module_desc,经古代电子组件修复的旧时代神经桥接模组，可插入任意通用机器模组槽：性能 +50%、效率 +50%、质量 +50%。
 item_relic_repaired_neural_module_flavor,微型冷却鳍片与金手指重新恢复导通，远超废土现有的一切改装模块。
 tt_relic_repair_comp,集齐 5 个真品电子组件与 5 个真品金属零件：\n可与「损坏的古代能源电池」或\n「损坏的古代全能模组」互相拖拽修复。
-tt_relic_repair_battery,消耗 5 个真品电子组件与 5 个真品金属零件：\n可修复为 300 kJ「古代能量电池」\n（输出 20 kW，每晚自充能 +10 kJ）。
+tt_relic_repair_battery,直接拖入真品古代电子组件与古代金属零件（各 5 个）：\n可修复为 300 kJ「古代能量电池」\n（输出 20 kW，每晚自充能 +3 kJ）。
 tt_relic_repair_module,消耗 5 个真品电子组件与 5 个真品金属零件：\n可修复为「古代全能系统模组」\n（性能/效率/质量 +50%）。
 net_story_group,遗物人脉与委托
 net_collector_title,上层区收藏家（电话 8843）
@@ -274,13 +294,13 @@ item_relic_ancient_folding_box_name,古代空间折叠匣
 item_relic_ancient_folding_box_desc,通体由银灰折叠合金铸成的旧时代高维储物匣，表面铭刻着上层区某古老家族的族徽。当前处于声纹与密码双重锁定状态，无法开启。
 item_relic_ancient_folding_box_flavor,匣盖缝隙间隐约透出冷冽的微光，似乎只有真正的失主才能念出开启密语。
 item_relic_simple_folding_box_name,简易空间折叠匣
-item_relic_simple_folding_box_desc,艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 10×10 内部储物空间，且自带低温保鲜力场。
+item_relic_simple_folding_box_desc,艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 6×6 内部储物空间，且自带低温保鲜力场。
 item_relic_simple_folding_box_flavor,无需密码与声纹即可直接开启，食物放进去再久也不会变质。
 item_relic_ancient_scapegoat_doll_name,古代替罪泥偶
 item_relic_ancient_scapegoat_doll_desc,表面涂着粗糙陶泥、底座却刻有旧时代上层区秘纹咒印的古怪泥偶，仿佛专门用来替人承接灾厄与罪责。
 item_relic_ancient_scapegoat_doll_flavor,底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。
 # 自动收口：机器状态、特殊物品与剧情对话文案
-machine_aging_header,做旧收益: +{0}/晚 (上限 {1} 晚)
+machine_aging_header,做旧收益: +3%/晚 (保底+5, 上限 {0} 晚)
 machine_aging_idle,待机: 请放入任意遗物
 machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
 machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
@@ -299,7 +319,8 @@ machine_fab_missing_mat,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ
 machine_fab_ready,就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ | 可连续制造: {3} 件
 machine_refurb_recipe_perfect,目标完美配方: 废金属×3 + 线缆×2 + 普通电子元件×1
 machine_refurb_recipe_normal,目标普通配方: 废金属×2 + 线缆×1
-machine_refurb_ready,就绪:\n点击修复至 {0}
+machine_refurb_ready,就绪:\n修复至 {0} (0/{1})晚
+mech_refurb_working,修复中:\n({0}/{1})晚
 machine_refurb_nopower,就绪:\n缺少电力
 machine_refurb_idle,待机:\n请放入待修复遗物
 machine_refurb_err_counterfeit,不可修复:\n仿制品无法修复
@@ -311,33 +332,36 @@ machine_idle_short,待机
 collector_stage_label_0,初级收藏
 collector_stage_label_1,稀有收藏
 collector_stage_label_2,顶级收藏
-collector_stage0_greet,哼，要不是听说你这间小店居然能淘到像样的遗物，本小姐才懒得下来下层区吹风呢。
-collector_stage0_task,我对那些冰冷的铁疙瘩没兴趣，只收藏从地脉遗迹出土的旧时代遗物，越有年代感越合我胃口。最近我正好在找一件货真价实的「{1}」，你平时要是有见到，记得帮我留一下。
-collector_stage0_ask,最近我正好在找一件货真价实的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，先看看你店里还有什么其他地脉遗迹藏品吧。
-collector_stage1_greet,哎呀，又见面了，小店主。
-collector_stage1_task,上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢。对了，我这几天还想收一件「{1}」，必须是地脉遗迹的正经老货，你这边有门路吗？
-collector_stage1_ask,对了，我这几天还想收一件「{0}」，必须是地脉遗迹的正经老货。不急着今天交货，下周我再来取，现在先看看你柜台上别的地脉遗物。
-collector_stage2_greet,啧，总往你这小店跑，搞得像是在约会一样……喂，不许偷笑，笨蛋！
-collector_stage2_task,不过说真的，只有你的地脉遗迹藏品还保留着老时代的韵味，跟上层区那些仿制品完全不一样。最近还缺一件正经老货「{1}」就能凑齐我那面展柜了，要是有的话，晚上请本小姐喝一杯也不是不行哦？
-collector_stage2_ask,最近还缺一件正经老货「{0}」就能凑齐我那面展柜了，你先替我留意着，下周我再来取。今天先逛逛你店里别的地脉遗物吧？
-collector_revisit_0_greet,又见面了，小店主。
-collector_revisit_0_ask,上次托你留意的地脉遗迹真品「{0}」，这次收到货了吗？
-collector_revisit_1_greet,哼，本小姐按约又来啦。
-collector_revisit_1_ask,上次要的那件正经老货「{0}」，这周应该替我寻到了吧？
-collector_revisit_2_greet,喂，小店主，我可是准时来验收啦。
-collector_revisit_2_ask,我那面展柜就差最后一件「{0}」了，这周拿到了吗？
-collector_all_done_1,哼，我又来淘货啦。
-collector_all_done_2,今天柜台上有什么稀罕的地脉遗迹老货，快拿出来给本小姐掌掌眼。
+collector_stage0_greet,哼，要不是听说你这间破旧小店居然能淘到像样的古董，本小姐才懒得踩着高跟鞋下来下层区吹风呢。
+collector_stage0_task,先说好，我对那些冰冷的铁疙瘩没兴趣，只收藏从地脉遗迹出土的旧时代遗物，越有年代感越合本小姐胃口。最近我正好在找一件货真价实的「{1}」，你平时要是有见到，记得帮我留一下。
+collector_stage0_ask,听好了，最近本小姐正好在找一件货真价实的「{0}」。给你一周时间慢慢收，要是下周拿不出来……哼，我可就不光顾你这小店了！先看看你柜台上还有什么别的地脉遗迹藏品吧。
+collector_stage1_greet,哼，又见面了，小店主。先说好，本小姐可不是特意来看你的——只是上层区那帮土老帽的藏品实在俗气透顶罢了！
+collector_stage1_task,上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢……才不是在夸你哦。对了，我这几天还想收一件「{1}」，必须是地脉遗迹的正经老货，你这边有门路吗？
+collector_stage1_ask,咳、对了，这几天我还想收一件「{0}」，必须是地脉遗迹的正经老货。别误会，我只是顺便把机会留给你罢了，下周我再来验收！先看看你柜台上别的地脉遗物。
+collector_stage2_greet,啧，总往你这小店跑，搞得像是在约会一样……喂！不许偷笑，笨蛋！我只是来挑藏品的！
+collector_stage2_task,不过说真的，只有你的地脉遗迹藏品还保留着老时代的韵味，跟上层区那些仿制品完全不一样。最近还缺一件正经老货「{1}」就能凑齐我那面展柜了，要是有的话，本小姐勉为其难夸你两句也不是不行！
+collector_stage2_ask,我那面展柜就差最后一件正经老货「{0}」了——要是你办妥了，本小姐勉为其难夸你两句也不是不行！下周我再来取，今天先逛逛别的地脉遗物。
+collector_revisit_0_greet,哼，别摆出一副很熟的样子。
+collector_revisit_0_ask,上次本小姐托你留意的地脉遗迹真品「{0}」，没偷懒吧？
+collector_revisit_1_greet,本小姐可是很守时的，可别让我白跑一趟。
+collector_revisit_1_ask,上次点名要的那件正经老货「{0}」，这周应该替我寻到了吧？
+collector_revisit_2_greet,喂，笨蛋店主，我准时来验收啦——才不是因为等不及见你呢！
+collector_revisit_2_ask,我那面展柜就差最后一件「{0}」了，快说，拿到了没有？
+collector_all_done_1,哼，本小姐只是刚好路过下层区，顺便进来看看罢了。
+collector_all_done_2,今天柜台上有什么稀罕的地脉遗迹老货，快拿出来给本小姐掌掌眼——可别拿凡夫俗子的玩意儿糊弄我。
+collector_finish_3_a,……算了，本小姐承认，确实没看错你！这件「{0}」拿在手里都舍不得放下了……喂，别盯着我看啊！
+collector_finish_3_b,我那面展柜总算凑齐了。回去我得把它们和家族书房里的地脉老藏谱仔细比对一遍——咳，以后就算没委托，本小姐也会常过来逛逛的，你可别关门大吉了！先看看柜台上还有什么好东西吧。
+collector_alchemy_route_hint,对了，我前两天翻了家族书房的古董藏谱，里面记着一件挺有意思的秘闻：市面上挖到的古代地脉罗盘和幻光魔膏用完灵力就废了，但地脉文明鼎盛时其实有一种用「永恒之火」驱动的古代调谐炼成仪——只要添入魔法粉尘或古代金属，就能为高阶罗盘和地脉法器反复补充次数。可惜记载结构的地脉炼成手札、古代调谐刻盘这类核心遗物目前还没在市面上现世……以后要是听说哪儿冒出风声，本小姐第一时间来找你收集哦。
 collector_choice_submit,你要的那件「{0}」，我帮你留着呢
 collector_choice_submit_have,你要的那件「{0}」，我帮你留着呢
-collector_missing,噗，柜台后面空空如也嘛。我要的可是货真价实的「{0}」，仿制品可糊弄不了我的眼睛。算了，我先在店里逛逛，看看有没有别的地脉遗迹真货。
-collector_success_0_a,算你有点本事嘛！成色这么干净的原装「{0}」可不多见。
-collector_success_0_b,对了，下一件我想找地脉遗迹的正经老货「{0}」，给你时间慢慢收，下周我再来取，先逛逛你的货架。
-collector_success_1_a,嗯～摸起来质感真好，越来越懂本小姐的喜好了嘛。
-collector_success_1_b,最后还差一件货真价实的「{0}」，下周我再来取货，先去柜台前慢慢挑别的地脉遗物咯。
+collector_missing,噗，柜台后面空空如也嘛！我要的可是货真价实的「{0}」，仿制品可糊弄不了本小姐的眼睛。算了，勉强在店里逛逛吧。
+collector_success_0_a,哼、算你还有点眼力嘛！成色这么干净的原装「{0}」，本小姐就勉强收下了。
+collector_success_0_b,别太得意了！下一件我要地脉遗迹的正经老货「{0}」，下周我再来验收，先逛逛你的货架。
+collector_success_1_a,嗯……质感意外地不错嘛。才、才不是夸你懂本小姐的喜好，只是你运气好罢了！
+collector_success_1_b,最后还差一件货真价实的「{0}」，可不许掉链子！下周我再来取，先去柜台前挑挑别的地脉遗物。
 collector_choice_not_yet,暂时还没收到，你先在店里逛逛
-collector_not_yet_reply,切，真可惜，我还以为你肯定已经拿到了呢。
-collector_not_yet_reply_2,行吧，货真价实的「{0}」急不来，我先看看你店里有没有别的地脉遗迹藏品。
+collector_not_yet_reply,切，真没用，本小姐还以为你早就拿到了呢……
+collector_not_yet_reply_2,行吧行吧，货真价实的「{0}」本来就急不来，这次就先放你一马！我先看看你店里有没有别的地脉遗迹藏品。
 collector_choice_refresh_btn,换个想找的目标
 collector_choice_refresh,换一个你想找的目标吧
 collector_refresh_reply,真拿你没办法，那就顺着你的意思换成原装的「{0}」好了。别想偷懒，我先看看你店里的地脉遗迹遗物。
@@ -364,28 +388,28 @@ researcher_sam_concern,对了……听说以前在研究所共事过的那位老
 researcher_choice_submit_btn,我这儿有原装的「{0}」
 researcher_choice_submit,你要的那件「{0}」我帮你留着呢，货真价实的老物件
 researcher_missing,唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。
-researcher_tech_unlock_msg,作为课题圆满结题的特别津贴，我额外向研究所为你申请了 {0} 信用点研究奖金。
+researcher_tech_unlock_msg,我听说那个古代文明不仅造出了「古代能量电池」，还掌握着一套电池量产工艺——只要能找到当年留下的技术笔记、芯片或硬盘之类的遗物就能复现。不过现在还没发现这类遗物，我还得继续查证，就先给你发 {0} 信用点作为研究奖励吧。
 researcher_complete_0_a,数据核验完全吻合！这是 {0} 信用点研究拨款。
 researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。
 researcher_complete_1_a,太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。
 researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。
-researcher_complete_2_a,终于完成了……这是 {0} 信用点研究拨款，请收下。
-researcher_complete_2_b,以后我不用再为实验样本奔波了，先看看你柜台上还有什么寒星遗迹遗物吧。
+researcher_complete_2_a,终于完成了……这是 {0} 信用点委托收购款，请收下。
+researcher_complete_2_b,要是以后市面上新出现了能复现电池工艺的遗物，我再来找你帮忙收集！现在先看看你柜台上还有什么寒星遗迹遗物吧。
 researcher_choice_not_yet,暂时还没收到，你先在店里逛逛
 researcher_choice_browse_done,先看看店里的货吧
 researcher_choice_refresh,换个研究样本
 researcher_refresh_reply,好的，我重新调整下实验清单，那就改找原装的「{0}」吧。我先看看你店里的其他寒星遗迹遗物。
-researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。我会继承山姆·高的意志，其实最近我自己也在破解那 4 种顶级旧时代遗物的加密芯片，这批芯片我只在这里出手这一次，一共 {0} 信用点，你要接手吗？
+researcher_sam_will_intro,我会继承山姆·高的意志——不如干脆用这批以假乱真的伪造品去狠狠掏空上层区那些傲慢的收藏家们！这 4 张「传世加密芯片」我只在这里出售这一次，一共 {0} 信用点，你要接手吗？
 researcher_buy_top_btn,把那批顶级芯片全收了，{0} 信用点
 researcher_choice_buy_top_chips,这 4 种顶级加密芯片我全要了，{0} 信用点
 researcher_buy_top_no_cash,你手头现金不够 {0} 信用点。没关系，我先看看你店里的货。
-researcher_buy_top_chips_reply,4 种顶级加密芯片已经放进你的仓库了。这是我唯一一次出手这批芯片，替我们好好保存它们吧。
+researcher_buy_top_chips_reply,4 种顶级加密芯片已经放进你的仓库了。这是我唯一一次出手这批芯片，替我们好好利用它们吧。
 researcher_buy_top_skip,暂时先不买
 researcher_ask_sam_top,打听山姆·高和顶级芯片的事
-researcher_rebuy_btn,再买一台遗物制作机，{0} 信用点
-researcher_unlock_fab_btn,解锁并买下遗物制作机，{0} 信用点
+researcher_rebuy_btn,继承山姆意志：再买一台遗物制作机，{0} 信用点
+researcher_unlock_fab_btn,继承山姆意志：解锁并买下遗物制作机，{0} 信用点
 researcher_rebuy_no_cash,你手头现金不足 {0} 信用点，等凑够了下次再找我拿制作机吧。我先看看柜台上的寒星遗物。
-researcher_rebuy_success,我把山姆·高留下的那台遗物制作机整理好放到你仓库里了。虽然是仿制设备，但请妥善保管，别再弄丢了。
+researcher_rebuy_success,我会继承山姆·高的意志——这台遗物制作机已经送到你手里了，用这批以假乱真的仿制品去好好掏空上层区那些傲慢的收藏家吧！
 sam_betrayed_line,……（山姆·高已在拾荒场被警官带走。）
 sam_stage0_line1,老板，初次见面，我叫山姆·高！听说最近常有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
 sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我手里留着当年实验室流出来的遗物制作机和仿制芯片——只要付一次解锁费，我就把货源全给你摆上！
@@ -424,21 +448,40 @@ noble_stage2_pass_btn,爱莫能助
 noble_stage2_choice_pass,店里暂时腾不出食物
 noble_stage2_pass_reply,……好吧，不强求你了。我先去拾荒场碰碰运气，自己找点吃的吧。
 noble_stage3_line1,店主，我在拾荒场捡了套衣服先穿着……真没想到自己这辈子还会有穿女装的一天。
-noble_stage3_line2,日子太难了，拾荒场那帮拾荒者整天都用色眯眯的眼光盯着我看，让人浑身难受……昨晚还差点被一个拾荒者侮辱，我拼命推开他的时候，他的头重重撞到了石头上，不知道现在是生是死……
-noble_stage3_line3,不过我不能坐以待毙，还是得努力生活！我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。
+noble_stage3_line2,日子太难了，拾荒场那帮家伙整天不怀好意地盯着我看，让人浑身难受……
+noble_stage3_line2b,昨晚还差点被一个醉醺醺的拾荒者拦路纠缠，我拼命推开他才脱身，真是吓出一身冷汗……
+noble_stage3_line3,不过我不能坐以待毙，还是得努力生活！
+noble_stage3_line3b,我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。
 noble_stage4_greet,店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。\n我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？
 noble_stage4_choice_a,换个职业试试吧
 noble_stage4_reply_a,换个职业吗……也许你是对的。凭我现在的模样，说不定在上层区能找到一条新路子……谢谢你，店主。
 noble_stage4_choice_b,继续奋斗下试试呢
 noble_stage4_reply_b,……你说得对，都熬到这一步了，不能半途而废！我回去重新学养殖和冷链渠道，总有一天能东山再起！
-noble_stage5_intro1,嗨，店主～好久不见。那天之后，我认识了一个中层区的人，他把我睡了……那感觉和吸梦尘有的比啊，做女生太爽了，男生这辈子都体验不到的感觉，我不想变回去了！
-noble_stage5_intro2,我现在在中层区做妓女，偶尔还会去上层区的高档场所，万一遇到哪个上层区的人看上我了，我就回到上层区了。现在的日子好爽，腿张开钱就来了，比养老鼠来钱快多了！
-noble_stage5_intro3,（她揉着胸，露出一副高潮脸）这东西还是挺有用的，上层区的人看到都走不动道了～\n对了店主，你以前帮过我那么多……要不要也和我来一发？先把上好的烟酒和梦尘拿出来吧！
+noble_stage5_intro1,嗨，店主～好久不见。那天之后，我意外结识了一位中层区的沙龙老板，他带我见识了不少新门路。
+noble_stage5_intro1b,说来好笑，真正适应了现在的模样之后，我反倒觉得比以前当少爷自在多了——至少眼下，我不想变回去了。
+noble_stage5_intro2,我现在在中层区的高档沙龙做交际花，偶尔也会受邀去上层区的私人酒会，照这势头，早晚能风风光光地杀回上层区。
+noble_stage5_intro2b,现在的日子可比在下层区养老鼠体面多了，端端酒杯、聊聊天，信用点就自己往口袋里飞。
+noble_stage5_intro3,（她得意地轻笑一声，拨了拨头发）看来这副皮囊确实挺管用的，上层区那些眼高于顶的家伙见了都挪不开眼呢～
+noble_stage5_intro3b,对了店主，以前落魄时多亏你照应……老规矩，先把你店里上好的烟酒和梦尘拿出来吧！
+noble_stage5_story1_1,跟你说个乐子～前几天我在酒会上撞见以前一个老熟人，故意凑过去跟他搭话。
+noble_stage5_story1_2,那家伙完全没认出我，被我几句话哄得团团转，临走还抢着替我结了整桌的账单呢～
+noble_stage5_story1_3,看着从前趾高气扬的上层区少爷们围着自己转，这感觉可真解气！来，给我拿点烟酒提提神。
+noble_stage5_story2_1,昨晚在上层区顶层酒会，有个以前还嘲笑过我的老熟人盯着我看了半小时都没认出来，临走还塞了我一大笔小费呢。
+noble_stage5_story2_2,给我拿点烟酒和梦尘吧～
+noble_stage5_story3_1,最近几个上层区富商为了请我赴宴差点在走廊吵起来，看来如今这张脸面，比我当年谈生意还管用。
+noble_stage5_story3_2,老规矩，烟酒和梦尘都摆出来吧。
+noble_stage5_story4_1,前几天在会所门口远远撞见我爸妈了，他们压根没认出这个挽着贵宾的人就是我……算了，各自安好吧。
+noble_stage5_story4_2,店主，今天有好酒吗？
+noble_stage5_story5_1,刚陪完一位出手阔绰的包厢贵客，他夸我谈吐举止比上层区所有名媛都迷人，顺手又赏了我一把信用点。
+noble_stage5_story5_2,店主，挑几瓶好酒给我带走～
 noble_stage5_repeat,老规矩，店主，给我挑点上好的烟酒和梦尘，今晚还有几位上层区熟客要应付呢。
-noble_stage6_intro1,店主，我来报恩了！多亏当初你鼓励我继续奋斗，后来我遇到了一位恩人——他夸我养的老鼠又大又多肉，直接收购了一大批肉类！我靠那笔钱白手起家，把事业一步步做大，现在已经是下层区最大的肉类经销商了！
-noble_stage6_intro2,不过老实说，我还是没找到变回男生的方法，但我不会放弃的——拜托店主，如果以后有幸再遇到「古代特殊幻尘」的消息，一定帮我留一下。
-noble_stage6_intro3,话说回来……平时谈生意的时候，对面那帮家伙都用色眯眯的眼神盯着我看，虽然说让人很不舒服，但是他们和我交易都很爽快，估计是被我的美色迷倒了！\n不过做女生还是有好处的，我自己夜里也悄咪咪地偷偷自慰，体验着做女生的快感……那感觉太爽了，店主你要不要也试试啊？你改天如果有机会变成女生的话一定要试试，太爽了！我现在连梦尘都不想要了，彻底沉迷这个感觉了～
-noble_stage6_intro4,对了店主，你以前帮过我那么大忙，给你一次也不是不行哦～想给你揉揉胸部，或者想睡我一次也是没问题的哦！\n正事要紧：以后每周二我都会回来给你出售我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！
+noble_stage6_intro1,店主，我来报恩了！多亏当初你鼓励我继续奋斗，后来我遇到了一位贵人——他夸我养的肉品质扎实，直接签下了长期大单！
+noble_stage6_intro1b,我靠那笔启动资金白手起家，把养殖和冷链一步步做大，现在已经是下层区最大的肉类经销商了！
+noble_stage6_intro2,不过老实说，我还是没找到变回原样的方法，但我不会放弃的——拜托店主，如果以后有幸再遇到「古代特殊幻尘」的消息，一定帮我留一下。
+noble_stage6_intro3,话说回来……现在谈生意时，对面那些大老板一个个都客气得不得了，砍价都不好意思开口，大概是这副模样自带亲和力吧，倒也算因祸得福！
+noble_stage6_intro3b,连我自己都习惯了现在的节奏，每天忙着跑渠道、算账本，充实得很，现在连梦尘都戒掉了。
+noble_stage6_intro4,对了店主，你以前帮过我那么大忙，这份情我一直记着！
+noble_stage6_intro4b,正事要紧：以后我每次过来都会给你带来一批品质最好的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！
 noble_stage6_repeat,店主，我又带了一批 8 折大肉来报恩啦，全摆你柜台上了，需要多少拿多少～
 buyer_normal_greet,听说你这儿最近总能淘到旧时代的小玩意儿？
 labeler_category_relic_quality,遗物品质
@@ -449,6 +492,10 @@ labeler_relic_quality_perfect,完美
 item_relic_story_pager_name,剧情测试呼叫器
 item_relic_story_pager_desc,测试用特制呼叫器。右键或激活后可立即呼叫指定剧情 NPC 前来光顾（将排在下一位）。
 item_relic_story_pager_flavor,“频道已全部打通，想见谁按一下就行。”
+item_relic_card_miner_name,遗物勘探队名片
+item_relic_card_miner_desc,联络号码：8842。点击查看名片详情，拨打后可派遣勘探队前往寒星与地脉遗迹打捞封存块。
+item_relic_card_miner_flavor,“冰渊与地脉深处，只认老主顾的委托。”
+card_miner_paper_body,旧时代遗物勘探队\n\n联络电话：8842\n\n勘探区域：\n· 寒星遗迹冰封裂谷（封存冰块）\n· 地脉遗迹地下古墓（封存土块）\n\n服务档位：\n· 普通小队：180 信用点（带回 1~3 件）\n· 重装编队：350 信用点（带回 3~5 件，累计雇佣满 500 解锁）\n\n送达周期：2 天后派员送货上门
 pager_ui_title,剧情 NPC 呼叫器
 pager_ui_status,山姆:{0} | 研究家:{1} | 收藏家:{2} | 贵族:{3}
 pager_ui_hint,点击后会将对应 NPC 插入下一位顾客队列：
@@ -459,7 +506,7 @@ pager_btn_collector,呼叫：上层区收藏家
 pager_btn_noble,呼叫：顽固贵族 / 罗兰
 pager_btn_consign,呼叫：代切委托人
 item_relic_charger_machine_name,古代充能炉
-item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」，或某种同样蕴含不灭热能的奇物，每晚即可为电池充能（原版充能器的 3 倍速度）。
+item_relic_charger_machine_desc,从高阶冰块中开出的旧时代供能装置，无需店面电网。放入完美真品「古代高能量核心」或「永恒之火」，每晚即可为电池充能；可拖入真品古代合金锭升级扩容与提速（最高 +26/晚）。
 item_relic_charger_machine_flavor,一半铭刻着地脉魔纹，一半焊接了冷核导流管——仿佛两个失落文明在这里握了手。
 mech_btn_charge_now,极速充能
 mech_label_charger_core,能量核心
@@ -472,19 +519,21 @@ mech_charger_need_core,缺少核心（需完美真品高能量核心或等效热
 mech_charger_core_ready_empty,核心已就绪（每晚 +{0} 电量），请放入待充电池
 mech_charger_ready,核心就绪：每晚为全部 {0} 块电池各充能 +{1} 电量
 mech_charger_all_full,电池均已满电
+mech_charger_cap_progress,容量 {0}×{1} | +{2}/晚（古代合金锭升级 {3}/{4}）
+mech_charger_cap_max,容量 {0}×{1} | +{2}/晚（已满级）
 mech_note_charger_name,充能炉使用说明
-mech_note_charger_body,无需接入店面电网。\\n1. 核心槽仅接受完美真品「古代高能量核心」，似乎也能兼容其它蕴含不灭热能的完美旧时代奇物（均不会消耗）。\\n2. 将待充电池放入电池区，过夜后为里面的全部可充电电池各自充能 +10 电量。
-tt_relic_frozen_fruit,使用后直接食用：\n真品有小概率永久 +5 幸运，仿制品无效果。
+mech_note_charger_body,无需接入店面电网。\n1. 核心槽放入完美真品「古代高能量核心」（或兼容的完美不灭热能奇物，均不消耗）。\n2. 电池区内的全部可充电电池过夜后各自充能（基础 +10/晚）。\n3. 拖入真品「古代合金锭」可升级扩容与提速（最高 10×8、+26/晚）。
+tt_relic_frozen_fruit,仅真品可用：\n食用后有小概率永久 +5 幸运。
 tt_relic_charger_core,完美真品似乎蕴含足以驱动\n特殊充能装置的能量。
 msg_frozen_fruit_luck,冰凉甘甜的果肉化作暖流，你的幸运值永久提升了 +5！
 msg_frozen_fruit_fake,尝起来像冰块兑白水，什么也没有发生。
 machine_refurb_err_top,不可修复:\n顶级遗物无分级
-tt_sealed_leyline_resonant,地脉共鸣: 切开必不出空，高档/顶级掉落权重提升
+tt_sealed_leyline_resonant,地脉共鸣: 内部物质已被魔力嬗变重构，切开必不出空且高阶掉落权重提升
 npc_relic_informant_name,情报贩子
-informant_news_1,老板，刚收到一条地下黑市都在传的大新闻，顺路过来给你透个底！
+informant_news_1,刚收到一条地下黑市都在传的大新闻，顺路过来给你透个底！
 informant_news_2,勘探队最近在地下深处同时发现了两处大型旧时代遗迹——封存着高科技造物的「寒星遗迹」，还有埋藏着古老王朝秘宝的「地脉遗迹」。
 informant_news_3,消息已经传开了，往后拾荒客和遗物挖掘师都会频繁带回大量封存冰块和封存土块，店里少不了这门生意。
-informant_news_4,要是想把里面的遗物完好开出来，记得从网络进货一台「遗物切开机」——把冰块或土块放进去切开，就能取出里面的旧时代遗物了！
+informant_news_4,要是想把里面的遗物完好开出来，回头找熟门熟路的门路——或者去博士那边打听打听，弄一台「遗物切开机」，把冰块或土块放进去就能完整取出来了。
 event_relic_auction_news,上层区古董拍卖会
 event_relic_auction_display,古董拍卖热潮
 event_relic_auction_desc,上层区私人收藏界正在举办年度古董拍卖会，各类旧时代遗物市场行情显著走高。
@@ -504,12 +553,15 @@ encyclopedia_locked_title,???　[未收录]
 encyclopedia_locked_desc,尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。
 researcher_encyclopedia_gift,对了，初次见面，这本研究所整理的「遗物收藏图鉴」送给你——以后你用切开机开出新遗物时，里面会自动点亮对应记录。
 tt_sealed_consign_info,代切委托: {0}（预期: {1}）
+tt_relic_consign_mark,【代切委托件】约定交付（预期: {0}）
+item_consign_slip_title,代切委托单
+item_consign_slip_body,委托遗物：{0}\n约定成色：{1}\n取货日期：第 {2} 天（2 天后）\n约定手工费：{3} 信用点\n\n※ 切坏须交还残件并赔 50%，遗失按 150% 赔偿。
 npc_relic_consign_name,代切委托人
 consign_offer_1,老板，听说你店里有台「遗物切开机」，能把封存块完整剖开？
 consign_offer_2,我手里这块封存块已经裂开一道缝了，找人照过——里面封着的是一件「{0}」，成色还是「{1}」的！
 consign_offer_3,我自己硬砸肯定会切坏，不如拜托你代切？过两天我来取货，成了给你 {0} 信用点手工费；万一切坏了，你按原件价值的 80% 赔我就行。
 consign_choice_accept,接下代切委托（两天后取货，手工费 {0}）
-consign_accept_reply,痛快！封存块已经放你柜台上了，两天后我准时过来验货取件。
+consign_accept_reply,痛快！封存块和委托单都已经放你柜台上了，两天后我准时过来验货取件。
 consign_choice_decline,风险太大，暂不接单
 consign_decline_reply,行吧，那我再另找别家试试。
 consign_return_1,老板，约定取货的日子到了！我那件「{0}」（{1}）切得怎么样了？
@@ -531,9 +583,9 @@ consign_refuse_penalty_reply,好啊，黑店老板！你等着，我这就去街
 tt_relic_auth_genuine,真品
 tt_relic_auth_counterfeit,仿制
 tt_relic_auth_line,状态: {0}
-tt_relic_overclock_powder,使用后直接吸食：\n真品当晚出门次数 +1（每晚限 1 次），\n仿制品无效果。
-tt_relic_leyline_compass,仅真品可用：\n拖至封存块赋予「地脉共鸣」。
-tt_relic_illusion_ointment,仅真品可用：\n拖至待售商品赋予「幻光镀层」(+25%~30%)。
+tt_relic_overclock_powder,仅真品可用：\n使用后当晚出门次数 +1（每晚限 1 次）。
+tt_relic_leyline_compass,仅真品可用（残缺2/普通3/完美4次）：\n拖至封存块引动「地脉共鸣」（切开必不出空且高阶出率提升）。
+tt_relic_illusion_ointment,仅真品可用（随品质提升次数与加成）：\n拖至价值≤500的待售商品赋予「幻光镀层」（残缺+10%-15%/普通+15%-20%/完美+22%-30%）。
 tt_relic_repair_comp_label,电子组件: 
 tt_relic_repair_part_label,金属零件: 
 tt_relic_quantum_aura,传世特性（真品持有生效）：\n切开冰块与土块永不切空（任意等级切开机均生效），\n且完美品质基础出率 +{0}%。
@@ -541,14 +593,14 @@ tt_relic_zero_gene_aura,传世特性（真品持有生效）：\n每日结算 25
 tt_relic_crown_aura,传世特性（真品持有生效）：\n常驻提升店铺吸引力 +{0}。
 tt_relic_mithril_scale_aura,传世特性（真品持有生效）：\n过夜结算随机消除 0~500 信用点违禁品涉案记录。
 tt_ancient_folding_box_locked,锁定状态：需要原主人的密码或声纹才能开启。
-tt_simple_folding_box_desc,折叠保鲜空间 (10×10)：内部食物不会变质。
-simple_folding_box_panel,折叠保鲜空间 (10×10)
+tt_simple_folding_box_desc,折叠保鲜空间 (6×6)：内部食物不会变质。
+simple_folding_box_panel,折叠保鲜空间 (6×6)
 item_feature_illusion_coating,幻光镀层 (+{0}%)
 msg_folding_box_locked,古代空间折叠匣处于加密锁定状态，需要原主人的密码或声纹才能打开。
 msg_overclock_powder_limit,神经超频粉每晚仅限生效 1 次，今晚已使用过，请勿过量吸食。
 msg_overclock_powder_used,神经超频粉直冲脑海，你的精力瞬间亢奋——今晚可出门次数 +1！
 msg_overclock_powder_fake,吸起来像劣质石灰粉，什么效果也没有。
-msg_leyline_compass_applied,地脉罗盘指针剧烈震颤，封存块已附加「地脉共鸣」：切开必不出空且高阶掉落大幅提升！
+msg_leyline_compass_applied,地脉罗盘引动魔力涌入封存块，内部物质发生嬗变重构！封存块已附加「地脉共鸣」：切开必不出空且高阶掉落大幅提升！
 msg_illusion_ointment_applied,「{0}」已涂抹幻光镀层，当前估价临时提升 +{1}%！
 msg_aura_zero_gene_food,古代零号基因原株今晨结出了营养组织，店铺仓库新增 1 份「{0}」。
 msg_aura_quantum_core_part,古代量子数据核心完成量子重组，店铺仓库新增 1 份「{0}」。
@@ -574,13 +626,13 @@ item_relic_mutant_meat_name,变异肉
 item_relic_mutant_meat_desc,从畸变实验鼠身上切下的异常鲜肉，富含诡异的高能蛋白，但带有强烈的违禁病原体气息。
 item_relic_mutant_meat_flavor,黑市老饕愿意为其支付高价，但一旦被警官搜出便是铁证。
 item_relic_furnace_machine_name,古代地脉熔炉
-item_relic_furnace_machine_desc,无需电网的高性能古代熔炉。放入完美真品永恒之火后，每晚可高速熔炼 3 批矿石/废金属（25% 额外产出）。
+item_relic_furnace_machine_desc,无需电网的高性能古代熔炉。放入完美真品永恒之火后，每晚可连续熔炼 3 次矿石或废金属（金属锭额外产出 +1），纯度规则与原版一致，放入矿石并搭配助熔剂可炼出完美纯度；可拖入真品古代合金锭升级扩容。
 item_relic_furnace_machine_flavor,炉壁上刻满了耐火地脉铭文，只要核心不灭，炉膛便能昼夜不息地精炼金属。
 item_feature_leyline_charged_ammo,地脉装药
 item_feature_mutant_meat_prion,朊病毒/畸变病原体
-tt_relic_leyline_gunpowder,仅真品可用：\n放入压弹机火药槽可压制 4 次子弹（每次耗 1 次耐久），\n产出附带「地脉装药」词条的高价弹药。
-tt_relic_cryo_catalyst,仅真品可用：\n拖至装液体的容器瓶，清除 80%~100% 重金属/氯/有机废物/污染物杂质，\n严密保留药物有效成分与溶剂。
-tt_relic_growth_syringe,单次消耗品（仅真品可用）：\n拖至活体老鼠注射，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」。
+tt_relic_leyline_gunpowder,仅真品可用（残缺45/普通60/完美75次）：\n放入压弹机火药槽可压制子弹，\n产出附带「地脉装药」词条的高价弹药。
+tt_relic_cryo_catalyst,仅真品可用（随品质提升次数与除杂率）：\n拖至装液体的容器瓶，清除重金属/氯/有机废物/污染物杂质（残缺60%-80%/普通80%-95%/完美100%），\n严密保留药物有效成分与溶剂。
+tt_relic_growth_syringe,单次消耗品（仅真品可用）：\n拖至活体老鼠注射，即时显性良性「巨硕」或恶性「畸变」（巨硕概率：残缺35%/普通50%/完美75%）。
 tt_mutant_good_mature,[巨硕·成熟] 屠宰可产出 ×2 优质大肉
 tt_mutant_good_growing,[巨硕·育肥中 {0}/{1}] 每日食量 1.5 倍
 tt_mutant_bad_mature,[畸变·成熟] 屠宰可产出 ×3 变异肉（活体违禁品）
@@ -593,11 +645,379 @@ msg_mutant_rat_cannibalized,笼内饲料不足，畸变实验鼠直接吞噬了�
 msg_mutant_rat_cage_full,鼠笼空间不足，变异鼠暂时无法继续变大，请清理或扩容鼠笼！
 msg_mutant_rat_overdue_dead,变异鼠成熟后超过 2 天未屠宰，已衰竭死亡（尸体无法切出肉类）！
 tt_mutant_dead_unusable,[变异鼠·已死亡] 肉质已腐败，屠宰无法切出任何肉类
-tt_mutant_good_mature_countdown,[巨硕·成熟] 屠宰可产出 ×2 优质大肉（{0} 晚内不杀将死亡）
+tt_mutant_good_mature_countdown,[巨硕·成熟] 屠宰可产出 ×3 优质大肉（{0} 晚内不杀将死亡）
 tt_mutant_bad_mature_countdown,[畸变·成熟] 屠宰可产出 ×3 变异肉 / 活体违禁品（{0} 晚内不杀将死亡）
 mech_label_furnace_core,地脉火核
 mech_furnace_need_core,缺少火核（需完美真品永恒之火）
-mech_furnace_core_ready_empty,火核已就绪（每晚最多 {0} 批），请放入矿石或废金属
-mech_furnace_ready,待熔炼物料 {0} 件（每晚最多 {1} 批，25% 额外产出）
+mech_furnace_core_ready_empty,火核已就绪（额外产出 +1），请放入矿石、废金属或助熔剂
+mech_furnace_ready,待熔炼物料 {0} 件（额外产出 +1）
+mech_furnace_cap_progress,容量 {0}×{1}（古代合金锭升级 {2}/{3}）
+mech_furnace_cap_max,容量 {0}×{1}（已满级）
 mech_note_furnace_name,古代地脉熔炉使用说明
-mech_note_furnace_body,无需接入店面电网。在火核槽放入完美真品的「永恒之火」（或隐藏兼容「古代高能量核心」），即可每晚自动高速熔炼最多 3 批矿石/废金属，且有 25% 概率额外多产 1 锭。
+mech_note_furnace_body,无需接入店面电网。在火核槽放入完美真品的「永恒之火」（或隐藏兼容「古代高能量核心」），即可每晚自动熔炼最多 3 次矿石或废金属，金属锭额外产出 +1，纯度规则与原版相同（矿石配合助熔剂可炼出完美纯度）。
+item_relic_compacted_elec_comp_name,古代电子组件整理盒
+item_relic_compacted_elec_comp_desc,经零件整理盒归类的真品古代电子组件（上限 20 件）。可直接拖入损坏的古代能源电池、古代全能模组或切开机消耗 1 件，激活可取出 1 件，也可整盒出售。
+item_relic_compacted_elec_comp_flavor,整齐封存的真品旧时代工业耗材。
+item_relic_compacted_metal_part_name,古代精密金属零件压块
+item_relic_compacted_metal_part_desc,经废金属压块机压紧的真品古代精密金属零件（上限 20 件）。可直接拖入损坏的古代能源电池或古代全能模组消耗 1 件，激活可取出 1 件，也可整块出售。
+item_relic_compacted_metal_part_flavor,整齐封存的真品旧时代工业耗材。
+tt_compacted_relic_count,{0}: ({1}/{2})
+tt_compacted_elec_usage,仅真品可压入：可直接拖至古代能源电池/全能模组修复或升级切开机，激活可取出 1 件。
+tt_compacted_metal_usage,仅真品可压入：可直接拖至古代能源电池/全能模组修复，激活可取出 1 件。
+mech_refurb_missing_4,缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}\n电子元件 {4}/{5} 古代合金锭 {6}/{7}
+researcher_sam_will_pre,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。
+researcher_sam_will_direct,我会继承山姆·高的意志——我把遗物制作机和全套芯片都摆到你柜台上了，顺便也看看你店里还有什么寒星遗迹遗物。
+researcher_sam_will_intro_bundle,我会继承山姆·高的意志——既然研究所和上层区那帮傲慢的收藏家容不下他，不如干脆用这批以假乱真的伪造品去彻底掏空他们！我把遗物制作机和这 4 张「传世加密芯片」打包带过来了，一共 {0} 信用点，你要接手吗？
+researcher_buy_top_bundle_btn,打包收下制作机与 4 张传世芯片，{0} 信用点
+researcher_buy_top_bundle_reply,遗物制作机和 4 张传世加密芯片已经送到你这里了。替我和山姆把这批以假乱真的伪造品卖给上层区那些傲慢的收藏家吧。
+elena_folding_box_gift_2,我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 6×6 保鲜空间，食物放进去不会变质哦。
+fraud_refuse_reply,好啊，还敢赖账！你等着，不出明天全街都会知道你这儿专门拿假货坑人，{0} 天内别想再有遗物买家上门！
+fraud_refuse_reply_no_ban,好啊，还敢赖账！你等着，我这就去街面上好好宣传宣传你这黑店！
+fraud_confront_1,黑心老板，你还敢开门做生意？！
+fraud_confront_reason_fake,我把从你这儿买的「{0}」拿去给带鉴定仪的行家一照，居然是件仿制品！
+fraud_confront_reason_label,我把从你这儿买的「{0}」拿去复检了，品相标签完全是伪造的，成色根本对不上！
+fraud_confront_2,今天你必须把这单的 {0} 信用点全额退给我，不然我就把这事捅到街面上！
+fraud_choice_pay,全额退款息事宁人（-{0} 信用点）
+fraud_pay_no_cash,你手头连 {0} 信用点都凑不齐？别拿空话糊弄我，没钱就别想息事宁人！
+fraud_pay_reply,哼，算你识相！这笔赔偿我收下了，以后少干这种缺德买卖。
+fraud_choice_refuse,死不认账，赶他出门（声望 -15，{0} 天内无遗物买家上门，高概率引发假货风波）
+pager_ui_title,剧情与事件调试器
+pager_ui_event_hint,第二天触发市场事件：
+machine_cutter_upg_mat_low,线缆/电子元件+1, 古代电子组件+3
+machine_cutter_upg_mat_lv2,真品古代电子组件+3
+npc_relic_buyer_wealthy_name,上层区豪客
+npc_relic_buyer_wealthy_greet,听说你这儿陈列着难得一见的旧时代重宝，我专程过来鉴赏一番。
+npc_relic_buyer_wealthy_greet_appraiser,我带了随身鉴定仪，只要货真价实，预算不是问题。
+npc_relic_buyer_wealthy_greet_plain,今天没带鉴定仪，全凭眼力和你的口碑，拿真东西出来吧。
+buyer_wealthy_sold,好东西！这等成色在上层区也是难得一见。
+buyer_wealthy_done,今天就收这些，日后再有珍稀或传世级藏品记得留着。
+buyer_wealthy_wrong,这种档次就不必拿出来了，我只收珍稀或传世级别的旧时代遗物。
+buyer_normal_wrong,哎呀，这个我不太感兴趣，我想看的是凡品旧时代遗物。
+buyer_upper_wrong,抱歉，我对这件没什么兴趣，我想看的是凡品或精良级别的旧时代遗物。
+researcher_battery_route_hint,听说要想复现那种电池量产工艺，还得找到当年留下的技术笔记、技术芯片或旧硬盘之类的遗物……如果以后市面上冒出这类东西，我肯定第一时间来拜托你帮忙收集。
+researcher_stage3_done_1,多亏你之前提供的最后那批关键样本，这阶段的寒星遗迹对照课题已经顺利收尾了。
+researcher_stage3_done_2,我听说古代文明除了留下「古代能量电池」，原本还掌握着电池的量产工艺，只是相关核心遗物一直还没被发现；今天先顺路来看看你店里有没有新到的寒星遗物。
+info_relic_auction_1,嘘，小声点——我刚从上层区拍卖行内线买到一条准信儿。
+info_relic_auction_2,再过 {0} 天，上层区私人收藏界就要办一场年度古董拍卖会。
+info_relic_auction_3,到时候不管寒星还是地脉，全品类旧时代遗物都会水涨船高，手里有货的可别提前贱卖了。
+info_relic_auction_last,这波拍卖热潮大概会持续 {0} 天，条子我给你写好了，收着吧。
+info_relic_froststar_1,你店里收冰块切出来的旧时代科技件吧？那这条情报你肯定用得上。
+info_relic_froststar_2,我听说 {0} 天后，几家大研究所要联合公布寒星遗迹的新破译成果。
+info_relic_froststar_3,消息一出，寒星系科技遗物的收购价肯定大幅飙升，趁早囤点好货准没错。
+info_relic_froststar_last,这阵解密热大概会持续 {0} 天，情报条放柜台上了。
+info_relic_leyline_1,上层区艺术馆那边刚走漏了风声，我第一时间就跑来告诉你了。
+info_relic_leyline_2,过 {0} 天，他们要揭幕一场「地脉遗迹」主题文物特展。
+info_relic_leyline_3,那些附庸风雅的上层区收藏家很快就会疯抢地脉系古董，价格少不了大涨一波。
+info_relic_leyline_last,特展热度预计能撑 {0} 天，条子给你留这儿了，别错过行情。
+info_relic_scandal_1,老板，听我一句劝，手里要是有急着出手的遗物，最好抓紧这两天清一清。
+info_relic_scandal_2,黑市刚刚被查出一批高仿旧时代遗物，估摸着 {0} 天后新闻就会彻底爆出来。
+info_relic_scandal_3,到时候买家个个草木皆兵，整个旧时代遗物行情都会跟着跌一截。
+info_relic_scandal_last,风波大概会持续 {0} 天，条子给你备好了，趁早做打算吧。
+item_relic_buy_sign_name,遗物收购灯牌
+item_relic_buy_sign_desc,将其放置在橱窗中，可吸引携带常规遗物与低级修复材料上门出售的贩子
+item_relic_scanner_name,遗物光谱鉴定仪
+item_relic_scanner_desc,超科技便携光谱鉴定仪。开启开关后，Tooltip 可直接显示已购遗物的真实品质；拖至柜台未购遗物上可弹出光谱检测屏，识破假标签并当场对质。
+item_relic_scanner_flavor,“肉眼看包浆，光谱看骨头——再高明的仿品也藏不住同位素断层。”
+npc_relic_dealer_honest_name,遗物贩子
+npc_relic_dealer_honest_greet,老板，听说你这儿收旧时代的老物件？我最近跑了几趟外围废墟，攒了些成色还算周正的货。
+npc_relic_dealer_honest_offer,都摆在柜台上了，有老零件也有旧玩意儿，你慢慢掌掌眼，合适就开个价。
+npc_relic_dealer_honest_sold,爽快！下次淘到真东西我还往你这儿送。
+npc_relic_dealer_honest_done,行，那我先收摊了，改天再聊。
+npc_relic_dealer_shady_name,黑市遗物贩子
+npc_relic_dealer_shady_greet,嘘，小声点……听说你这铺子胃口不小，敢收旧时代遗物？我刚从上头渠道淘换了一批硬货。
+npc_relic_dealer_shady_offer,货都摆柜台上了，看上哪件直接挑，过了这村可没这店。
+npc_relic_dealer_shady_sold,嘿嘿，钱货两清，概不退换啊老板。
+npc_relic_dealer_shady_done,行，那我先撤了，下回有新货再来找你。
+ui_relic_scanner_title,遗物光谱鉴定仪
+ui_relic_scanner_labeled,标签: {0}
+ui_relic_scanner_tested,实测: {0} · {1}
+ui_relic_scanner_aging,做旧层析: {0} 晚
+ui_relic_scanner_verdict_scam,警告：伪造标签（低于标签）
+ui_relic_scanner_verdict_higher,提示：实测高于标签
+ui_relic_scanner_verdict_match,检测通过：与标签一致
+ui_relic_scanner_btn_confront,当场对质
+ui_relic_scanner_btn_match,校准标签
+ui_relic_scanner_btn_close,关闭
+dlg_relic_confront_higher_player,我刚用光谱仪扫过了，这件遗物的实际成色比你标的还要好。
+dlg_relic_confront_higher_client,真的假的？老板你可真够实在的，谢啦！
+dlg_relic_confront_fake_player,光谱读数不会说谎——这根本是件仿制品，你却贴着真品标签卖给我？
+dlg_relic_confront_fake_client,呃……行吧行吧，算你眼尖！按实价算，我再给你让点利总行了吧！
+dlg_relic_confront_damaged_player,鉴定仪扫出来了，这件遗物内部早已残缺受损，根本不是你标的成色。
+dlg_relic_confront_damaged_client,啧，你这家伙还带光谱仪……成，按真实品相重新算价。
+tt_relic_scanned_mismatch,光谱实测: {0}（标签不符，可对质！）
+tt_relic_owned_label_mismatch,当前标签: {0}
+pager_btn_dealer_honest,呼叫：遗物贩子
+pager_btn_dealer_shady,呼叫：黑市遗物贩子
+msg_mutant_rat_starved_dead,变异实验鼠因当晚食量不足，已直接饥饿死亡！
+cat_hist_earth,地脉遗迹
+machine_aging_maxed,待机: 仓内遗物均已达到做旧上限
+machine_cutter_unknown_block,封存块
+machine_cutter_chain_cut,今晚连切: {0}
+machine_cutter_consign_prob,委托切开: 必定出货 (损坏率 {0}%)
+machine_cutter_tier_low,凡品{0}%
+machine_cutter_tier_mid,精良{0}%
+machine_cutter_tier_high,珍稀{0}%
+machine_cutter_tier_top,传世{0}%
+machine_cutter_prob_summary,空块率: {0}% | 品相: 残{1}% 普{2}% 完{3}%\n出货档次: {4}
+mech_refurb_err_skip_level,不可跳级:\n残缺请先修至普通
+collector_appraiser_warn,对了，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。
+collector_trade_accept,哼，这件成色还算入得了本小姐的眼，就勉强收下摆客厅里吧。
+collector_trade_done,今天就先挑到这儿吧——别以为这就完了，下次要是没新货我可不依你！
+collector_trade_wrong,本小姐对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品！
+collector_stage0_line2,先说好，我对那些冰冷的铁疙瘩没兴趣，只收藏从地脉遗迹出土的旧时代遗物，越有年代感越合本小姐胃口。
+collector_stage1_line2,上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢……才不是在夸你哦。
+collector_stage2_line2,不过说真的，只有你的地脉遗迹藏品还保留着老时代的韵味，跟上层区那些冷冰冰的仿制品完全不一样。
+collector_appraiser_warn_2,顺带一提，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。
+collector_missing_2,算了，我先在店里逛逛，看看有没有别的地脉遗迹真货。
+collector_trade_accept_2,嗯，这件成色真不错！摆在客厅里肯定很显眼。
+collector_trade_done_2,今天就先挑到这儿吧，回头再来看看你有没有新收的地脉遗迹藏品。
+collector_trade_wrong_2,我对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品。
+folding_youth_1,您好，店主先生！听说您店里收到了我们家失窃已久的「古代空间折叠匣」，真是太感谢了！
+folding_youth_2,我把开启密语都带来了——你看，匣盖上那圈漂亮的镀金花边就是我们家族的徽记……呃，里头大概就是个普通的单层暗格吧？总之请快些交给我吧！
+folding_youth_choice_give,将折叠匣交给这位和善的青年
+folding_missing_box,咦，折叠匣已经不在您手上了吗？那真是太遗憾了……
+folding_youth_reveal_1,（他接过匣子，照着小抄念出一串密码，咔哒一声弹开了折叠空间——）
+folding_youth_reveal_2,哈哈！果然偷听来的密码就是管用！老头子还真以为只有他知道夹层暗格呢！
+folding_youth_reveal_3,喏，这是给你的“谢礼”，贴着「完美」标签的遗物，拿去玩吧。我还有大买卖要谈，先走一步！
+folding_choice_keep,我再留着确认一下
+folding_youth_keep_reply,啊，谨慎一点也是应该的……那我改天再来拜访您。
+folding_youth_bad_1,哟，老店主，近来发财啊？托你那只空间折叠匣的福，我现在可是上层区最风光的走私大亨！
+folding_youth_bad_2,顺带告诉你个趣闻：因为这折叠匣的走私通道只认那老贵族家族的秘纹，上面怀疑那老头跟我串通，直接把他放逐到了下层区！前几天他在下层区被我的人挤兑得没了活路，已经咽气啦。
+folding_youth_bad_3,今天心情好，把你店里最贵的烟酒和稀罕货都摆出来，爷全包了！
+folding_youth_bad_repeat,老店主，把上好的烟酒和值钱玩意儿拿出来吧，钱不是问题！
+folding_youth_trade_accept,哈哈哈，这玩意儿够派头，买了！
+folding_youth_trade_done,今天就先扫到这儿，下次再来光顾！
+folding_noble_1,少废话！把我家族的「古代空间折叠匣」交出来！
+folding_noble_2,别拿外面那个笑眯眯的混账跟我相提并论——那匣子内层左角第三道暗锁上有我祖父当年磕出的划痕，夹层底还压着半枚黑色火漆印，外人根本不可能知道！
+folding_noble_choice_give,将折叠匣归还给这位贵族
+folding_noble_missing,……慢了一步？匣子已经被人拿走了？！可恶！
+folding_noble_good_1,（他粗鲁地一把夺过匣子，指尖却极其小心地摩挲着暗锁划痕，长舒了一口气。）
+folding_noble_good_2,……算你还有点眼力。东西我拿走了，不过研究所那位叫艾琳娜的丫头一直在求我借她研究几天空间结构，我索性顺水推舟借她了，回头让她替我谢你！
+folding_noble_keep_reply,哼！这匣子锁死了你也打不开。想通了就等着我再来取！
+consign_invalid_target_leave,算了，那笔代切的事先作罢吧。
+consign_choice_deliver,交付柜台上的「{0}」（收手工费 {1}）
+consign_wrong_item_banter,老板，你摆上来这件可不是我托你切的「{0}」（{1}）吧？别拿别的东西糊弄我呀～
+consign_missing_banter,老板，你这柜台上怎么空空如也的，是在跟我演「皇帝的新遗物」吗？快把「{0}」（{1}）摆上来呀～
+consign_broken_missing_item,你说切坏了？那把切坏的「{0}」残件摆到柜台上来给我看！要是弄丢了，就按遗失 150% 赔偿！
+consign_choice_lost,物件遗失/无法交付，按 150% 赔偿（-{0} 信用点，声望 -15）
+consign_lost_no_cash,东西弄没了连 {0} 信用点都赔不起？明天备齐钱，不然别怪我不客气！
+consign_lost_reply,东西交不出来，这 {0} 信用点赔款我拿走了，以后绝不会再把好料托付给你！
+consign_penalty_no_cash,少装穷！手头连 {0} 信用点都不够还想打发我？没钱就别想息事宁人！
+researcher_done_greet,（她今天神色格外轻松，手里端着一杯热咖啡朝你微笑。）
+researcher_appraiser_note,另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。
+researcher_browse_reply,好的，那我先看看你柜台上有什么好东西。
+researcher_trade_accept,这组结构数据很完整，正好能拿回去当参考。
+researcher_trade_done,今天就先收这些吧，谢谢你，店主。
+researcher_trade_wrong,抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。
+researcher_stage0_action,（她推了推鼻梁上的黑框眼镜，有些拘谨地打量着柜台。）
+researcher_stage0_intro,你好，我是附近研究所的，平时都在找寒星遗迹封存的旧时代科技零件。
+researcher_stage1_action,（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，眉眼柔和了许多。）
+researcher_stage1_intro,你好呀，店主。上次从你这儿带回去的样本数据特别干净，让我少熬了好几个通宵。
+researcher_stage2_action,（她轻笑着走进店里，早已没了初见时那种生人勿近的架子，神态舒展又自然。）
+researcher_stage2_intro,忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。
+researcher_revisit_0_action,（她推了推眼镜，礼貌地朝你点头致意。）
+researcher_revisit_1_action,（她摘下护目镜，朝你露出一抹轻松的微笑。）
+researcher_revisit_2_action,（她轻笑着走进店里，神态舒展又自然。）
+researcher_decline_1,没关系，这种旧时代零件本来就不好找。
+researcher_decline_2,我先看看你柜台上还有没有别的寒星遗迹科技件吧。
+researcher_top_skip_1,好，这批芯片我会替你先留着。
+researcher_top_skip_2,等你手头宽裕或者有需要的时候再告诉我。
+elena_folding_box_gift_1,对了！前几天那位脾气很冲的上层区贵族，居然把你归还的「古代空间折叠匣」无偿借给我研究了！
+sam_escaped_1,老板！我回来啦！多亏你上次替我挡下那位警官。
+sam_escaped_2,我在拾荒场把那批带老研究所序列号的芯片全拆了熔掉，又托关系把登记记录抹干净。
+sam_escaped_3,现在风头彻底过去了，稽查队已经结案撤人啦！
+sam_escaped_4_goods,制作机和全套芯片我都直接摆你柜台上了，需要啥自己挑！
+sam_escaped_4_empty,看你之前把制作机和全套芯片都收齐了，今天我纯粹来给你报个平安！
+sam_trade_accept,谢啦老板，货真价实，拿回去就能直接开工！
+sam_trade_done,今天就先到这儿，有新路子我再来找你。
+sam_stage0_revisit_1,又见面啦，老板！上次说的「遗物制作机」和仿制芯片渠道，考虑得怎么样了？
+sam_stage0_revisit_2,只要付一次解锁费，我就把制作机搬进你仓库，仿制芯片也全给你摆柜台上！
+sam_stage0_line3,我手里留着当年实验室流出来的遗物制作机和仿制芯片。
+sam_stage0_line4,只要付一次解锁费，我就把货源全给你摆上！
+sam_stage1_open_goods,又见面啦，老板！今天我也带了批仿制芯片过来。
+sam_stage1_open_empty,又见面啦，老板！看你上次把常规仿制芯片都收齐了，今天我主要来跟你透个信。
+sam_stage1_line4,坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，风声要是再紧点，我可能得避一避。
+sam_stage2_line2_empty,今天我也没带新货，专门过来给你打声招呼，我得先去拾荒场避避风头！
+sam_stage2_line3,要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！
+sam_unlock_success_2,仿制芯片我也一并给你摆柜台上了，慢慢挑！
+sam_skip_reply_1,行吧，买卖不成仁义在，先不急着上设备也没事。
+officer_greet_1,例行盘查。我们正在追查一批流出的旧时代加密芯片。
+officer_greet_2,有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？
+hawk_act1_1,等等……店主！你橱窗里摆着的那尊古怪泥偶，能让我凑近看看吗？
+hawk_act1_2,（他颤抖着掏出一枚褪色的金属徽章，贴在泥偶底座的刻痕上——纹路竟然严丝合缝。）
+hawk_act1_3,不可能……我太爷爷原本也是上层区的人！当年他撞破矿主违禁走私，就是被这尊「古代替罪泥偶」暗算顶罪，我们一家才被放逐到底层挖矿至今！
+hawk_act1_choice_a,拿去吧，亲手砸碎它破除咒印
+hawk_act1_reply_a1,（霍克接过泥偶，深吸一口气，狠狠将它摔在柜台旁的铁砧上——碎裂声中，底座的暗红刻痕瞬间黯淡。）
+hawk_act1_reply_a2,谢谢你，店主！这份恩情我记下了。等我把矿洞里的旧账清理干净，过几天一定回来报答你！
+hawk_act1_choice_b,既然对你意义重大，{0} 信用点卖给你
+hawk_act1_reply_b1,……行，这是 {0} 信用点，我倾家荡产也认了。
+hawk_act1_reply_b2,拿走它之后，霍克家的旧债也算有个了断。以后两不相欠了。
+hawk_act1_choice_c,非卖品，我想继续摆在橱窗里
+hawk_act1_reply_c,……好吧，东西在你店里，我没资格强求。不过摆在橱窗这么显眼的地方，迟早会引来上层区那帮猎奇的收藏家。
+hawk_act2_1,店主，好久不见！你看我这身新工装——自从砸碎那尊替罪泥偶后，连塌方十年的老矿道都奇迹般地打通了！
+hawk_act2_2,我联合几个老伙计正式成立了「遗物矿工公司」，专门采掘深层封存土块与冰块！
+hawk_act2_3,以后我会定期带一批封存块摆到你柜台上供货，顺便也从你店里高价收购切出来的遗物藏品。今天这批货先给你放下了！
+hawk_trade_accept,成色不错，公司展厅正缺这种遗物！
+hawk_trade_done,今天就先收到这儿，下回我再带新挖的封存块过来！
+hawk_trade_wrong,我们矿工公司只收旧时代遗物，别的东西不收。
+hawk_act3_greet,店主，遗物矿工公司最新一轮采掘的封存块已经给你放柜台上了！顺便让我挑几件店里的遗物带回去。
+curio_act1_1,啧啧，听说你橱窗里挂着一尊带旧时代咒印的「古代替罪泥偶」？
+curio_act1_2,我专好这种带晦气传说的奇珍异玩。开个实在价——{0} 信用点，我直接抱走。
+curio_choice_sell,成交，{0} 信用点归你了
+curio_missing,咦？橱窗里怎么没了？算了，白跑一趟。
+curio_sold_reply,爽快！这尊泥偶摆在我的密室陈列柜里再合适不过了。
+curio_choice_keep,再留几天看看
+curio_keep_reply,呵，随你便，只要还挂在橱窗里我过几天再来问。
+pager_sam_betrayed,出卖
+pager_sam_protected,保护
+pager_sam_none,未选
+pager_btn_event_auction,次日事件：上层区古董拍卖会
+pager_btn_event_froststar,次日事件：寒星遗迹技术解密热
+pager_btn_event_leyline,次日事件：地脉遗迹文物巡展
+pager_btn_event_scandal,次日事件：仿制遗物泛滥风波
+noble_stage0_line1b,要不是顺路，我才懒得踏进这种寒酸店铺。
+noble_stage0_line2b,少废话，把烟酒和梦尘拿出来，我勉强挑点凑合用。
+noble_stage1_revisit_line1,老板，你这儿还有什么好的烟酒吗？先拿出来让我挑挑——对了，上次说的「古代特殊幻尘」有消息了吗？
+noble_stage1_revisit_ask,弄到了我直接给你 {0} 信用点，别让我等太久啊！
+noble_stage1_open,老板，你这儿还有什么好的烟酒吗？上次挑的那批挺顺口，今天再给我拿点好货。
+noble_stage1_open_2,咳……顺便一提，我最近还打听到一件独特遗物叫「古代特殊幻尘」，听说吸一口就能爽翻天！
+noble_stage1_ask,你帮我留意收购一份，成了我直接给你 {0} 信用点丰厚报酬！
+noble_stage1_success_2,……老实说，之前我不该怀疑你的能力，向你道个歉。
+noble_stage1_success_3,我这就回去试试这玩意儿！
+noble_stage1_wait_reply,行吧，那我先看看你柜台上别的货。
+noble_stage2_revisit_line1,店主……还是我……我已经快饿晕了，你店里现在有能填饱肚子的食物了吗？
+noble_stage2_first_1,店主……是我啊！救救我……我已经饿了好几天了！
+noble_stage2_first_2,这到底是怎么回事？！我吸了那包古代特殊幻尘后，整个人居然变成了女生……
+noble_stage2_first_3,我爸妈根本不认得我，直接把我赶出家门了！
+noble_stage2_first_4,这身宽松的男装还是我逃出来时穿的……求你给口吃的吧……
+noble_stage2_food_success_2,我不能一直这样颓废下去，我去拾荒场找点活干……
+noble_stage4_line1,店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。
+noble_stage4_line2,我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？
+noble_stage6_trade_accept,谢啦店主，这些肉品质绝对扎实！
+noble_stage6_trade_done,这批货就先放这儿啦，有需要随时跟我说。
+npc_relic_excavator_greet_sign,看到你橱窗里的遗物灯牌了，我正好刚从遗迹层撬出来几块封存货。
+npc_relic_excavator_sold,谢啦老板，祝你切出好东西！
+npc_relic_excavator_done,就这些了，我先回矿层那边转转，有新货再来找你。
+buyer_normal_greet_2,我也不太懂行，就是图个新鲜，拿出来让我瞅瞅呗。
+buyer_normal_sold,哈哈，这小玩意儿挺有意思，回去摆桌上正合适！
+buyer_normal_done,行，那我先走啦，回头有新鲜玩意儿再来逛。
+npc_relic_buyer_upper_greet,听说这间小店偶尔会流出不错的旧时代藏品，我顺路过来看看。
+buyer_upper_sold,不错，这件的工艺和年代感都很合我心意。
+buyer_upper_done,今天就先挑到这儿，下次有好货我再过来。
+npc_relic_fraud_buyer_default,受骗的古玩买家
+relic_fraud_default_item_name,旧时代遗物
+cfg_section_supply,封存物供应
+cfg_section_quality,品质与做旧
+cfg_section_machine,机器参数
+cfg_section_trade,交易与委托
+guide_relic_p1_t1,旧时代遗物指南
+guide_relic_p1_t2,从冰土封存到传世藏品的考古作坊手册
+guide_relic_p1_t3,这本手册记录了旧时代遗物从挖掘、切开、修复、做旧到仿制的完整流程。\n\n第 2 页　封存块获取渠道\n第 3 页　切开与品质体系\n第 4 页　修复、做旧与仿制\n第 5 页　遗物买家与预算\n\n※ 全遗物收录进度请在「遗物收藏图鉴」中查看（研究家首次来访赠送）。
+guide_relic_p2_t1,封存块获取渠道
+guide_relic_p2_t2,旧时代遗物分别封存在「冰块（寒星遗迹·科技文明）」与「土块（地脉遗迹·古代王朝）」中，各有「浅层」「致密」「深层」「极寒晶核 / 鎏金浮雕」四个等级，等级越高越容易开出珍稀与传世遗物。
+guide_relic_p2_t3,三条进货渠道
+guide_relic_p2_t4,1. 拾荒客：日常来访时有概率随身带回封存块，适合前期低成本起步（极少出产顶级封存块）。\n\n2. 遗物挖掘师（封块灯牌）：在橱窗放入「封块霓虹灯牌」后，每日有概率吸引他上门出售封存块；放入「遗物收购灯牌」则可吸引常规遗物贩子（主打低级材料件与中低档常规遗物），建议搭配「遗物光谱鉴定仪」验明真伪。\n\n3. 雇佣勘探队：拨打电话 8842 即可派遣勘探队前往寒星与地脉遗迹打捞封存块，2 天后送达 1～3 块；累计雇佣满 500 信用点后可解锁重装编队（3～5 块，更高概率出深层与极寒晶核/鎏金浮雕）。
+guide_relic_p2_t5,提示：切开封存块也有概率遇到空块，空块不触发切开损坏。
+guide_relic_p3_t1,切开与品质体系
+guide_relic_p3_t2,遗物切开机：放入封存块并通电，按从上到下、从左到右顺序自动切开。\n· 普通块工作量 12，极寒晶核/鎏金浮雕 24；基础速度 12/天，可插模组提速。\n· 损坏率 (Lv.0→Lv.3)：22% / 12% / 5% / 0%（代切委托满级保留 5% 意外率）。\n· 升级需 4/8/12 点：前两级可用线缆/电子元件(+1)或真品古代电子组件(+3)；Lv.2→3 仅认真品古代电子组件或其整理盒(+3)。Lv.3 使空块率减半。
+guide_relic_p3_t3,切空与各阶掉落概率
+guide_relic_p3_t4,· 切空概率：浅层 25% / 致密 15% / 深层 5% / 4阶 0%（Lv.3 减半为 12% / 7% / 2% / 0%；地脉共鸣或量子数据核心可降至 0%）\n· 浅层：100% 凡品　｜　致密：75% 凡品 / 25% 精良\n· 深层：25% 凡品 / 55% 精良 / 18% 珍稀 / 2% 传世\n· 极寒晶核·鎏金浮雕：20% 精良 / 72% 珍稀 / 8% 传世\n· 正常品质(未损坏)：40% 残缺 / 45% 普通 / 15% 完美（量子核心升完美至 25%）
+guide_relic_p3_t5,四种品质与标签机
+guide_relic_p3_t6,遗物分为：残缺、仿制、普通、完美 四种品质；传世遗物全店同时仅能存在一份，售出或销毁后方可再次切出。
+guide_relic_p4_t1,修复、做旧与仿制
+guide_relic_p4_t2,遗物修复机（左）与实用化改造
+guide_relic_p4_t3,· 修复机可将残缺/普通真品打磨至完美（珍稀升完美额外需金属锭×1，支持放入原版压缩材料）。\n· 真品古代电子组件/金属零件可用零件整理盒/废金属压块机压缩（上限 20，点击可拆出 1 件），并可直接拖去修复古代能源电池(+3 kJ/晚)、全能模组或升级切开机。
+guide_relic_p4_t4,遗物做旧机（中）
+guide_relic_p4_t5,· 通电后每晚为仓内非消耗品遗物增加 +3% 基础价值（保底 +5/晚，上限 10 晚，不改变品质与真伪），可随时取出保留累计值。
+guide_relic_p4_t6,遗物制作机与芯片（右）
+guide_relic_p4_t7,· 插入「遗物 3D 打印芯片」并投入 3D 打印耗材、金属锭、电子元件或废金属（支持原版压缩材料），即可批量制造对应「仿制」遗物。\n· 提示：仿制遗物无法压缩或修复，售给未带鉴定仪的买家后有小概率招致事后追责（详见下页）。
+guide_relic_p5_t1,遗物买家与动态预算
+guide_relic_p5_t2,三档通用遗物买家
+guide_relic_p5_t3,三档通用买家全品级遗物通收（含压块）。橱窗展示价值越高，越容易吸引高预算的上层区买家（可用高估价仿制品/假标签作诱饵），提高店铺吸引力可进一步提升到店率与预算：\n· 古玩散客（1档）：预算 200~400，0% 鉴定仪。\n· 上层区雅客（2档）：单件≥180 或总值≥350 解锁，动态预算 900~2400，25% 鉴定仪。\n· 上层区豪客（3档）：单件≥450 或总值≥1000 解锁（此档不再刷出散客），动态预算 1800~5500，50% 鉴定仪。
+guide_relic_p5_t4,剧情专收买家与售假追责
+guide_relic_p5_t5,· 艾琳娜（研究家）：专收寒星遗迹（冰系）遗物；伊芙琳（收藏家）：专收地脉遗迹（土系）遗物。两人均 75% 携带鉴定仪，推进各自委托（Stage 0→3）可逐步提升收购预算。\n· 售假追责：携带鉴定仪的买家会当场识破假货与假标签；卖给未带鉴定仪的买家后，事后有概率上门追责（假标签 20%~25%、仿制品 10%~15%，叠加封顶 45%）。\n· 应对方式：选择退还 45% 差价可息事宁人（不扣声望）；强硬赶走则会 -8 声望并有 30% 概率引发短期假货风波（不会封杀停客）。
+enc_cover_title,遗物收藏图鉴
+enc_cover_subtitle,寒星遗迹 × 地脉遗迹 · 全遗物档案
+enc_p2_header,寒星遗迹遗物（一）
+enc_relic_ice_elec_comp_title,古代电子组件　[凡品]
+enc_relic_ice_elec_comp_desc,功能：集齐 5 个真品组件与 5 个真品金属零件后，可修复电池或神经模块；也可用于升级切开机。\n介绍：旧时代通用电路模组，民用义体与温室设备的标准备件。
+enc_relic_ice_energy_cell_title,损坏的古代能源电池　[凡品]
+enc_relic_ice_energy_cell_desc,功能：消耗 5 个组件与 5 个零件修复为 300 kJ「古代能量电池」（每晚自充能 +10 kJ）。\n介绍：高密度旧时代储能单元，几乎每户人家都会备上几块。
+enc_relic_ice_metal_part_title,古代精密金属零件　[凡品]
+enc_relic_ice_metal_part_desc,功能：修复「损坏的古代能源电池」与「损坏的古代全能模组」的必需材料（每次消耗 5 个）。\n介绍：公差极小的旧时代机械轴承与齿轮组件，常见于义肢与农机。
+enc_relic_ice_alloy_ingot_title,古代合金锭　[凡品]
+enc_relic_ice_alloy_ingot_desc,功能：常规科技遗物，可做旧增值或出售。\n介绍：旧时代超高强度复合轻合金坯料，专门用于锻造民用义肢骨架与极寒温室框架。
+enc_p3_header,寒星遗迹遗物（二）
+enc_relic_ice_mech_hand_title,古代机械手　[精良]
+enc_relic_ice_mech_hand_desc,功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：指节内置微型力反馈传感器的仿生义肢，在当时已是司空见惯的替换件。
+enc_relic_ice_bionic_eye_title,古代仿生义眼　[精良]
+enc_relic_ice_bionic_eye_desc,功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：集成热成像与生物扫描镜片的替换眼球，连接着加密神经排线。
+enc_relic_ice_memory_chip_title,古代记忆芯片　[精良]
+enc_relic_ice_memory_chip_desc,功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：插入脑机接口后可存储自身记忆、也能读取他人记忆片段的微型芯片。
+enc_relic_ice_mech_heart_title,古代机械心脏　[精良]
+enc_relic_ice_mech_heart_desc,功能：常规科技遗物，可修复、做旧增值或出售。\n介绍：钛合金封装的高阶人造血泵核心，外壳刻着完整的市民身份编号。
+enc_p4_header,寒星遗迹遗物（三）
+enc_relic_ice_frozen_fruit_title,古代转基因果实　[珍稀]
+enc_relic_ice_frozen_fruit_desc,功能：右键食用，真品有小概率永久 +5 幸运，仿制品无效果。\n介绍：极寒温室培育出的高阶基因作物，果皮晶莹剔透，内部封存着鲜活能量。
+enc_relic_ice_neural_link_title,损坏的古代全能模组　[珍稀]
+enc_relic_ice_neural_link_desc,功能：消耗 5 个组件与 5 个零件修复为全能机器模组（性能/效率/质量 +50%）。\n介绍：带有微型冷却鳍片与金手指的旧时代神经桥接器。
+enc_relic_ice_neural_overclock_powder_title,古代神经超频粉　[珍稀]
+enc_relic_ice_neural_overclock_powder_desc,功能：右键使用，真品使当晚出门次数 +1（每晚限 1 次）。\n介绍：封装在微型高压安瓿中的旧时代神经兴奋剂，可短暂突破疲劳阈值。
+enc_relic_ice_high_energy_core_title,古代高能量核心　[珍稀]
+enc_relic_ice_high_energy_core_desc,功能：完美真品可作为「古代充能炉」的驱动核心（不消耗）。\n介绍：封装严密的旧时代微型反应堆芯，曾用来驱动整座温室或大型中枢。
+enc_p5_header,寒星遗迹遗物（四）
+enc_relic_ice_zero_gene_plant_title,古代零号基因原株　[传世]
+enc_relic_ice_zero_gene_plant_desc,功能：真品持有时，每日结算 25% 概率在仓库产出 1 份随机原版食物。\n介绍：封存在绝对零度培养皿中的植物母体，所有极寒作物基因均源自于此。
+enc_relic_ice_quantum_data_core_title,古代量子数据核心　[传世]
+enc_relic_ice_quantum_data_core_desc,功能：真品持有时，切开冰块与土块永不切空（任意等级切开机均生效），且完美品质基础出率 +10%。\n介绍：封存着海量市民意识备份与最终撤离日志的量子存储核心。
+enc_relic_ice_growth_syringe_title,古代基因催长针　[精良]
+enc_relic_ice_growth_syringe_desc,功能：真品对活体老鼠注射（单次），注射后均绝育，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」（活体违禁/暴食同类/产变异肉）。\n介绍：封存在零下低温安瓿中的旧时代激进基因诱导剂。
+enc_relic_ice_cryo_catalyst_title,古代低温催化剂　[珍稀]
+enc_relic_ice_cryo_catalyst_desc,功能：真品可用 3 次，拖至装有液体的容器瓶，清除 80%~100% 重金属、氯、有机废物与污染物杂质，且保留全部有效成分与溶剂。\n介绍：利用超低温相分离结晶的原理精确剥离有毒杂质的古代催化棒。
+enc_p6_header,地脉遗迹遗物（一）
+enc_relic_earth_coin_title,古代文明货币　[凡品]
+enc_relic_earth_coin_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：掺有微弱魔矿粉末的旧王朝流通硬币，成色越纯越能驱散微尘。
+enc_relic_earth_ore_lantern_title,古代魔石矿灯　[凡品]
+enc_relic_earth_ore_lantern_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：不用油电、仅靠碎魔晶自发光的铁框矿工提灯，至今仍泛着微弱暖光。
+enc_relic_earth_supply_voucher_title,古代物资兑换凭证　[凡品]
+enc_relic_earth_supply_voucher_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：王室矿务司印制的金属配给凭证，正面压印着矿井工号与精矿份额。
+enc_relic_earth_hist_doc_title,古代历史文书　[凡品]
+enc_relic_earth_hist_doc_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：密封保存的矿脉勘探奏折与宫廷起居手稿，纸页边缘留有王室火漆残痕。
+enc_p7_header,地脉遗迹遗物（二）
+enc_relic_earth_pocket_watch_title,古代机械怀表　[精良]
+enc_relic_earth_pocket_watch_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：黄铜雕花翻盖怀表，不靠电力、仅凭发条与微型魔石维持走时与星象刻度。
+enc_relic_earth_astro_crystal_title,古代星象魔晶　[精良]
+enc_relic_earth_astro_crystal_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：宫廷占星师用来推演地脉盛衰与魔法潮汐的多面水晶球。
+enc_relic_earth_mine_pact_title,古代矿脉契约石板　[精良]
+enc_relic_earth_mine_pact_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：刻有王室火漆印与矿主血脉担保的玄武岩契约板，背面注有采掘权限。
+enc_relic_earth_leyline_compass_title,古代地脉罗盘　[珍稀]
+enc_relic_earth_leyline_compass_desc,功能：真品可用 3 次，拖至封存块赋予「地脉共鸣」（切开必不出空且高阶权重提升）。\n介绍：以秘银和魔晶指针驱动的探矿罗盘，能直接感应地下魔力泉眼。
+enc_p8_header,地脉遗迹遗物（三）
+enc_relic_earth_royal_gold_coin_title,古代王室金币　[珍稀]
+enc_relic_earth_royal_gold_coin_desc,功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：末代王朝为筹措镇压矿灾与维持结界的军费急铸的纯金纪念币。
+enc_relic_earth_bronze_vessel_title,古代青铜祭器　[珍稀]
+enc_relic_earth_bronze_vessel_desc,功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：铭刻镇压地脉符文的古代青铜礼器，器壁厚重如钟。
+enc_relic_earth_illusion_ointment_title,古代幻光魔膏　[珍稀]
+enc_relic_earth_illusion_ointment_desc,功能：真品可用 3 次，拖至待售商品赋予「幻光镀层」（估价临时提升 +25%~30%）。\n介绍：散发着珍珠光泽的旧时代炼金镀层膏剂，能折射出奢华质感。
+enc_relic_earth_gold_statue_title,古代黄金雕像　[珍稀]
+enc_relic_earth_gold_statue_desc,功能：常规高阶藏品，可修复、做旧增值或出售。\n介绍：供奉地火与矿脉神祇的纯金微缩神像，工艺繁复华丽。
+enc_p9_header,地脉遗迹遗物（四）
+enc_relic_earth_eternal_fire_title,永恒之火　[珍稀]
+enc_relic_earth_eternal_fire_desc,功能：完美真品似乎蕴含足以驱动特殊古代供能装置的炽热能量。\n介绍：封存在黑曜石秘银灯盏中的不灭地脉魔火，传说由地脉最后一口灵气凝成。
+enc_relic_earth_imperial_seal_title,古代秘银天平　[传世]
+enc_relic_earth_imperial_seal_desc,功能：真品持有时，过夜结算随机消除 0~500 信用点违禁品涉案记录。\n介绍：以秘银铸成、至今仍保持绝对平衡的旧时代审判天平。
+enc_relic_earth_lost_crown_title,古代失落文明王冠　[传世]
+enc_relic_earth_lost_crown_desc,功能：真品持有时，常驻提升店铺吸引力 +150。\n介绍：镶嵌着地脉枯竭前最后一批稀世宝石的失落王朝王冠。
+enc_relic_earth_leyline_gunpowder_title,古代地脉火药　[精良]
+enc_relic_earth_leyline_gunpowder_desc,功能：真品可放入压弹机火药槽压制 4 次子弹（每次消耗 1 次耐久），产出附带「地脉装药」词条的高价弹药。\n介绍：掺有地脉晶尘的古老炼金推进药粉，爆发力远超现代无烟火药。
+enc_p10_header,特殊古代装置
+enc_relic_charger_machine_title,古代充能炉　[特殊装置]
+enc_relic_charger_machine_desc,功能：高阶冰块有概率开出；无需电网，放入完美高能量核心（或永恒之火）后，每晚为电池区内的全部电池各充能（基础 +10/晚）；可拖入真品古代合金锭升级扩容与提速。\n介绍：一半铭刻着地脉魔纹，一半焊接了冷核导流管的神秘供能装置。
+enc_relic_furnace_machine_title,古代地脉熔炉　[特殊装置]
+enc_relic_furnace_machine_desc,功能：高阶土块有概率开出；无需电网，放入完美永恒之火（或高能量核心）后，每晚高速熔炼 3 次矿石/废金属（额外产出 +1，纯度规则同原版）。\n介绍：以地脉余烬为核心驱动的古代高炉，炉膛内壁铭刻着耐高温符文。
+sam_gossip_1,老板，照常来报到啦！制作机和全套芯片都摆你柜台上了。\n对了，听说常来你这儿的那位大研究家当年在研究所熬夜写报告写到崩溃，把咖啡全泼在了档案上，差点连夜辞职呢哈哈！
+sam_gossip_2,嘿，老板，现货上门！制作机和全系列芯片都摆这儿了。\n悄悄跟你说个乐子，别看那位研究家平时戴着眼镜一本正经的，她以前其实超怕黑，一停电就抱着仪器不敢动。
+sam_gossip_3,例行来晃一圈～制作机和所有芯片都给你带齐了。\n话说我那位前同事最近心情是不是变好了？以前她整天板着脸，现在居然常来你这小店逛。
+sam_idle_gossip_1,老板，看你货架上制作机和全套芯片都齐活了，我今天纯粹来串个门～\n对了，听说常来你这儿的那位大研究家当年在研究所熬夜写报告写到崩溃，把咖啡全泼在了档案上，差点连夜辞职呢哈哈！
+sam_idle_gossip_2,嘿，老板，设备芯片你全都有了，我今天空手来跟你唠两句～\n悄悄跟你说个乐子，别看那位研究家平时戴着眼镜一本正经的，她以前其实超怕黑，一停电就抱着仪器不敢动。
+sam_idle_gossip_3,例行来晃一圈～看你店里芯片都收全了，我就不重复摆货啦。\n话说我那位前同事最近心情是不是变好了？以前她整天板着脸，现在居然常来你这小店逛。

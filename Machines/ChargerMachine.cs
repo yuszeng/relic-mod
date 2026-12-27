@@ -10,14 +10,13 @@ namespace RelicArchive.Machines
     /// 古代充能炉：
     /// - 直接从高阶封存冰块（3 阶 / 4 阶）中开出，无需接入店面电网。
     /// - 核心槽仅接受「完美品质」的真品「永恒之火」或「古代高能量核心」（不消耗）。
-    /// - 电池区可放入任意可充电电池（含古代超大容量电池），每晚过夜充能（原版充能器 3 倍，+9/晚）。
+    /// - 电池区可放入任意可充电电池（含古代超大容量电池），基础容量 10×4、每晚 +10 电量；可用真品古代合金锭升级扩容并提速至 10×8、每晚 +26 电量。
     /// </summary>
     internal static class ChargerMachine
     {
         public const int Price = 900;
-        public const int ChargePerNight = 10;
-        private const int GridW = 10;
-        private const int GridH = 4;
+        private const int GridW = ChargerUpgrade.BaseGridWidth;
+        private const int GridH = ChargerUpgrade.BaseGridHeight;
 
         public static GameItem Create()
         {
@@ -56,14 +55,33 @@ namespace RelicArchive.Machines
 
             ChargerEngine engine = new ChargerEngine(machine, coreSlot, batteryGrid, statusText);
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, coreSlot, batteryGrid);
-            ModHook.OnGameLoadedLate += engine.RefreshStatus;
+            Action syncCapacity = () =>
+            {
+                int targetH = ChargerUpgrade.GetGridHeight(machine);
+                if (batteryGrid.inventoryShape == null || batteryGrid.inventoryShape.width != GridW || batteryGrid.inventoryShape.height != targetH)
+                {
+                    batteryGrid.SetShape(GridW, targetH);
+                }
+                engine.RefreshStatus();
+            };
+            machine.onLoaded = (Action<GameItem>)Delegate.Combine(
+                machine.onLoaded,
+                (Action<GameItem>)(_ => syncCapacity()));
+            ChargerUpgrade.Upgraded += upgraded =>
+            {
+                if (ReferenceEquals(upgraded, machine))
+                {
+                    syncCapacity();
+                }
+            };
+            ModHook.OnGameLoadedLate += syncCapacity;
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
             RelicMachineAnimator.SetKeyResolver(machine, () =>
             {
                 GameItem core = coreSlot.childItem;
-                if (core == null)
+                if (!ChargerMachine.IsValidChargingCore(core) || !engine.HasBatteryToCharge())
                 {
                     return RelicItemIds.ChargerMachine;
                 }
@@ -124,6 +142,29 @@ namespace RelicArchive.Machines
             this.statusText = statusText;
         }
 
+        public bool HasBatteryToCharge()
+        {
+            List<GameItem> batteries = batteryGrid.childItems;
+            if (batteries == null || batteries.Count == 0)
+            {
+                return false;
+            }
+            foreach (GameItem battery in batteries)
+            {
+                if (!ChargerMachine.IsRechargeableBattery(battery))
+                {
+                    continue;
+                }
+                int cur = battery.ReadTagInt("power_source_item_energy");
+                int max = battery.ReadTagInt("power_source_item_max_energy");
+                if (cur < max)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public void RunCycle()
         {
             try
@@ -140,6 +181,7 @@ namespace RelicArchive.Machines
                     return;
                 }
 
+                int chargePerNight = ChargerUpgrade.GetChargePerNight(machine);
                 List<GameItem> batteries = batteryGrid.childItems;
                 if (batteries != null && batteries.Count > 0)
                 {
@@ -153,7 +195,7 @@ namespace RelicArchive.Machines
                         int max = battery.ReadTagInt("power_source_item_max_energy");
                         if (cur < max)
                         {
-                            PowerHelper.ChargeBattery(battery, ChargerMachine.ChargePerNight, ignoreBlackout: true);
+                            PowerHelper.ChargeBattery(battery, chargePerNight, ignoreBlackout: true);
                         }
                     }
                 }
@@ -174,12 +216,21 @@ namespace RelicArchive.Machines
                 return;
             }
 
+            int level = ChargerUpgrade.GetLevel(machine);
+            int capH = ChargerUpgrade.GetGridHeight(machine);
+            int chargePerNight = ChargerUpgrade.GetChargePerNight(machine);
+            string capText = level < ChargerUpgrade.MaxLevel
+                ? LocUtil.Format("mech_charger_cap_progress", "容量 {0}×{1} | +{2}/晚（古代合金锭升级 {3}/{4}）",
+                    ChargerUpgrade.BaseGridWidth, capH, chargePerNight, ChargerUpgrade.GetPoints(machine), ChargerUpgrade.GetNextLevelRequirement(level))
+                : LocUtil.Format("mech_charger_cap_max", "容量 {0}×{1} | +{2}/晚（已满级）",
+                    ChargerUpgrade.BaseGridWidth, capH, chargePerNight);
+
             GameItem core = coreSlot.childItem;
             if (!ChargerMachine.IsValidChargingCore(core))
             {
                 statusText.SetText(LocUtil.Get(
                     "mech_charger_need_core",
-                    "缺少核心（需完美真品古代高能量核心）"));
+                    "缺少核心（需完美真品古代高能量核心）") + "\n" + capText);
                 return;
             }
 
@@ -189,7 +240,7 @@ namespace RelicArchive.Machines
                 statusText.SetText(LocUtil.Format(
                     "mech_charger_core_ready_empty",
                     "核心已就绪（每晚 +{0} 电量），请放入待充电池",
-                    ChargerMachine.ChargePerNight));
+                    chargePerNight) + "\n" + capText);
                 return;
             }
 
@@ -206,9 +257,9 @@ namespace RelicArchive.Machines
                 }
             }
 
-            statusText.SetText(needCharge > 0
-                ? LocUtil.Format("mech_charger_ready", "核心就绪：每晚为全部 {0} 块电池各充能 +{1} 电量", needCharge, ChargerMachine.ChargePerNight)
-                : LocUtil.Get("mech_charger_all_full", "电池均已满电"));
+            statusText.SetText((needCharge > 0
+                ? LocUtil.Format("mech_charger_ready", "核心就绪：每晚为全部 {0} 块电池各充能 +{1} 电量", needCharge, chargePerNight)
+                : LocUtil.Get("mech_charger_all_full", "电池均已满电")) + "\n" + capText);
         }
     }
 }

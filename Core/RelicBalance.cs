@@ -1,4 +1,5 @@
 using System;
+using HarmonyLib;
 using RelicArchive.Domain;
 
 namespace RelicArchive.Core
@@ -9,10 +10,10 @@ namespace RelicArchive.Core
     /// </summary>
     public static class RelicBalance
     {
-        private const string SectionSupply = "封存物供应";
-        private const string SectionQuality = "品质与做旧";
-        private const string SectionMachine = "机器参数";
-        private const string SectionTrade = "交易与委托";
+        private const string SectionSupply = "cfg_section_supply";
+        private const string SectionQuality = "cfg_section_quality";
+        private const string SectionMachine = "cfg_section_machine";
+        private const string SectionTrade = "cfg_section_trade";
 
         private static string modId;
 
@@ -65,8 +66,8 @@ namespace RelicArchive.Core
             excavatorPrice3 = DefineInt(config, "supply.excavator_price_3", 156, 1, 2000, SectionSupply);
             excavatorPrice4 = DefineInt(config, "supply.excavator_price_4", 300, 1, 5000, SectionSupply);
 
-            minerUnlockCost = DefineInt(config, "supply.miner_unlock_cost", 350, 0, 10000, SectionSupply);
-            minerHireCost = DefineInt(config, "supply.miner_hire_cost", 100, 0, 5000, SectionSupply);
+            minerUnlockCost = DefineInt(config, "supply.miner_unlock_cost", 450, 0, 10000, SectionSupply);
+            minerHireCost = DefineInt(config, "supply.miner_hire_cost", 180, 0, 5000, SectionSupply);
 
             multDamagedPct = DefineInt(config, "quality.mult_damaged_pct", 60, 10, 200, SectionQuality);
             multCounterfeitPct = DefineInt(config, "quality.mult_counterfeit_pct", 80, 10, 200, SectionQuality);
@@ -78,13 +79,13 @@ namespace RelicArchive.Core
             cutterWorkGrade4 = DefineInt(config, "machine.cutter_work_grade4", 24, 1, 200, SectionMachine);
             refurbishWork = DefineInt(config, "machine.refurbish_work", 12, 1, 200, SectionMachine);
             printerPowerPer24Work = DefineInt(config, "machine.printer_power_per_24", 8, 1, 100, SectionMachine);
-            restorationUnlockCost = DefineInt(config, "machine.restoration_unlock_cost", 1000, 0, 20000, SectionMachine);
-            fabricatorUnlockCost = DefineInt(config, "machine.fabricator_unlock_cost", 800, 0, 20000, SectionMachine);
+            restorationUnlockCost = DefineInt(config, "machine.restoration_unlock_cost", 1300, 0, 20000, SectionMachine);
+            fabricatorUnlockCost = DefineInt(config, "machine.fabricator_unlock_cost", 500, 0, 20000, SectionMachine);
 
             commissionRewardPct = DefineInt(config, "trade.commission_reward_pct", 125, 100, 300, SectionTrade);
             normalBuyerBudget = DefineInt(config, "trade.normal_buyer_budget", 300, 50, 5000, SectionTrade);
-            researcherBudget = DefineInt(config, "trade.researcher_budget", 800, 100, 10000, SectionTrade);
-            collectorBudget = DefineInt(config, "trade.collector_budget", 2500, 200, 20000, SectionTrade);
+            researcherBudget = DefineInt(config, "trade.researcher_budget", 1700, 100, 10000, SectionTrade);
+            collectorBudget = DefineInt(config, "trade.collector_budget", 2200, 200, 20000, SectionTrade);
             topCollectorBudget = DefineInt(config, "trade.top_collector_budget", 4000, 500, 50000, SectionTrade);
         }
 
@@ -161,6 +162,42 @@ namespace RelicArchive.Core
                 min: min,
                 max: max,
                 requiresRestart: requiresRestart);
+        }
+
+        [HarmonyPatch(typeof(ModConfigWindow), nameof(ModConfigWindow.Open))]
+        private static class ModConfigWindowOpenPatch
+        {
+            private static void Postfix(LoadedMod mod, CustomUIWindow __result)
+            {
+                if (mod?.Manifest?.ID != ModContext.ModId || __result == null)
+                {
+                    return;
+                }
+
+                ModConfig config = ModConfig.Find(ModContext.ModId);
+                if (config == null)
+                {
+                    return;
+                }
+
+                foreach (string section in config.Sections)
+                {
+                    string fallback = GetSectionFallback(section);
+                    __result.Get("section_" + section)?.SetText(LocUtil.Get(section, fallback));
+                }
+            }
+        }
+
+        private static string GetSectionFallback(string section)
+        {
+            switch (section)
+            {
+                case SectionSupply: return "封存物供应";
+                case SectionQuality: return "品质与做旧";
+                case SectionMachine: return "机器参数";
+                case SectionTrade: return "交易与委托";
+                default: return section;
+            }
         }
     }
 }

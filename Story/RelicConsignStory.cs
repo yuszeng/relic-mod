@@ -79,7 +79,7 @@ namespace RelicArchive.Story
                 return;
             }
 
-            int cooldownDay = RelicSaveData.GetInt(CooldownDayKey, 3);
+            int cooldownDay = RelicSaveData.GetInt(CooldownDayKey, 4);
             if (day < cooldownDay)
             {
                 return;
@@ -156,17 +156,24 @@ namespace RelicArchive.Story
                     RelicDialogueHelper.GiveItemOnTableOrEmporium(block);
                 }
 
+                int dueDay = day + 2;
+                GameItem slip = CreateConsignSlip(targetName, qualityLabel, dueDay, fee);
+                if (slip != null)
+                {
+                    RelicDialogueHelper.GiveItemOnTableOrEmporium(slip);
+                }
+
                 RelicSaveData.SetBool(IsUpperKey, isUpper);
                 RelicSaveData.SetString(SpriteNameKey, spriteName);
                 RelicSaveData.SetInt(StatusKey, 1);
                 RelicSaveData.SetString(TargetIdKey, targetDef.Id);
                 RelicSaveData.SetInt(ExpectedQualityKey, (int)expectedQuality);
-                RelicSaveData.SetInt(DueDayKey, day + 2);
+                RelicSaveData.SetInt(DueDayKey, dueDay);
 
                 RelicDialogueHelper.EndWithLeave(
                     acceptNode.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("consign_accept_reply", "痛快！封存块已经放你柜台上了，两天后我准时过来验货取件。")));
+                        LocUtil.Get("consign_accept_reply", "痛快！封存块和委托单都已经放你柜台上了，两天后我准时过来验货取件。")));
             });
 
             string declineText = LocUtil.Get("consign_choice_decline", "风险太大，暂不接单");
@@ -200,7 +207,7 @@ namespace RelicArchive.Story
             {
                 RelicSaveData.SetInt(StatusKey, 0);
                 RelicDialogueHelper.EndWithLeave(
-                    client.mainDialogue.SetText(name, "算了，那笔代切的事先作罢吧。"));
+                    client.mainDialogue.SetText(name, LocUtil.Get("consign_invalid_target_leave", "算了，那笔代切的事先作罢吧。")));
                 client.AddBasicDialog();
                 client.CompleteClientCreation(false);
                 return client;
@@ -235,6 +242,7 @@ namespace RelicArchive.Story
                     if (honestItem != null)
                     {
                         honestItem.Destroy();
+                        DestroyConsignSlips();
                         RelicDialogueHelper.GrantCash(fee);
                         RelicSaveData.SetInt(StatusKey, 0);
                         RelicSaveData.SetInt(CooldownDayKey, day + 3);
@@ -249,6 +257,7 @@ namespace RelicArchive.Story
                     if (cheatItem != null)
                     {
                         cheatItem.Destroy();
+                        DestroyConsignSlips();
                         RelicDialogueHelper.GrantCash(fee);
                         RelicSaveData.SetInt(StatusKey, 2);
                         RelicSaveData.SetInt(CheatDueDayKey, day + 1);
@@ -292,6 +301,7 @@ namespace RelicArchive.Story
                 }
 
                 damagedItem.Destroy();
+                DestroyConsignSlips();
                 RelicDialogueHelper.SpendCash(damagedCompensation);
                 RelicSaveData.SetInt(StatusKey, 0);
                 RelicSaveData.SetInt(CooldownDayKey, day + 3);
@@ -319,6 +329,7 @@ namespace RelicArchive.Story
                     return;
                 }
 
+                DestroyConsignSlips();
                 RelicDialogueHelper.SpendCash(lostCompensation);
                 StoreReputation.ModReputation(factionId, -15, notify: true);
                 RelicSaveData.SetInt(StatusKey, 0);
@@ -477,6 +488,55 @@ namespace RelicArchive.Story
         private static bool HasAnyItemOnCounter()
         {
             return FindCounterMatchingRelic(_ => true) != null;
+        }
+
+        private static GameItem CreateConsignSlip(string targetName, string qualityLabel, int dueDay, int fee)
+        {
+            try
+            {
+                GameItem slip = DirectoryMaster.Item("slip");
+                if (slip == null)
+                {
+                    return null;
+                }
+
+                string title = LocUtil.Get("item_consign_slip_title", "代切委托单");
+                string body = LocUtil.Format(
+                    "item_consign_slip_body",
+                    "委托遗物：{0}\n约定成色：{1}\n取货日期：第 {2} 天（2 天后）\n约定手工费：{3} 信用点\n\n※ 切坏须交还残件并赔 50%，遗失按 150% 赔偿。",
+                    targetName,
+                    qualityLabel,
+                    dueDay,
+                    fee);
+
+                slip.name = title;
+                slip.ModifyTag("SLIP_TITLE", t => t.Enable().SetString(title), skipValidate: true);
+                slip.ModifyTag("SLIP_BODY", t => t.Enable().SetString(body), skipValidate: true);
+                slip.EnableTag("TAG_CONSIGN_SLIP");
+                return slip;
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("CreateConsignSlip failed: " + ex);
+                return null;
+            }
+        }
+
+        private static void DestroyConsignSlips()
+        {
+            try
+            {
+                GameItem slip;
+                int guard = 0;
+                while (guard++ < 8 && (slip = RelicDialogueHelper.FindEmporiumItem(i => i.IsTag("TAG_CONSIGN_SLIP"))) != null)
+                {
+                    slip.Destroy();
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("DestroyConsignSlips failed: " + ex);
+            }
         }
 
         private static GameItem FindCounterMatchingRelic(Func<GameItem, bool> predicate)

@@ -1,7 +1,7 @@
 namespace RelicArchive.Core
 {
     /// <summary>
-    /// 分层模块化接口：每个玩法子系统（物品、供应、机器、交易、展示柜、NPC/任务）
+    /// 分层模块化接口：每个玩法子系统（物品、供应、机器、交易、橱窗、NPC/任务）
     /// 实现此接口并在 ModEntry 中注册，实现高内聚低耦合的生命周期管理。
     /// </summary>
     public interface IRelicModule

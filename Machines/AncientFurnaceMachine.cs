@@ -10,14 +10,14 @@ namespace RelicArchive.Machines
     /// 古代地脉熔炉：
     /// - 直接从高阶封存土块（3 阶 / 4 阶）中开出，无需接入店面电网。
     /// - 核心槽仅接受「完美品质」的真品「永恒之火」（正统驱动）或隐藏兼容「古代高能量核心」（不消耗）。
-    /// - 高性能原版熔炉：容量 10×4、速度为原版熔炉 3 倍（每晚最多 3 批），自带基础纯度加成且熔炼矿石/废金属有 25% 概率额外多产 1 份成品。
+    /// - 高性能原版熔炉：基础容量 12×4（可用真品古代合金锭升级扩容至 12×8）、速度为原版熔炉 3 倍（每晚最多 3 次），自带基础纯度加成且每晚每次稳定额外多产 1 份成品。
     /// </summary>
     internal static class AncientFurnaceMachine
     {
         public const int Price = 900;
         public const int MaxBatchesPerNight = 3;
-        private const int GridW = 10;
-        private const int GridH = 4;
+        private const int GridW = FurnaceUpgrade.BaseGridWidth;
+        private const int GridH = FurnaceUpgrade.BaseGridHeight;
 
         public static GameItem Create()
         {
@@ -60,7 +60,30 @@ namespace RelicArchive.Machines
 
             AncientFurnaceEngine engine = new AncientFurnaceEngine(machine, coreSlot, inputGrid, outputGrid, statusText);
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, coreSlot, inputGrid, outputGrid);
-            ModHook.OnGameLoadedLate += engine.RefreshStatus;
+            Action syncCapacity = () =>
+            {
+                int targetH = FurnaceUpgrade.GetGridHeight(machine);
+                if (inputGrid.inventoryShape == null || inputGrid.inventoryShape.width != GridW || inputGrid.inventoryShape.height != targetH)
+                {
+                    inputGrid.SetShape(GridW, targetH);
+                }
+                if (outputGrid.inventoryShape == null || outputGrid.inventoryShape.width != GridW || outputGrid.inventoryShape.height != targetH)
+                {
+                    outputGrid.SetShape(GridW, targetH);
+                }
+                engine.RefreshStatus();
+            };
+            machine.onLoaded = (Action<GameItem>)Delegate.Combine(
+                machine.onLoaded,
+                (Action<GameItem>)(_ => syncCapacity()));
+            FurnaceUpgrade.Upgraded += upgraded =>
+            {
+                if (ReferenceEquals(upgraded, machine))
+                {
+                    syncCapacity();
+                }
+            };
+            ModHook.OnGameLoadedLate += syncCapacity;
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
@@ -68,7 +91,7 @@ namespace RelicArchive.Machines
             RelicMachineAnimator.SetKeyResolver(machine, () =>
             {
                 GameItem core = coreSlot.childItem;
-                if (core == null)
+                if (!AncientFurnaceMachine.IsValidFurnaceCore(core) || !engine.HasSmeltableBatch())
                 {
                     return RelicItemIds.FurnaceMachine;
                 }
@@ -127,6 +150,13 @@ namespace RelicArchive.Machines
             this.inputGrid = inputGrid;
             this.outputGrid = outputGrid;
             this.statusText = statusText;
+        }
+
+        public bool HasSmeltableBatch()
+        {
+            List<GameItem> scraps = GraphUtils.FindAllChildrenType<GameItem>(inputGrid, item => MaterialCompactorHelper.IsMaterialOrPacked(item, "scrap_metal"));
+            List<GameItem> ores = GraphUtils.FindAllChildrenType<GameItem>(inputGrid, item => item.identifier == "common_ore");
+            return MaterialCompactorHelper.CountUnits(scraps, "scrap_metal") + ores.Count >= 2;
         }
 
         public void RunCycle()
@@ -206,14 +236,11 @@ namespace RelicArchive.Machines
                 RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, ingot);
             }
 
-            if (UnityEngine.Random.Range(0, 100) < 25)
+            GameItem bonusIngot = DirectoryMaster.Item("metal_ingot");
+            if (bonusIngot != null)
             {
-                GameItem bonusIngot = DirectoryMaster.Item("metal_ingot");
-                if (bonusIngot != null)
-                {
-                    IngotPurityHelper.SetPurityFromInput(bonusIngot, consumed, fluxLevel);
-                    RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, bonusIngot);
-                }
+                IngotPurityHelper.SetPurityFromInput(bonusIngot, consumed, fluxLevel);
+                RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, bonusIngot);
             }
 
             foreach (GameItem input in consumed)
@@ -240,30 +267,36 @@ namespace RelicArchive.Machines
                 return;
             }
 
+            int level = FurnaceUpgrade.GetLevel(machine);
+            int capH = FurnaceUpgrade.GetGridHeight(machine);
+            string capText = level < FurnaceUpgrade.MaxLevel
+                ? LocUtil.Format("mech_furnace_cap_progress", "容量 {0}×{1}（古代合金锭升级 {2}/{3}）",
+                    FurnaceUpgrade.BaseGridWidth, capH, FurnaceUpgrade.GetPoints(machine), FurnaceUpgrade.GetNextLevelRequirement(level))
+                : LocUtil.Format("mech_furnace_cap_max", "容量 {0}×{1}（已满级）",
+                    FurnaceUpgrade.BaseGridWidth, capH);
+
             GameItem core = coreSlot.childItem;
             if (!AncientFurnaceMachine.IsValidFurnaceCore(core))
             {
                 statusText.SetText(LocUtil.Get(
                     "mech_furnace_need_core",
-                    "缺少火核（需完美真品永恒之火）"));
+                    "缺少火核（需完美真品永恒之火）") + "\n" + capText);
                 return;
             }
 
             List<GameItem> inputs = inputGrid.childItems;
             if (inputs == null || inputs.Count == 0)
             {
-                statusText.SetText(LocUtil.Format(
+                statusText.SetText(LocUtil.Get(
                     "mech_furnace_core_ready_empty",
-                    "火核已就绪（每晚最多 {0} 批），请放入矿石或废金属",
-                    AncientFurnaceMachine.MaxBatchesPerNight));
+                    "火核已就绪（额外产出 +1），请放入矿石、废金属或助熔剂") + "\n" + capText);
                 return;
             }
 
             statusText.SetText(LocUtil.Format(
                 "mech_furnace_ready",
-                "待熔炼物料 {0} 件（每晚最多 {1} 批，25% 额外产出）",
-                inputs.Count,
-                AncientFurnaceMachine.MaxBatchesPerNight));
+                "待熔炼物料 {0} 件（额外产出 +1）",
+                inputs.Count) + "\n" + capText);
         }
     }
 }

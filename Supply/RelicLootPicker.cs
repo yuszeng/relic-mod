@@ -9,6 +9,7 @@ namespace RelicArchive.Supply
         Scavenger = 0,
         Excavator = 1,
         WildeMiner = 2,
+        WildeMinerHeavy = 3,
     }
 
     /// <summary>
@@ -29,8 +30,15 @@ namespace RelicArchive.Supply
             int roll = Rng.Next(100);
             switch (channel)
             {
+                case SupplyChannel.WildeMinerHeavy:
+                    // 重装勘探编队（累计消费达标解锁）：5% / 20% / 40% / 35%
+                    if (roll < 5) return SealedGrade.Grade1;
+                    if (roll < 25) return SealedGrade.Grade2;
+                    if (roll < 65) return SealedGrade.Grade3;
+                    return SealedGrade.Grade4;
+
                 case SupplyChannel.WildeMiner:
-                    // 电话雇佣矿工（8842）：15% / 30% / 33% / 22%
+                    // 普通遗迹勘探队（8842）：15% / 30% / 33% / 22%
                     if (roll < 15) return SealedGrade.Grade1;
                     if (roll < 45) return SealedGrade.Grade2;
                     if (roll < 78) return SealedGrade.Grade3;
@@ -52,13 +60,18 @@ namespace RelicArchive.Supply
             }
         }
 
-        public static int PickMinerYieldCount()
+        public static int PickMinerYieldCount(bool heavy = false)
         {
             int roll = Rng.Next(100);
-            if (roll < 20) return 0;
-            if (roll < 55) return 1;
-            if (roll < 85) return 2;
-            return 3;
+            if (heavy)
+            {
+                if (roll < 35) return 5;
+                if (roll < 80) return 6;
+                return 7;
+            }
+            if (roll < 35) return 3;
+            if (roll < 80) return 4;
+            return 5;
         }
 
         public static bool RollPercent(int percent)

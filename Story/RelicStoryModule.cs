@@ -39,11 +39,21 @@ namespace RelicArchive.Story
             MoistureLimitPatch.InstallPatches(harmony);
             RegisterAllClients();
             ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItems;
+            ModHook.OnGenerateCustomerVeryEarly += OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal += OnGenerateScheduledVisitors;
+            CustomUIDebugPanel.Add(
+                "Special",
+                "Relic: 剧情与事件调试",
+                StoryPagerItem.OpenPagerUI,
+                tall: true,
+                source: "RelicArchive",
+                info: "打开旧时代遗物剧情 NPC 呼叫与次日市场事件调试面板。");
         }
 
         public void OnDisable()
         {
+            CustomUIDebugPanel.Remove("RelicArchive");
+            ModHook.OnGenerateCustomerVeryEarly -= OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal -= OnGenerateScheduledVisitors;
             ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItems;
             harmony?.UnpatchAll(harmony.Id);
@@ -66,20 +76,41 @@ namespace RelicArchive.Story
             RelicConsignStory.RegisterClientFactories();
         }
 
+        private static void OnGenerateEarlyVisitors(StoreClientManager manager)
+        {
+            try
+            {
+                if (manager == null || StoreStation.Instance == null || PlayerStore.Instance == null)
+                {
+                    return;
+                }
+
+                // 首次安装模组：每个存档来访一次的导师，在拾荒者/供应商生成之前先来播报遗迹新闻
+                RuinsNewsInformantStory.TrySpawnVisitor(manager);
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicStoryModule OnGenerateEarlyVisitors failed: " + ex);
+            }
+        }
+
         private static void OnGenerateScheduledVisitors(StoreClientManager manager)
         {
             try
             {
-                if (manager == null || StoreStation.Instance == null)
+                if (manager == null || StoreStation.Instance == null || PlayerStore.Instance == null)
+                {
+                    return;
+                }
+
+                // 尚未拥有切开机时，不触发遗物剧情 NPC（导师除外，导师在 OnGenerateEarlyVisitors 单独触发）
+                if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine))
                 {
                     return;
                 }
 
                 int day = StoreStation.Instance.dayCounter;
                 int dow = day % 7;
-
-                // 首次安装模组：每个存档来访一次的情报贩子，播报寒星/地脉遗迹新闻
-                RuinsNewsInformantStory.TrySpawnVisitor(manager);
 
                 // 周三：旧时代研究家
                 if (dow == 3 && RelicSaveData.GetInt(ResearcherVisitDayKey, -1) != day)
@@ -101,9 +132,9 @@ namespace RelicArchive.Story
                 // 上城区顽固男子奇遇线
                 StubbornNobleQuest.TrySpawnVisitor(manager);
 
-                // 古代替罪泥偶（霍克线）与古代空间折叠匣（双人反差线）
-                ScapegoatDollStory.TrySpawnVisitors(manager, day);
-                FoldingBoxStory.TrySpawnVisitors(manager, day);
+                // 古代替罪泥偶（霍克线）与古代空间折叠匣（双人反差线）暂未上线，先不触发
+                // ScapegoatDollStory.TrySpawnVisitors(manager, day);
+                // FoldingBoxStory.TrySpawnVisitors(manager, day);
 
                 // 开窗赌石 / 代切掉包委托线
                 RelicConsignStory.TrySpawnVisitor(manager, day);
@@ -127,11 +158,23 @@ namespace RelicArchive.Story
                     return;
                 }
 
-                TryStockItem(playerOwnedItems, RelicItemIds.StoryPager);
-
                 if (RelicQuestState.IsHydroreedChipUnlocked())
                 {
                     TryStockItem(playerOwnedItems, RelicItemIds.HydroreedFilterChip);
+                }
+
+                if (RelicQuestState.IsFabricatorUnlocked())
+                {
+                    if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine)
+                        || RNG.Roll(25))
+                    {
+                        PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
+                    }
+                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
+                }
+                else if (PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
+                {
+                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
                 }
             }
             catch (Exception ex)

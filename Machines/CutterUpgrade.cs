@@ -17,7 +17,7 @@ namespace RelicArchive.Machines
         public const string TagPoints = "relic_cutter_upgrade_points";
         public const int MaxLevel = 3;
 
-        private static readonly int[] LevelRequirements = { 2, 3, 4 };
+        private static readonly int[] LevelRequirements = { 4, 8, 12 };
 
         public static event Action<GameItem> Upgraded;
 
@@ -81,27 +81,38 @@ namespace RelicArchive.Machines
             return item != null && item.identifier == RelicItemIds.CutterMachine;
         }
 
-        private static int GetPartPoints(GameItem item)
+        private static int GetPartPoints(GameItem item, int currentLevel)
         {
-            if (item == null)
+            if (item == null || currentLevel >= MaxLevel)
             {
                 return 0;
             }
-            switch (item.identifier)
+
+            if (item.identifier == RelicItemIds.IceElecComp)
             {
-                case "common_electronic":
-                case "wire":
-                    return 1;
-                case "high_tech_electronic":
-                    return 2;
-                default:
-                    return 0;
+                return RelicStateHelper.IsAuthentic(item) ? 3 : 0;
             }
+            if (item.identifier == RelicItemIds.CompactedElecComp)
+            {
+                return RelicCompactorHelper.GetCount(item) > 0 ? 3 : 0;
+            }
+
+            if (currentLevel >= 2)
+            {
+                return 0;
+            }
+
+            string matId = MaterialCompactorHelper.MaterialIdOf(item);
+            if (matId == "common_electronic" || matId == "wire")
+            {
+                return 1;
+            }
+            return 0;
         }
 
         private static void MayTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (!__result && IsCutterMachine(targetItem) && GetPartPoints(__instance) > 0)
+            if (!__result && IsCutterMachine(targetItem) && GetPartPoints(__instance, GetLevel(targetItem)) > 0)
             {
                 __result = true;
             }
@@ -109,7 +120,7 @@ namespace RelicArchive.Machines
 
         private static void CanTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (IsCutterMachine(targetItem) && GetPartPoints(__instance) > 0)
+            if (IsCutterMachine(targetItem) && GetPartPoints(__instance, GetLevel(targetItem)) > 0)
             {
                 __result = GetLevel(targetItem) < MaxLevel;
             }
@@ -122,13 +133,13 @@ namespace RelicArchive.Machines
                 return true;
             }
 
-            int pts = GetPartPoints(__instance);
-            if (pts <= 0 || GetLevel(targetItem) >= MaxLevel)
+            int oldLevel = GetLevel(targetItem);
+            int pts = GetPartPoints(__instance, oldLevel);
+            if (pts <= 0 || oldLevel >= MaxLevel)
             {
                 return true;
             }
 
-            int oldLevel = GetLevel(targetItem);
             if (TryAddPoints(targetItem, pts))
             {
                 ConsumePart(__instance);
@@ -176,6 +187,16 @@ namespace RelicArchive.Machines
         {
             if (part == null)
             {
+                return;
+            }
+            if (RelicCompactorHelper.IsCompactedPack(part))
+            {
+                RelicCompactorHelper.ConsumeOneUnit(part);
+                return;
+            }
+            if (MaterialCompactorHelper.KindOfCompacted(part) != null)
+            {
+                MaterialCompactorHelper.ConsumeInput(part);
                 return;
             }
             part.Destroy();

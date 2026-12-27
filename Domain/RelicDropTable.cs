@@ -28,9 +28,20 @@ namespace RelicArchive.Domain
 
         public static int GetEmptyChancePercent(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
         {
-            if (leylineResonant || quantumScan || machineLevel >= 3)
+            if (leylineResonant || quantumScan)
             {
                 return 0;
+            }
+
+            if (machineLevel >= 3)
+            {
+                switch (grade)
+                {
+                    case SealedGrade.Grade1: return 12;
+                    case SealedGrade.Grade2: return 7;
+                    case SealedGrade.Grade3: return 2;
+                    default: return 0;
+                }
             }
 
             switch (grade)
@@ -170,8 +181,8 @@ namespace RelicArchive.Domain
         public static void GetQualityProbabilities(bool quantumScan, out int damagedPct, out int normalPct, out int perfectPct)
         {
             damagedPct = quantumScan ? 30 : 40;
-            normalPct = quantumScan ? 55 : 45;
-            perfectPct = 15;
+            normalPct = 45;
+            perfectPct = quantumScan ? 25 : 15;
         }
 
         public static RelicQuality RollNormalQuality(bool quantumScan = false)

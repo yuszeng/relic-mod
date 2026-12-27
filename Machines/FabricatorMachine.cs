@@ -67,7 +67,7 @@ namespace RelicArchive.Machines
             Func<GameItem, GameInventory, bool> prevMatRule = materialGrid.mayInventoryAddItemFunc;
             materialGrid.mayInventoryAddItemFunc = (item, inv) =>
                 item != null
-                && IsFabricationMaterial(item.identifier)
+                && IsFabricationMaterial(item)
                 && (prevMatRule == null || prevMatRule(item, inv));
             RelicMachineCommon.RefuseTurboBoosters(materialGrid);
 
@@ -77,7 +77,15 @@ namespace RelicArchive.Machines
             FabricatorEngine engine = new FabricatorEngine(
                 machine, batterySlot, moduleGrid, chipSlot, materialGrid, outputGrid, statusText);
 
+            batterySlot.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, chipSlot, materialGrid, outputGrid);
+            RelicProgrammableChipHelper.OnChipRecipeChanged += changed =>
+            {
+                if (changed != null && chipSlot.childItem == changed)
+                {
+                    engine.RefreshStatus();
+                }
+            };
             ModHook.OnGameLoadedLate += engine.RefreshStatus;
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
@@ -89,15 +97,17 @@ namespace RelicArchive.Machines
                 () => LocUtil.Get("mech_fabricator_cancel_confirm", "确定要取消当前制造吗？已消耗的材料不会退还。"));
 
             engine.RefreshStatus();
-            RelicMachineAnimator.SetActiveChecker(machine, () =>
-                chipSlot.childItem != null
-                || (materialGrid.childItems != null && materialGrid.childItems.Count > 0)
-                || (outputGrid.childItems != null && outputGrid.childItems.Count > 0));
+            RelicMachineAnimator.SetActiveChecker(machine, () => engine.CanAnimate());
             return machine;
         }
 
-        private static bool IsFabricationMaterial(string id)
+        private static bool IsFabricationMaterial(GameItem item)
         {
+            if (item == null)
+            {
+                return false;
+            }
+            string id = MaterialCompactorHelper.MaterialIdOf(item);
             switch (id)
             {
                 case "scrap_metal":
@@ -138,6 +148,34 @@ namespace RelicArchive.Machines
             this.materialGrid = materialGrid;
             this.outputGrid = outputGrid;
             this.statusText = statusText;
+        }
+
+        public bool IsWorking()
+        {
+            return machine != null && MachineProgressHelper.GetMachineState(machine) == MachineProgressHelper.STATE_WORKING;
+        }
+
+        public bool CanAnimate()
+        {
+            if (machine == null || !RelicMachineCommon.IsPowered(machine, batterySlot))
+            {
+                return false;
+            }
+            if (IsWorking())
+            {
+                return true;
+            }
+
+            GameItem chip = chipSlot.childItem;
+            if (chip == null || !chip.IsTag(RelicItemIds.TagRelicChip))
+            {
+                return false;
+            }
+            if (!TryGetChipTarget(chip, out RelicDefinition relicDef) || !SamRouteState.CanFabricate(relicDef.Tier))
+            {
+                return false;
+            }
+            return MachineProgressHelper.HasRequiredAdditionalItems(chip, materialGrid.childItems);
         }
 
         public void RunCycle()
@@ -190,7 +228,7 @@ namespace RelicArchive.Machines
             {
                 GeneralHelper.UnlockItem(chipSlot.childItem);
             }
-            MachineHelper.UnlockModuleInv(machine);
+            SyncWorkingLocks(false);
             SetWorkingSprite(false);
             RefreshStatus();
         }
@@ -225,8 +263,8 @@ namespace RelicArchive.Machines
 
             MachineProgressHelper.ConsumeRequiredAdditionalItems(chip, materialGrid.childItems);
             GeneralHelper.LockItem(chip);
-            MachineHelper.LockModuleInv(machine);
             MachineProgressHelper.StartProgressTypeMachine(machine, chip);
+            SyncWorkingLocks(true);
             SetWorkingSprite(true);
         }
 
@@ -249,7 +287,7 @@ namespace RelicArchive.Machines
             {
                 GeneralHelper.UnlockItem(chip);
             }
-            MachineHelper.UnlockModuleInv(machine);
+            SyncWorkingLocks(false);
             SetWorkingSprite(false);
         }
 
@@ -269,6 +307,36 @@ namespace RelicArchive.Machines
                 3);
         }
 
+        private void SyncWorkingLocks(bool working)
+        {
+            if (machine == null)
+            {
+                return;
+            }
+
+            if (working)
+            {
+                MachineHelper.LockModuleInv(machine);
+            }
+            else
+            {
+                MachineHelper.UnlockModuleInv(machine);
+            }
+
+            GameItem battery = batterySlot?.childItem;
+            if (battery != null)
+            {
+                if (working)
+                {
+                    GeneralHelper.LockItem(battery);
+                }
+                else if (GeneralHelper.IsItemLocked(battery))
+                {
+                    GeneralHelper.UnlockItem(battery);
+                }
+            }
+        }
+
         public void RefreshStatus()
         {
             if (statusText == null || machine == null)
@@ -276,6 +344,7 @@ namespace RelicArchive.Machines
                 return;
             }
 
+            SyncWorkingLocks(IsWorking());
             ApplyModuleEffects();
             int speed = machine.GetTagReadonly(MachineProgressHelper.CURRENT_PROCESSING_SPEED_TAG).GetInt();
             int power = MachineryHelper.GetMachinePowerUsage(machine);
@@ -299,6 +368,14 @@ namespace RelicArchive.Machines
 
             if (chip == null || !TryGetChipTarget(chip, out RelicDefinition def))
             {
+                if (chip != null && RelicProgrammableChipHelper.IsProgrammableChip(chip))
+                {
+                    statusText.SetText(LocUtil.Format(
+                        "mech_fab_prog_chip_blank",
+                        "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n集成芯片尚未激活配方，请点击芯片选择配方。",
+                        speed, power).Replace("\\n", "\n"));
+                    return;
+                }
                 statusText.SetText(LocUtil.Format(
                     RelicTextKeys.MachineFabIdle,
                     "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n请放入遗物制作芯片与对应材料（芯片不消耗）。",
@@ -360,20 +437,6 @@ namespace RelicArchive.Machines
                 return 0;
             }
 
-            var counts = new Dictionary<string, int>();
-            if (materialGrid?.childItems != null)
-            {
-                foreach (GameItem item in materialGrid.childItems)
-                {
-                    if (item == null || string.IsNullOrEmpty(item.identifier))
-                    {
-                        continue;
-                    }
-                    counts.TryGetValue(item.identifier, out int c);
-                    counts[item.identifier] = c + 1;
-                }
-            }
-
             int minBatches = int.MaxValue;
             foreach (var (itemId, reqCount) in reqs)
             {
@@ -381,7 +444,7 @@ namespace RelicArchive.Machines
                 {
                     continue;
                 }
-                counts.TryGetValue(itemId, out int have);
+                int have = MaterialCompactorHelper.CountUnits(materialGrid?.childItems, itemId);
                 int possible = have / reqCount;
                 if (possible < minBatches)
                 {

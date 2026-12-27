@@ -163,6 +163,7 @@ namespace RelicArchive.Core
         // ===== 遗物买家 =====
         public const string NpcBuyerNormalName = "npc_relic_buyer_normal_name";
         public const string NpcBuyerUpperName = "npc_relic_buyer_upper_name";
+        public const string NpcBuyerWealthyName = "npc_relic_buyer_wealthy_name";
         public const string BuyerNormalGreet = "buyer_normal_greet";
         public const string BuyerUpperGreet = "buyer_upper_greet";
     }

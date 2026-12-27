@@ -6,23 +6,36 @@ using UnityEngine;
 namespace RelicArchive.Machines
 {
     /// <summary>
-    /// 机器静态状态贴图切换器：
-    /// 不再循环播放帧动画；当机器运行中或内部放有物品时切换为工作态贴图（{id}_1），否则显示基础贴图（{id}）。
+    /// 机器贴图与帧动画控制器：
+    /// - 空闲时显示基础贴图（{id}）。
+    /// - 工作态（{id}_1 / {id}_2）若存在对应的 {key}__frames.png（或 {id}__frames.png）雪碧图，
+    ///   自动按 48×48 网格切片并通过原生 GameItemElement.ApplyAnimationFrame 以 ~8.3 FPS 循环播放，
+    ///   不修改 shape 与布局，确保动画播放期间可正常拖拽与存档。
     /// </summary>
     internal sealed class RelicMachineAnimator : MonoBehaviour
     {
         public const string AgingActiveTag = "RELIC_AGING_ACTIVE";
-        private const float CheckInterval = 0.25f;
+        private const int FrameSize = 48;
+        private const float FrameInterval = 0.12f; // ~8.3 FPS，适合 8 帧像素动画
+        private const float StateCheckInterval = 0.25f;
 
         private sealed class MachineEntry
         {
             public WeakReference<GameItem> MachineRef;
             public Func<bool> HasItemChecker;
             public Func<string> KeyResolver;
+            public string LastBaseKey;
+            public int FrameIndex;
+            public bool PlayingFrames;
         }
 
         private static readonly List<MachineEntry> TrackedMachines = new List<MachineEntry>();
-        private float timer;
+        private static readonly Dictionary<string, List<Sprite>> SlicedSheets = new Dictionary<string, List<Sprite>>();
+        private static readonly HashSet<string> MissingSheets = new HashSet<string>();
+
+        private float frameTimer;
+        private float stateTimer;
+        private RelicMachineAnimator() { }
 
         public static void Register(GameItem machine, Func<bool> hasItemChecker = null, Func<string> keyResolver = null)
         {
@@ -71,6 +84,8 @@ namespace RelicArchive.Machines
             {
                 return;
             }
+            SlicedSheets.Clear();
+            MissingSheets.Clear();
             GameObject go = new GameObject("RelicMachineAnimator");
             DontDestroyOnLoad(go);
             instance = go.AddComponent<RelicMachineAnimator>();
@@ -78,15 +93,33 @@ namespace RelicArchive.Machines
 
         private void Update()
         {
-            timer += Time.unscaledDeltaTime;
-            if (timer < CheckInterval)
+            float dt = Time.unscaledDeltaTime;
+            frameTimer += dt;
+            stateTimer += dt;
+
+            bool advanceFrame = frameTimer >= FrameInterval;
+            bool checkState = stateTimer >= StateCheckInterval;
+            if (!advanceFrame && !checkState)
             {
                 return;
             }
-            timer = 0f;
+            if (advanceFrame)
+            {
+                frameTimer = 0f;
+            }
+            if (checkState)
+            {
+                stateTimer = 0f;
+            }
 
             string modId = ModContext.ModId;
             if (string.IsNullOrEmpty(modId))
+            {
+                return;
+            }
+
+            LoadedMod loadedMod = ModLoader.Mods.Find(m => m.Manifest != null && m.Manifest.ID == modId);
+            if (loadedMod == null)
             {
                 return;
             }
@@ -100,24 +133,144 @@ namespace RelicArchive.Machines
                     continue;
                 }
 
-                string targetKey;
+                string baseKey;
                 if (entry.KeyResolver != null)
                 {
-                    targetKey = entry.KeyResolver();
+                    baseKey = entry.KeyResolver();
                 }
                 else
                 {
                     bool active = IsWorking(machine) || (entry.HasItemChecker != null && entry.HasItemChecker());
-                    targetKey = active
-                        ? $"{machine.identifier}_1"
-                        : machine.identifier;
+                    baseKey = active ? $"{machine.identifier}_1" : machine.identifier;
                 }
 
-                if (!string.Equals(machine.spritePath, targetKey, StringComparison.Ordinal))
+                bool stateChanged = !string.Equals(entry.LastBaseKey, baseKey, StringComparison.Ordinal);
+                bool isIdle = string.Equals(baseKey, machine.identifier, StringComparison.Ordinal);
+                List<Sprite> frames = isIdle ? null : GetOrSliceFrames(loadedMod, machine.identifier, baseKey);
+
+                if (frames != null && frames.Count > 0)
                 {
-                    machine.SetSpriteAndShapeFromMod(modId, targetKey);
-                    machine.SetShape(new GridShapeBuilder(3, 3).SetDataFill(3, 3, 1));
+                    if (stateChanged)
+                    {
+                        entry.FrameIndex = 0;
+                    }
+                    else if (advanceFrame)
+                    {
+                        entry.FrameIndex = (entry.FrameIndex + 1) % frames.Count;
+                    }
+                    entry.LastBaseKey = baseKey;
+                    entry.PlayingFrames = true;
+                    ((GameItemElement)machine).ApplyAnimationFrame(frames[entry.FrameIndex]);
                 }
+                else
+                {
+                    if (stateChanged || entry.PlayingFrames)
+                    {
+                        entry.LastBaseKey = baseKey;
+                        entry.PlayingFrames = false;
+                        if (loadedMod.Sprites.TryGetValue(baseKey, out Sprite staticSprite) && staticSprite != null)
+                        {
+                            ((GameItemElement)machine).ApplyAnimationFrame(staticSprite);
+                        }
+                    }
+                }
+            }
+        }
+
+        private static List<Sprite> GetOrSliceFrames(LoadedMod loadedMod, string machineId, string baseKey)
+        {
+            string sheetKey = baseKey + "__frames";
+            if (SlicedSheets.TryGetValue(sheetKey, out List<Sprite> cached))
+            {
+                return cached;
+            }
+
+            if (!MissingSheets.Contains(sheetKey) && loadedMod.Sprites.TryGetValue(sheetKey, out Sprite sheetSprite) && sheetSprite != null)
+            {
+                List<Sprite> sliced = SliceSheet(sheetSprite);
+                SlicedSheets[sheetKey] = sliced;
+                return sliced;
+            }
+            MissingSheets.Add(sheetKey);
+
+            // 单核心机器兼容：{id}__frames 作为 {id}_1 的雪碧图
+            if (!string.Equals(baseKey, machineId, StringComparison.Ordinal))
+            {
+                string fallbackSheetKey = machineId + "__frames";
+                if (SlicedSheets.TryGetValue(fallbackSheetKey, out List<Sprite> fallbackCached))
+                {
+                    return fallbackCached;
+                }
+                if (!MissingSheets.Contains(fallbackSheetKey) && loadedMod.Sprites.TryGetValue(fallbackSheetKey, out Sprite fbSprite) && fbSprite != null)
+                {
+                    List<Sprite> sliced = SliceSheet(fbSprite);
+                    SlicedSheets[fallbackSheetKey] = sliced;
+                    return sliced;
+                }
+                MissingSheets.Add(fallbackSheetKey);
+            }
+
+            return null;
+        }
+
+        private static List<Sprite> SliceSheet(Sprite sheetSprite)
+        {
+            Texture2D tex = sheetSprite.texture;
+            if (tex == null || tex.width < FrameSize || tex.height < FrameSize)
+            {
+                return null;
+            }
+
+            int cols = tex.width / FrameSize;
+            int rows = tex.height / FrameSize;
+            float ppu = sheetSprite.pixelsPerUnit > 0f ? sheetSprite.pixelsPerUnit : 16f;
+            List<Sprite> frames = new List<Sprite>(cols * rows);
+
+            for (int r = 0; r < rows; r++)
+            {
+                int y = tex.height - (r + 1) * FrameSize;
+                for (int c = 0; c < cols; c++)
+                {
+                    int x = c * FrameSize;
+                    if (!HasVisiblePixel(tex, x, y, FrameSize, FrameSize))
+                    {
+                        continue;
+                    }
+
+                    Sprite frame = Sprite.Create(
+                        tex,
+                        new Rect(x, y, FrameSize, FrameSize),
+                        new Vector2(0.5f, 0.5f),
+                        ppu,
+                        0,
+                        SpriteMeshType.FullRect);
+                    frame.name = $"{sheetSprite.name}_f{frames.Count}";
+                    frames.Add(frame);
+                }
+            }
+
+            return frames.Count > 0 ? frames : null;
+        }
+
+        private static bool HasVisiblePixel(Texture2D tex, int rx, int ry, int rw, int rh)
+        {
+            try
+            {
+                for (int y = ry; y < ry + rh; y += 4)
+                {
+                    for (int x = rx; x < rx + rw; x += 4)
+                    {
+                        if (tex.GetPixel(x, y).a > 0.01f)
+                        {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+            catch
+            {
+                return true;
             }
         }
 

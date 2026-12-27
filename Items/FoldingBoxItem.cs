@@ -11,8 +11,8 @@ namespace RelicArchive.Items
     {
         public const int AncientBasePrice = 1100;
         public const int SimpleBasePrice = 750;
-        private const int SimpleInnerW = 10;
-        private const int SimpleInnerH = 10;
+        private const int SimpleInnerW = 6;
+        private const int SimpleInnerH = 6;
 
         public static GameItem CreateAncientFoldingBox()
         {
@@ -50,7 +50,7 @@ namespace RelicArchive.Items
         {
             GameGridInventory innerGrid = new GameGridInventory(SimpleInnerW, SimpleInnerH);
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
-                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel", "折叠保鲜空间 (10×10)"), innerGrid, "folding_box"));
+                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel", "折叠保鲜空间 (6×6)"), innerGrid, "folding_box"));
 
             GameItem box = ItemDirectory.CreateEmptyItem()
                 .SetName(LocUtil.Get($"item_{RelicItemIds.SimpleFoldingBox}_name", "简易空间折叠匣"));
@@ -59,7 +59,7 @@ namespace RelicArchive.Items
             box.SetShape(new GridShapeBuilder(3, 2).SetDataFill(3, 2, 1));
             box.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.SimpleFoldingBox}_desc",
-                "艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 10×10 内部储物空间，且自带低温保鲜力场。");
+                "艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 6×6 内部储物空间，且自带低温保鲜力场。");
             box.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.SimpleFoldingBox}_flavor",
                 "无需密码与声纹即可直接开启，食物放进去再久也不会变质。");

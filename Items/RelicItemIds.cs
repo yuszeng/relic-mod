@@ -14,6 +14,10 @@ namespace RelicArchive.Items
         public const string TagSealedBlock = "RELIC_SEALED_BLOCK_TAG";
         public const string TagRelicChip = "RELIC_CHIP_TAG";
         public const string TagChipTargetRelic = "RELIC_CHIP_TARGET_ID_STRING";
+        public const string TagProgrammableRelicChip = "RELIC_PROGRAMMABLE_CHIP_TAG";
+        public const string TagProgrammableChipMemory = "RELIC_PROGRAMMABLE_CHIP_MEMORY_STRING";
+        public const string TagProgrammableChipActive = "RELIC_PROGRAMMABLE_CHIP_ACTIVE_STRING";
+        public const string TagProgrammableChipCopiedTags = "RELIC_PROGRAMMABLE_CHIP_COPIED_TAGS_STRING";
         public const string TagIceCategory = "RELIC_CAT_ICE_TAG";
         public const string TagEarthCategory = "RELIC_CAT_EARTH_TAG";
         public const string TagQuality = "RELIC_QUALITY_INT";
@@ -30,6 +34,14 @@ namespace RelicArchive.Items
         public const string TagMutantGood = "RELIC_MUTANT_GOOD";
         public const string TagMutantBad = "RELIC_MUTANT_BAD";
         public const string TagMutantGrowth = "RELIC_MUTANT_GROWTH_INT";
+        public const string TagCompactedRelicPack = "RELIC_COMPACTED_PACK_TAG";
+        public const string TagCompactedRelicCount = "RELIC_COMPACTED_PACK_COUNT_INT";
+        public const string TagCompactedRelicTargetId = "RELIC_COMPACTED_PACK_TARGET_STRING";
+        public const string TagRelicScanned = "RELIC_SCANNED_TAG";
+
+        // ---- 遗物压缩耗材包 ----
+        public const string CompactedElecComp = "relic_compacted_elec_comp";
+        public const string CompactedMetalPart = "relic_compacted_metal_part";
 
         // ---- 8 种封存物品 ----
         public const string IceBlock1 = "relic_ice_block_1";
@@ -49,14 +61,18 @@ namespace RelicArchive.Items
         public const string ChargerMachine = "relic_charger_machine";
         public const string FurnaceMachine = "relic_furnace_machine";
 
-        // ---- 灯牌、书籍与剧情道具 ----
+        // ---- 灯牌、鉴定仪、书籍与剧情道具 ----
         public const string RelicSign = "relic_sign";
+        public const string RelicBuySign = "relic_buy_sign";
+        public const string RelicScanner = "relic_scanner";
         public const string RelicGuide = "relic_guide";
         public const string RelicEncyclopedia = "relic_encyclopedia";
         public const string StoryPager = "relic_story_pager";
+        public const string MinerCard = "relic_card_miner";
 
-        // ---- 研究解锁配方芯片 ----
+        // ---- 研究解锁配方芯片与集成芯片 ----
         public const string HydroreedFilterChip = "relic_chip_hydroreed_filter";
+        public const string ProgrammableRelicChip = "relic_programmable_chip";
 
         // ---- 修复后的可用旧时代设备 ----
         public const string RepairedEnergyCell = "relic_repaired_energy_cell";

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RelicArchive.Core;
+using RelicArchive.Story;
 
 namespace RelicArchive.Domain
 {
@@ -49,7 +50,7 @@ namespace RelicArchive.Domain
         }
 
         /// <summary>
-        /// 出卖山姆路线下无法制造顶级遗物；保护路线可制造全部 20 种遗物。
+        /// 出卖山姆路线下，需艾琳娜继承意志并出售顶级芯片后才可制造顶级遗物；保护路线可制造全部遗物。
         /// </summary>
         public static bool CanFabricate(RelicTier tier)
         {
@@ -57,7 +58,7 @@ namespace RelicArchive.Domain
             {
                 return true;
             }
-            return GetStatus() != SamRouteStatus.Betrayed;
+            return GetStatus() == SamRouteStatus.Protected || RelicQuestState.HasResearcherSoldTopChipsOnce();
         }
     }
 
@@ -69,52 +70,51 @@ namespace RelicArchive.Domain
         private static readonly List<(string itemId, int count)> IceLow = new List<(string, int)>
         {
             ("common_electronic", 1),
-            ("scrap_metal", 1),
+            ("printer_plastic", 2),
         };
 
         private static readonly List<(string itemId, int count)> IceMid = new List<(string, int)>
         {
             ("common_electronic", 2),
-            ("wire", 1),
+            ("printer_plastic", 2),
         };
 
         private static readonly List<(string itemId, int count)> IceHigh = new List<(string, int)>
         {
             ("metal_ingot", 3),
             ("common_electronic", 3),
-            ("wire", 1),
+            ("printer_plastic", 2),
         };
 
         private static readonly List<(string itemId, int count)> IceTop = new List<(string, int)>
         {
             ("metal_ingot", 4),
-            ("common_electronic", 4),
-            ("wire", 2),
+            ("common_electronic", 5),
+            ("printer_plastic", 2),
         };
 
         private static readonly List<(string itemId, int count)> EarthLow = new List<(string, int)>
         {
             ("scrap_metal", 3),
-            ("printer_plastic", 1),
+            ("printer_plastic", 2),
         };
 
         private static readonly List<(string itemId, int count)> EarthMid = new List<(string, int)>
         {
             ("metal_ingot", 1),
-            ("printer_plastic", 2),
-            ("wire", 1),
+            ("printer_plastic", 3),
         };
 
         private static readonly List<(string itemId, int count)> EarthHigh = new List<(string, int)>
         {
-            ("metal_ingot", 5),
+            ("metal_ingot", 4),
+            ("printer_plastic", 4),
         };
 
         private static readonly List<(string itemId, int count)> EarthTop = new List<(string, int)>
         {
-            ("metal_ingot", 6),
-            ("scrap_metal", 4),
-            ("wire", 1),
+            ("metal_ingot", 7),
+            ("printer_plastic", 3),
         };
 
         public static List<(string itemId, int count)> GetMaterials(RelicCategory category, RelicTier tier)
@@ -159,11 +159,11 @@ namespace RelicArchive.Domain
         {
             switch (tier)
             {
-                case RelicTier.Low: return 80;
-                case RelicTier.Mid: return 180;
-                case RelicTier.High: return 350;
+                case RelicTier.Low: return 60;
+                case RelicTier.Mid: return 140;
+                case RelicTier.High: return 320;
                 case RelicTier.Top: return 650;
-                default: return 80;
+                default: return 60;
             }
         }
     }

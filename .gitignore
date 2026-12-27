@@ -5,3 +5,5 @@ obj/
 .DS_Store
 
 vanilla_assets/items/
+*.local.bat
+*.local.*

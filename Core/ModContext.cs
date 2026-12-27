@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace RelicArchive.Core
 {
     /// <summary>
@@ -45,6 +47,24 @@ namespace RelicArchive.Core
                 item.SetShape(new GridShapeBuilder(gridWidth, gridHeight).SetDataFill(gridWidth, gridHeight, 1));
             }
             return item;
+        }
+
+        public static bool TryGetModSprite(string modSpriteKey, out Sprite sprite)
+        {
+            sprite = null;
+            if (string.IsNullOrEmpty(modSpriteKey) || ModLoader.Mods == null)
+            {
+                return false;
+            }
+
+            LoadedMod loadedMod = ModLoader.Mods.Find(m => m.Manifest != null && m.Manifest.ID == ModId);
+            if (loadedMod != null && loadedMod.Sprites != null && loadedMod.Sprites.TryGetValue(modSpriteKey, out Sprite found) && found != null)
+            {
+                sprite = found;
+                return true;
+            }
+
+            return false;
         }
     }
 }

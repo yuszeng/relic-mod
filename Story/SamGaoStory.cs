@@ -43,6 +43,7 @@ namespace RelicArchive.Story
             int samStage = RelicSaveData.GetInt(SamStoryStageKey, 0);
 
             if (dow == 5 &&
+                day >= 12 &&
                 samStatus != SamRouteStatus.Betrayed &&
                 !(samStage == 3 && samStatus == SamRouteStatus.Undecided) &&
                 RelicSaveData.GetInt(SamVisitDayKey, -1) != day)
@@ -96,12 +97,12 @@ namespace RelicArchive.Story
                     tail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        "老板！我回来啦！多亏你上次替我挡下那位警官。",
-                        "我在拾荒场把那批带老研究所序列号的芯片全拆了熔掉，又托关系把登记记录抹干净。",
-                        "现在风头彻底过去了，稽查队已经结案撤人啦！",
+                        LocUtil.Get("sam_escaped_1", "老板！我回来啦！多亏你上次替我挡下那位警官。"),
+                        LocUtil.Get("sam_escaped_2", "我在拾荒场把那批带老研究所序列号的芯片全拆了熔掉，又托关系把登记记录抹干净。"),
+                        LocUtil.Get("sam_escaped_3", "现在风头彻底过去了，稽查队已经结案撤人啦！"),
                         hasGoods
-                            ? "制作机和全套芯片我都直接摆你柜台上了，需要啥自己挑！"
-                            : "看你之前把制作机和全套芯片都收齐了，今天我纯粹来给你报个平安！");
+                            ? LocUtil.Get("sam_escaped_4_goods", "制作机和全套芯片我都直接摆你柜台上了，需要啥自己挑！")
+                            : LocUtil.Get("sam_escaped_4_empty", "看你之前把制作机和全套芯片都收齐了，今天我纯粹来给你报个平安！"));
                 }
                 else if (hasGoods)
                 {
@@ -120,6 +121,7 @@ namespace RelicArchive.Story
                 }
                 else
                 {
+                    string[] idleKeys = { "sam_idle_gossip_1", "sam_idle_gossip_2", "sam_idle_gossip_3" };
                     string[] idleGossips =
                     {
                         "老板，看你货架上制作机和全套芯片都齐活了，我今天纯粹来串个门～\n对了，听说常来你这儿的那位大研究家当年在研究所熬夜写报告写到崩溃，把咖啡全泼在了档案上，差点连夜辞职呢哈哈！",
@@ -130,7 +132,7 @@ namespace RelicArchive.Story
                     tail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        idleGossips[dayIdx].Split('\n'));
+                        LocUtil.Get(idleKeys[dayIdx], idleGossips[dayIdx]).Split('\n'));
                 }
                 AttachSamPostDialogue(client, tail, name, () =>
                 {
@@ -171,8 +173,8 @@ namespace RelicArchive.Story
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { "谢啦老板，货真价实，拿回去就能直接开工！" },
-                new[] { "今天就先到这儿，有新路子我再来找你。" });
+                new[] { LocUtil.Get("sam_trade_accept", "谢啦老板，货真价实，拿回去就能直接开工！") },
+                new[] { LocUtil.Get("sam_trade_done", "今天就先到这儿，有新路子我再来找你。") });
             client.CompleteClientCreation(false);
             return client;
         }
@@ -188,15 +190,15 @@ namespace RelicArchive.Story
                 ? RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "又见面啦，老板！上次说的「遗物制作机」和仿制芯片渠道，考虑得怎么样了？",
-                    "只要付一次解锁费，我就把制作机搬进你仓库，仿制芯片也全给你摆柜台上！")
+                    LocUtil.Get("sam_stage0_revisit_1", "又见面啦，老板！上次说的「遗物制作机」和仿制芯片渠道，考虑得怎么样了？"),
+                    LocUtil.Get("sam_stage0_revisit_2", "只要付一次解锁费，我就把制作机搬进你仓库，仿制芯片也全给你摆柜台上！"))
                 : RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
                     LocUtil.Get(RelicTextKeys.SamStage0Line1, "老板，初次见面，我叫山姆·高！听说最近常有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？"),
-                    "哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。",
-                    "我手里留着当年实验室流出来的遗物制作机和仿制芯片。",
-                    "只要付一次解锁费，我就把货源全给你摆上！");
+                    LocUtil.Get("sam_stage0_line2", "哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。"),
+                    LocUtil.Get("sam_stage0_line3", "我手里留着当年实验室流出来的遗物制作机和仿制芯片。"),
+                    LocUtil.Get("sam_stage0_line4", "只要付一次解锁费，我就把货源全给你摆上！"));
             AttachSamPostDialogue(client, tail, name, () =>
             {
                 RelicSaveData.SetInt(SamStoryStageKey, 1);
@@ -211,11 +213,11 @@ namespace RelicArchive.Story
                 client.mainDialogue,
                 name,
                 hasGoods
-                    ? "又见面啦，老板！今天我也带了批仿制芯片过来。"
-                    : "又见面啦，老板！看你上次把常规仿制芯片都收齐了，今天我主要来跟你透个信。",
-                "跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走。",
-                "说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。",
-                "坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，风声要是再紧点，我可能得避一避。");
+                    ? LocUtil.Get("sam_stage1_open_goods", "又见面啦，老板！今天我也带了批仿制芯片过来。")
+                    : LocUtil.Get("sam_stage1_open_empty", "又见面啦，老板！看你上次把常规仿制芯片都收齐了，今天我主要来跟你透个信。"),
+                LocUtil.Get("sam_stage1_line2", "跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走。"),
+                LocUtil.Get("sam_stage1_line3", "说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。"),
+                LocUtil.Get("sam_stage1_line4", "坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，风声要是再紧点，我可能得避一避。"));
             AttachSamPostDialogue(client, tail, name, () =>
             {
                 RelicSaveData.SetInt(SamStoryStageKey, 2);
@@ -232,8 +234,8 @@ namespace RelicArchive.Story
                 LocUtil.Get(RelicTextKeys.SamStage2Line1, "老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。"),
                 hasGoods
                     ? LocUtil.Get(RelicTextKeys.SamStage2Line2, "我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！")
-                    : "今天我也没带新货，专门过来给你打声招呼，我得先去拾荒场避避风头！",
-                "要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！");
+                    : LocUtil.Get("sam_stage2_line2_empty", "今天我也没带新货，专门过来给你打声招呼，我得先去拾荒场避避风头！"),
+                LocUtil.Get("sam_stage2_line3", "要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！"));
             AttachSamPostDialogue(client, tail, name, () =>
             {
                 int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
@@ -293,7 +295,7 @@ namespace RelicArchive.Story
                             unlockNode.NextDialogue(),
                             name,
                             LocUtil.Get(RelicTextKeys.SamUnlockSuccess, "痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，随时来我这儿都能再补买。"),
-                            "仿制芯片我也一并给你摆柜台上了，慢慢挑！"),
+                            LocUtil.Get("sam_unlock_success_2", "仿制芯片我也一并给你摆柜台上了，慢慢挑！")),
                         client,
                         onEnterShop);
                 });
@@ -304,7 +306,7 @@ namespace RelicArchive.Story
                 Dialogue skipTail = RelicDialogueHelper.ChainLines(
                     skipNode.NextDialogue(),
                     name,
-                    "行吧，买卖不成仁义在，先不急着上设备也没事。",
+                    LocUtil.Get("sam_skip_reply_1", "行吧，买卖不成仁义在，先不急着上设备也没事。"),
                     LocUtil.Get(RelicTextKeys.SamSkipReply, "等什么时候想开仿制生产线了，下回再找我解锁呗！"));
                 skipTail.SetEndAction(delegate
                 {
@@ -329,8 +331,8 @@ namespace RelicArchive.Story
             Dialogue officerTail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                "例行盘查。我们正在追查一批流出的旧时代加密芯片。",
-                "有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？");
+                LocUtil.Get("officer_greet_1", "例行盘查。我们正在追查一批流出的旧时代加密芯片。"),
+                LocUtil.Get("officer_greet_2", "有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？"));
 
             RelicDialogueHelper.AddBranch(
                 officerTail,
@@ -363,31 +365,15 @@ namespace RelicArchive.Story
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { "谢啦老板，货真价实，拿回去就能直接开工！" },
-                new[] { "今天就先到这儿，有新路子我再来找你。" });
+                new[] { LocUtil.Get("sam_trade_accept", "谢啦老板，货真价实，拿回去就能直接开工！") },
+                new[] { LocUtil.Get("sam_trade_done", "今天就先到这儿，有新路子我再来找你。") });
             client.CompleteClientCreation(false);
             return client;
         }
 
         private static bool HasAnySamGoodsToSell()
         {
-            if (PlayerStore.Instance == null || !RelicQuestState.IsFabricatorUnlocked())
-            {
-                return false;
-            }
-            if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
-            {
-                return true;
-            }
-            foreach (RelicDefinition relic in RelicCatalog.Relics)
-            {
-                if (SamRouteState.CanPurchaseChip(relic.Tier) &&
-                    !PlayerStore.Instance.IsPlayerOwnThisItem(relic.ChipId))
-                {
-                    return true;
-                }
-            }
-            return false;
+            return PlayerStore.Instance != null && RelicQuestState.IsFabricatorUnlocked();
         }
 
         private static void StockSamGoods()
@@ -397,17 +383,15 @@ namespace RelicArchive.Story
                 return;
             }
 
-            if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
-            {
-                PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
-            }
+            PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
+            PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
             foreach (RelicDefinition relic in RelicCatalog.Relics)
             {
                 if (!SamRouteState.CanPurchaseChip(relic.Tier))
                 {
                     continue;
                 }
-                if (!PlayerStore.Instance.IsPlayerOwnThisItem(relic.ChipId))
+                if (!RelicProgrammableChipHelper.HasOwnedOrMemorizedChip(relic.ChipId))
                 {
                     PlayerStore.Instance.AddDirectSellingItemToTable(relic.ChipId);
                 }

@@ -62,7 +62,9 @@ namespace RelicArchive.Machines
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
             RelicMachineAnimator.SetActiveChecker(machine, () =>
-                chamberGrid.childItems != null && chamberGrid.childItems.Count > 0);
+                RelicMachineCommon.IsPowered(machine, batterySlot)
+                && chamberGrid.childItems != null
+                && chamberGrid.childItems.Count > 0);
             return machine;
         }
     }
@@ -113,7 +115,7 @@ namespace RelicArchive.Machines
                     RelicStateHelper.AddAgingNight(relic, 1);
                 }
 
-                ModContext.Log?.Log($"AgingMachine aged {relics.Count} relic(s) by 1 night (+{RelicBalance.AgingValuePerNight}/ea).");
+                ModContext.Log?.Log($"AgingMachine aged {relics.Count} relic(s) by 1 night (+3%/ea, min +5).");
                 RefreshStatus();
             }
             catch (Exception ex)
@@ -130,7 +132,7 @@ namespace RelicArchive.Machines
             }
 
             List<GameItem> relics = GetAgeableRelicsInChamber();
-            string header = LocUtil.Format(RelicTextKeys.MachineAgingHeader, "做旧收益: +{0}/晚 (上限 {1} 晚)", RelicBalance.AgingValuePerNight, RelicStateHelper.MaxAgingNights);
+            string header = LocUtil.Format(RelicTextKeys.MachineAgingHeader, "做旧收益: +3%/晚 (保底+5, 上限 {0} 晚)", RelicStateHelper.MaxAgingNights);
             if (relics.Count == 0)
             {
                 machine.ModifyTag(RelicMachineAnimator.AgingActiveTag, s => s.Enable().SetInt(0));

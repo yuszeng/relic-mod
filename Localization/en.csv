@@ -117,8 +117,8 @@ item_relic_earth_hist_doc_name,Ancient Historical Document
 item_relic_earth_hist_doc_desc,Sealed mining survey memorials and court chronicles on preserved parchment.
 item_relic_earth_hist_doc_flavor,A recurring line reads: "The lower shafts grow hotter, yet the crystals shine brighter. His Majesty orders deeper digs."
 item_relic_earth_leyline_compass_name,Ancient Leyline Compass
-item_relic_earth_leyline_compass_desc,Mithril and mana-crystal compass tuned to trace subterranean leyline currents and rich veins.
-item_relic_earth_leyline_compass_flavor,Its needle is jammed in the crimson "Leyline Frenzy" zone, frozen mid-tremor before the collapse.
+item_relic_earth_leyline_compass_desc,A mithril-and-mana-crystal leyline instrument that channels magic into a sealed block, transmuting and reshaping the matter inside into higher-tier ancient relics.
+item_relic_earth_leyline_compass_flavor,To ancient leyline arts, what lies inside a sealed block is never fixed—with enough mana, even plain earth can be transmuted into treasure.
 item_relic_earth_pocket_watch_name,Ancient Mechanical Pocket Watch
 item_relic_earth_pocket_watch_desc,Engraved brass watch driven by clockwork and a tiny mana-stone, marking hours and astral tides.
 item_relic_earth_pocket_watch_flavor,Inscribed inside the lid: "Earthfire has reached the third shaft. May this watch stop in peaceful times."
@@ -153,18 +153,24 @@ item_relic_earth_lost_crown_flavor,Soot clings permanently to its gold filigree�
 npc_relic_excavator_name,Relic Excavator
 npc_relic_excavator_greet,Just pried a few sealed blocks out of the old-world strata—take your pick.
 npc_relic_excavator_offer,No need to buy the whole lot—pick whichever blocks you like.
-network_relic_group_title,Relic Mining
-network_miner_unlock_title,Miner Crew Contact (Call 8842)
-network_miner_unlock_desc,Establish contact with Wilde's old-world mining crew. Once unlocked, dial 8842 to pay 100 for a 1-day expedition delivering 0-3 sealed blocks for sale.
-npc_relic_miner_crew_name,Relic Miner Crew
-phone_miner_cooldown,Still digging down in the old strata, boss. Check back in {0} day(s).
-phone_miner_pending,This haul is already on its way—we'll drop it off first thing tomorrow morning.
-phone_miner_greet,Yeah? Wilde sent you, right? We're ready to head down anytime for {0} cash.
-phone_miner_choice_hire,Hire Miners (Pay {0})
-phone_miner_choice_hangup,Hang up
-phone_miner_no_cash,You don't have {0} cash on hand, boss. Call back when you've got it.
-phone_miner_hired_ok,Got the cash! We're heading down now—a courier will bring the haul to your counter in 1 day.
-phone_miner_bye,Alright, dial 8842 whenever you need a dig.
+network_relic_group_title,Relic Expedition
+network_miner_unlock_title,Expedition Crew Contact (Call 8842)
+network_miner_unlock_desc,Establish contact with Wilde's old-world relic expedition crew. Unlocks Cutter and Calling Card; dial 8842 to dispatch teams to Froststar & Leyline ruins. Spend 500 total to unlock Heavy Squads.
+npc_relic_miner_crew_name,Relic Expedition Crew
+phone_miner_cooldown,The crew just got back from the ruins and is still resupplying. Call back in {0} day(s).
+phone_miner_pending,Your haul is already on the way to your shop.
+phone_miner_intro1,Yeah? You the shopkeeper Wilde sent over?
+phone_miner_intro2,We run salvage into the Froststar abyss and Leyline depths. Pay up front and we'll deliver sealed blocks in two days.
+phone_miner_regular1,Hey again. Looking for another ruin haul?
+phone_miner_ask,So, want us to send a squad out?
+phone_miner_ask_heavy,Good to hear from a regular. Standard squad, or should we roll out the heavy crew?
+phone_miner_choice_hire,Send a standard squad for {0} credits (3-5 blocks, 2-day delivery).
+phone_miner_choice_hire_heavy,Send the heavy squad for {0} credits (5-7 high-grade blocks, 2-day delivery).
+phone_miner_choice_hangup,Nothing for now. Hanging up.
+phone_miner_no_cash,You don't have {0} credits on hand, boss. Call back when you've got it.
+phone_miner_hired_ok,Got it. Squad's heading out now—delivery in two days.
+phone_miner_hired_heavy_ok,You got it. Heavy crew's heading straight for the core zone—delivery in two days.
+phone_miner_bye,Alright, call back anytime.
 item_relic_cutter_machine_name,Relic Cutter
 item_relic_cutter_machine_desc,Cuts open sealed ice and earth blocks to extract old-world relics. Drag electronic parts or wire onto it to upgrade and reduce damage chance.
 item_relic_cutter_machine_flavor,An archaeological rig combining precision lasers and cryo-vibration.
@@ -173,11 +179,11 @@ mech_label_material,Input
 mech_label_output,Output
 mech_label_status,Status
 mech_note_cutter_name,Relic Cutter Manual
-mech_note_cutter_body,切开机可将封存冰块或土块切开，取出内部封存的旧时代遗物。普通封存块工作量为12，极寒晶核与鎏金浮雕封存块为24。拖入电子元件或线缆可升级至Lv.3，将损坏率降为0%并消除切空概率。需要能量充足的电源。此机器可通过模组进行升级。\\n<i>[模组影响]:\\n效率: 功耗\\n性能: 每晚工作量（可跨块连切）\\n质量: 无影响</i>
+mech_note_cutter_body,Works overnight when powered, cutting sealed blocks top-to-bottom, left-to-right (12 work normal, 24 Cryo Core/Gilded Relief). Upgrades take 4/8/12 pts: Lv.0-2 accept wire/electronics (+1) or genuine Ancient Electronic Components (+3); Lv.2-3 requires genuine Ancient Electronic Components or their tray (+3). Lv.3 drops damage to 0% (5% on consigned cuts) and halves empty odds.\n[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Work per Night (carries over)\n  Quality: No Effect
 courier_miner_empty,Sorry boss, the tunnel collapsed this run—not a single decent sealed block came out!
-courier_miner_deliver,Boss, the crew dug up {0} sealed block(s) this run. They're on the counter for you to pick!
+courier_miner_deliver,Boss, our expedition salvaged {0} sealed block(s) from the Froststar and Leyline ruins. Pick what you want from the counter!
 item_relic_refurbish_machine_name,Relic Restorer
-item_relic_refurbish_machine_desc,Select target quality and click Restore to repair relics immediately (100% success). Normal: Scrap Metal x2 + Wire x1; Perfect: Scrap Metal x3 + Wire x2 + Common Electronic x1. Counterfeits cannot be restored.
+item_relic_refurbish_machine_desc,Select target quality to restore relics by workload (100% success). Normal (0/1) night: Scrap Metal x2 + Wire x1; Perfect (0/2) nights: Scrap Metal x3 + Wire x2 + Common Electronic x1 (High-tier relics also require Authentic Ancient Alloy Ingot x1). Counterfeits cannot be restored.
 item_relic_refurbish_machine_flavor,A precision archaeological restoration bench.
 item_relic_aging_machine_name,Relic Aging Chamber
 item_relic_aging_machine_desc,Adds 1 aging night (+10 flat final value, up to 10 nights) per night to non-consumable relics inside. Does not alter quality or authenticity; progress is kept if removed.
@@ -186,16 +192,19 @@ mech_label_relic_in,Relic
 mech_label_material_parts,Materials
 mech_label_aging_chamber,Chamber
 mech_note_refurbish_name,Restorer Manual
-mech_note_refurbish_body,修复机可将残缺或普通品质的遗物即时修复至普通或完美品质（100%成功，仿制品与完美品质不可修复）。需要废金属、线缆与电子元件作为耗材，在状态栏选择目标品质后点击开始修复。需要能量充足的电源。此机器无法通过模组进行升级。
+mech_note_refurbish_body,Restores Damaged or Normal authentic relics to Normal or Perfect by workload (100% success; counterfeits, Perfect relics, and Top-tier relics cannot be restored; Normal takes (0/1) night, Perfect takes (0/2) nights, and High-tier relics to Perfect also require 1 Authentic Ancient Alloy Ingot). Accepts loose or vanilla compacted Scrap Metal, Wire, and Electronics. Target cannot be switched while working. Needs sufficient power; no module slots.
 mech_label_control,Control
 mech_btn_restore,Restore
+mech_btn_cancel_restore,Cancel
 tt_relic_quality_damaged,Quality: Damaged
 tt_relic_quality_counterfeit,Quality: Counterfeit
 tt_relic_quality_normal,Quality: Normal
 tt_relic_quality_perfect,Quality: Perfect
 mech_note_aging_name,Aging Chamber Manual
-mech_note_aging_body,做旧机可对非消耗品遗物进行做旧处理，每晚固定增加10信用点最终售价（不改变品质与真伪，每件上限10晚，取出后保留已做旧晚数）。需要能量充足的电源。此机器无法通过模组进行升级。
+mech_note_aging_body,Ages non-consumable relics overnight, adding +3% BaseValue per night (min +5 credits/night, up to 10 nights) without altering quality or authenticity. Progress is kept if removed. Requires power; no module slots.
 type_relic_display,Old-World Relic
+type_relic_ice_display,Froststar Relic
+type_relic_earth_display,Leyline Relic
 restore_target_normal,Restore to Normal
 restore_target_perfect,Restore to Perfect
 item_relic_fabricator_machine_name,Relic Fabricator
@@ -203,10 +212,21 @@ item_relic_fabricator_machine_desc,Insert a relic chip and matching materials to
 item_relic_fabricator_machine_flavor,A reverse-engineered precision replicator tuned for old-world artifacts.
 mech_label_chip,Chip
 mech_note_fabricator_name,Fabricator Manual
-mech_note_fabricator_body,制作机可根据放入的遗物制作芯片与通用材料，自动制造对应的仿制遗物（芯片不会消耗）。工作量为24至96，需要能量充足的电源。此机器可通过模组进行升级。\\n<i>[模组影响]:\\n效率: 功耗\\n性能: 每晚制造进度\\n质量: 无影响</i>
+mech_note_fabricator_body,Works overnight when powered, using a Relic Chip (not consumed) and loose or compacted materials (24-96 work) to fabricate counterfeit relics.\n[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Fabrication Progress per Night\n  Quality: No Effect
 mech_fabricator_cancel_confirm,Cancel current fabrication? Consumed materials will not be refunded.
 item_relic_chip_fmt,Relic Chip ({0})
 item_relic_chip_desc,Insert into the Relic Fabricator to produce a counterfeit relic. Reusable and never consumed.
+item_relic_programmable_chip_name,Programmable Relic Chip
+item_relic_programmable_chip_desc,A blank Relic Chip with memory. Use it on another Relic Chip to scan its recipe, then activate this to select or switch recipes.
+tt_relic_prog_chip_active,Active Recipe: {0}
+tt_relic_prog_chip_blank,No Active Recipe
+tt_relic_prog_chip_memory,Recipes in Memory: {0}
+ui_relic_prog_chip_memory_title,Relic Recipes in Memory: {0}
+ui_relic_prog_chip_active,Active
+ui_relic_prog_chip_btn_delete,Delete
+ui_relic_prog_chip_btn_scan_all,Scan All Owned Relic Chips
+ui_relic_prog_chip_unknown,Unknown recipe ({0})
+mech_fab_prog_chip_blank,Idle | Speed: {0}/night | Power: {1}kJ\nNo recipe active on Programmable Chip. Activate the chip to select one.
 tt_chip_meta,Target: {0} | {1}
 tt_chip_sam_blocked,Current story route blocks Top-tier fabrication
 npc_relic_buyer_normal_name,Relic Browser
@@ -220,16 +240,16 @@ npc_relic_researcher_name,Elena
 npc_relic_researcher_greet,I'm acquiring ice-sealed tech relics. I brought an appraiser—I need authentic samples for reverse-engineering.
 npc_relic_sam_name,Sam Gao
 npc_relic_officer_name,Upper-Level Officer
-item_relic_sign_name,Relic Neon Sign
-item_relic_sign_desc,Place it in the Display Case to attract customers selling sealed relics.
+item_relic_sign_name,Sealed Block Neon Sign
+item_relic_sign_desc,Place it in the Showcase to attract excavators selling sealed ice and earth blocks.
 item_relic_repaired_energy_cell_name,Ancient Energy Battery
-item_relic_repaired_energy_cell_desc,An old-world high-density power cell restored with ancient parts. 300 kJ capacity, 20 kW output, self-charges +10 kJ per night.
+item_relic_repaired_energy_cell_desc,An old-world high-density power cell restored with ancient parts. 300 kJ capacity, 20 kW output, self-charges +3 kJ per night.
 item_relic_repaired_energy_cell_flavor,Its indicator glows a steady azure as its micro cryo-core slowly recharges itself.
 item_relic_repaired_neural_module_name,Ancient Omni System Module
 item_relic_repaired_neural_module_desc,A restored old-world neural bridge module compatible with any universal module bay: +50% Performance, +50% Efficiency, +50% Quality.
 item_relic_repaired_neural_module_flavor,Micro-fins and gold contacts hum back to life, far surpassing wasteland mods.
 tt_relic_repair_comp,With 5 genuine components and 5 genuine metal parts:\ndrag onto (or from) a Damaged Ancient Energy Cell\nor Damaged Ancient Omni-Module to repair.
-tt_relic_repair_battery,Repair with 5 genuine components & 5 metal parts:\ninto a 300 kJ Ancient Energy Battery\n(20 kW output, +10 kJ/night self-charge).
+tt_relic_repair_battery,Repair with 5 genuine components & 5 metal parts:\ninto a 300 kJ Ancient Energy Battery\n(20 kW output, +3 kJ/night self-charge).
 tt_relic_repair_module,Repair with 5 genuine components & 5 metal parts:\ninto an Ancient Omni-System Module\n(+50% performance / efficiency / quality).
 item_relic_chip_hydroreed_filter_name,3D Printer Chip (Hydroreed Filter)
 item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. Insert into the 3D Printer to print a Hydroreed Filter.
@@ -269,13 +289,13 @@ item_relic_ancient_folding_box_name,Ancient Spatial Folding Box
 item_relic_ancient_folding_box_desc,An old-world dimensional storage box forged from silver-gray folding alloy, bearing an upper-district family crest. Locked by dual voiceprint and password.
 item_relic_ancient_folding_box_flavor,A cold glint leaks from the seam—only the true owner knows the pass-phrase.
 item_relic_simple_folding_box_name,Simple Spatial Folding Box
-item_relic_simple_folding_box_desc,A low-spec civilian replica reverse-engineered by Elena: takes 3x2 slots while offering 10x10 internal storage with built-in preservation.
+item_relic_simple_folding_box_desc,A low-spec civilian replica reverse-engineered by Elena: takes 3x2 slots while offering 6x6 internal storage with built-in preservation.
 item_relic_simple_folding_box_flavor,Opens without a password, and food stored inside never spoils.
 item_relic_ancient_scapegoat_doll_name,Ancient Scapegoat Doll
 item_relic_ancient_scapegoat_doll_desc,A crude clay doll whose base bears an old-world upper-district curse seal, seemingly crafted to shift blame and misfortune.
 item_relic_ancient_scapegoat_doll_flavor,The base carving matches a miner family's heirloom badge—displaying it in the showcase may draw someone who knows its story.
 # Auto-synced keys (ZH placeholder pending EN translation)
-machine_aging_header,做旧收益: +{0}/晚 (上限 {1} 晚)
+machine_aging_header,Aging Bonus: +3%/night (min +5, max {0} nights)
 machine_aging_idle,待机: 请放入任意遗物
 machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
 machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
@@ -294,7 +314,8 @@ machine_fab_missing_mat,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ
 machine_fab_ready,就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ | 可连续制造: {3} 件
 machine_refurb_recipe_perfect,目标完美配方: 废金属×3 + 线缆×2 + 普通电子元件×1
 machine_refurb_recipe_normal,目标普通配方: 废金属×2 + 线缆×1
-machine_refurb_ready,就绪: 点击右侧按钮修复至 {0}
+machine_refurb_ready,Ready: Restore to {0} (0/{1}) nights
+mech_refurb_working,Restoring:\n({0}/{1}) nights
 machine_refurb_nopower,就绪: 缺少电力
 machine_refurb_idle,待机: 请放入待修复遗物
 machine_refurb_err_counterfeit,不可修复: 仿制品无法修复
@@ -303,36 +324,39 @@ machine_refurb_err_already_normal,不可修复: 已是普通品质，请切换�
 machine_refurb_missing_3,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}, 电子元件 {4}/{5}"
 machine_refurb_missing_2,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}"
 machine_idle_short,待机
-collector_stage_label_0,初级收藏
-collector_stage_label_1,稀有收藏
-collector_stage_label_2,顶级收藏
-collector_stage0_greet,哼，要不是听说你这间下层区小店居然能淘到像样的古董真品，本小姐才懒得踩着高跟鞋下来吹风呢。
-collector_stage0_task,先说好，我对那些冰冷的铁疙瘩没兴趣——本小姐只收藏从土块里挖出来的旧时代艺术与生活遗物，越有年代感越合我胃口。\n【{0}委托】帮我寻一件真品「{1}」过来。别让我等太久，我可没多少耐心哦？
-collector_stage0_ask,最近我正好在找一件货真价实的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，先看看你店里还有什么其他地脉遗迹藏品吧。
-collector_stage1_greet,哎呀，又见面了，小店主。可别露出那种自以为是的眼神啊——我才不是特意来看你的，只是上层区那帮土老帽的藏品实在俗气透顶。
-collector_stage1_task,上次从你这儿带回去的地脉遗迹遗物摆在客厅里意外地耐看，连我闺蜜都偷偷打听是从哪儿淘来的呢。\n【{0}委托】这次本小姐点名想要真品「{1}」，你应该不会让本小姐失望吧？
-collector_stage1_ask,对了，我这几天还想收一件「{0}」，必须是地脉遗迹的正经老货。不急着今天交货，下周我再来取，现在先看看你柜台上别的地脉遗物。
-collector_stage2_greet,啧，每周六都准时往你这小破店跑，搞得像是在约会一样……喂，不许偷笑，笨蛋！
-collector_stage2_task,不过说真的，只有你这儿的地脉遗迹遗物还保留着一点老时代的体温，跟上层区那些冷冰冰的复制品完全不一样。\n【{0}委托】把真品「{1}」送到我面前吧——要是办妥了，晚上请本小姐喝一杯也不是不行？
-collector_stage2_ask,最近还缺一件正经老货「{0}」就能凑齐我那面展柜了，你先替我留意着，下周我再来取。今天先逛逛你店里别的地脉遗物吧？
-collector_revisit_0_greet,又见面了，小店主。
-collector_revisit_0_ask,上次托你留意的地脉遗迹真品「{0}」，这次收到货了吗？
-collector_revisit_1_greet,哼，本小姐按约又来啦。
-collector_revisit_1_ask,上次要的那件正经老货「{0}」，这周应该替我寻到了吧？
-collector_revisit_2_greet,喂，小店主，我可是准时来验收啦。
-collector_revisit_2_ask,我那面展柜就差最后一件「{0}」了，这周拿到了吗？
-collector_all_done_1,哼，我又来淘货啦。
-collector_all_done_2,今天柜台上有什么稀罕的地脉遗迹老货，快拿出来给本小姐掌掌眼。
-collector_choice_submit,交付委托「{0}」（真品）
-collector_choice_submit_have,你要的那件「{0}」，我帮你留着呢
-collector_missing,噗，柜台后面空空如也嘛。真品「{0}」还没弄到手？仿制品可糊弄不了我的眼睛哦。算了，我先在店里逛逛，看看有没有别的地脉遗迹真货。
-collector_success_0_a,算你有点本事嘛！成色这么干净的原装「{0}」可不多见。
-collector_success_0_b,对了，下一件我想找地脉遗迹的正经老货「{0}」，给你时间慢慢收，下周我再来取，先逛逛你的货架。
-collector_success_1_a,嗯～摸起来质感真好，越来越懂本小姐的喜好了嘛。
-collector_success_1_b,最后还差一件货真价实的「{0}」，下周我再来取货，先去柜台前慢慢挑别的地脉遗物咯。
-collector_choice_not_yet,暂时还没收到，你先在店里逛逛
-collector_not_yet_reply,切，真可惜，我还以为你肯定已经拿到了呢。
-collector_not_yet_reply_2,行吧，货真价实的「{0}」急不来，我先看看你店里有没有别的地脉遗迹藏品。
+collector_stage_label_0,Junior Collection
+collector_stage_label_1,Rare Collection
+collector_stage_label_2,Master Collection
+collector_stage0_greet,"Hmph, if I hadn't heard your shabby little shop actually turns up decent antiques, I wouldn't be caught dead walking down to the lower level in heels."
+collector_stage0_task,"Let's get one thing straight—I have zero interest in cold chunks of metal. I only collect genuine leyline antiques with real history. Keep an eye out for a genuine '{1}' for me."
+collector_stage0_ask,"Listen up: I'm looking for a genuine '{0}'. You have a week—if you come up empty next week, hmph, I won't bother gracing your shop again! Let's see what other leyline relics you have."
+collector_stage1_greet,"Hmph, we meet again, shopkeeper. Don't get the wrong idea—I'm NOT here to see you! The collections up in the upper level are just hopelessly tacky."
+collector_stage1_task,"The piece I bought last time actually looks surprisingly nice in my parlor—even my friends were secretly asking about it... Not that I'm complimenting you! Anyway, I want a genuine '{1}' next."
+collector_stage1_ask,"Ahem—I'm also looking for a genuine leyline '{0}'. Don't misunderstand, I'm only giving you the chance out of convenience. I'll be back next week to inspect! Now let's see what else is on your counter."
+collector_stage2_greet,"Tch, coming down to your little shop every week makes it feel like a date... Hey! Stop smirking, you idiot! I'm only here for antiques!"
+collector_stage2_task,"Honestly though, only your leyline relics still carry the warmth of the old world—nothing like those soulless replicas upstairs. Find me a genuine '{1}' and maybe I'll begrudgingly praise you."
+collector_stage2_ask,"My display wall only needs one last genuine '{0}'—pull this off and I might even spare you a compliment! I'll check back next week; let's browse your other leyline pieces today."
+collector_revisit_0_greet,"Hmph, don't act like we're old friends."
+collector_revisit_0_ask,"The genuine leyline '{0}' I asked you to watch for—you haven't been slacking off, have you?"
+collector_revisit_1_greet,"I'm always punctual—you better not have wasted my trip."
+collector_revisit_1_ask,"The genuine '{0}' I requested last time—you managed to find it this week, right?"
+collector_revisit_2_greet,"Hey, dummy shopkeeper, I'm here for inspection—and it's NOT because I couldn't wait to see you!"
+collector_revisit_2_ask,"My display wall is just missing '{0}'—well, speak up! Did you get it?"
+collector_all_done_1,"Hmph, I was just passing through the lower level and decided to drop in."
+collector_all_done_2,"Show me whatever rare leyline antiques you've got on the counter today—and don't try passing off mediocre junk."
+collector_finish_3_a,"...Fine, I admit I didn't misjudge you! I can barely put this '{0}' down... H-hey, stop staring at me!"
+collector_finish_3_b,"My display wall is finally complete. I'll compare these against my family's old leyline catalog—ahem, even without commissions, I'll still drop by now and then, so don't you dare go out of business! Let's see what else is on your counter."
+collector_alchemy_route_hint,By the way, I dug through my family's antique catalog the other day and found a fascinating rumor: the Ancient Leyline Compasses and Illusion Ointments on the market burn out once their charges run dry, yet at its peak the earth civilization had a tuning apparatus powered by Eternal Fire—feed it arcane dust or ancient metal and it could repeatedly recharge high-tier compasses and leyline tools. Sadly, the core relics recording its design—like Leyline Alchemy Notes or Tuning Discs—haven't surfaced yet... If word ever gets out that they've appeared, I'm coming straight to you to hunt them down.
+collector_choice_submit,"Hand over genuine '{0}'"
+collector_choice_submit_have,"I've been holding that '{0}' for you"
+collector_missing,"Pfft, empty-handed! I asked for a genuine '{0}'—forgeries won't fool my eyes. Fine, I'll browse the shop anyway."
+collector_success_0_a,"Hmph, guess you do have a decent eye! A genuine '{0}' this clean is rare—I'll graciously accept it."
+collector_success_0_b,"Don't let it go to your head! Next I want a genuine leyline '{0}'. I'll be back next week to inspect—let me browse your shelves first."
+collector_success_1_a,"Hmm... the craftsmanship is surprisingly lovely. I-I'm not saying you know my taste—you just got lucky!"
+collector_success_1_b,"Just one last genuine '{0}' left—don't drop the ball! I'll collect it next week; let me check your other leyline pieces."
+collector_choice_not_yet,"Not yet—feel free to browse first"
+collector_not_yet_reply,"Tch, how useless—I thought for sure you'd have it by now..."
+collector_not_yet_reply_2,"Fine, fine, a genuine '{0}' takes time—I'll let you off the hook this once! Let's see what other leyline relics you have."
 collector_choice_refresh_btn,刷新委托目标
 collector_choice_refresh,换一个委托目标
 collector_refresh_reply,真拿你没办法，那就顺着你的意思换成「{0}」（真品）好了。别想偷懒，我先看看你店里的地脉遗迹遗物。
@@ -359,28 +383,28 @@ researcher_sam_concern,对了……听说以前在研究所共事过的那位老
 researcher_choice_submit_btn,提交「{0}」（真品）
 researcher_choice_submit,提交研究样本「{0}」（真品）
 researcher_missing,唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。
-researcher_tech_unlock_msg,As a special bonus for completing the project, I've secured an extra {0} credits research grant for you.
+researcher_tech_unlock_msg,I heard that ancient civilization not only built the Ancient Energy Cell, but also had a mass-production process for batteries—one we could recreate with their old tech notes, chips, or hard drives. None of those relics have been discovered yet, so I'm still investigating; for now, please accept {0} credits as your research reward.
 researcher_complete_0_a,数据核验完全吻合！这是 {0} 信用点研究拨款。
 researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。
 researcher_complete_1_a,太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。
 researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。
-researcher_complete_2_a,终于完成了……这是 {0} 信用点研究拨款，请收下。
-researcher_complete_2_b,以后我不用再为实验样本奔波了，先看看你柜台上还有什么寒星遗迹遗物吧。
+researcher_complete_2_a,It's finally done... Here is {0} credits for the commission sample.
+researcher_complete_2_b,If relics capable of recreating that battery tech ever surface on the market, I'll come ask for your help collecting them! For now, let me see what other cryo-ruin relics you have on display.
 researcher_choice_not_yet,暂时还没收到，你先在店里逛逛
 researcher_choice_browse_done,先看看店里的货吧
 researcher_choice_refresh,更换研究样本
 researcher_refresh_reply,好的，我重新调整下实验清单，那就改找真品「{0}」吧。我先看看你店里的其他寒星遗迹遗物。
-researcher_sam_will_intro,……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。\n我会继承山姆·高的意志——其实最近我自己也在破解那 4 种「顶级旧时代遗物」的加密芯片。这批芯片我只在这里出售这一次，一共 {0} 信用点，你要接手吗？
+researcher_sam_will_intro,I will inherit Sam Gao's will—why not use these lifelike counterfeits to bleed dry those arrogant collectors in the Upper District! I am only offering these 4 Legacy encrypted chips once, for {0} credits total. Will you take them?
 researcher_buy_top_btn,买下全部顶级芯片（{0}）
 researcher_choice_buy_top_chips,买下 4 种顶级加密芯片（{0} 信用点，仅此一次）
 researcher_buy_top_no_cash,你手头现金不够 {0} 信用点。没关系，我先看看你店里的货。
-researcher_buy_top_chips_reply,4 种顶级加密芯片已经放进你的仓库了。这是我唯一一次出手这批芯片，替我们好好保存它们吧。
+researcher_buy_top_chips_reply,All 4 Legacy encrypted chips are now in your storage. This is the only time I will part with them—put them to good use against the Upper District!
 researcher_buy_top_skip,暂时先不买
 researcher_ask_sam_top,询问山姆·高与顶级芯片
-researcher_rebuy_btn,补购遗物制作机（{0} 信用点）
-researcher_unlock_fab_btn,解锁并购买遗物制作机（{0} 信用点）
-researcher_rebuy_no_cash,你手头现金不足 {0} 信用点，等凑够了周三再找我拿制作机吧。我先看看柜台上的寒星遗物。
-researcher_rebuy_success,我把山姆·高留下的那台遗物制作机整理好放到你仓库里了。虽然是仿制设备，但请妥善保管，别再弄丢了。
+researcher_rebuy_btn,Inherit Sam's Will: Buy Relic Fabricator ({0} credits)
+researcher_unlock_fab_btn,Inherit Sam's Will: Unlock & Buy Fabricator ({0} credits)
+researcher_rebuy_no_cash,You are short of {0} credits. Come back for the Fabricator once you have enough—meanwhile let me browse your Ice relics.
+researcher_rebuy_success,I will inherit Sam Gao's will—this Relic Fabricator is yours. Use these lifelike counterfeits to empty the pockets of those arrogant Upper District collectors!
 sam_betrayed_line,……（山姆·高已在拾荒场被警官带走。）
 sam_stage0_line1,老板，初次见面，我叫山姆·高！听说每周三都有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
 sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我手里留着当年实验室流出来的遗物制作机和低、中、高档仿制芯片——只要付解锁费，我就能把制作机和全套芯片货源都给你摆上！
@@ -402,39 +426,58 @@ officer_seen_reply,干得好，配合执法。我们这就带队去拾荒场逮�
 officer_choice_unseen_btn,没见过（替山姆·高打掩护）
 officer_choice_unseen_player,没见过，我这里只做正经古董生意
 officer_unseen_reply,……哼，最好是这样。要是让我们查出你包庇非法芯片贩子，后果自负。
-noble_stage0_line1,啧，下层区这地方真是又破又小，连空气里都是一股穷酸寒碜味。要不是顺路，我才懒得踏进这种寒酸店铺。
-noble_stage0_line2,你这破店肯定也没什么拿得出手的好货。少废话，把烟酒和梦尘拿出来，勉强挑点凑合用。
-noble_stage1_greet,咳……店主，我最近打听到一件独特遗物叫「古代特殊幻尘」，听说吸一口就能爽翻天！\n你帮我留意收购一份，成了我直接给你 {0} 信用点丰厚报酬！
-noble_stage1_choice_submit,交付「古代特殊幻尘」
-noble_stage1_missing,你这儿还没有「古代特殊幻尘」啊……行吧，我先随便挑点别的。
-noble_stage1_success,好家伙，居然真让你弄到了！这是 {0} 信用点，谢谢你，店主！\n……老实说，之前我不该怀疑你的能力，向你道个歉。我这就回去试试这玩意儿！
-noble_stage1_wait_btn,还没找到，再等等
-noble_stage1_choice_wait,还没收到，先看看店里的货
-noble_stage2_greet,店主……是我啊！救救我……我已经饿了好几天了！\n这到底是怎么回事？！我吸了那包古代特殊幻尘后，整个人居然变成了女生……\n我爸妈根本不认得我，直接把我赶出家门了！这身宽松的男装还是我逃出来时穿的……求你给口吃的吧……
-noble_stage2_choice_food_btn,赠与食物
-noble_stage2_choice_food,赠与一份食物
-noble_stage2_no_food,你店里好像也没有吃的……我先在附近再找找看。
-noble_stage2_food_success,呜……谢谢你，店主！这口吃的救了我一命。我不能一直这样颓废下去，我去拾荒场找点活干……
-noble_stage2_pass_btn,爱莫能助
-noble_stage2_choice_pass,店里暂时腾不出食物
-noble_stage2_pass_reply,……好吧，不强求你了。我先去拾荒场碰碰运气，自己找点吃的吧。
-noble_stage3_line1,店主，我在拾荒场捡了套衣服先穿着……真没想到自己这辈子还会有穿女装的一天。
-noble_stage3_line2,日子太难了，拾荒场那帮拾荒者整天都用色眯眯的眼光盯着我看，让人浑身难受……昨晚还差点被一个拾荒者侮辱，我拼命推开他的时候，他的头重重撞到了石头上，不知道现在是生是死……
-noble_stage3_line3,不过我不能坐以待毙，还是得努力生活！我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。
-noble_stage4_greet,店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。\n我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？
-noble_stage4_choice_a,换个职业试试吧
-noble_stage4_reply_a,换个职业吗……也许你是对的。凭我现在的模样，说不定在上层区能找到一条新路子……谢谢你，店主。
-noble_stage4_choice_b,继续奋斗下试试呢
-noble_stage4_reply_b,……你说得对，都熬到这一步了，不能半途而废！我回去重新学养殖和冷链渠道，总有一天能东山再起！
-noble_stage5_intro1,嗨，店主～好久不见。那天之后，我认识了一个中层区的人，他把我睡了……那感觉和吸梦尘有的比啊，做女生太爽了，男生这辈子都体验不到的感觉，我不想变回去了！
-noble_stage5_intro2,我现在在中层区做妓女，偶尔还会去上层区的高档场所，万一遇到哪个上层区的人看上我了，我就回到上层区了。现在的日子好爽，腿张开钱就来了，比养老鼠来钱快多了！
-noble_stage5_intro3,（她揉着胸，露出一副高潮脸）这东西还是挺有用的，上层区的人看到都走不动道了～\n对了店主，你以前帮过我那么多……要不要也和我来一发？先把上好的烟酒和梦尘拿出来吧！
-noble_stage5_repeat,老规矩，店主，给我挑点上好的烟酒和梦尘，今晚还有几位上层区熟客要应付呢。
-noble_stage6_intro1,店主，我来报恩了！多亏当初你鼓励我继续奋斗，后来我遇到了一位恩人——他夸我养的老鼠又大又多肉，直接收购了一大批肉类！我靠那笔钱白手起家，把事业一步步做大，现在已经是下层区最大的肉类经销商了！
-noble_stage6_intro2,不过老实说，我还是没找到变回男生的方法，但我不会放弃的——拜托店主，如果以后有幸再遇到「古代特殊幻尘」的消息，一定帮我留一下。
-noble_stage6_intro3,话说回来……平时谈生意的时候，对面那帮家伙都用色眯眯的眼神盯着我看，虽然说让人很不舒服，但是他们和我交易都很爽快，估计是被我的美色迷倒了！\n不过做女生还是有好处的，我自己夜里也悄咪咪地偷偷自慰，体验着做女生的快感……那感觉太爽了，店主你要不要也试试啊？你改天如果有机会变成女生的话一定要试试，太爽了！我现在连梦尘都不想要了，彻底沉迷这个感觉了～
-noble_stage6_intro4,对了店主，你以前帮过我那么大忙，给你一次也不是不行哦～想给你揉揉胸部，或者想睡我一次也是没问题的哦！\n正事要紧：以后每周二我都会回来给你出售我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！
-noble_stage6_repeat,店主，周二准时来报恩了！这批 8 折大肉全摆你柜台上了，需要多少拿多少～
+noble_stage0_line1,"Tch, the lower level is so cramped and shabby—even the air reeks of poverty. I wouldn't set foot in a rundown shop like this if it weren't on my way."
+noble_stage0_line2,"Doubt you have anything decent here. Cut the chatter—bring out your smokes, liquor, and dream dust. I'll make do."
+noble_stage1_greet,"Ahem... Shopkeeper, I heard rumors of a unique relic called 'Ancient Special Dream Dust'—supposed to be the ultimate high.\nKeep an eye out for one; if you find it, I'll pay you {0} credits!"
+noble_stage1_choice_submit,Hand over Ancient Special Dream Dust
+noble_stage1_missing,"Still no Ancient Special Dream Dust, huh... Fine, I'll just browse something else."
+noble_stage1_success,"Well I'll be—you actually got it! Here's {0} credits, thanks!\n...Honestly, I shouldn't have doubted you earlier. My apologies. I'm off to try this out!"
+noble_stage1_wait_btn,"Not yet, wait a bit"
+noble_stage1_choice_wait,"Haven't found it yet, feel free to browse"
+noble_stage2_greet,"Shopkeeper... it's me! Please help... I haven't eaten in days!\nWhat on earth happened?! After I took that Ancient Special Dream Dust, I turned into a woman...\nMy parents didn't even recognize me and threw me out! I'm still wearing the oversized clothes I fled in... please spare some food..."
+noble_stage2_choice_food_btn,Give food
+noble_stage2_choice_food,Offer some food
+noble_stage2_no_food,"Looks like you don't have any food either... I'll look around nearby."
+noble_stage2_food_success,"Sniff... Thank you, shopkeeper! This meal saved my life. I can't stay down forever—I'll go find work at the scrapyard..."
+noble_stage2_pass_btn,Can't help right now
+noble_stage2_choice_pass,No food to spare right now
+noble_stage2_pass_reply,"...Alright, I won't push you. I'll head to the scrapyard and see if I can find something to eat."
+noble_stage3_line1,"Shopkeeper, I scavenged some clothes at the scrapyard... never imagined I'd be wearing women's clothes in my life."
+noble_stage3_line2,"Life is rough out there—the scavengers keep staring at me with nasty looks, it's exhausting..."
+noble_stage3_line2b,"Last night a drunk scavenger even tried to corner me; I barely shoved him off and ran."
+noble_stage3_line3,"Still, I can't just sit around waiting for a miracle—I have to keep going!"
+noble_stage3_line3b,"I started raising rats at the scrapyard. Brought some rat meat to sell you today—take a look."
+noble_stage4_greet,"Shopkeeper, this life is unbearable... all my rats died from a sudden blight, and this body is nothing but trouble.\nI don't want to stay like this—I want my old life back... Shopkeeper, what should I do?"
+noble_stage4_choice_a,Try a different line of work
+noble_stage4_reply_a,"A different line of work... Maybe you're right. Looking like this, I might actually find a new path in the upper levels... Thank you, shopkeeper."
+noble_stage4_choice_b,Keep pushing through
+noble_stage4_reply_b,"...You're right. I've come this far, I can't quit now! I'll learn proper farming and cold-chain logistics—one day I'll make a comeback!"
+noble_stage5_intro1,"Hey there, shopkeeper~ Long time no see. After that day, I met a mid-level lounge owner who showed me a whole new world of connections."
+noble_stage5_intro1b,"Funny enough, once I actually got used to this look, I realized it's way freer than being a stuffy noble heir—at least for now, I don't want to change back."
+noble_stage5_intro2,"I'm working as a high-society hostess at an upscale mid-level salon now, and I even get invited to private upper-level galas. At this rate, I'll be back in the upper district in style."
+noble_stage5_intro2b,"Way classier than raising rats in the slums—clink a few glasses, make charming conversation, and the credits roll right in."
+noble_stage5_intro3,"(She chuckles smugly and brushes her hair back) Turns out this face is quite the asset—those stuck-up upper-level folks can't take their eyes off me~"
+noble_stage5_intro3b,"By the way, thanks for looking out for me back when I was down on my luck... Same as always—bring out your finest smokes, liquor, and dream dust!"
+noble_stage5_story1_1,"Here's a funny story~ A few days ago I ran into an old buddy at a gala and went right up to chat with him."
+noble_stage5_story1_2,"He didn't recognize me at all! A few sweet words had him wrapped around my finger—he even fought to pay for the entire table before leaving~"
+noble_stage5_story1_3,"Watching those haughty upper-level heirs bend over backwards for me feels so satisfying! Come on, get me some good smokes and liquor."
+noble_stage5_story2_1,"At an upper-level penthouse party last night, an old acquaintance who used to mock me stared for half an hour without recognizing me—and still tipped me a fortune."
+noble_stage5_story2_2,"Get me some smokes, liquor, and dream dust~"
+noble_stage5_story3_1,"Two upper-level tycoons nearly got into a shouting match in the hallway over who gets to book my table. Guess this charm works better than my old business deals."
+noble_stage5_story3_2,"The usual—lay out the smokes, liquor, and dream dust."
+noble_stage5_story4_1,"Spotted my parents outside the club a few days ago. They had no idea the guest of honor on that VIP's arm was me... Oh well, live and let live."
+noble_stage5_story4_2,"Got any fine liquor today, shopkeeper?"
+noble_stage5_story5_1,"Just finished hosting a generous VIP in a private booth—he said my wit and poise outshone every upper-level socialite and tossed me a stack of credits."
+noble_stage5_story5_2,"Pick out a few good bottles for me, shopkeeper~"
+noble_stage5_repeat,"The usual, shopkeeper—finest smokes, liquor, and dream dust. I've got upper-level regulars to entertain tonight."
+noble_stage6_intro1,"Shopkeeper, I'm here to repay your kindness! Thanks to your encouragement, I met a patron who loved the quality of my meat and signed a huge long-term contract!"
+noble_stage6_intro1b,"I built a farming and cold-chain business from scratch with that capital—now I'm the biggest meat distributor in the lower level!"
+noble_stage6_intro2,"Honestly, I still haven't found a way to change back, and I won't give up—if you ever hear anything about 'Ancient Special Dream Dust', please let me know."
+noble_stage6_intro3,"That said... when I negotiate deals now, those tough bosses are all weirdly polite and barely haggle—guess this look has natural charm. A blessing in disguise!"
+noble_stage6_intro3b,"I've grown used to this routine too—running supply lines and balancing books keeps me so fulfilled I've even kicked dream dust."
+noble_stage6_intro4,"Anyway, you helped me so much back then, and I'll never forget it!"
+noble_stage6_intro4b,"Down to business: from now on, every time I visit I'll bring you a batch of prime meat at 20% off—today's batch is already on your counter!"
+noble_stage6_repeat,"Shopkeeper, I brought another batch of 20%-off prime meat! It's all on the counter—take whatever you need~"
 buyer_normal_greet,听说店里有旧时代小玩意儿？我没带鉴定机，主要图个新鲜，只看便宜的低档货。
 labeler_category_relic_quality,Relic Quality
 labeler_relic_quality_damaged,Damaged
@@ -444,6 +487,10 @@ labeler_relic_quality_perfect,Perfect
 item_relic_story_pager_name,Story Test Pager
 item_relic_story_pager_desc,Testing pager. Activate to immediately queue a story NPC as the next customer.
 item_relic_story_pager_flavor,All channels open—press a button to summon anyone.
+item_relic_card_miner_name,Relic Expedition Card
+item_relic_card_miner_desc,Phone: 8842. Click to view details. Dial to dispatch expedition squads to Froststar and Leyline ruins.
+item_relic_card_miner_flavor,"In the cryo-abyss and deep strata, only regulars get priority."
+card_miner_paper_body,Old-World Relic Expedition Crew\n\nPhone: 8842\n\nExpedition Zones:\n- Froststar Ruins Cryo-Rifts (Sealed Ice Blocks)\n- Leyline Ruins Ancient Tombs (Sealed Earth Blocks)\n\nTiers:\n- Standard Squad: 180 Credits (1-3 blocks)\n- Heavy Squad: 350 Credits (3-5 blocks, unlocks after 500 spent)\n\nDelivery: 2 days later
 pager_ui_title,Story NPC Pager
 pager_ui_status,Sam:{0} | Researcher:{1} | Collector:{2} | Noble:{3}
 pager_ui_hint,Click to insert the NPC at the front of the customer queue:
@@ -454,7 +501,7 @@ pager_btn_collector,Call: Upper-District Collector
 pager_btn_noble,Call: Stubborn Noble / Roland
 pager_btn_consign,Call: Relic Cutting Client
 item_relic_charger_machine_name,Ancient Charger
-item_relic_charger_machine_desc,Old-era charging station found inside high-grade ice blocks. Requires no shop power—insert a Perfect genuine Ancient High-Energy Core, or another Perfect relic radiating immense heat, to charge batteries overnight (3x vanilla speed).
+item_relic_charger_machine_desc,Old-era charging station found inside high-grade ice blocks. Requires no shop power—insert a Perfect genuine Ancient High-Energy Core or Eternal Fire to charge batteries overnight. Drag Authentic Ancient Alloy Ingots onto it to expand capacity and boost speed (up to +26/night).
 item_relic_charger_machine_flavor,Leyline runes meet cryo-conduits—as if two vanished civilizations shook hands here.
 mech_btn_charge_now,Fast Charge
 mech_label_charger_core,Energy Core
@@ -467,20 +514,22 @@ mech_charger_need_core,Needs Perfect genuine High-Energy Core or equivalent heat
 mech_charger_core_ready_empty,Core ready (+{0}/night) — insert batteries to charge
 mech_charger_ready,Core ready: charging all {0} battery(s) +{1}/night each
 mech_charger_all_full,All batteries fully charged
+mech_charger_cap_progress,Capacity {0}×{1} | +{2}/night (Ancient Alloy Ingot upgrade {3}/{4})
+mech_charger_cap_max,Capacity {0}×{1} | +{2}/night (Max Level)
 mech_note_charger_name,Charger Guide
-mech_note_charger_body,Needs no shop power.\n1. Core slot accepts a Perfect genuine Ancient High-Energy Core—or perhaps another Perfect relic radiating immense heat (not consumed).\n2. Place batteries in the tray; every rechargeable battery inside charges +10 overnight.
-tt_relic_frozen_fruit,Activate to eat:\nGenuine has a small chance for +5 permanent Luck;\nReplica has no effect.
+mech_note_charger_body,Needs no shop power.\n1. Core slot accepts a Perfect genuine Ancient High-Energy Core—or perhaps another Perfect relic radiating immense heat (not consumed).\n2. Place batteries in the tray; every rechargeable battery inside charges overnight (base +10/night).\n3. Drag Authentic Ancient Alloy Ingots onto the charger to expand capacity and boost speed (up to 10×8, +26/night).
+tt_relic_frozen_fruit,Genuine only:\nActivate to eat for a small chance of +5 permanent Luck.
 tt_relic_charger_core,A Perfect genuine piece seems potent enough\nto power a special charger.
 msg_frozen_fruit_luck,Sweet chilled pulp melts into warmth—your Luck permanently increased by +5!
 msg_frozen_fruit_fake,Tastes like plain ice water. Nothing happened.
 machine_refurb_err_top,Cannot restore:\nTop-tier relics have no grades
-tt_sealed_leyline_resonant,Leyline Resonant: 0% empty chance and boosted High/Top drop weights
+tt_sealed_leyline_resonant,Leyline Resonant: Matter inside transmuted by magic—0% empty chance and boosted High/Top drop weights
 tt_relic_auth_genuine,Genuine
 tt_relic_auth_counterfeit,Replica
 tt_relic_auth_line,Status: {0}
-tt_relic_overclock_powder,Activate to use:\nGenuine grants +1 night outing tonight (1/night max);\nReplica has no effect.
-tt_relic_leyline_compass,Genuine only:\nDrag onto a sealed block to imbue Leyline Resonance.
-tt_relic_illusion_ointment,Genuine only:\nDrag onto merchandise to apply Illusion Coating (+25%~30%).
+tt_relic_overclock_powder,Genuine only:\nActivate to gain +1 night outing tonight (1/night max).
+tt_relic_leyline_compass,Genuine only (2/3/4 charges by quality):\nDrag onto a sealed block to cast Leyline Resonance (0% empty cut & higher tier odds).
+tt_relic_illusion_ointment,Genuine only (charges & bonus scale with quality):\nDrag onto merchandise valued <= 500 to apply Illusion Coating (Damaged +10%-15% / Normal +15%-20% / Perfect +22%-30%).
 tt_relic_repair_comp_label,Elec. Components: 
 tt_relic_repair_part_label,Metal Parts: 
 tt_relic_quantum_aura,Heirloom Trait (Genuine owned):\nCutting sealed blocks never yields empty (even at Lv.0/Lv.1),\nand base Perfect quality chance +{0}%.
@@ -488,14 +537,14 @@ tt_relic_zero_gene_aura,Heirloom Trait (Genuine owned):\n25% chance each morning
 tt_relic_crown_aura,Heirloom Trait (Genuine owned):\nPermanently increases store attractiveness by +{0}.
 tt_relic_mithril_scale_aura,Heirloom Trait (Genuine owned):\nOvernight settlement clears 0~500 credits of contraband crime record.
 tt_ancient_folding_box_locked,Locked: Requires the original owner's password or voiceprint to open.
-tt_simple_folding_box_desc,Folding Preservation Space (10x10): Food inside will not spoil.
-simple_folding_box_panel,Folding Preservation Space (10x10)
+tt_simple_folding_box_desc,Folding Preservation Space (6x6): Food inside will not spoil.
+simple_folding_box_panel,Folding Preservation Space (6x6)
 item_feature_illusion_coating,Illusion Coating (+{0}%)
 msg_folding_box_locked,The Ancient Spatial Folding Box is locked by voiceprint and password.
 msg_overclock_powder_limit,Neural Overclock Powder can only take effect once per night.
 msg_overclock_powder_used,Your mind surges with clarity—tonight's outing count +1!
 msg_overclock_powder_fake,Tastes like chalk dust. Nothing happened.
-msg_leyline_compass_applied,The compass needle trembles—the sealed block is now Leyline Resonant (no empty cut, higher tier odds)!
+msg_leyline_compass_applied,Leyline magic surges from the compass, transmuting the matter sealed inside! The block is now Leyline Resonant (0% empty cut, boosted high-tier odds)!
 msg_illusion_ointment_applied,Applied Illusion Coating to "{0}": estimated value boosted by +{1}%!
 msg_aura_zero_gene_food,Ancient Zero Gene Plant sprouted nutrients this morning: added "{0}" to storage.
 msg_aura_quantum_core_part,Ancient Quantum Data Core reassembled matter: added "{0}" to storage.
@@ -509,10 +558,10 @@ npc_folding_youth_name,Meek Youth
 npc_folding_youth_rich_name,Nouveau-Riche Smuggler
 npc_folding_noble_name,Fierce Upper-District Noble
 npc_relic_informant_name,Info Broker
-informant_news_1,Boss, big news is spreading fast in the underground—thought I'd swing by and tip you off!
+informant_news_1,"Big news is spreading fast in the underground—thought I'd swing by and tip you off!"
 informant_news_2,Prospectors just uncovered two massive old-world sites deep underground: Froststar Ruins, packed with cryo-sealed tech, and Leyline Ruins, hiding relics of an ancient dynasty.
 informant_news_3,Word is out, so scavengers and relic excavators will be hauling in plenty of sealed ice and earth blocks from now on.
-informant_news_4,If you want to extract what's inside intact, grab a Relic Cutter from the network—feed it ice or earth blocks to slice open the relics!
+informant_news_4,If you want to extract what's inside intact, ask around—or check in with the Doctor—to get your hands on a Relic Cutter. Feed it ice or earth blocks and you'll slice the relics right out!
 event_relic_auction_news,Upper-District Relic Auction
 event_relic_auction_display,Relic Auction Boom
 event_relic_auction_desc,Private collectors in the Upper District are hosting an annual auction, driving up prices across all old-world relics.
@@ -532,12 +581,15 @@ encyclopedia_locked_title,???  [Locked]
 encyclopedia_locked_desc,Not yet extracted from a sealed block.\nUse the Relic Cutter on matching ruins blocks to unlock this entry.
 researcher_encyclopedia_gift,Oh, and since this is our first time working together, please take this Relic Encyclopedia—whenever you extract a new relic with the Cutter, its entry will unlock automatically.
 tt_sealed_consign_info,Consigned Cut: {0} (Expected: {1})
+tt_relic_consign_mark,[Consigned Relic] Reserved for pickup (Expected: {0})
+item_consign_slip_title,Cutting Consignment Slip
+item_consign_slip_body,Target Relic: {0}\nExpected Quality: {1}\nPickup Day: Day {2} (in 2 days)\nService Fee: {3} credits\n\n* Return damaged relic + 50% penalty if broken; 150% penalty if lost.
 npc_relic_consign_name,Window-Cut Prospector
 consign_offer_1,Boss, I heard you've got a Relic Cutter that can slice open sealed blocks cleanly?
 consign_offer_2,Mine already has a crack in it—I had it scanned, and inside is a "{0}" in "{1}" condition!
 consign_offer_3,If I smash it myself I'll ruin it. Cut it for me and I'll pick it up in 2 days for a {0} credit fee; if you damage it, you compensate me 80% of its value.
 consign_choice_accept,Accept cut commission (2 days, {0} fee)
-consign_accept_reply,Deal! I've left the block on your counter—I'll be back in two days to pick it up.
+consign_accept_reply,Deal! I've left the block and consignment slip on your counter—I'll be back in two days to pick it up.
 consign_choice_decline,Too risky, pass
 consign_decline_reply,Fair enough, I'll try somewhere else.
 consign_return_1,Boss, it's pickup day! How did my "{0}" ({1}) turn out?
@@ -569,13 +621,13 @@ item_relic_mutant_meat_name,Mutant Meat
 item_relic_mutant_meat_desc,Bizarre high-protein meat carved from an aberrant rat. Valuable on the black market, but flagged as bio-contraband.
 item_relic_mutant_meat_flavor,Gourmands pay top credit for it—just don't let an inspector catch you with it.
 item_relic_furnace_machine_name,Ancient Leyline Furnace
-item_relic_furnace_machine_desc,Grid-free high-performance ancient furnace. Powered by a Perfect Authentic Eternal Fire, it smelts up to 3 batches of ore or scrap per night (+25% bonus ingot chance).
+item_relic_furnace_machine_desc,Grid-free high-performance ancient furnace. Powered by a Perfect Authentic Eternal Fire, it smelts up to 3 times per night (+1 bonus ingot each time), following vanilla purity rules (ore + flux yields Perfect Purity). Drag Authentic Ancient Alloy Ingots onto it to expand capacity.
 item_relic_furnace_machine_flavor,Etched with heat-warding leyline runes that refine ore and scrap endlessly as long as the core burns.
 item_feature_leyline_charged_ammo,Leyline Charged
 item_feature_mutant_meat_prion,Prion / Aberrant Pathogen
-tt_relic_leyline_gunpowder,Authentic only:\nLoad into Ammo Press powder grid for 4 reloads (1 charge per round),\nproducing high-value Leyline Charged ammunition.
-tt_relic_cryo_catalyst,Authentic only:\nDrag onto a liquid bottle to purge 80%-100% heavy metals, chlorine, organic waste, and pollutants,\nwithout touching active ingredients or solvents.
-tt_relic_growth_syringe,Single-use (Authentic only):\nDrag onto a living rat to trigger 50% Giant or 50% Aberrant mutation.
+tt_relic_leyline_gunpowder,Authentic only (45/60/75 uses by quality):\nLoad into Ammo Press powder grid to craft high-value Leyline Charged ammunition.
+tt_relic_cryo_catalyst,Authentic only (charges & purge rate scale with quality):\nDrag onto a liquid bottle to purge heavy metals, chlorine, organic waste, and pollutants (60%-80% / 80%-95% / 100%),\nwithout touching active ingredients or solvents.
+tt_relic_growth_syringe,Single-use (Authentic only):\nDrag onto a living rat to trigger Giant or Aberrant mutation (Giant odds: Damaged 35% / Normal 50% / Perfect 75%).
 tt_mutant_good_mature,[Giant · Mature] Butchers into ×2 Raw Meat
 tt_mutant_good_growing,[Giant · Fattening {0}/{1}] 1.5× daily hunger
 tt_mutant_bad_mature,[Aberrant · Mature] Butchers into ×3 Mutant Meat (Contraband)
@@ -588,11 +640,379 @@ msg_mutant_rat_cannibalized,Out of feed! The aberrant rat devoured a cage mate t
 msg_mutant_rat_cage_full,Not enough cage space! The mutant rat could not grow larger—clear space or upgrade the cage.
 msg_mutant_rat_overdue_dead,A mature mutant rat died from organ failure after 2 days without being butchered (its corpse yields no meat)!
 tt_mutant_dead_unusable,[Mutant Rat · Dead] Spoiled tissue yields no meat when butchered
-tt_mutant_good_mature_countdown,[Giant · Mature] Butchers for 2x quality meat (dies in {0} night(s) if not butchered)
+tt_mutant_good_mature_countdown,[Giant · Mature] Butchers for 3x quality meat (dies in {0} night(s) if not butchered)
 tt_mutant_bad_mature_countdown,[Aberrant · Mature] Butchers for 3x Mutant Meat / live contraband (dies in {0} night(s) if not butchered)
 mech_label_furnace_core,Leyline Core
 mech_furnace_need_core,Missing core (requires Perfect Authentic Eternal Fire)
-mech_furnace_core_ready_empty,Core ready (up to {0} batches/night)—insert ore or scrap metal
-mech_furnace_ready,{0} item(s) queued (up to {1} batches/night, 25% bonus output)
+mech_furnace_core_ready_empty,Core ready (+1 bonus ingot)—insert ore, scrap metal, or flux
+mech_furnace_ready,{0} item(s) queued (+1 bonus ingot)
+mech_furnace_cap_progress,Capacity {0}×{1} (Ancient Alloy Ingot upgrade {2}/{3})
+mech_furnace_cap_max,Capacity {0}×{1} (Max Level)
 mech_note_furnace_name,Ancient Leyline Furnace Manual
-mech_note_furnace_body,Requires no store grid power. Insert a Perfect Authentic Eternal Fire (or High-Energy Core) to automatically smelt up to 3 batches of ore or scrap metal per night with a 25% bonus ingot chance.
+mech_note_furnace_body,Requires no store grid power. Insert a Perfect Authentic Eternal Fire (or High-Energy Core) to automatically smelt up to 3 times per night with +1 bonus ingot each time, using vanilla purity rules (ore + flux yields Perfect Purity).
+item_relic_compacted_elec_comp_name,Ancient Electronic Component Tray
+item_relic_compacted_elec_comp_desc,Genuine Ancient Electronic Components sorted via Parts Organizer (max 20). Drag onto Damaged Ancient Energy Cells, Neural Modules, or the Cutter to consume 1 unit, activate to take one out, or sell whole.
+item_relic_compacted_elec_comp_flavor,Neatly packed genuine old-world industrial components.
+item_relic_compacted_metal_part_name,Compacted Ancient Precision Metal Parts
+item_relic_compacted_metal_part_desc,Genuine Ancient Precision Metal Parts pressed via Scrap Compactor (max 20). Drag onto Damaged Ancient Energy Cells or Neural Modules to consume 1 unit, activate to take one out, or sell whole.
+item_relic_compacted_metal_part_flavor,Dense blocks of genuine old-world precision hardware.
+tt_compacted_relic_count,{0}: ({1}/{2})
+tt_compacted_elec_usage,Genuine only: Drag onto Ancient Energy Cell/Neural Module to repair or Cutter to upgrade. Activate to take one out.
+tt_compacted_metal_usage,Genuine only: Drag onto Ancient Energy Cell/Neural Module to repair. Activate to take one out.
+mech_refurb_missing_4,Missing materials:\nScrap {0}/{1} Wire {2}/{3}\nElec {4}/{5} Alloy Ingot {6}/{7}
+researcher_sam_will_pre,...I heard Sam Gao was taken away at the Dumping Grounds. No matter how reckless he was at the Institute, his research shouldn't just die out.
+researcher_sam_will_direct,I'll carry on Sam Gao's work—I've laid out the Relic Fabricator and the full chip set on your counter, and I'll also browse any Froststar relics you have in stock.
+researcher_sam_will_intro_bundle,I will inherit Sam Gao's will—if the Institute and those arrogant Upper District collectors couldn't stand him, let's bleed them dry with these lifelike counterfeits! I brought his Relic Fabricator along with the 4 Legacy encrypted chips for {0} credits total. Will you take them?
+researcher_buy_top_bundle_btn,Buy Fabricator + 4 Legacy Chips ({0} credits)
+researcher_buy_top_bundle_reply,The Relic Fabricator and 4 Legacy encrypted chips are yours. Help Sam and me flood those arrogant Upper District collectors with lifelike counterfeits!
+elena_folding_box_gift_2,I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you! No password needed, with a 6x6 preservation grid that keeps food fresh.
+fraud_refuse_reply,Refusing to pay?! Just you wait—by tomorrow the whole street will know you peddle fakes, and no relic buyers will set foot here for {0} days!
+fraud_refuse_reply_no_ban,Refusing to pay?! Just you wait—I'm going to tell the whole street what a crooked shop you run!
+fraud_confront_1,You crooked shopkeeper—you still have the nerve to open for business?!
+fraud_confront_reason_fake,I had an expert with an appraiser scan the '{0}' you sold me—it's a total counterfeit!
+fraud_confront_reason_label,I had the '{0}' you sold me re-checked—the quality label is completely forged and nowhere near what you claimed!
+fraud_confront_2,You owe me a full refund of {0} credits for this piece—or I'm exposing your scam to the entire street!
+fraud_choice_pay,Refund in full to settle (-{0} credits)
+fraud_pay_no_cash,You don't even have {0} credits on hand? Don't give me empty excuses—no cash, no deal!
+fraud_pay_reply,Hmph, smart choice. I'll take the compensation—stop pulling shady stunts like this.
+fraud_choice_refuse,Deny everything and kick them out (-15 Rep, no relic buyers for {0} days, high scandal risk)
+pager_ui_title,Story & Event Debugger
+pager_ui_event_hint,Trigger Market Event Tomorrow:
+machine_cutter_upg_mat_low,Wire/Elec +1, Ancient Elec +3
+machine_cutter_upg_mat_lv2,Genuine Ancient Elec +3
+npc_relic_buyer_wealthy_name,Wealthy Upper-District Buyer
+npc_relic_buyer_wealthy_greet,I heard you have some rare old-world treasures on display—I came specifically to take a look.
+npc_relic_buyer_wealthy_greet_appraiser,I brought my personal appraiser with me. As long as it's authentic, budget won't be an issue.
+npc_relic_buyer_wealthy_greet_plain,I left my appraiser behind today—I'm relying purely on my eye and your reputation. Show me the real deal.
+buyer_wealthy_sold,Splendid! Pieces of this caliber are rare even in the Upper District.
+buyer_wealthy_done,That will do for today. Hold onto any High or Legacy-tier relics for my next visit.
+buyer_wealthy_wrong,No need to show me pieces of this grade—I'm only interested in High or Legacy-tier old-world relics.
+buyer_normal_wrong,Ah, not really my thing—I'm only looking for Low-tier old-world relics.
+buyer_upper_wrong,Sorry, I'm not interested in this one—I'm looking for Low or Mid-tier old-world relics.
+researcher_battery_route_hint,Word is that recreating their battery mass-production process will take old tech notes, tech chips, or hard drives from the frozen planet... If anything like that ever surfaces on the market, you'll be the first person I ask to help collect them.
+researcher_stage3_done_1,Thanks to the final batch of samples you brought me, this phase of the cryo-ruin comparative study is all wrapped up.
+researcher_stage3_done_2,I heard that besides the Ancient Energy Cell, that ancient civilization also mastered mass-producing batteries—it's just that the key relics haven't been found yet. Just dropping by today to see if you've stocked any new cryo relics.
+info_relic_auction_1,"Shh, keep it down—I just bought a hot tip from an insider at the Upper-Level Auction House."
+info_relic_auction_2,"In {0} days, private collectors up top are hosting their annual antique auction."
+info_relic_auction_3,"Both Froststar and Leyline relics are going to surge across the board—don't sell your good stock cheap before then."
+info_relic_auction_last,"The auction craze should last about {0} days. Wrote the slip for you—hold onto it."
+info_relic_froststar_1,"You deal in old-world tech cut from ice blocks, right? Then you'll definitely want to hear this."
+info_relic_froststar_2,"Word is that in {0} days, several major institutes are announcing a breakthrough on Froststar Ruins."
+info_relic_froststar_3,"Once the news hits, prices for Froststar tech relics will skyrocket. Smart move is to stock up now."
+info_relic_froststar_last,"The hype should hold for {0} days. Left the intel slip on your counter."
+info_relic_leyline_1,"Got a leak straight from the Upper-Level Art Gallery—came here first."
+info_relic_leyline_2,"In {0} days, they're unveiling a special 'Leyline Ruins' heritage exhibition."
+info_relic_leyline_3,"Every upper-level collector will be scrambling for Leyline antiques—prices are about to shoot up."
+info_relic_leyline_last,"Expect the exhibition boom to last {0} days. Here's your slip—don't miss the wave."
+info_relic_scandal_1,"Take my advice, boss—if you've got relics you're looking to move, unload them fast."
+info_relic_scandal_2,"Authorities just busted a ring of high-grade counterfeit relics, and the story's going to hit the news in {0} days."
+info_relic_scandal_3,"Buyers will turn paranoid overnight and the whole old-world relic market is going to dip."
+info_relic_scandal_last,"The fallout should last about {0} days. Left the slip for you—plan ahead."
+item_relic_buy_sign_name,Relic Acquisition Sign
+item_relic_buy_sign_desc,Place it in the Showcase to attract dealers selling common relics and low-tier repair components.
+item_relic_scanner_name,Relic Spectral Appraiser
+item_relic_scanner_desc,"Hyper-tech portable spectral analyzer. Toggle ON to reveal true quality on owned relics in tooltips, or use it on unowned counter relics to open the spectral screen and confront fake labels."
+item_relic_scanner_flavor,"""Eyes see patina; spectra see bone—not even the finest counterfeit can hide isotope drift."""
+npc_relic_dealer_honest_name,Relic Dealer
+npc_relic_dealer_honest_greet,"Hey boss, heard you're buying old-world relics? I've been combing the outer ruins and gathered a few decent pieces."
+npc_relic_dealer_honest_offer,"Laid them all out on the counter—got old parts and trinkets alike. Take your time and see what catches your eye."
+npc_relic_dealer_honest_sold,"Pleasure doing business! I'll bring more genuine finds your way next time."
+npc_relic_dealer_honest_done,"Alright, I'll pack up then. See you around."
+npc_relic_dealer_shady_name,Black Market Relic Dealer
+npc_relic_dealer_shady_greet,"Psst, keep it down... heard your shop's in the market for old-world relics. Just scored a solid batch from my contacts up top."
+npc_relic_dealer_shady_offer,"Got the goods laid out on your counter. Pick whatever you want—won't find a stash like this every day."
+npc_relic_dealer_shady_sold,"Heh, cash and carry, no refunds, boss."
+npc_relic_dealer_shady_done,"Alright, I'll head out then. Catch you next time I've got new stock."
+ui_relic_scanner_title,Relic Spectral Appraiser
+ui_relic_scanner_labeled,Label: {0}
+ui_relic_scanner_tested,Spectral: {0} · {1}
+ui_relic_scanner_aging,Aging Strata: {0} night(s)
+ui_relic_scanner_verdict_scam,Warning: Forged label (below label)
+ui_relic_scanner_verdict_higher,Notice: Actual exceeds label
+ui_relic_scanner_verdict_match,Verified: Matches label
+ui_relic_scanner_btn_confront,Confront
+ui_relic_scanner_btn_match,Match Label
+ui_relic_scanner_btn_close,Close
+dlg_relic_confront_higher_player,"I just scanned this—its actual condition is even better than your label says."
+dlg_relic_confront_higher_client,"Seriously? You're an honest shopkeeper—much appreciated!"
+dlg_relic_confront_fake_player,"Spectral readings don't lie—this is a counterfeit, yet you slapped a genuine label on it?"
+dlg_relic_confront_fake_client,"Uh... fine, sharp eyes! We'll price it for real and I'll knock a bit extra off."
+dlg_relic_confront_damaged_player,"My appraiser caught internal fractures—this piece is damaged, not what your label claims."
+dlg_relic_confront_damaged_client,"Tch, you brought a spectral unit... alright, let's reprice it honestly."
+tt_relic_scanned_mismatch,"Spectral Result: {0} (Label mismatch—can confront!)"
+tt_relic_owned_label_mismatch,Current Label: {0}
+pager_btn_dealer_honest,Call: Relic Dealer
+pager_btn_dealer_shady,Call: Black Market Relic Dealer
+msg_mutant_rat_starved_dead,A mutant lab rat starved to death tonight due to insufficient food!
+cat_hist_earth,Leyline Ruins
+machine_aging_maxed,Idle: All relics in chamber have reached the aging limit
+machine_cutter_unknown_block,Sealed Block
+machine_cutter_chain_cut,Tonight's Chain Cut: {0}
+machine_cutter_consign_prob,Commissioned Cut: Guaranteed Drop (Damage Rate {0}%)
+machine_cutter_tier_low,Common {0}%
+machine_cutter_tier_mid,Fine {0}%
+machine_cutter_tier_high,Rare {0}%
+machine_cutter_tier_top,Heirloom {0}%
+machine_cutter_prob_summary,Empty Rate: {0}% | Quality: Damaged {1}% Normal {2}% Perfect {3}%\nTier Odds: {4}
+mech_refurb_err_skip_level,Cannot skip tier:\nRepair Damaged to Normal first
+collector_appraiser_warn,"By the way, I brought my appraiser with me today—don't even think about passing off counterfeits."
+collector_trade_accept,"Hmph, this piece's condition barely meets my standards. I'll take it for my living room."
+collector_trade_done,"That's all for today—don't think this is over, I'll hold you to it if you don't have new stock next time!"
+collector_trade_wrong,I have no interest in cold hunks of scrap iron. I only collect old-world pieces unearthed from Leyline Ruins!
+collector_stage0_line2,"Just to be clear, I have no interest in cold hunks of metal. I only collect old-world relics from Leyline Ruins—the older, the better."
+collector_stage1_line2,The piece I took home last time actually looks surprisingly good in my living room. Even my best friend asked about it... Not that I'm complimenting you or anything.
+collector_stage2_line2,"Honestly though, only your Leyline Ruins pieces still carry that old-world charm—nothing like the soulless replicas up in the Upper District."
+collector_appraiser_warn_2,"Incidentally, I brought my appraiser today, so don't try sneaking any counterfeits past me."
+collector_missing_2,"Never mind, I'll browse the shop first and see if you have any other genuine Leyline Ruins pieces."
+collector_trade_accept_2,"Mm, lovely condition! This will look striking in my living room."
+collector_trade_done_2,That's enough for today. I'll drop by again to see what new Leyline Ruins pieces you've acquired.
+collector_trade_wrong_2,I have no interest in cold hunks of metal—I only buy old-world collectibles from Leyline Ruins.
+folding_youth_1,"Hello, shopkeeper! I heard your shop received our family's long-stolen ""Ancient Spatial Folding Box""—thank goodness!"
+folding_youth_2,"I brought the passphrase too—see, that gilded filigree along the lid is our family crest... uh, inside is probably just a simple single compartment, right? Anyway, please hand it over!"
+folding_youth_choice_give,Hand the Folding Box over to this polite young man
+folding_missing_box,"Huh, you don't have the Folding Box anymore? That's a real shame..."
+folding_youth_reveal_1,"(He takes the box, reads a string of passcodes from a cheat sheet, and the folding space clicks open—)"
+folding_youth_reveal_2,Haha! Eavesdropping on that passcode paid off! The old man really thought only he knew about the hidden compartment!
+folding_youth_reveal_3,"Here, a little ""thank-you gift""—a relic slapped with a ""Perfect"" label. Go have fun with it. I've got big business to attend to!"
+folding_choice_keep,Let me hold onto it a bit longer to verify
+folding_youth_keep_reply,"Ah, being cautious is only natural... I'll come visit you again another day."
+folding_youth_bad_1,"Yo, old shopkeeper, making a killing lately? Thanks to that Spatial Folding Box, I'm now the hottest smuggling tycoon in the Upper District!"
+folding_youth_bad_2,"Fun fact for you: since that box's smuggling channel only recognizes the old noble's family seal, the higher-ups suspected him of colluding with me and exiled him to the Lower District! My boys squeezed him dry down there—he's already kicked the bucket."
+folding_youth_bad_3,"I'm in a great mood today. Put out your priciest smokes, booze, and rarities—I'm buying it all!"
+folding_youth_bad_repeat,"Old shopkeeper, bring out the finest smokes, booze, and valuables—money's no object!"
+folding_youth_trade_accept,"Hahaha, now this has style. Sold!"
+folding_youth_trade_done,That's my haul for today. I'll be back to clean you out again!
+folding_noble_1,"Cut the chatter! Hand over my family's ""Ancient Spatial Folding Box""!"
+folding_noble_2,"Don't lump me in with that smiling crook outside—on the third hidden latch at the inner left corner there's a scratch my grandfather chipped, and a half black wax seal pressed under the lining. No outsider could know that!"
+folding_noble_choice_give,Return the Folding Box to this noble
+folding_noble_missing,...A step too late? Someone already took the box?! Damn it!
+folding_noble_good_1,"(He snatches the box roughly, yet his fingertips trace the scratch on the hidden latch with utmost care as he lets out a long sigh of relief.)"
+folding_noble_good_2,...At least you have some sense. I'll take this back—though that Elena girl from the Institute has been begging to study its spatial structure for a few days. I'll lend it to her and have her thank you for me!
+folding_noble_keep_reply,"Hmph! It's locked tight—you can't open it anyway. When you come to your senses, I'll be back for it!"
+consign_invalid_target_leave,"Never mind, let's forget about that commissioned cut for now."
+consign_choice_deliver,"Deliver ""{0}"" on counter (Fee: {1})"
+consign_wrong_item_banter,"Boss, this piece you put out isn't the ""{0}"" ({1}) I asked you to cut, is it? Don't try fobbing me off with something else~"
+consign_missing_banter,"Boss, your counter is completely empty—are we playing ""The Emperor's New Relic""? Put ""{0}"" ({1}) out already~"
+consign_broken_missing_item,"You say it broke during the cut? Put the broken ""{0}"" fragments on the counter so I can see! If you lost it, you owe 150% compensation!"
+consign_choice_lost,"Item lost / undeliverable: pay 150% compensation (-{0} Credits, -15 Rep)"
+consign_lost_no_cash,"You lost my piece and can't even pay {0} Credits? Have the money ready tomorrow, or don't blame me for getting ugly!"
+consign_lost_reply,Can't even deliver the goods... I'm taking these {0} Credits. Never trusting you with good material again!
+consign_penalty_no_cash,"Quit playing poor! You don't even have {0} Credits on hand and expect me to let it slide? No cash, no deal!"
+researcher_done_greet,"(She looks unusually relaxed today, smiling at you with a cup of hot coffee in hand.)"
+researcher_appraiser_note,"Also, I brought a portable appraiser today to verify relic authenticity on the spot."
+researcher_browse_reply,"Alright, let me see what good pieces you have on the counter first."
+researcher_trade_accept,This structural data is very intact—just what I need for reference.
+researcher_trade_done,"That's all for today. Thank you, shopkeeper."
+researcher_trade_wrong,"Sorry, I don't know much about Leyline Ruins antiques—I only research tech artifacts from Froststar Ruins."
+researcher_stage0_action,(She pushes up her black-rimmed glasses and eyes the counter somewhat stiffly.)
+researcher_stage0_intro,"Hello, I'm from the nearby Institute. I'm usually looking for old-world tech parts sealed in Froststar Ruins."
+researcher_stage1_action,"(She seems less guarded today, taking off her heavy goggles to tuck into her bag with a softer expression.)"
+researcher_stage1_intro,"Hi there, shopkeeper. The sample data I took back last time was super clean—saved me several all-nighters."
+researcher_stage2_action,"(She walks in with a light smile, all the aloofness from your first meeting long gone.)"
+researcher_stage2_intro,"Just wrapped up an experiment and stopped by for a breather—honestly, the lab's coffee doesn't taste half as nice as the air in your shop."
+researcher_revisit_0_action,(She adjusts her glasses and gives you a polite nod.)
+researcher_revisit_1_action,(She takes off her goggles and offers you an easy smile.)
+researcher_revisit_2_action,"(She walks in with a light smile, completely at ease.)"
+researcher_decline_1,"No worries, old-world parts like that are hard to come by anyway."
+researcher_decline_2,Let me check if you have any other Froststar Ruins tech pieces on the counter.
+researcher_top_skip_1,"Alright, I'll hold onto these chips for you."
+researcher_top_skip_2,Let me know whenever you have the funds or need them.
+elena_folding_box_gift_1,"Oh! That short-tempered Upper District noble actually lent me the ""Ancient Spatial Folding Box"" you returned to him for free!"
+sam_escaped_1,Boss! I'm back! Thanks a ton for covering for me with that officer last time.
+sam_escaped_2,"I dismantled and melted down all those chips with old Institute serial numbers out in the scrapyard, and pulled some strings to wipe the registry clean."
+sam_escaped_3,The heat's completely off now—the inspection squad closed the case and pulled out!
+sam_escaped_4_goods,I put the Fabricator and the full set of chips right on your counter—take your pick!
+sam_escaped_4_empty,"Looks like you already collected the Fabricator and all the chips, so today I just came by to let you know I'm safe!"
+sam_trade_accept,"Thanks, boss! Genuine goods—ready to fire up right out of the box!"
+sam_trade_done,That's it for today. I'll swing by when I've got new leads.
+sam_stage0_revisit_1,"Fancy seeing you again, boss! Thought any more about that ""Relic Fabricator"" and counterfeit chip hookup?"
+sam_stage0_revisit_2,"Just pay a one-time unlock fee, and I'll haul the Fabricator into your storage and lay out all the counterfeit chips on your counter!"
+sam_stage0_line3,I've still got a Relic Fabricator and counterfeit chips that slipped out of the old lab.
+sam_stage0_line4,Pay a one-time unlock fee and I'll put the whole supply at your disposal!
+sam_stage1_open_goods,"Good to see you again, boss! Brought another batch of counterfeit chips today."
+sam_stage1_open_empty,"Good to see you again, boss! Looks like you've grabbed all the regular counterfeit chips, so I'm mainly here to give you a heads-up."
+sam_stage1_line4,"Bad news is, the Upper District inspection squad has been tracing old Institute chip serials. If things get any hotter, I might need to lie low."
+sam_stage2_line2_empty,Didn't bring new stock today—just came to give you a heads-up. I'm heading to the scrapyard to lie low!
+sam_stage2_line3,"If any uniformed officer comes sniffing around for me in the next few days, cover for me, alright? Catch you later!"
+sam_unlock_success_2,I've also laid out the counterfeit chips on your counter—take your pick!
+sam_skip_reply_1,"Fair enough, no hard feelings. No rush on the gear."
+officer_greet_1,Routine inspection. We're tracking down a batch of leaked old-world encrypted chips.
+officer_greet_2,"A suspect named Sam Gao was seen near here recently. Shopkeeper, have you seen him?"
+hawk_act1_1,Wait... shopkeeper! That strange clay doll in your showcase—can I take a closer look?
+hawk_act1_2,"(With trembling hands, he pulls out a faded metal badge and presses it against the carvings on the doll's base—the grooves match perfectly.)"
+hawk_act1_3,"No way... My great-grandfather used to live in the Upper District! When he caught the mine owner smuggling, he was framed using this ""Ancient Scapegoat Doll,"" and our whole family was banished to mine in the depths ever since!"
+hawk_act1_choice_a,Take it and smash it yourself to break the curse
+hawk_act1_reply_a1,"(Hawk takes the doll, draws a deep breath, and hurls it onto the anvil beside the counter—with a sharp crack, the dark-red runes on the base fade instantly.)"
+hawk_act1_reply_a2,"Thank you, shopkeeper! I'll never forget this debt. Once I settle old scores down in the mines, I'll come back to repay you!"
+hawk_act1_choice_b,"Since it means so much to you, {0} Credits and it's yours"
+hawk_act1_reply_b1,"...Deal. Here's {0} Credits—even if it cleans me out, I'll pay it."
+hawk_act1_reply_b2,"With this gone, the Hawk family's old debt is finally settled. We're square now."
+hawk_act1_choice_c,Not for sale—I want to keep displaying it in the showcase
+hawk_act1_reply_c,"...Alright, it's your shop, I can't force you. Though leaving it out in plain sight is bound to attract those curiosity-obsessed Upper District collectors sooner or later."
+hawk_act2_1,"Long time no see, shopkeeper! Check out my new work gear—ever since I smashed that Scapegoat Doll, even the old mine shaft that had been collapsed for ten years miraculously cleared open!"
+hawk_act2_2,"I teamed up with some old buddies to form the ""Relic Mining Co.,"" specializing in excavating deep-layer sealed earth and ice blocks!"
+hawk_act2_3,"From now on I'll regularly drop off sealed blocks on your counter, and buy cut relics from your shop at high prices. Here's today's batch!"
+hawk_trade_accept,Great condition! Our company showroom needs relics just like this!
+hawk_trade_done,That's all I'm buying today. I'll bring freshly dug sealed blocks next time!
+hawk_trade_wrong,Our mining company only buys old-world relics—nothing else.
+hawk_act3_greet,"Shopkeeper, Relic Mining Co.'s latest batch of sealed blocks is on your counter! Let me also pick out a few relics from your shop."
+curio_act1_1,"Tsk-tsk, word is you've got an ""Ancient Scapegoat Doll"" bearing an old-world curse seal in your showcase?"
+curio_act1_2,"I've got a taste for curios with grim legends. Here's a solid offer—{0} Credits, cash on the barrel."
+curio_choice_sell,"Deal, {0} Credits and it's yours"
+curio_missing,Huh? It's not in the showcase anymore? Guess I wasted a trip.
+curio_sold_reply,Decisive! This doll will look splendid in my private vault.
+curio_choice_keep,Let me hold onto it a few more days
+curio_keep_reply,"Heh, suit yourself. As long as it's still in the showcase, I'll check back in a few days."
+pager_sam_betrayed,Betrayed
+pager_sam_protected,Protected
+pager_sam_none,Undecided
+pager_btn_event_auction,Next-Day Event: Upper District Antique Auction
+pager_btn_event_froststar,Next-Day Event: Froststar Tech Decryption Boom
+pager_btn_event_leyline,Next-Day Event: Leyline Relic Exhibition
+pager_btn_event_scandal,Next-Day Event: Counterfeit Relic Scandal
+noble_stage0_line1b,"If I weren't just passing by, I wouldn't even set foot in a shabby shop like this."
+noble_stage0_line2b,"Quit stalling—bring out your smokes, booze, and dream dust. I'll settle for something passable."
+noble_stage1_revisit_line1,"Boss, got any good smokes or booze left? Let me pick—oh, and any news on that ""Ancient Special Dream Dust"" I mentioned?"
+noble_stage1_revisit_ask,Get me some and I'll hand you {0} Credits on the spot. Don't keep me waiting!
+noble_stage1_open,"Boss, got any decent smokes or booze? That last batch went down smooth—bring me something good today."
+noble_stage1_open_2,"Ahem... by the way, I recently caught wind of a unique relic called ""Ancient Special Dream Dust."" Word is one whiff sends you straight to heaven!"
+noble_stage1_ask,Keep an eye out and buy one for me—pull it off and I'll pay you a handsome {0} Credits!
+noble_stage1_success_2,"...Honestly, I shouldn't have doubted you earlier. My apologies."
+noble_stage1_success_3,I'm heading back to try this stuff right now!
+noble_stage1_wait_reply,"Fine then, let me browse the rest of your counter first."
+noble_stage2_revisit_line1,Shopkeeper... it's me again... I'm starving—do you have any food in the shop yet?
+noble_stage2_first_1,Shopkeeper... it's me! Help me... I've been starving for days!
+noble_stage2_first_2,"What on earth happened?! After I inhaled that Ancient Special Dream Dust, my whole body turned into a girl..."
+noble_stage2_first_3,My parents didn't even recognize me and threw me straight out of the house!
+noble_stage2_first_4,"These baggy men's clothes are what I fled in... Please, spare me something to eat..."
+noble_stage2_food_success_2,I can't stay down like this forever. I'll go look for work at the scrapyard...
+noble_stage4_line1,"Shopkeeper, life's getting unbearable... All the rats in the scrapyard caught a plague and died, and this body is awkward in every way."
+noble_stage4_line2,"I really don't want to be a girl anymore—I want my old life back... Shopkeeper, what should I do?"
+noble_stage6_trade_accept,"Thanks, shopkeeper! This meat is top quality!"
+noble_stage6_trade_done,I'll leave this batch right here—let me know anytime you need more.
+npc_relic_excavator_greet_sign,Saw the relic neon sign in your showcase—just pried a few sealed blocks out of the ruin strata.
+npc_relic_excavator_sold,"Thanks, boss! Hope you cut something good!"
+npc_relic_excavator_done,That's all for now. Heading back to the mine strata—I'll bring more when I find 'em.
+buyer_normal_greet_2,"I'm no expert, just curious—bring 'em out and let me take a gander."
+buyer_normal_sold,"Haha, neat little trinket! Looks great on my desk!"
+buyer_normal_done,"Alright, I'm heading out. I'll drop by again when you've got new curios."
+npc_relic_buyer_upper_greet,Heard this little shop occasionally turns up decent old-world collectibles. Thought I'd stop by.
+buyer_upper_sold,Not bad—the craftsmanship and age on this piece suit my taste.
+buyer_upper_done,That's all for today. I'll come back next time you have fine pieces.
+npc_relic_fraud_buyer_default,Deceived Curio Buyer
+relic_fraud_default_item_name,Old-World Relic
+cfg_section_supply,Sealed Supply
+cfg_section_quality,Quality & Aging
+cfg_section_machine,Machine Parameters
+cfg_section_trade,Trade & Commissions
+guide_relic_p1_t1,Old-World Relic Guide
+guide_relic_p1_t2,An Archaeological Workshop Manual from Ice & Earth to Heirloom Treasures
+guide_relic_p1_t3,"This manual records the complete workflow of old-world relics: excavation, cutting, restoration, aging, and fabrication.\n\nPage 2  Sealed Block Sources\nPage 3  Cutting & Quality System\nPage 4  Restoration, Aging & Fabrication\nPage 5  Relic Buyers & Budgets\n\n* View full relic collection progress in the ""Relic Encyclopedia"" (gifted on the Researcher's first visit)."
+guide_relic_p2_t1,Sealed Block Sources
+guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
+guide_relic_p2_t3,Three Supply Channels
+guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost early starts (rarely brings top-grade blocks).\n\n2. Relic Excavator (Block Sign): Placing the ""Sealed Block Neon Sign"" in your showcase attracts him daily with sealed blocks; placing the ""Relic Buy Sign"" attracts regular relic dealers (low-tier parts & mid/low relics)—pair with the ""Relic Spectrum Appraiser"" to verify authenticity.\n\n3. Expedition Crew: Dial 8842 to dispatch a crew to Froststar & Leyline ruins, delivering 1-3 blocks in 2 days; spending 500 Credits total unlocks Heavy Squads (3-5 blocks, higher odds for Deep & Grade 4)."
+guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
+guide_relic_p3_t1,Cutting & Quality System
+guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 22% / 12% / 5% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Upgrades need 4/8/12 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
+guide_relic_p3_t3,Empty Rates & Tier Drop Odds
+guide_relic_p3_t4,· Empty Rate: Shallow 25% / Dense 15% / Deep 5% / Grade 4 0% (Lv.3 halves to 12% / 7% / 2% / 0%; Leyline Resonance or Quantum Data Core reduces to 0%)\n· Shallow: 100% Common | Dense: 75% Common / 25% Fine\n· Deep: 25% Common / 55% Fine / 18% Rare / 2% Heirloom\n· Cryo Core / Gilded Relief: 20% Fine / 72% Rare / 8% Heirloom\n· Undamaged Quality: 40% Damaged / 45% Normal / 15% Perfect (Quantum Core raises Perfect to 25%)
+guide_relic_p3_t5,Four Qualities & Labeling
+guide_relic_p3_t6,"Relics come in Damaged, Counterfeit, Normal, and Perfect qualities. Only one Heirloom relic of each kind can exist in the shop at a time until sold or destroyed."
+guide_relic_p4_t1,"Restoration, Aging & Fabrication"
+guide_relic_p4_t2,Relic Restorer (Left) & Practical Mods
+guide_relic_p4_t3,"· The Restorer polishes Damaged/Normal authentic relics up to Perfect (Rare→Perfect also needs 1 Metal Ingot; vanilla compacted materials supported).\n· Authentic Ancient Elec. Components / Metal Parts can be compacted via Parts Organizer / Scrap Compactor (cap 20, click to extract 1) and dragged to repair Ancient Energy Cells (+3 kJ/night), Omni-Modules, or upgrade the Cutter."
+guide_relic_p4_t4,Relic Aging Machine (Center)
+guide_relic_p4_t5,"· When powered, adds +3% base value per night to non-consumable relics inside (min +5/night, max 10 nights; does not alter quality or authenticity). Withdraw anytime while keeping accumulated value."
+guide_relic_p4_t6,Relic Fabricator & Chips (Right)
+guide_relic_p4_t7,"· Insert a ""Relic 3D Print Chip"" and supply 3D Print Filament, Metal Ingots, Electronics, or Scrap Metal (vanilla compacted materials supported) to mass-produce Counterfeit relics.\n· Tip: Counterfeits cannot be compacted or restored, and selling them to buyers without an appraiser carries a chance of post-sale backlash (see next page)."
+guide_relic_p5_t1,Relic Buyers & Dynamic Budgets
+guide_relic_p5_t2,Three Tiers of General Buyers
+guide_relic_p5_t3,"General buyers accept all relic grades (including compacted packs). Higher showcase value attracts wealthier Upper District buyers (high-value counterfeits or fake labels can act as bait), and higher shop attractiveness boosts visit rate & budget:\n· Curio Browser (Tier 1): Budget 200-400, 0% appraiser.\n· Upper Connoisseur (Tier 2): Unlocks at single >=180 or total >=350; budget 900-2400, 25% appraiser.\n· Upper Tycoon (Tier 3): Unlocks at single >=450 or total >=1000 (replaces Tier 1); budget 1800-5500, 50% appraiser."
+guide_relic_p5_t4,Story Buyers & Fraud Backlash
+guide_relic_p5_t5,"· Elena (Researcher): Buys Froststar (Ice) relics; Evelyn (Collector): Buys Leyline (Earth) relics. Both carry an appraiser 75% of the time; advancing their commissions (Stage 0→3) raises their budgets.\n· Fraud Backlash: Buyers with appraisers spot fakes and fake labels on the spot. Selling to unequipped buyers risks later confrontation (fake label 20%-25%, counterfeit 10%-15%, capped at 45%).\n· Response: Refunding 45% of the price settles it quietly (no Rep loss); kicking them out costs -8 Rep and has a 30% chance to trigger a short counterfeit scandal (never permanently bans buyers)."
+enc_cover_title,Relic Encyclopedia
+enc_cover_subtitle,Froststar Ruins x Leyline Ruins · Complete Relic Archive
+enc_p2_header,Froststar Ruins Relics (I)
+enc_relic_ice_elec_comp_title,Ancient Elec. Component  [Common]
+enc_relic_ice_elec_comp_desc,Use: Collect 5 authentic components & 5 authentic metal parts to repair cells or neural modules; also upgrades the Cutter.\nInfo: Standard old-world circuit module for civilian prosthetics and greenhouse gear.
+enc_relic_ice_energy_cell_title,Damaged Ancient Energy Cell  [Common]
+enc_relic_ice_energy_cell_desc,"Use: Repair with 5 components & 5 parts into a 300 kJ ""Ancient Energy Cell"" (+3 kJ/night self-charge).\nInfo: High-density old-world power unit once stocked in almost every household."
+enc_relic_ice_metal_part_title,Ancient Precision Metal Part  [Common]
+enc_relic_ice_metal_part_desc,"Use: Essential material to repair ""Damaged Ancient Energy Cell"" & ""Damaged Ancient Omni-Module"" (5 per repair).\nInfo: Ultra-tight-tolerance bearings and gears common in prosthetics and farm machinery."
+enc_relic_ice_alloy_ingot_title,Ancient Alloy Ingot  [Common]
+enc_relic_ice_alloy_ingot_desc,Use: Standard tech relic; can be aged for value or sold.\nInfo: Ultra-high-strength composite light-alloy billet used for prosthetic frames and cryo-greenhouse trusses.
+enc_p3_header,Froststar Ruins Relics (II)
+enc_relic_ice_mech_hand_title,Ancient Mechanical Hand  [Fine]
+enc_relic_ice_mech_hand_desc,"Use: Standard tech relic; can be restored, aged, or sold.\nInfo: Bionic prosthetic with micro force-feedback sensors in the knuckles—commonplace in its era."
+enc_relic_ice_bionic_eye_title,Ancient Bionic Eye  [Fine]
+enc_relic_ice_bionic_eye_desc,"Use: Standard tech relic; can be restored, aged, or sold.\nInfo: Replacement eyeball integrating thermal imaging and bio-scan lenses with encrypted neural ribbons."
+enc_relic_ice_memory_chip_title,Ancient Memory Chip  [Fine]
+enc_relic_ice_memory_chip_desc,"Use: Standard tech relic; can be restored, aged, or sold.\nInfo: Micro-chip for brain-computer interfaces capable of storing personal memories or reading others' fragments."
+enc_relic_ice_mech_heart_title,Ancient Mechanical Heart  [Fine]
+enc_relic_ice_mech_heart_desc,"Use: Standard tech relic; can be restored, aged, or sold.\nInfo: Titanium-encased high-grade artificial blood pump core engraved with a citizen ID number."
+enc_p4_header,Froststar Ruins Relics (III)
+enc_relic_ice_frozen_fruit_title,Ancient GMO Fruit  [Rare]
+enc_relic_ice_frozen_fruit_desc,"Use: Right-click to eat; authentic has a small chance to grant +5 Luck permanently (counterfeit has no effect).\nInfo: High-grade gene-crop grown in cryo-greenhouses, brimming with preserved vitality."
+enc_relic_ice_neural_link_title,Damaged Ancient Omni-Module  [Rare]
+enc_relic_ice_neural_link_desc,Use: Repair with 5 components & 5 parts into an Omni-Module (+50% Speed/Efficiency/Quality).\nInfo: Old-world neural bridge with micro cooling fins and gold-plated pins.
+enc_relic_ice_neural_overclock_powder_title,Ancient Neural Overclock Powder  [Rare]
+enc_relic_ice_neural_overclock_powder_desc,Use: Right-click to use; authentic grants +1 night outing tonight (limit 1/night).\nInfo: Old-world neural stimulant sealed in a micro high-pressure ampoule.
+enc_relic_ice_high_energy_core_title,Ancient High-Energy Core  [Rare]
+enc_relic_ice_high_energy_core_desc,"Use: Perfect authentic serves as the drive core for the ""Ancient Charger"" (not consumed).\nInfo: Tightly sealed micro-reactor core once used to power entire greenhouses or central hubs."
+enc_p5_header,Froststar Ruins Relics (IV)
+enc_relic_ice_zero_gene_plant_title,Ancient Zero-Gene Prototype  [Heirloom]
+enc_relic_ice_zero_gene_plant_desc,"Use: While holding authentic, 25% daily chance to produce 1 random vanilla food in storage.\nInfo: Mother plant sealed in an absolute-zero petri dish—origin of all cryo-crop genes."
+enc_relic_ice_quantum_data_core_title,Ancient Quantum Data Core  [Heirloom]
+enc_relic_ice_quantum_data_core_desc,"Use: While holding authentic, cutting Ice/Earth blocks never yields empty (any Cutter level), and base Perfect rate +10%.\nInfo: Quantum core storing massive citizen consciousness backups and final evacuation logs."
+enc_relic_ice_growth_syringe_title,Ancient Gene Growth Syringe  [Fine]
+enc_relic_ice_growth_syringe_desc,"Use: Authentic injects 1 live rat (1 use), sterilizing it with 50% benign ""Giant"" or 50% malignant ""Mutated"" (contraband/cannibal/mutant meat).\nInfo: Radical old-world gene inducer sealed in a sub-zero ampoule."
+enc_relic_ice_cryo_catalyst_title,Ancient Cryo Catalyst  [Rare]
+enc_relic_ice_cryo_catalyst_desc,"Use: Authentic has 3 uses; drag onto liquid bottles to purge 80%-100% heavy metals, chlorine & pollutants while keeping active ingredients.\nInfo: Catalytic rod using ultra-low-temperature phase crystallization to strip toxic impurities."
+enc_p6_header,Leyline Ruins Relics (I)
+enc_relic_earth_coin_title,Ancient Civilization Coin  [Common]
+enc_relic_earth_coin_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Old-dynasty circulating coin alloyed with faint magic-ore dust."
+enc_relic_earth_ore_lantern_title,Ancient Magic-Ore Lantern  [Common]
+enc_relic_earth_ore_lantern_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Iron-framed miner's lantern lit solely by crushed magic crystals, still glowing faintly."
+enc_relic_earth_supply_voucher_title,Ancient Supply Voucher  [Common]
+enc_relic_earth_supply_voucher_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Metal ration voucher stamped by the Royal Mining Bureau with shaft IDs and ore quotas."
+enc_relic_earth_hist_doc_title,Ancient Historical Document  [Common]
+enc_relic_earth_hist_doc_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Sealed vein survey memorials and court manuscripts bearing remnants of royal wax seals."
+enc_p7_header,Leyline Ruins Relics (II)
+enc_relic_earth_pocket_watch_title,Ancient Mechanical Pocket Watch  [Fine]
+enc_relic_earth_pocket_watch_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Engraved brass hunter watch powered by mainspring and micro magic-stone, tracking time and stars."
+enc_relic_earth_astro_crystal_title,Ancient Astral Crystal  [Fine]
+enc_relic_earth_astro_crystal_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Faceted crystal orb used by court astrologers to divine leyline surges and magic tides."
+enc_relic_earth_mine_pact_title,Ancient Mine Pact Tablet  [Fine]
+enc_relic_earth_mine_pact_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Basalt pact tablet bearing royal wax seals and bloodline guarantees, with mining rights on the back."
+enc_relic_earth_leyline_compass_title,Ancient Leyline Compass  [Rare]
+enc_relic_earth_leyline_compass_desc,"Use: Authentic has 3 uses; drag onto a sealed block to grant ""Leyline Resonance"" (never empty + boosted high-tier odds).\nInfo: Prospecting compass driven by mithril and crystal needles that senses subterranean mana springs."
+enc_p8_header,Leyline Ruins Relics (III)
+enc_relic_earth_royal_gold_coin_title,Ancient Royal Gold Coin  [Rare]
+enc_relic_earth_royal_gold_coin_desc,"Use: Standard high-tier relic; can be restored, aged, or sold.\nInfo: Pure gold commemorative coin hastily minted to fund barrier upkeep during the late-dynasty mine disasters."
+enc_relic_earth_bronze_vessel_title,Ancient Bronze Vessel  [Rare]
+enc_relic_earth_bronze_vessel_desc,"Use: Standard high-tier relic; can be restored, aged, or sold.\nInfo: Heavy ritual bronze vessel inscribed with runes meant to pacify leyline tremors."
+enc_relic_earth_illusion_ointment_title,Ancient Illusion Ointment  [Rare]
+enc_relic_earth_illusion_ointment_desc,"Use: Authentic has 3 uses; drag onto goods to apply ""Illusion Coating"" (+25%-30% temporary appraisal).\nInfo: Pearlescent alchemical coating balm that refracts an aura of luxury."
+enc_relic_earth_gold_statue_title,Ancient Gold Statue  [Rare]
+enc_relic_earth_gold_statue_desc,"Use: Standard high-tier relic; can be restored, aged, or sold.\nInfo: Ornate pure-gold miniature idol dedicated to the deities of earthfire and ore veins."
+enc_p9_header,Leyline Ruins Relics (IV)
+enc_relic_earth_eternal_fire_title,Eternal Fire  [Rare]
+enc_relic_earth_eternal_fire_desc,"Use: Perfect authentic seems to hold blazing energy capable of driving special ancient power devices.\nInfo: Undying leyline flame sealed in an obsidian-mithril lamp, condensed from the earth's last breath of mana."
+enc_relic_earth_imperial_seal_title,Ancient Mithril Scale  [Heirloom]
+enc_relic_earth_imperial_seal_desc,"Use: While holding authentic, nightly settlement clears 0-500 Credits of contraband crime records.\nInfo: Old-world judgment scale cast in mithril that remains in absolute equilibrium."
+enc_relic_earth_lost_crown_title,Ancient Lost Kingdom Crown  [Heirloom]
+enc_relic_earth_lost_crown_desc,"Use: While holding authentic, permanently grants +150 Shop Attractiveness.\nInfo: Crown of a fallen dynasty set with the last peerless gems before the leylines ran dry."
+enc_relic_earth_leyline_gunpowder_title,Ancient Leyline Gunpowder  [Fine]
+enc_relic_earth_leyline_gunpowder_desc,"Use: Authentic can be loaded into an Ammo Press for 4 presses (1 durability each), crafting high-value ""Leyline Charged"" ammo.\nInfo: Ancient alchemical propellant laced with leyline dust—far more explosive than modern smokeless powder."
+enc_p10_header,Special Ancient Devices
+enc_relic_charger_machine_title,Ancient Charger  [Special Device]
+enc_relic_charger_machine_desc,Use: Rare drop from high-grade Ice blocks; grid-free. Insert a Perfect High-Energy Core (or Eternal Fire) to charge all batteries in the bay nightly (base +10/night); drag authentic Ancient Alloy Ingots to upgrade.\nInfo: Mysterious power device blending leyline runes with cryo-core conduits.
+enc_relic_furnace_machine_title,Ancient Leyline Furnace  [Special Device]
+enc_relic_furnace_machine_desc,"Use: Rare drop from high-grade Earth blocks; grid-free. Insert a Perfect Eternal Fire (or High-Energy Core) to smelt 3 ores/scrap nightly (+1 bonus output, vanilla purity rules).\nInfo: Ancient blast furnace fueled by leyline embers, lined with heat-resistant runes."
+sam_gossip_1,"Boss, reporting in as usual! The Fabricator and full chip set are on your counter.\nBy the way, word is that big-shot Researcher who visits you once pulled so many all-nighters writing reports at the Institute that she spilled coffee all over the archives and nearly quit on the spot, haha!"
+sam_gossip_2,"Hey boss, fresh stock on delivery! The Fabricator and full chip lineup are right here.\nHere's a fun secret: that Researcher acts all serious behind her glasses, but she used to be terrified of the dark—whenever the power went out, she'd hug her instruments and freeze."
+sam_gossip_3,"Just making my rounds~ Brought the Fabricator and all the chips for you.\nSay, has my old colleague been in a better mood lately? She used to scowl all day, and now she drops by your little shop all the time."
+sam_idle_gossip_1,"Boss, looks like your shelves have the Fabricator and all the chips—just dropping by to chat~\nBy the way, word is that big-shot Researcher who visits you once pulled so many all-nighters writing reports at the Institute that she spilled coffee all over the archives and nearly quit on the spot, haha!"
+sam_idle_gossip_2,"Hey boss, you've got all the gear and chips already, so I came empty-handed to shoot the breeze~\nHere's a fun secret: that Researcher acts all serious behind her glasses, but she used to be terrified of the dark—whenever the power went out, she'd hug her instruments and freeze."
+sam_idle_gossip_3,"Just making my rounds~ Since you've collected all the chips, I won't clutter your counter.\nSay, has my old colleague been in a better mood lately? She used to scowl all day, and now she drops by your little shop all the time."

@@ -2,6 +2,8 @@ using System;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
+using RelicArchive.Supply;
+using RelicArchive.Trade;
 
 namespace RelicArchive.Story
 {
@@ -62,14 +64,14 @@ namespace RelicArchive.Story
             CustomUIManager.Instance.CloseWindow(WindowId);
 
             CustomUIBuilder builder = CustomUIManager.Instance
-                .CreateWindow(WindowId, LocUtil.Get("pager_ui_title", "剧情 NPC 呼叫器"), "overlay")
-                .SetSize(340f, 380f)
+                .CreateWindow(WindowId, LocUtil.Get("pager_ui_title", "剧情与事件调试器"), "overlay")
+                .SetSize(340f, 600f)
                 .SetDraggable(true);
 
             SamRouteStatus samStatus = SamRouteState.GetStatus();
             string samText = samStatus == SamRouteStatus.Betrayed
-                ? "出卖"
-                : (samStatus == SamRouteStatus.Protected ? "保护" : "未选");
+                ? LocUtil.Get("pager_sam_betrayed", "出卖")
+                : (samStatus == SamRouteStatus.Protected ? LocUtil.Get("pager_sam_protected", "保护") : LocUtil.Get("pager_sam_none", "未选"));
 
             string status = string.Format(
                 LocUtil.Get("pager_ui_status", "山姆:{0} | 研究家:{1} | 收藏家:{2} | 贵族:{3}"),
@@ -94,6 +96,17 @@ namespace RelicArchive.Story
                 () => StubbornNobleQuest.CreateClient());
             AddCallButton(builder, LocUtil.Get("pager_btn_consign", "呼叫：代切委托人"),
                 () => RelicConsignStory.CreateDebugClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_dealer_honest", "呼叫：遗物贩子"),
+                () => RelicDealerNpc.CreateHonestDealer());
+            AddCallButton(builder, LocUtil.Get("pager_btn_dealer_shady", "呼叫：黑市遗物贩子"),
+                () => RelicDealerNpc.CreateShadyDealer());
+
+            builder.AddSeparator();
+            builder.AddLabel(LocUtil.Get("pager_ui_event_hint", "第二天触发市场事件："));
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_auction", "次日事件：上层区古董拍卖会"), RelicMarketEvents.EventAuctionId);
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_froststar", "次日事件：寒星遗迹技术解密热"), RelicMarketEvents.EventFroststarBoomId);
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_leyline", "次日事件：地脉遗迹文物巡展"), RelicMarketEvents.EventLeylineExhibitId);
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_scandal", "次日事件：仿制遗物泛滥风波"), RelicMarketEvents.EventCounterfeitScandalId);
 
             builder.BeginRow();
             builder.AddFlexibleSpace();
@@ -134,6 +147,16 @@ namespace RelicArchive.Story
                 {
                     CustomUIManager.Instance?.CloseWindow(WindowId);
                 }
+            });
+        }
+
+        private static void AddEventButton(CustomUIBuilder builder, string label, string eventId)
+        {
+            builder.AddButton(label, () =>
+            {
+                RelicMarketEvents.QueueNextDayEvent(eventId);
+                AudioManager.Instance?.Play3("module_insert");
+                CustomUIManager.Instance?.CloseWindow(WindowId);
             });
         }
     }

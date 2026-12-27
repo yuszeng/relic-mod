@@ -36,6 +36,8 @@ namespace RelicArchive.Machines
         {
             harmony = new Harmony("com.relicarchive.machines");
             CutterUpgrade.InstallPatches(harmony);
+            ChargerUpgrade.Register();
+            FurnaceUpgrade.InstallPatches(harmony);
             ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItems;
         }
 
@@ -106,7 +108,6 @@ namespace RelicArchive.Machines
                 }
                 string[] grantIds =
                 {
-                    RelicItemIds.CutterMachine,
                     RelicItemIds.RefurbishMachine,
                     RelicItemIds.AgingMachine,
                     RelicItemIds.RelicGuide,
@@ -120,7 +121,16 @@ namespace RelicArchive.Machines
                     GameItem item = DirectoryMaster.Item(machineId);
                     if (item != null)
                     {
-                        RelicDialogueHelper.GiveItemOnTableOrEmporium(item);
+                        GeneralHelper.SetItemOwned(item, true);
+                        GraphNodeStorage backTable = EmporiumEntry.Instance?.backInvinvElement;
+                        if (backTable != null)
+                        {
+                            GraphUtils.EmporiumTryAdd(backTable, item);
+                        }
+                        else
+                        {
+                            GraphUtils.EmporiumTryAdd(item);
+                        }
                     }
                 }
                 ModContext.Log?.Log("Granted CutterMachine, RefurbishMachine & AgingMachine on Wilde restoration unlock.");

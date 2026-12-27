@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RelicArchive.Core;
+using RelicArchive.Domain;
 using UnityEngine;
 
 namespace RelicArchive.Items
@@ -250,14 +251,27 @@ namespace RelicArchive.Items
             return false;
         }
 
-        public static void InjectGrowthSyringe(GameItem rat)
+        public static void InjectGrowthSyringe(GameItem rat, RelicQuality quality = RelicQuality.Normal)
         {
             if (rat == null)
             {
                 return;
             }
 
-            bool isGood = UnityEngine.Random.Range(0, 100) < 50;
+            int goodChance;
+            switch (quality)
+            {
+                case RelicQuality.Damaged:
+                    goodChance = 35;
+                    break;
+                case RelicQuality.Perfect:
+                    goodChance = 75;
+                    break;
+                default:
+                    goodChance = 50;
+                    break;
+            }
+            bool isGood = UnityEngine.Random.Range(0, 100) < goodChance;
             rat.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(0), skipValidate: true);
             rat.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(0f));
             rat.EnableTag("ANIMAL_NEUTERED_TAG", skipValidate: true);
@@ -523,7 +537,7 @@ namespace RelicArchive.Items
 
                 if (progress >= GoodTargetNights)
                 {
-                    for (int i = 0; i < 2; i++)
+                    for (int i = 0; i < 3; i++)
                     {
                         cuts.Add(SpawnVanillaRatMeat("raw_meat", speciesId));
                     }

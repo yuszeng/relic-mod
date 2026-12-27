@@ -68,9 +68,8 @@ namespace RelicArchive.Machines
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
-            RelicMachineAnimator.SetActiveChecker(machine, () =>
-                (materialGrid.childItems != null && materialGrid.childItems.Count > 0)
-                || (outputGrid.childItems != null && outputGrid.childItems.Count > 0));
+            RelicMachineAnimator.SetActiveChecker(machine, () => engine.CanAnimate());
+            RelicMachineAnimator.SetKeyResolver(machine, () => engine.ResolveSpriteKey());
             return machine;
         }
     }
@@ -78,6 +77,7 @@ namespace RelicArchive.Machines
     internal sealed class CutterEngine
     {
         private const string BatchBlockIdTag = "RELIC_CUTTER_BATCH_BLOCK_ID";
+        private const string ActiveBlockTag = "RELIC_CUTTER_ACTIVE_TAG";
         private const string StateReady = "STATE_READY";
         private const string StateWorking = "STATE_WORKING";
 
@@ -151,6 +151,8 @@ namespace RelicArchive.Machines
                             : RelicBalance.CutterWorkNormal;
 
                         SetBatchBlockId(def.Id);
+                        nextBlock.EnableTag(ActiveBlockTag, skipValidate: true);
+                        nextBlock.SyncModifiedState();
                         MachineProgressHelper.StartProgressTypeMachine(machine, workload);
                         GeneralHelper.LockItem(nextBlock);
                     }
@@ -204,6 +206,32 @@ namespace RelicArchive.Machines
             return machine != null && MachineProgressHelper.GetMachineState(machine) == StateWorking;
         }
 
+        public bool CanAnimate()
+        {
+            if (machine == null || !RelicMachineCommon.IsPowered(machine, batterySlot))
+            {
+                return false;
+            }
+            return IsWorking() || (materialGrid.childItems != null && materialGrid.childItems.Count > 0);
+        }
+
+        public string ResolveSpriteKey()
+        {
+            if (!CanAnimate())
+            {
+                return RelicItemIds.CutterMachine;
+            }
+
+            GameItem block = FindActiveWorkingBlock();
+            if (block != null
+                && RelicCatalog.TryGetSealedBlock(block.identifier, out SealedBlockDefinition def)
+                && def.Category == RelicCategory.HistoryEarth)
+            {
+                return RelicItemIds.CutterMachine + "_2";
+            }
+            return RelicItemIds.CutterMachine + "_1";
+        }
+
         public bool IsLockedWorkingBlock(GameItem item)
         {
             if (item == null || machine == null)
@@ -214,17 +242,17 @@ namespace RelicArchive.Machines
             {
                 return false;
             }
-            GameItem active = FindSealedBlockById(GetBatchBlockId()) ?? FindFirstSealedBlock();
+            GameItem active = FindActiveWorkingBlock();
             return item == active;
         }
 
         private void CompleteBatch()
         {
-            string batchBlockId = GetBatchBlockId();
-            GameItem blockItem = FindSealedBlockById(batchBlockId) ?? FindFirstSealedBlock();
+            GameItem blockItem = FindActiveWorkingBlock();
             if (blockItem != null && RelicCatalog.TryGetSealedBlock(blockItem.identifier, out SealedBlockDefinition blockDef))
             {
                 bool leylineResonant = blockItem.IsTag(RelicItemIds.TagLeylineResonant);
+                blockItem.DisableTag(ActiveBlockTag, skipValidate: true);
                 GeneralHelper.UnlockItem(blockItem);
                 blockItem.Destroy();
 
@@ -241,6 +269,11 @@ namespace RelicArchive.Machines
                     GameItem relic = ItemSpawner.Spawn(relicDef.Id);
                     if (relic != null)
                     {
+                        if (relic.IsTag(RelicItemIds.TagUseCharges))
+                        {
+                            int initCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(relic, quality);
+                            relic.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(initCharges), skipValidate: true);
+                        }
                         RelicStateHelper.ApplyState(relic, relicDef, quality, 0);
                         RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
                     }
@@ -289,7 +322,7 @@ namespace RelicArchive.Machines
                 ? RelicQuality.Perfect
                 : RelicQuality.Normal;
 
-            int damageChance = RelicDropTable.GetDamageChancePercent(cutterLevel);
+            int damageChance = Math.Max(5, RelicDropTable.GetDamageChancePercent(cutterLevel));
             bool damaged = UnityEngine.Random.Range(0, 100) < damageChance;
             RelicQuality actualQuality = damaged ? RelicQuality.Damaged : expectedQuality;
 
@@ -300,6 +333,7 @@ namespace RelicArchive.Machines
             }
 
             RelicStateHelper.ApplyState(relic, targetDef, actualQuality, 0);
+            relic.ModifyTag("TAG_CONSIGN_RELIC", t => t.Enable().SetInt((int)expectedQuality), skipValidate: true);
             RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
             RelicCollectionTracker.MarkUnlocked(targetDef.Id);
             ModContext.Log?.Log($"Cutter opened consigned block -> {targetDef.Id} ({actualQuality}, damaged={damaged}).");
@@ -401,14 +435,17 @@ namespace RelicArchive.Machines
             {
                 int pts = CutterUpgrade.GetPoints(machine);
                 int req = CutterUpgrade.GetNextLevelRequirement(level);
-                levelLine += $" [{pts}/{req}]";
+                string matHint = level >= 2
+                    ? LocUtil.Get("machine_cutter_upg_mat_lv2", "真品古代电子组件+3")
+                    : LocUtil.Get("machine_cutter_upg_mat_low", "线缆/电子元件+1, 古代电子组件+3");
+                levelLine += $" [{pts}/{req}] ({matHint})";
             }
 
             string speedLine = LocUtil.Format(RelicTextKeys.MachineCutterSpeed, "工作速度: {0}/天 (普通块12 / 极寒·古雕24)", speed);
             string state = MachineProgressHelper.GetMachineState(machine);
             bool working = state == StateWorking;
             GameItem targetBlock = working
-                ? (FindSealedBlockById(GetBatchBlockId()) ?? FindFirstSealedBlock())
+                ? FindActiveWorkingBlock()
                 : FindFirstSealedBlock();
 
             string workLine;
@@ -441,11 +478,120 @@ namespace RelicArchive.Machines
             }
 
             string text = levelLine + "\n" + speedLine + "\n" + workLine;
+            string chainLine = BuildChainCutPreview(speed, working, targetBlock);
+            if (!string.IsNullOrEmpty(chainLine))
+            {
+                text += "\n" + chainLine;
+            }
             if (!string.IsNullOrEmpty(probLine))
             {
                 text += "\n" + probLine;
             }
             statusText.SetText(text);
+        }
+
+        private string BuildChainCutPreview(int speed, bool working, GameItem firstBlock)
+        {
+            if (firstBlock == null || materialGrid?.childItems == null || speed <= 0)
+            {
+                return string.Empty;
+            }
+
+            int remaining;
+            if (working)
+            {
+                (int cur, int target) = MachineProgressHelper.GetProgress(machine);
+                int need = Math.Max(1, target - cur);
+                remaining = speed - need;
+            }
+            else
+            {
+                int firstReq = GetBlockWorkload(firstBlock);
+                remaining = speed - firstReq;
+            }
+
+            if (remaining <= 0)
+            {
+                return string.Empty;
+            }
+
+            List<GameItem> sorted = GetSortedSealedBlocks();
+            List<string> chainParts = new List<string>();
+            string firstName = LocUtil.Get($"item_{firstBlock.identifier}_name", firstBlock.identifier);
+            chainParts.Add(firstName);
+
+            foreach (GameItem block in sorted)
+            {
+                if (block == null || block == firstBlock || remaining <= 0)
+                {
+                    continue;
+                }
+
+                int req = GetBlockWorkload(block);
+                string name = LocUtil.Get($"item_{block.identifier}_name", block.identifier);
+                if (remaining >= req)
+                {
+                    chainParts.Add(name);
+                    remaining -= req;
+                }
+                else
+                {
+                    chainParts.Add($"{name} ({remaining}/{req})");
+                    remaining = 0;
+                    break;
+                }
+            }
+
+            if (chainParts.Count <= 1)
+            {
+                return string.Empty;
+            }
+
+            return LocUtil.Format(
+                "machine_cutter_chain_cut",
+                "今晚连切: {0}",
+                string.Join(" → ", chainParts));
+        }
+
+        private static int GetBlockWorkload(GameItem block)
+        {
+            if (block != null && RelicCatalog.TryGetSealedBlock(block.identifier, out SealedBlockDefinition def) && def.Grade == SealedGrade.Grade4)
+            {
+                return RelicBalance.CutterWorkGrade4;
+            }
+            return RelicBalance.CutterWorkNormal;
+        }
+
+        private List<GameItem> GetSortedSealedBlocks()
+        {
+            List<GameItem> result = new List<GameItem>();
+            if (materialGrid?.childItems == null)
+            {
+                return result;
+            }
+
+            foreach (GameItem item in materialGrid.childItems)
+            {
+                if (item != null && item.IsTag(RelicItemIds.TagSealedBlock))
+                {
+                    result.Add(item);
+                }
+            }
+
+            result.Sort((a, b) =>
+            {
+                int ay = a.modifiedShape?.minY ?? int.MaxValue;
+                int by = b.modifiedShape?.minY ?? int.MaxValue;
+                int cmp = ay.CompareTo(by);
+                if (cmp != 0)
+                {
+                    return cmp;
+                }
+                int ax = a.modifiedShape?.minX ?? int.MaxValue;
+                int bx = b.modifiedShape?.minX ?? int.MaxValue;
+                return ax.CompareTo(bx);
+            });
+            return result;
         }
 
         private static string BuildCutProbabilitySummary(GameItem targetBlock, int level, int damagePct)
@@ -457,7 +603,11 @@ namespace RelicArchive.Machines
 
             if (targetBlock.IsTag("TAG_CONSIGN_TARGET_ID"))
             {
-                return $"委托切开: 必定出货 (损坏率 {damagePct}%)";
+                int consignDamagePct = Math.Max(5, damagePct);
+                return LocUtil.Format(
+                    "machine_cutter_consign_prob",
+                    "委托切开: 必定出货 (损坏率 {0}%)",
+                    consignDamagePct);
             }
 
             if (!RelicCatalog.TryGetSealedBlock(targetBlock.identifier, out SealedBlockDefinition def))
@@ -476,23 +626,57 @@ namespace RelicArchive.Machines
             int effDamagedPct = Math.Max(0, 100 - effNormalPct - effPerfectPct);
 
             List<string> tierParts = new List<string>(4);
-            if (lowPct > 0) tierParts.Add($"凡品{lowPct}%");
-            if (midPct > 0) tierParts.Add($"精良{midPct}%");
-            if (highPct > 0) tierParts.Add($"珍稀{highPct}%");
-            if (topPct > 0) tierParts.Add($"传世{topPct}%");
+            if (lowPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_low", "凡品{0}%", lowPct));
+            if (midPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_mid", "精良{0}%", midPct));
+            if (highPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_high", "珍稀{0}%", highPct));
+            if (topPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_top", "传世{0}%", topPct));
 
-            return $"空块率: {emptyPct}% | 品相: 残{effDamagedPct}% 普{effNormalPct}% 完{effPerfectPct}%\n出货档次: {string.Join(" ", tierParts)}";
+            return LocUtil.Format(
+                "machine_cutter_prob_summary",
+                "空块率: {0}% | 品相: 残{1}% 普{2}% 完{3}%\n出货档次: {4}",
+                emptyPct,
+                effDamagedPct,
+                effNormalPct,
+                effPerfectPct,
+                string.Join(" ", tierParts));
         }
 
         private void SyncWorkingBlockLock()
         {
-            if (materialGrid?.childItems == null || machine == null)
+            if (machine == null)
             {
                 return;
             }
 
             bool working = MachineProgressHelper.GetMachineState(machine) == StateWorking;
-            GameItem active = working ? (FindSealedBlockById(GetBatchBlockId()) ?? FindFirstSealedBlock()) : null;
+            if (working)
+            {
+                MachineHelper.LockModuleInv(machine);
+            }
+            else
+            {
+                MachineHelper.UnlockModuleInv(machine);
+            }
+
+            GameItem battery = batterySlot?.childItem;
+            if (battery != null)
+            {
+                if (working)
+                {
+                    GeneralHelper.LockItem(battery);
+                }
+                else if (GeneralHelper.IsItemLocked(battery))
+                {
+                    GeneralHelper.UnlockItem(battery);
+                }
+            }
+
+            if (materialGrid?.childItems == null)
+            {
+                return;
+            }
+
+            GameItem active = working ? FindActiveWorkingBlock() : null;
             foreach (GameItem item in materialGrid.childItems)
             {
                 if (item == null)
@@ -501,13 +685,40 @@ namespace RelicArchive.Machines
                 }
                 if (active != null && item == active)
                 {
+                    if (!item.IsTag(ActiveBlockTag))
+                    {
+                        item.EnableTag(ActiveBlockTag, skipValidate: true);
+                    }
                     GeneralHelper.LockItem(item);
                 }
-                else if (GeneralHelper.IsItemLocked(item))
+                else
                 {
-                    GeneralHelper.UnlockItem(item);
+                    if (item.IsTag(ActiveBlockTag))
+                    {
+                        item.DisableTag(ActiveBlockTag, skipValidate: true);
+                    }
+                    if (GeneralHelper.IsItemLocked(item))
+                    {
+                        GeneralHelper.UnlockItem(item);
+                    }
                 }
             }
+        }
+
+        private GameItem FindActiveWorkingBlock()
+        {
+            List<GameItem> items = materialGrid?.childItems;
+            if (items != null)
+            {
+                foreach (GameItem item in items)
+                {
+                    if (item != null && item.IsTag(RelicItemIds.TagSealedBlock) && item.IsTag(ActiveBlockTag))
+                    {
+                        return item;
+                    }
+                }
+            }
+            return FindSealedBlockById(GetBatchBlockId()) ?? FindFirstSealedBlock();
         }
 
         private GameItem FindFirstSealedBlock()
@@ -517,14 +728,25 @@ namespace RelicArchive.Machines
             {
                 return null;
             }
+            GameItem best = null;
+            int bestY = int.MaxValue;
+            int bestX = int.MaxValue;
             foreach (GameItem item in items)
             {
-                if (item != null && item.IsTag(RelicItemIds.TagSealedBlock))
+                if (item == null || !item.IsTag(RelicItemIds.TagSealedBlock))
                 {
-                    return item;
+                    continue;
+                }
+                int y = item.modifiedShape?.minY ?? int.MaxValue;
+                int x = item.modifiedShape?.minX ?? int.MaxValue;
+                if (best == null || y < bestY || (y == bestY && x < bestX))
+                {
+                    best = item;
+                    bestY = y;
+                    bestX = x;
                 }
             }
-            return null;
+            return best;
         }
 
         private GameItem FindSealedBlockById(string id)

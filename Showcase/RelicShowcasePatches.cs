@@ -48,6 +48,17 @@ namespace RelicArchive.Showcase
                     harmony.Patch(typeDisplayMethod, prefix: new HarmonyMethod(typeof(RelicShowcasePatches), nameof(GetTypeDisplayNamePrefix)));
                 }
 
+                var onRuinedRolledMethod = AccessTools.Method(typeof(ShowcaseHelper), nameof(ShowcaseHelper.OnRuinedMachineSignRolled));
+                if (onRuinedRolledMethod != null)
+                {
+                    harmony.Patch(onRuinedRolledMethod, postfix: new HarmonyMethod(typeof(RelicShowcasePatches), nameof(OnRuinedMachineSignRolledPostfix)));
+                }
+
+                if (TypeHelper.MAJOR_TYPES_LIST != null && !TypeHelper.MAJOR_TYPES_LIST.Contains(RelicItemIds.TypeRelic))
+                {
+                    TypeHelper.MAJOR_TYPES_LIST.Add(RelicItemIds.TypeRelic);
+                }
+
                 if (TypeHelper.ALL_TYPES_LIST != null && !TypeHelper.ALL_TYPES_LIST.Contains(RelicItemIds.TypeRelic))
                 {
                     TypeHelper.ALL_TYPES_LIST.Add(RelicItemIds.TypeRelic);
@@ -66,10 +77,16 @@ namespace RelicArchive.Showcase
                 return;
             }
 
+            bool hasBuySign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicBuySign);
+            if (hasBuySign)
+            {
+                __result.Insert(0, (RelicDealerNpc.PickDailyDealerId(), RelicDealerNpc.GetAttractionChance(), RelicItemIds.RelicBuySign));
+            }
+
             bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
             if (hasSign)
             {
-                __result.Add((RelicExcavatorNpc.ClientId, 40, RelicItemIds.RelicSign));
+                __result.Insert(0, (RelicExcavatorNpc.ClientId, 60, RelicItemIds.RelicSign));
             }
         }
 
@@ -80,9 +97,10 @@ namespace RelicArchive.Showcase
                 return;
             }
 
-            if (ShowcaseHelper.GetTypeCount(RelicItemIds.TypeRelic) > 0 && !__result.Contains(RelicItemIds.TypeRelic))
+            int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            if (RelicFraudPenaltyService.IsRelicBuyersBanned(today))
             {
-                __result.Add(RelicItemIds.TypeRelic);
+                __result.Remove(RelicItemIds.TypeRelic);
             }
         }
 
@@ -93,21 +111,52 @@ namespace RelicArchive.Showcase
                 return true;
             }
 
-            __result = UnityEngine.Random.Range(0, 100) < 65
-                ? RelicBuyerFactory.UpperBuyerId
-                : RelicBuyerFactory.NormalBuyerId;
+            int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            if (RelicFraudPenaltyService.IsRelicBuyersBanned(today))
+            {
+                __result = null;
+                return false;
+            }
+
+            if (RelicTradeModule.TryGetShowcaseRelicStats(out int relicCount, out int maxSingleValue, out long totalRelicValue, out _) &&
+                relicCount > 0)
+            {
+                __result = RelicTradeModule.PickDynamicRelicBuyerId(maxSingleValue, totalRelicValue);
+            }
+            else
+            {
+                __result = RelicBuyerFactory.NormalBuyerId;
+            }
             return false;
+        }
+
+        private static void OnRuinedMachineSignRolledPostfix(
+            List<(string, int, string)> prediction,
+            HashSet<string> spawnedIds)
+        {
+            bool hasBuySign = prediction != null && prediction.Exists(e => e.Item3 == RelicItemIds.RelicBuySign);
+            bool spawnedDealer = spawnedIds != null && (spawnedIds.Contains(RelicDealerNpc.HonestDealerId) || spawnedIds.Contains(RelicDealerNpc.ShadyDealerId));
+            RelicDealerNpc.OnRolled(hasBuySign, spawnedDealer);
         }
 
         private static bool GetTypeDisplayNamePrefix(string typeConst, ref string __result)
         {
-            if (typeConst != RelicItemIds.TypeRelic)
+            if (typeConst == RelicItemIds.TypeRelic || typeConst == RelicItemIds.TagRelic)
             {
-                return true;
+                __result = LocUtil.Get("type_relic_display", "旧时代遗物");
+                return false;
             }
-
-            __result = LocUtil.Get("type_relic_display", "旧时代遗物");
-            return false;
+            if (typeConst == RelicItemIds.TagIceCategory)
+            {
+                __result = LocUtil.Get("type_relic_ice_display", "寒星遗迹藏品");
+                return false;
+            }
+            if (typeConst == RelicItemIds.TagEarthCategory)
+            {
+                __result = LocUtil.Get("type_relic_earth_display", "地脉遗迹藏品");
+                return false;
+            }
+            return true;
         }
     }
 }

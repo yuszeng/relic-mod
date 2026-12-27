@@ -49,8 +49,9 @@ namespace RelicArchive.Story
         private const string Stage2MetKey = "stubborn_stage2_met";
 
         private const int DustReward = 1500;
-        private const int RevisitCooldownDays = 2;
-        private const int DeferCooldownDays = 3;
+        private const int EarliestVisitDay = 8;
+        private const int RevisitCooldownDays = 4;
+        private const int DeferCooldownDays = 6;
 
         public static int GetStage() => RelicSaveData.GetInt(StageKey, 0);
         public static void SetStage(int stage) => RelicSaveData.SetInt(StageKey, stage);
@@ -78,6 +79,10 @@ namespace RelicArchive.Story
             }
 
             int stage = GetStage();
+            if (stage == 0 && day < EarliestVisitDay)
+            {
+                return;
+            }
             int dow = day % 7;
 
             // 分支 B（肉类经销商）：每周二固定来给店主送 8 折肉
@@ -92,7 +97,10 @@ namespace RelicArchive.Story
                 return;
             }
 
-            if (day < RelicSaveData.GetInt(NextVisitDayKey, 0))
+            bool hasDustReady = stage == 1
+                && PlayerStore.Instance != null
+                && PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.AncientDreamDust);
+            if (!hasDustReady && day < RelicSaveData.GetInt(NextVisitDayKey, 0))
             {
                 return;
             }
@@ -156,9 +164,9 @@ namespace RelicArchive.Story
                 client.mainDialogue,
                 name,
                 LocUtil.Get(RelicTextKeys.NobleStage0Line1, "啧，下层区这地方真是又破又小，连空气里都是一股穷酸味。"),
-                "要不是顺路，我才懒得踏进这种寒酸店铺。",
+                LocUtil.Get("noble_stage0_line1b", "要不是顺路，我才懒得踏进这种寒酸店铺。"),
                 LocUtil.Get(RelicTextKeys.NobleStage0Line2, "你这破店肯定也没什么拿得出手的好货。"),
-                "少废话，把烟酒和梦尘拿出来，我勉强挑点凑合用。");
+                LocUtil.Get("noble_stage0_line2b", "少废话，把烟酒和梦尘拿出来，我勉强挑点凑合用。"));
 
             RelicDialogueHelper.EndWithShop(tail, client, () =>
             {
@@ -180,7 +188,6 @@ namespace RelicArchive.Story
                 isUpper: true,
                 StoreClient.ClientIntent.BUY,
                 budget: 1000);
-            client.clientBuyingTagList.Add(RelicItemIds.TypeRelic);
             client.clientBuyingTagList.Add("SUBSTANCE");
             client.clientBuyingTagList.Add("WINE");
 
@@ -194,12 +201,13 @@ namespace RelicArchive.Story
                 ? RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("noble_stage1_revisit_line1", "老板，上次我说的那件「古代特殊幻尘」有消息了吗？"),
+                    LocUtil.Get("noble_stage1_revisit_line1", "老板，你这儿还有什么好的烟酒吗？先拿出来让我挑挑——对了，上次说的「古代特殊幻尘」有消息了吗？"),
                     LocUtil.Format("noble_stage1_revisit_ask", "弄到了我直接给你 {0} 信用点，别让我等太久啊！", DustReward))
                 : RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "咳……店主，我最近打听到一件独特遗物叫「古代特殊幻尘」，听说吸一口就能爽翻天！",
+                    LocUtil.Get("noble_stage1_open", "老板，你这儿还有什么好的烟酒吗？上次挑的那批挺顺口，今天再给我拿点好货。"),
+                    LocUtil.Get("noble_stage1_open_2", "咳……顺便一提，我最近还打听到一件独特遗物叫「古代特殊幻尘」，听说吸一口就能爽翻天！"),
                     LocUtil.Format("noble_stage1_ask", "你帮我留意收购一份，成了我直接给你 {0} 信用点丰厚报酬！", DustReward));
 
             string submitText = LocUtil.Get(RelicTextKeys.NobleStage1ChoiceSubmit, "我这里有你要的「古代特殊幻尘」");
@@ -223,8 +231,8 @@ namespace RelicArchive.Story
                     submitNode.NextDialogue(),
                     name,
                     LocUtil.Format(RelicTextKeys.NobleStage1Success, "好家伙，居然真让你弄到了！这是 {0} 信用点，谢谢你，店主！", DustReward),
-                    "……老实说，之前我不该怀疑你的能力，向你道个歉。",
-                    "我这就回去试试这玩意儿！");
+                    LocUtil.Get("noble_stage1_success_2", "……老实说，之前我不该怀疑你的能力，向你道个歉。"),
+                    LocUtil.Get("noble_stage1_success_3", "我这就回去试试这玩意儿！"));
                 RelicDialogueHelper.EndWithShop(successTail, client);
             });
 
@@ -272,10 +280,10 @@ namespace RelicArchive.Story
                 : RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    "店主……是我啊！救救我……我已经饿了好几天了！",
-                    "这到底是怎么回事？！我吸了那包古代特殊幻尘后，整个人居然变成了女生……",
-                    "我爸妈根本不认得我，直接把我赶出家门了！",
-                    "这身宽松的男装还是我逃出来时穿的……求你给口吃的吧……");
+                    LocUtil.Get("noble_stage2_first_1", "店主……是我啊！救救我……我已经饿了好几天了！"),
+                    LocUtil.Get("noble_stage2_first_2", "这到底是怎么回事？！我吸了那包古代特殊幻尘后，整个人居然变成了女生……"),
+                    LocUtil.Get("noble_stage2_first_3", "我爸妈根本不认得我，直接把我赶出家门了！"),
+                    LocUtil.Get("noble_stage2_first_4", "这身宽松的男装还是我逃出来时穿的……求你给口吃的吧……"));
 
             RelicDialogueHelper.AddBranch(
                 stage2Tail,
@@ -300,7 +308,7 @@ namespace RelicArchive.Story
                         giveFoodNode.NextDialogue(),
                         name,
                         LocUtil.Get(RelicTextKeys.NobleStage2FoodSuccess, "呜……谢谢你，店主！这口吃的救了我一命。"),
-                        "我不能一直这样颓废下去，我去拾荒场找点活干……");
+                        LocUtil.Get("noble_stage2_food_success_2", "我不能一直这样颓废下去，我去拾荒场找点活干……"));
                     RelicDialogueHelper.EndWithShop(foodOkTail, client);
                 });
 
@@ -338,10 +346,10 @@ namespace RelicArchive.Story
                 client.mainDialogue,
                 name,
                 LocUtil.Get("noble_stage3_line1", "店主，我在拾荒场捡了套衣服先穿着……真没想到自己这辈子还会有穿女装的一天。"),
-                LocUtil.Get("noble_stage3_line2", "日子太难了，拾荒场那帮拾荒者整天都用色眯眯的眼光盯着我看，让人浑身难受……"),
-                "昨晚还差点被一个拾荒者侮辱，我拼命推开他的时候，他的头重重撞到了石头上，不知道现在是生是死……",
+                LocUtil.Get("noble_stage3_line2", "日子太难了，拾荒场那帮家伙整天不怀好意地盯着我看，让人浑身难受……"),
+                LocUtil.Get("noble_stage3_line2b", "昨晚还差点被一个醉醺醺的拾荒者拦路纠缠，我拼命推开他才脱身，真是吓出一身冷汗……"),
                 LocUtil.Get("noble_stage3_line3", "不过我不能坐以待毙，还是得努力生活！"),
-                "我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。");
+                LocUtil.Get("noble_stage3_line3b", "我在拾荒场试着养殖老鼠，今天带了几份老鼠肉过来卖给你，你挑挑看吧。"));
 
             RelicDialogueHelper.EndWithShop(tail, client, () =>
             {
@@ -368,8 +376,8 @@ namespace RelicArchive.Story
             Dialogue stage4Tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                "店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。",
-                "我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？");
+                LocUtil.Get("noble_stage4_line1", "店主，这日子实在太难熬了……拾荒场的老鼠突然染病全死光了，这副破身体还哪哪都不方便。"),
+                LocUtil.Get("noble_stage4_line2", "我真不想做女生了，我想回到原来的生活……店主，我该怎么办才好？"));
 
             string opt1Text = LocUtil.Get(RelicTextKeys.NobleStage4ChoiceA, "换个职业试试吧");
             RelicDialogueHelper.AddBranch(stage4Tail, null, opt1Text, opt1Text, opt1 =>
@@ -412,32 +420,20 @@ namespace RelicArchive.Story
 
             if (storyIdx == 0)
             {
-                Dialogue preEcstasy = RelicDialogueHelper.ChainLines(
+                Dialogue introTail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("noble_stage5_intro1", "嗨，店主～好久不见。那天之后，我认识了一个中层区的人，他把我睡了……"),
-                    "那感觉和吸梦尘有的比啊，做女生太爽了，男生这辈子都体验不到的感觉，我不想变回去了！",
-                    LocUtil.Get("noble_stage5_intro2", "我现在在中层区做妓女，偶尔还会去上层区的高档场所，万一遇到哪个上层区的人看上我了，我就回到上层区了。"),
-                    "现在的日子好爽，腿张开钱就来了，比养老鼠来钱快多了！");
+                    LocUtil.Get("noble_stage5_intro1", "嗨，店主～好久不见。那天之后，我意外结识了一位中层区的沙龙老板，他带我见识了不少新门路。"),
+                    LocUtil.Get("noble_stage5_intro1b", "说来好笑，真正适应了现在的模样之后，我反倒觉得比以前当少爷自在多了——至少眼下，我不想变回去了。"),
+                    LocUtil.Get("noble_stage5_intro2", "我现在在中层区的高档沙龙做交际花，偶尔也会受邀去上层区的私人酒会，照这势头，早晚能风风光光地杀回上层区。"),
+                    LocUtil.Get("noble_stage5_intro2b", "现在的日子可比在下层区养老鼠体面多了，端端酒杯、聊聊天，信用点就自己往口袋里飞。"),
+                    LocUtil.Get("noble_stage5_intro3", "（她得意地轻笑一声，拨了拨头发）看来这副皮囊确实挺管用的，上层区那些眼高于顶的家伙见了都挪不开眼呢～"),
+                    LocUtil.Get("noble_stage5_intro3b", "对了店主，以前落魄时多亏你照应……老规矩，先把你店里上好的烟酒和梦尘拿出来吧！"));
 
-                preEcstasy.SetEndAction(delegate
-                {
-                    RelicPortraitRegistry.SwitchLiveClientSprite(client, RelicPortraitRegistry.RolandCourtesanEcstasy);
-                });
-
-                Dialogue afterEcstasy = preEcstasy
-                    .NextDialogue()
-                    .SetText(name, LocUtil.Get("noble_stage5_intro3", "（她揉着胸，露出一副高潮脸）这东西还是挺有用的，上层区的人看到都走不动道了～"))
-                    .NextDialogue()
-                    .SetText(name, "对了店主，你以前帮过我那么多……要不要也和我来一发？先把上好的烟酒和梦尘拿出来吧！");
-
-                afterEcstasy.SetEndAction(delegate
-                {
-                    RelicPortraitRegistry.SwitchLiveClientSprite(client, RelicPortraitRegistry.RolandCourtesan);
-                    RelicSaveData.SetInt(StoryIdxKey, 1);
-                    client.dismissable = true;
-                    client.OnIntroduced();
-                });
+                RelicDialogueHelper.EndWithShop(
+                    introTail,
+                    client,
+                    () => RelicSaveData.SetInt(StoryIdxKey, 1));
             }
             else if (storyIdx <= 5)
             {
@@ -446,29 +442,29 @@ namespace RelicArchive.Story
                     new[] { "" },
                     new[]
                     {
-                        "跟你说个乐子～前几天我还去挑逗了我以前的好友，故意露出胸部给他看！",
-                        "他对着我穿着丝袜的腿爱不释手，甚至还跪下来舔我的脚呢～",
-                        "把上层区的人踩在脚下的感觉真不错呢，谁让他们当初把自己赶出来了！来，给我拿点烟酒提提神。"
+                        LocUtil.Get("noble_stage5_story1_1", "跟你说个乐子～前几天我在酒会上撞见以前一个老熟人，故意凑过去跟他搭话。"),
+                        LocUtil.Get("noble_stage5_story1_2", "那家伙完全没认出我，被我几句话哄得团团转，临走还抢着替我结了整桌的账单呢～"),
+                        LocUtil.Get("noble_stage5_story1_3", "看着从前趾高气扬的上层区少爷们围着自己转，这感觉可真解气！来，给我拿点烟酒提提神。")
                     },
                     new[]
                     {
-                        "昨晚在上层区顶层酒会，有个以前还嘲笑过我的老熟人盯着我看了半小时都没认出来，临走还塞了我一大笔小费呢。",
-                        "给我拿点烟酒和梦尘吧～"
+                        LocUtil.Get("noble_stage5_story2_1", "昨晚在上层区顶层酒会，有个以前还嘲笑过我的老熟人盯着我看了半小时都没认出来，临走还塞了我一大笔小费呢。"),
+                        LocUtil.Get("noble_stage5_story2_2", "给我拿点烟酒和梦尘吧～")
                     },
                     new[]
                     {
-                        "最近几个上层区富商为了包我的场子差点在走廊打起来，看来这副身体比我当年做生意还管用。",
-                        "老规矩，烟酒和梦尘都摆出来吧。"
+                        LocUtil.Get("noble_stage5_story3_1", "最近几个上层区富商为了请我赴宴差点在走廊吵起来，看来如今这张脸面，比我当年谈生意还管用。"),
+                        LocUtil.Get("noble_stage5_story3_2", "老规矩，烟酒和梦尘都摆出来吧。")
                     },
                     new[]
                     {
-                        "前几天在会所门口远远撞见我爸妈了，他们压根没认出这个挽着贵宾的女人就是我……算了，各自安好吧。",
-                        "店主，今天有好酒吗？"
+                        LocUtil.Get("noble_stage5_story4_1", "前几天在会所门口远远撞见我爸妈了，他们压根没认出这个挽着贵宾的人就是我……算了，各自安好吧。"),
+                        LocUtil.Get("noble_stage5_story4_2", "店主，今天有好酒吗？")
                     },
                     new[]
                     {
-                        "刚陪完一位出手阔绰的包厢贵客，他夸我这副身子比上层区所有名媛都销魂，顺手又赏了我一把信用点。",
-                        "店主，挑几瓶好酒给我带走～"
+                        LocUtil.Get("noble_stage5_story5_1", "刚陪完一位出手阔绰的包厢贵客，他夸我谈吐举止比上层区所有名媛都迷人，顺手又赏了我一把信用点。"),
+                        LocUtil.Get("noble_stage5_story5_2", "店主，挑几瓶好酒给我带走～")
                     }
                 };
 
@@ -507,14 +503,13 @@ namespace RelicArchive.Story
                 Dialogue tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("noble_stage6_intro1", "店主，我来报恩了！多亏当初你鼓励我继续奋斗，后来我遇到了一位恩人——他夸我养的老鼠又大又多肉，直接收购了一大批肉类！"),
-                    "我靠那笔钱白手起家，把事业一步步做大，现在已经是下层区最大的肉类经销商了！",
-                    LocUtil.Get("noble_stage6_intro2", "不过老实说，我还是没找到变回男生的方法，但我不会放弃的——拜托店主，如果以后有幸再遇到「古代特殊幻尘」的消息，一定帮我留一下。"),
-                    LocUtil.Get("noble_stage6_intro3", "话说回来……平时谈生意的时候，对面那帮家伙都用色眯眯的眼神盯着我看，虽然说让人很不舒服，但是他们和我交易都很爽快，估计是被我的美色迷倒了！"),
-                    "不过做女生还是有好处的，我自己夜里也悄咪咪地偷偷自慰，体验着做女生的快感……那感觉太爽了，店主你要不要也试试啊？",
-                    "你改天如果有机会变成女生的话一定要试试，太爽了！我现在连梦尘都不想要了，彻底沉迷这个感觉了～",
-                    LocUtil.Get("noble_stage6_intro4", "对了店主，你以前帮过我那么大忙，给你一次也不是不行哦～想给你揉揉胸部，或者想睡我一次也是没问题的哦！"),
-                    "正事要紧：以后我每次过来都会给你带来一批我的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！");
+                    LocUtil.Get("noble_stage6_intro1", "店主，我来报恩了！多亏当初你鼓励我继续奋斗，后来我遇到了一位贵人——他夸我养的肉品质扎实，直接签下了长期大单！"),
+                    LocUtil.Get("noble_stage6_intro1b", "我靠那笔启动资金白手起家，把养殖和冷链一步步做大，现在已经是下层区最大的肉类经销商了！"),
+                    LocUtil.Get("noble_stage6_intro2", "不过老实说，我还是没找到变回原样的方法，但我不会放弃的——拜托店主，如果以后有幸再遇到「古代特殊幻尘」的消息，一定帮我留一下。"),
+                    LocUtil.Get("noble_stage6_intro3", "话说回来……现在谈生意时，对面那些大老板一个个都客气得不得了，砍价都不好意思开口，大概是这副模样自带亲和力吧，倒也算因祸得福！"),
+                    LocUtil.Get("noble_stage6_intro3b", "连我自己都习惯了现在的节奏，每天忙着跑渠道、算账本，充实得很，现在连梦尘都戒掉了。"),
+                    LocUtil.Get("noble_stage6_intro4", "对了店主，你以前帮过我那么大忙，这份情我一直记着！"),
+                    LocUtil.Get("noble_stage6_intro4b", "正事要紧：以后我每次过来都会给你带来一批品质最好的大肉，全部按 8 折卖给你，今天这批先摆柜台上了！"));
 
                 RelicDialogueHelper.EndWithShop(tail, client, () =>
                 {
@@ -534,8 +529,8 @@ namespace RelicArchive.Story
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { "谢啦店主，这些肉品质绝对扎实！" },
-                new[] { "这批货就先放这儿啦，有需要随时跟我说。" });
+                new[] { LocUtil.Get("noble_stage6_trade_accept", "谢啦店主，这些肉品质绝对扎实！") },
+                new[] { LocUtil.Get("noble_stage6_trade_done", "这批货就先放这儿啦，有需要随时跟我说。") });
             client.CompleteClientCreation(false);
             return client;
         }

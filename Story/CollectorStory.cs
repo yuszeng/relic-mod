@@ -12,18 +12,21 @@ namespace RelicArchive.Story
     /// </summary>
     internal static class CollectorStory
     {
+        private const string AlchemyHintSeenKey = "relic_collector_alchemy_hint_seen";
+
         public static StoreClient CreateCollectorBuyer()
         {
             string name = LocUtil.Get(RelicTextKeys.NpcCollectorName, "伊芙琳");
             int stage = RelicQuestState.GetCollectorStage();
 
             bool hasAppraiser = UnityEngine.Random.Range(0, 100) < 75;
+            int budget = GetScaledCollectorBudget(stage);
             StoreClient client = RelicBuyerFactory.CreateRelicBuyerShell(
                 RelicBuyerFactory.CollectorBuyerId,
                 name,
                 "FACTION_UPPER_LEVEL",
                 isUpper: true,
-                budget: RelicBalance.CollectorBudget,
+                budget: budget,
                 hasAppraiser: hasAppraiser,
                 item => RelicStateHelper.IsRelic(item) && item.IsTag(RelicItemIds.TagEarthCategory),
                 acceptRetailMarkup: false,
@@ -38,11 +41,20 @@ namespace RelicArchive.Story
                 Dialogue doneTail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("collector_all_done_1", "哼，我又来淘货啦。"),
-                    LocUtil.Get("collector_all_done_2", "今天柜台上有什么稀罕的地脉遗迹老货，快拿出来给本小姐掌掌眼。"));
+                    LocUtil.Get("collector_all_done_1", "哼，本小姐只是刚好路过下层区，顺便进来看看罢了。"),
+                    LocUtil.Get("collector_all_done_2", "今天柜台上有什么稀罕的地脉遗迹老货，快拿出来给本小姐掌掌眼——可别拿凡夫俗子的玩意儿糊弄我。"));
+                if (!RelicSaveData.GetBool(AlchemyHintSeenKey, false))
+                {
+                    RelicSaveData.SetBool(AlchemyHintSeenKey, true);
+                    doneTail = doneTail.NextDialogue().SetText(
+                        name,
+                        LocUtil.Get(
+                            "collector_alchemy_route_hint",
+                            "对了，我前两天翻了家族书房的古董藏谱，里面记着一件挺有意思的秘闻：市面上挖到的古代地脉罗盘和幻光魔膏用完灵力就废了，但地脉文明鼎盛时其实有一种用「永恒之火」驱动的古代调谐炼成仪——只要添入魔法粉尘或古代金属，就能为高阶罗盘和地脉法器反复补充次数。可惜记载结构的地脉炼成手札、古代调谐刻盘这类核心遗物目前还没在市面上现世……以后要是听说哪儿冒出风声，本小姐第一时间来找你收集哦。"));
+                }
                 if (hasAppraiser)
                 {
-                    doneTail = doneTail.NextDialogue().SetText(name, "对了，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。");
+                    doneTail = doneTail.NextDialogue().SetText(name, LocUtil.Get("collector_appraiser_warn", "对了，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。"));
                 }
 
                 RelicDialogueHelper.EndWithShop(doneTail, client);
@@ -50,9 +62,9 @@ namespace RelicArchive.Story
                 RelicDialogueHelper.SetCustomTradeDialogues(
                     client,
                     name,
-                    new[] { "嗯，这件成色真不错！摆在客厅里肯定很显眼。" },
-                    new[] { "今天就先挑到这儿吧，回头再来看看你有没有新收的地脉遗迹藏品。" },
-                    "我对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品。");
+                    new[] { LocUtil.Get("collector_trade_accept", "哼，这件成色还算入得了本小姐的眼，就勉强收下摆客厅里吧。") },
+                    new[] { LocUtil.Get("collector_trade_done", "今天就先挑到这儿吧——别以为这就完了，下次要是没新货我可不依你！") },
+                    LocUtil.Get("collector_trade_wrong", "本小姐对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品！"));
                 client.CompleteClientCreation(false);
                 return client;
             }
@@ -79,45 +91,41 @@ namespace RelicArchive.Story
                     assignTail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        LocUtil.Get(RelicTextKeys.CollectorStage0Greet, "哼，要不是听说你这间小店居然能淘到像样的遗物，本小姐才懒得下来下层区吹风呢。"),
-                        "我对那些冰冷的铁疙瘩没兴趣，只收藏从地脉遗迹出土的旧时代遗物，越有年代感越合我胃口。",
-                        LocUtil.Format("collector_stage0_ask", "最近我正好在找一件货真价实的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，先看看你店里还有什么其他地脉遗迹藏品吧。", targetName));
+                        LocUtil.Get(RelicTextKeys.CollectorStage0Greet, "哼，要不是听说你这间破旧小店居然能淘到像样的古董，本小姐才懒得踩着高跟鞋下来下层区吹风呢。"),
+                        LocUtil.Get("collector_stage0_line2", "先说好，我对那些冰冷的铁疙瘩没兴趣，只收藏从地脉遗迹出土的旧时代遗物，越有年代感越合本小姐胃口。"),
+                        LocUtil.Format("collector_stage0_ask", "听好了，最近本小姐正好在找一件货真价实的「{0}」。给你一周时间慢慢收，要是下周拿不出来……哼，我可就不光顾你这小店了！先看看你柜台上还有什么别的地脉遗迹藏品吧。", targetName));
                 }
                 else if (stage == 1)
                 {
                     assignTail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        LocUtil.Get(RelicTextKeys.CollectorStage1Greet, "哎呀，又见面了，小店主。"),
-                        "别露出那种表情啊，我可不是特意来看你的，只是上层区那帮人的藏品实在俗气透顶。",
-                        "上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢。",
-                        LocUtil.Format("collector_stage1_ask", "对了，我这几天还想收一件「{0}」，必须是地脉遗迹的正经老货。不急着今天交货，下周我再来取，现在先看看你柜台上别的地脉遗物。", targetName));
+                        LocUtil.Get(RelicTextKeys.CollectorStage1Greet, "哼，又见面了，小店主。先说好，本小姐可不是特意来看你的——只是上层区那帮土老帽的藏品实在俗气透顶罢了！"),
+                        LocUtil.Get("collector_stage1_line2", "上次从你这儿带回去的那件摆在客厅里意外地耐看，连我闺蜜都偷偷打听呢……才不是在夸你哦。"),
+                        LocUtil.Format("collector_stage1_ask", "咳、对了，这几天我还想收一件「{0}」，必须是地脉遗迹的正经老货。别误会，我只是顺便把机会留给你罢了，下周我再来验收！先看看你柜台上别的地脉遗物。", targetName));
                 }
                 else
                 {
                     assignTail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        LocUtil.Get(RelicTextKeys.CollectorStage2Greet, "啧，总往你这小店跑，搞得像是在约会一样……喂，不许偷笑，笨蛋！"),
-                        "不过说真的，只有你的地脉遗迹藏品还保留着老时代的韵味，跟上层区那些冷冰冰的仿制品完全不一样。",
-                        LocUtil.Format("collector_stage2_ask", "最近还缺一件正经老货「{0}」就能凑齐我那面展柜了，你先替我留意着，下周我再来取。今天先逛逛你店里别的地脉遗物吧？", targetName));
+                        LocUtil.Get(RelicTextKeys.CollectorStage2Greet, "啧，总往你这小店跑，搞得像是在约会一样……喂！不许偷笑，笨蛋！我只是来挑藏品的！"),
+                        LocUtil.Get("collector_stage2_line2", "不过说真的，只有你的地脉遗迹藏品还保留着老时代的韵味，跟上层区那些冷冰冰的仿制品完全不一样。"),
+                        LocUtil.Format("collector_stage2_ask", "我那面展柜就差最后一件正经老货「{0}」了——要是你办妥了，本小姐勉为其难夸你两句也不是不行！下周我再来取，今天先逛逛别的地脉遗物。", targetName));
                 }
                 if (hasAppraiser)
                 {
-                    assignTail = assignTail.NextDialogue().SetText(name, "对了，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。");
+                    assignTail = assignTail.NextDialogue().SetText(name, LocUtil.Get("collector_appraiser_warn_2", "顺带一提，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。"));
                 }
-                assignTail = assignTail.NextDialogue().SetText(
-                    name,
-                    LocUtil.Get("collector_assign_browse", "对了，你店里现在还有别的地脉遗迹藏品吗？本小姐也可以顺便收购一点。"));
 
                 RelicDialogueHelper.EndWithShop(assignTail, client);
                 client.AddBasicDialog();
                 RelicDialogueHelper.SetCustomTradeDialogues(
                     client,
                     name,
-                    new[] { "嗯，这件成色真不错！摆在客厅里肯定很显眼。" },
-                    new[] { "今天就先挑到这儿吧，回头再来看看你有没有新收的地脉遗迹藏品。" },
-                    "我对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品。");
+                    new[] { LocUtil.Get("collector_trade_accept", "哼，这件成色还算入得了本小姐的眼，就勉强收下摆客厅里吧。") },
+                    new[] { LocUtil.Get("collector_trade_done", "今天就先挑到这儿吧——别以为这就完了，下次要是没新货我可不依你！") },
+                    LocUtil.Get("collector_trade_wrong", "本小姐对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品！"));
                 client.CompleteClientCreation(false);
                 return client;
             }
@@ -128,28 +136,28 @@ namespace RelicArchive.Story
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("collector_revisit_0_greet", "又见面了，小店主。"),
-                    LocUtil.Format("collector_revisit_0_ask", "上次托你留意的地脉遗迹真品「{0}」，这次收到货了吗？", targetName));
+                    LocUtil.Get("collector_revisit_0_greet", "哼，别摆出一副很熟的样子。"),
+                    LocUtil.Format("collector_revisit_0_ask", "上次本小姐托你留意的地脉遗迹真品「{0}」，没偷懒吧？", targetName));
             }
             else if (stage == 1)
             {
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("collector_revisit_1_greet", "哼，本小姐按约又来啦。"),
-                    LocUtil.Format("collector_revisit_1_ask", "上次要的那件正经老货「{0}」，这周应该替我寻到了吧？", targetName));
+                    LocUtil.Get("collector_revisit_1_greet", "本小姐可是很守时的，可别让我白跑一趟。"),
+                    LocUtil.Format("collector_revisit_1_ask", "上次点名要的那件正经老货「{0}」，这周应该替我寻到了吧？", targetName));
             }
             else
             {
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("collector_revisit_2_greet", "喂，小店主，我可是准时来验收啦。"),
-                    LocUtil.Format("collector_revisit_2_ask", "我那面展柜就差最后一件「{0}」了，这周拿到了吗？", targetName));
+                    LocUtil.Get("collector_revisit_2_greet", "喂，笨蛋店主，我准时来验收啦——才不是因为等不及见你呢！"),
+                    LocUtil.Format("collector_revisit_2_ask", "我那面展柜就差最后一件「{0}」了，快说，拿到了没有？", targetName));
             }
             if (hasAppraiser)
             {
-                tail = tail.NextDialogue().SetText(name, "对了，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。");
+                tail = tail.NextDialogue().SetText(name, LocUtil.Get("collector_appraiser_warn_2", "顺带一提，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。"));
             }
 
             string submitLabel = LocUtil.Format("collector_choice_submit_have", "你要的那件「{0}」，我帮你留着呢", targetName);
@@ -162,7 +170,7 @@ namespace RelicArchive.Story
                         submitNode.NextDialogue(),
                         name,
                         LocUtil.Format(RelicTextKeys.CollectorMissing, "噗，柜台后面空空如也嘛。我要的可是货真价实的「{0}」，仿制品可糊弄不了我的眼睛。", targetName),
-                        "算了，我先在店里逛逛，看看有没有别的地脉遗迹真货。");
+                        LocUtil.Get("collector_missing_2", "算了，我先在店里逛逛，看看有没有别的地脉遗迹真货。"));
                     RelicDialogueHelper.EndWithShop(missingTail, client);
                     return;
                 }
@@ -179,8 +187,8 @@ namespace RelicArchive.Story
                     Dialogue finishTail = RelicDialogueHelper.ChainLines(
                         submitNode.NextDialogue(),
                         name,
-                        "果然没看错你呢……这件「" + targetName + "」拿在手里都舍不得放下了！",
-                        "我那面展柜总算凑齐了，以后也会常过来逛逛的，先看看你柜台上还有什么好东西吧。");
+                        LocUtil.Format("collector_finish_3_a", "……算了，本小姐承认，确实没看错你！这件「{0}」拿在手里都舍不得放下了……喂，别盯着我看啊！", targetName),
+                        LocUtil.Get("collector_finish_3_b", "我那面展柜总算凑齐了。回去我得把它们和家族书房里的地脉老藏谱仔细比对一遍——咳，以后就算没委托，本小姐也会常过来逛逛的，你可别关门大吉了！先看看柜台上还有什么好东西吧。"));
                     RelicDialogueHelper.EndWithShop(finishTail, client);
                     return;
                 }
@@ -192,13 +200,13 @@ namespace RelicArchive.Story
                 string[] successLines = stage == 0
                     ? new[]
                     {
-                        LocUtil.Format("collector_success_0_a", "算你有点本事嘛！成色这么干净的原装「{0}」可不多见。", targetName),
-                        LocUtil.Format("collector_success_0_b", "对了，下一件我想找地脉遗迹的正经老货「{0}」，给你时间慢慢收，下周我再来取，先逛逛你的货架。", nextName)
+                        LocUtil.Format("collector_success_0_a", "哼、算你还有点眼力嘛！成色这么干净的原装「{0}」，本小姐就勉强收下了。", targetName),
+                        LocUtil.Format("collector_success_0_b", "别太得意了！下一件我要地脉遗迹的正经老货「{0}」，下周我再来验收，先逛逛你的货架。", nextName)
                     }
                     : new[]
                     {
-                        LocUtil.Format("collector_success_1_a", "嗯～摸起来质感真好，越来越懂本小姐的喜好了嘛。"),
-                        LocUtil.Format("collector_success_1_b", "最后还差一件货真价实的「{0}」，下周我再来取货，先去柜台前慢慢挑别的地脉遗物咯。", nextName)
+                        LocUtil.Format("collector_success_1_a", "嗯……质感意外地不错嘛。才、才不是夸你懂本小姐的喜好，只是你运气好罢了！"),
+                        LocUtil.Format("collector_success_1_b", "最后还差一件货真价实的「{0}」，可不许掉链子！下周我再来取，先去柜台前挑挑别的地脉遗物。", nextName)
                     };
 
                 RelicDialogueHelper.EndWithShop(
@@ -212,8 +220,8 @@ namespace RelicArchive.Story
                 Dialogue declineTail = RelicDialogueHelper.ChainLines(
                     browseNode.NextDialogue(),
                     name,
-                    LocUtil.Format("collector_not_yet_reply", "切，真可惜，我还以为你肯定已经拿到了呢。"),
-                    LocUtil.Format("collector_not_yet_reply_2", "行吧，货真价实的「{0}」急不来，我先看看你店里有没有别的地脉遗迹藏品。", targetName));
+                    LocUtil.Format("collector_not_yet_reply", "切，真没用，本小姐还以为你早就拿到了呢……"),
+                    LocUtil.Format("collector_not_yet_reply_2", "行吧行吧，货真价实的「{0}」本来就急不来，这次就先放你一马！我先看看你店里有没有别的地脉遗迹藏品。", targetName));
                 RelicDialogueHelper.EndWithShop(declineTail, client);
             });
 
@@ -221,11 +229,34 @@ namespace RelicArchive.Story
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { "嗯，这件成色真不错！摆在客厅里肯定很显眼。" },
-                new[] { "今天就先挑到这儿吧，回头再来看看你有没有新收的地脉遗迹藏品。" },
-                "我对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品。");
+                new[] { LocUtil.Get("collector_trade_accept_2", "嗯，这件成色真不错！摆在客厅里肯定很显眼。") },
+                new[] { LocUtil.Get("collector_trade_done_2", "今天就先挑到这儿吧，回头再来看看你有没有新收的地脉遗迹藏品。") },
+                LocUtil.Get("collector_trade_wrong_2", "我对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品。"));
             client.CompleteClientCreation(false);
             return client;
+        }
+
+        private static int GetScaledCollectorBudget(int stage)
+        {
+            double ratio;
+            if (stage <= 0)
+            {
+                ratio = 0.35;
+            }
+            else if (stage == 1)
+            {
+                ratio = 0.55;
+            }
+            else if (stage == 2)
+            {
+                ratio = 0.75;
+            }
+            else
+            {
+                ratio = 1.00;
+            }
+
+            return Math.Max(200, (int)Math.Round(RelicBalance.CollectorBudget * ratio, MidpointRounding.AwayFromZero));
         }
     }
 }

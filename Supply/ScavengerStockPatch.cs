@@ -5,13 +5,14 @@ using RelicArchive.Core;
 namespace RelicArchive.Supply
 {
     /// <summary>
-    /// 扩展原版拾荒者与废料客商品池：
+    /// 扩展原版拾荒者、废料客、废料拾荒者与矿工商品池：
     /// 保留原版出现时间、频率与所有原有商品，仅在补货末尾概率追加封存冰块/土块。
     /// </summary>
     internal static class ScavengerStockPatch
     {
-        private const int FirstBlockChancePercent = 50;
-        private const int SecondBlockChancePercent = 30;
+        private const int ScavChancePercent = 35;
+        private const int RuinedScavChancePercent = 30;
+        private const int MinerChancePercent = 45;
 
         public static void Apply(Harmony harmony)
         {
@@ -34,6 +35,18 @@ namespace RelicArchive.Supply
                 {
                     harmony.Patch(junkerSellMethod, postfix: new HarmonyMethod(typeof(ScavengerStockPatch), nameof(CreateJunkerPostfix)));
                 }
+
+                var rmScavMethod = AccessTools.Method(typeof(StoreClientList), nameof(StoreClientList.CreateRuinedMachineScav));
+                if (rmScavMethod != null)
+                {
+                    harmony.Patch(rmScavMethod, postfix: new HarmonyMethod(typeof(ScavengerStockPatch), nameof(CreateRuinedMachineScavPostfix)));
+                }
+
+                var minerMethod = AccessTools.Method(typeof(StoreClientList), nameof(StoreClientList.CreateMiner));
+                if (minerMethod != null)
+                {
+                    harmony.Patch(minerMethod, postfix: new HarmonyMethod(typeof(ScavengerStockPatch), nameof(CreateMinerPostfix)));
+                }
             }
             catch (Exception ex)
             {
@@ -43,14 +56,29 @@ namespace RelicArchive.Supply
 
         private static void AddScavGeneralStockPostfix()
         {
-            AppendSealedBlocksToTable();
+            AppendSealedBlockToTable(ScavChancePercent, SupplyChannel.Scavenger);
         }
 
         private static void CreateJunkerPostfix(StoreClient __result)
         {
+            WrapClientDialogueEndAction(__result, ScavChancePercent, SupplyChannel.Scavenger, "CreateJunkerPostfix");
+        }
+
+        private static void CreateRuinedMachineScavPostfix(StoreClient __result)
+        {
+            WrapClientDialogueEndAction(__result, RuinedScavChancePercent, SupplyChannel.Scavenger, "CreateRuinedMachineScavPostfix");
+        }
+
+        private static void CreateMinerPostfix(StoreClient __result)
+        {
+            WrapClientDialogueEndAction(__result, MinerChancePercent, SupplyChannel.Excavator, "CreateMinerPostfix");
+        }
+
+        private static void WrapClientDialogueEndAction(StoreClient client, int chance, SupplyChannel channel, string logTag)
+        {
             try
             {
-                Dialogue tail = __result?.mainDialogue;
+                Dialogue tail = client?.mainDialogue;
                 while (tail != null && tail.nextDialogue != null)
                 {
                     tail = tail.nextDialogue;
@@ -61,18 +89,18 @@ namespace RelicArchive.Supply
                     Action prev = tail.endAction;
                     tail.endAction = () =>
                     {
-                        AppendSealedBlocksToTable();
+                        AppendSealedBlockToTable(chance, channel);
                         prev?.Invoke();
                     };
                 }
             }
             catch (Exception ex)
             {
-                ModContext.Log?.Error("CreateJunkerPostfix failed: " + ex);
+                ModContext.Log?.Error(logTag + " failed: " + ex);
             }
         }
 
-        private static void AppendSealedBlocksToTable()
+        private static void AppendSealedBlockToTable(int chance, SupplyChannel channel)
         {
             try
             {
@@ -81,23 +109,45 @@ namespace RelicArchive.Supply
                     return;
                 }
 
-                TryAddSealedBlockToTable(FirstBlockChancePercent);
-                TryAddSealedBlockToTable(SecondBlockChancePercent);
+                int rolls = GetDailyBlockRolls();
+                for (int i = 0; i < rolls; i++)
+                {
+                    TryAddSealedBlockToTable(chance, channel);
+                }
             }
             catch (Exception ex)
             {
-                ModContext.Log?.Error("AppendSealedBlocksToTable failed: " + ex);
+                ModContext.Log?.Error("AppendSealedBlockToTable failed: " + ex);
             }
         }
 
-        private static void TryAddSealedBlockToTable(int chancePercent)
+        private static int GetDailyBlockRolls()
+        {
+            int day = StoreStation.GetDayCounter();
+            int rolls = 1;
+            if (day >= 15)
+            {
+                rolls++;
+            }
+            if (day >= 40)
+            {
+                rolls++;
+            }
+            if (day >= 75)
+            {
+                rolls++;
+            }
+            return rolls;
+        }
+
+        private static void TryAddSealedBlockToTable(int chancePercent, SupplyChannel channel)
         {
             if (!RelicLootPicker.RollPercent(chancePercent))
             {
                 return;
             }
 
-            var grade = RelicLootPicker.PickGrade(SupplyChannel.Scavenger);
+            var grade = RelicLootPicker.PickGrade(channel);
             var category = RelicLootPicker.PickCategory();
             int price = RelicBalance.GetScavengerPrice(grade);
             GameItem item = RelicLootPicker.SpawnSealedBlock(category, grade, price);

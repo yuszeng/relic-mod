@@ -180,7 +180,9 @@ namespace RelicArchive.Story
             {
                 return;
             }
-            if (EmporiumEntry.Instance != null &&
+            bool isOutside = MapUIManager.Instance != null && MapUIManager.Instance.isOutside;
+            if (!isOutside &&
+                EmporiumEntry.Instance != null &&
                 EmporiumEntry.Instance.frontInvinvElement != null &&
                 EmporiumEntry.Instance.frontInvinvElement.CanTakeAnything())
             {
@@ -199,6 +201,7 @@ namespace RelicArchive.Story
             }
             if (item != null)
             {
+                GeneralHelper.SetItemOwned(item, true);
                 GraphUtils.EmporiumTryAdd(item);
             }
         }

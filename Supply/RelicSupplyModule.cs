@@ -1,5 +1,6 @@
 using HarmonyLib;
 using RelicArchive.Core;
+using RelicArchive.Items;
 
 namespace RelicArchive.Supply
 {
@@ -17,12 +18,14 @@ namespace RelicArchive.Supply
             harmony = new Harmony("com.relicarchive.supply");
             ScavengerStockPatch.Apply(harmony);
             RelicExcavatorNpc.Init();
+            RelicDealerNpc.Init();
             WildeMinerService.Init(harmony);
         }
 
         public void OnDisable()
         {
             WildeMinerService.Shutdown();
+            RelicDealerNpc.Shutdown();
             RelicExcavatorNpc.Shutdown();
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
@@ -30,10 +33,14 @@ namespace RelicArchive.Supply
 
         public void RegisterItems(ModItemDirectory directory)
         {
+            directory.Add(RelicItemIds.MinerCard, WildeMinerService.CreateMinerCard);
         }
 
         public void OnGameReady()
         {
+            RelicExcavatorNpc.Init();
+            RelicDealerNpc.ResetDailyCache();
+            RelicDealerNpc.Init();
             WildeMinerService.RegisterNetworkUpgrades();
         }
     }

@@ -73,7 +73,7 @@ namespace RelicArchive.Domain
                 return RelicQuality.Normal;
             }
             ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
-            if (feature != null && feature.fakeCondition != null && !string.IsNullOrEmpty(feature.fakeCondition.identifier))
+            if (feature != null && !feature.IsExposed() && feature.fakeCondition != null && !string.IsNullOrEmpty(feature.fakeCondition.identifier))
             {
                 switch (feature.fakeCondition.identifier)
                 {
@@ -94,6 +94,15 @@ namespace RelicArchive.Domain
         public static bool IsAuthentic(GameItem item)
         {
             return GetQuality(item) != RelicQuality.Counterfeit;
+        }
+
+        public static long GetAgingValuePerNight(RelicDefinition def)
+        {
+            if (def == null)
+            {
+                return 5L;
+            }
+            return Math.Max(5L, (long)Math.Round(def.BaseValue * 0.03, MidpointRounding.AwayFromZero));
         }
 
         public static bool IsTopTier(RelicDefinition def)
@@ -137,12 +146,119 @@ namespace RelicArchive.Domain
                 int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
                 item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
             }
-            item.lateUnitValue = (long)clampedNights * RelicBalance.AgingValuePerNight;
+            item.lateUnitValue = (long)clampedNights * GetAgingValuePerNight(def);
 
             SyncQualityFeature(item, def, effectiveQuality);
             SyncAuthenticityFeature(item, effectiveQuality);
-            SyncContrabandTag(item, effectiveQuality);
+            SyncContrabandVisibility(item, effectiveQuality);
             item.SyncModifiedState();
+        }
+
+        /// <summary>
+        /// 为上门出售的遗物贴上以次充好的假品质标签（供黑市/不诚实贩子使用）。
+        /// 柜台未揭穿期间暂时隐藏违禁品红标，避免在鉴定前直接剧透仿制品。
+        /// </summary>
+        public static void ApplyDeceptiveLabel(GameItem item, RelicQuality fakeDisplayQuality)
+        {
+            if (item == null || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
+            {
+                return;
+            }
+
+            RelicQuality realQuality = GetQuality(item);
+            if (IsTopTier(def) && realQuality != RelicQuality.Counterfeit)
+            {
+                return;
+            }
+
+            ItemCondition realCond = GetQualityCondition(realQuality);
+            ItemCondition fakeCond = GetQualityCondition(fakeDisplayQuality);
+
+            ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
+            if (feature == null)
+            {
+                feature = new ItemFeature(RelicItemIds.TagQuality);
+                feature.identifier = RelicItemIds.TagQuality;
+                feature.category = QualityFeatureCategory;
+                item.AddItemFeature(feature);
+            }
+
+            feature.isDisabled = false;
+            feature.SetPublicDisplay(GetQualityDisplay(fakeDisplayQuality));
+            feature.SetActualDisplay(GetQualityDisplay(realQuality));
+            // 柜台未鉴定前不可标记为已发现，否则原版 LabelerHelper.HandleLine 会把 [标签] 染红直接剧透假货
+            feature.SetFeatureDiscovered(realQuality == fakeDisplayQuality);
+            feature.useCondition = true;
+            feature.fakeCondition = fakeCond;
+            feature.realCondition = realCond;
+            feature.isFeatureMatch = realQuality == fakeDisplayQuality;
+            feature.SetExposed(false);
+            feature.SetPreExposedValueMod(fakeCond.modValue);
+            feature.SetValueModifier(realCond.modValue);
+
+            SyncContrabandVisibility(item, realQuality);
+            item.SyncModifiedState();
+        }
+
+        /// <summary>
+        /// 判断该遗物当前是否存在未揭穿的伪造品质标签。
+        /// </summary>
+        public static bool IsUnexposedDeceptiveLabel(GameItem item)
+        {
+            if (item == null || !IsRelic(item))
+            {
+                return false;
+            }
+            ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
+            if (feature == null || feature.isDisabled)
+            {
+                return false;
+            }
+            return !feature.IsExposed() && !feature.IsFeatureMatch();
+        }
+
+        /// <summary>
+        /// 校准玩家已拥有遗物的品质标签，使其与真实品质一致。
+        /// </summary>
+        public static void MatchQualityLabelToReal(GameItem item)
+        {
+            if (item == null || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
+            {
+                return;
+            }
+
+            RelicQuality realQuality = GetQuality(item);
+            ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
+            if (feature != null)
+            {
+                ItemCondition realCond = GetQualityCondition(realQuality);
+                string realText = GetQualityDisplay(realQuality);
+                feature.fakeCondition = realCond;
+                feature.realCondition = realCond;
+                feature.SetPublicDisplay(realText);
+                feature.SetActualDisplay(realText);
+                feature.isFeatureMatch = true;
+                feature.SetPreExposedValueMod(realCond.modValue);
+                feature.SetValueModifier(realCond.modValue);
+                feature.ExposeFeature(lowkey: true);
+            }
+
+            SyncContrabandTag(item, realQuality);
+            item.SyncModifiedState();
+        }
+
+        public static void SyncContrabandVisibility(GameItem item, RelicQuality quality)
+        {
+            if (item == null)
+            {
+                return;
+            }
+            if (!GeneralHelper.IsItemOwned(item) && IsUnexposedDeceptiveLabel(item))
+            {
+                ContrabandHelper.RemoveContrabandStatus(item);
+                return;
+            }
+            SyncContrabandTag(item, quality);
         }
 
         private static void SyncQualityFeature(GameItem item, RelicDefinition def, RelicQuality quality)
@@ -183,33 +299,12 @@ namespace RelicArchive.Domain
         private static void SyncAuthenticityFeature(GameItem item, RelicQuality quality)
         {
             const string AuthFeatureId = "relic_authenticity";
-            const string AuthCategory = "CATEGORY_RELIC_AUTHENTICITY";
 
             ItemFeature auth = item.FindItemFeatureByID(AuthFeatureId);
-            if (quality != RelicQuality.Counterfeit)
+            if (auth != null)
             {
-                if (auth != null)
-                {
-                    auth.isDisabled = true;
-                }
-                return;
+                auth.isDisabled = true;
             }
-
-            if (auth == null)
-            {
-                auth = new ItemFeature(AuthCategory);
-                auth.identifier = AuthFeatureId;
-                item.AddItemFeature(auth);
-            }
-
-            auth.isDisabled = false;
-            auth.isExposable = true;
-            auth.useCondition = true;
-            auth.isFeatureMatch = false;
-            auth.fakeCondition = ItemConditionList.CreateNonReplica();
-            auth.realCondition = ItemConditionList.CreateReplica();
-            auth.SetPreExposedValueMod(0);
-            auth.SetValueModifier(0);
         }
 
         public static string GetQualityDisplay(RelicQuality quality)
@@ -311,13 +406,18 @@ namespace RelicArchive.Domain
             {
                 int maxCharges = item.identifier == RelicItemIds.EarthLeylineGunpowder ? 4 : 3;
                 int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
+                if (effectiveQuality == RelicQuality.Damaged && remaining >= maxCharges)
+                {
+                    remaining = Math.Max(1, maxCharges - 1);
+                    item.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(remaining), skipValidate: true);
+                }
                 item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
             }
             int clampedNights = item.IsTag(RelicItemIds.TagUseCharges)
                 ? 0
                 : Math.Max(0, Math.Min(MaxAgingNights, GetAgingNights(item)));
             item.ModifyTag(RelicItemIds.TagAgingNights, t => t.Enable().SetInt(clampedNights), skipValidate: true);
-            item.lateUnitValue = (long)clampedNights * RelicBalance.AgingValuePerNight;
+            item.lateUnitValue = (long)clampedNights * GetAgingValuePerNight(def);
 
             ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
             if (feature != null && !(IsTopTier(def) && quality != RelicQuality.Counterfeit))
@@ -336,7 +436,8 @@ namespace RelicArchive.Domain
                 feature.SetValueModifier(realCond.modValue);
             }
 
-            SyncContrabandTag(item, effectiveQuality);
+            SyncAuthenticityFeature(item, effectiveQuality);
+            SyncContrabandVisibility(item, effectiveQuality);
             item.SyncModifiedState();
         }
 
