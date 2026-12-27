@@ -421,6 +421,11 @@ namespace RelicArchive.Domain
                 ? RelicQuality.Normal
                 : quality;
 
+            item.EnableTag(RelicItemIds.TagRelic);
+            item.EnableTag(def.Category == RelicCategory.TechIce
+                ? RelicItemIds.TagIceCategory
+                : RelicItemIds.TagEarthCategory);
+
             item.unitValue = def.BaseValue;
             if (item.IsTag(RelicItemIds.TagUseCharges))
             {

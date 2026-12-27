@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Items;
 
@@ -23,6 +24,74 @@ namespace RelicArchive.Trade
             EventLeylineExhibitId,
             EventCounterfeitScandalId,
         };
+
+        public static void InstallPatches(Harmony harmony)
+        {
+            if (harmony == null)
+            {
+                return;
+            }
+            try
+            {
+                var method = AccessTools.Method(typeof(NegociationData), nameof(NegociationData.IsNegociationDataAffectItem), new[] { typeof(GameItem) });
+                if (method != null)
+                {
+                    harmony.Patch(method, postfix: new HarmonyMethod(typeof(RelicMarketEvents), nameof(IsNegociationDataAffectItemPostfix)));
+                }
+
+                var featureMethod = AccessTools.Method(typeof(ItemFeature), nameof(ItemFeature.CreateAndAddFeatureFromEvent), new[] { typeof(GameItem), typeof(StoreEvent) });
+                if (featureMethod != null)
+                {
+                    harmony.Patch(featureMethod, postfix: new HarmonyMethod(typeof(RelicMarketEvents), nameof(CreateAndAddFeatureFromEventPostfix)));
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicMarketEvents InstallPatches failed: " + ex);
+            }
+        }
+
+        private static bool IsRelicEventTag(string type)
+        {
+            return type == RelicItemIds.TagRelic
+                || type == RelicItemIds.TagIceCategory
+                || type == RelicItemIds.TagEarthCategory;
+        }
+
+        private static void IsNegociationDataAffectItemPostfix(NegociationData __instance, GameItem gameItem, ref bool __result)
+        {
+            if (__result || __instance == null || gameItem == null)
+            {
+                return;
+            }
+            if (IsRelicEventTag(__instance.itemType))
+            {
+                __result = gameItem.IsTag(__instance.itemType);
+            }
+        }
+
+        private static void CreateAndAddFeatureFromEventPostfix(GameItem gameItem, StoreEvent storeEvent)
+        {
+            if (gameItem == null || storeEvent?.negociationDatas == null)
+            {
+                return;
+            }
+            foreach (NegociationData data in storeEvent.negociationDatas)
+            {
+                if (data == null || !IsRelicEventTag(data.itemType))
+                {
+                    continue;
+                }
+                if (gameItem.IsTag(data.itemType) && !gameItem.IsAlreadyContainFeatureWithId(data.identifier))
+                {
+                    ItemFeature feature = ItemFeature.CreateFeatureFromNegociationData(data);
+                    if (feature != null)
+                    {
+                        gameItem.AddItemFeature(feature);
+                    }
+                }
+            }
+        }
 
         public static void Register()
         {

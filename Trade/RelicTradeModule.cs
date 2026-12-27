@@ -25,6 +25,7 @@ namespace RelicArchive.Trade
             harmony = new Harmony("com.relicarchive.trade");
             RelicAppraisalService.InstallPatches(harmony);
             RelicFraudPenaltyService.InstallPatches(harmony);
+            RelicMarketEvents.InstallPatches(harmony);
             RelicBuyerFactory.RegisterClients();
             RelicFraudPenaltyService.RegisterClientFactory();
             RelicMarketEvents.Register();
