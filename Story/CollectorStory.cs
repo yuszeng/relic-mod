@@ -8,7 +8,7 @@ namespace RelicArchive.Story
 {
     /// <summary>
     /// 上层区收藏家（伊芙琳）剧情与三阶段土块真品委托。
-    /// 完成全部 3 阶段委托后转为常驻土块遗物买家并拥有固定台词。
+    /// 完成全部 3 阶段委托后转为常驻土块遗物买家，日常台词按天轮换。
     /// </summary>
     internal static class CollectorStory
     {
@@ -34,15 +34,28 @@ namespace RelicArchive.Story
                     RelicPortraitRegistry.Collector,
                     SpriteDict.GetRandomUpperFemaleSpriteName()));
 
-            // 全部三阶段委托已完成：固定台词，不再索要委托，也不再弹出选项
+            // 全部三阶段委托已完成：日常台词按天轮换，不再索要委托
             if (stage >= 3)
             {
                 client.dismissable = true;
+                // 委托结束后按天轮换日常台词，避免每次进店复读同一组开场。
+                string[] dailyKeys =
+                {
+                    "collector_done_daily_a",
+                    "collector_done_daily_b",
+                    "collector_done_daily_c"
+                };
+                string[] dailyFallbacks =
+                {
+                    "哼，本小姐又来淘货啦。今天柜台上有什么稀罕的地脉老货，快拿出来掌掌眼。",
+                    "上层区那帮人的藏品越看越无聊，还是你这小店能淘到有意思的东西。",
+                    "正好路过下层区，顺便过来转一圈——别告诉我今天柜台上空空如也哦？"
+                };
+                int dayIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % dailyKeys.Length);
                 Dialogue doneTail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("collector_all_done_1", "哼，本小姐只是刚好路过下层区，顺便进来看看罢了。"),
-                    LocUtil.Get("collector_all_done_2", "今天柜台上有什么稀罕的地脉遗迹老货，快拿出来给本小姐掌掌眼——可别拿凡夫俗子的玩意儿糊弄我。"));
+                    LocUtil.Get(dailyKeys[dayIdx], dailyFallbacks[dayIdx]));
                 if (!RelicSaveData.GetBool(AlchemyHintSeenKey, false))
                 {
                     RelicSaveData.SetBool(AlchemyHintSeenKey, true);

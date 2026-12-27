@@ -82,11 +82,24 @@ namespace RelicArchive.Story
                 }
                 else
                 {
+                    // 结题后按天轮换日常台词，避免反复提起样本与结题。
+                    string[] dailyKeys =
+                    {
+                        "researcher_done_daily_a",
+                        "researcher_done_daily_b",
+                        "researcher_done_daily_c"
+                    };
+                    string[] dailyFallbacks =
+                    {
+                        "又到歇口气的时候了，店主。今天柜台上有新收的寒星遗迹物件吗？",
+                        "研究所里的咖啡还是那么难喝，顺路来你这儿转转，看看有没有顺眼的旧时代零件。",
+                        "忙完手头的报告就溜出来了，让我瞧瞧你最近又开出什么好东西了。"
+                    };
+                    int dayIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % dailyKeys.Length);
                     doneTail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        LocUtil.Get("researcher_done_daily_1", "多亏你之前提供的样本，寒星遗迹的对照课题已经彻底结题了。"),
-                        LocUtil.Get("researcher_done_daily_2", "今天只是顺路过来看看，柜台上有新收的寒星遗迹遗物吗？"));
+                        LocUtil.Get(dailyKeys[dayIdx], dailyFallbacks[dayIdx]));
                 }
 
                 doneTail = AppendEncyclopediaGiftIfFirstVisit(doneTail, name);

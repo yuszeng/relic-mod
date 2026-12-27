@@ -581,12 +581,18 @@ namespace RelicArchive.Story
             StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, IsFoodOrRelicNonContraband);
             client.dismissable = false;
 
+            // 只有 Stage 0 真正送过食物，才提“接济”；否则改成暴富后回来扫货。
+            bool hasDonated = RelicSaveData.GetBool(RubyStage0DonatedKey, false);
+            string stage3Line3 = hasDonated
+                ? LocUtil.Get("swap_s3_3", "以前穷得揭不开锅时只有你肯接济我，今天好吃的和遗物我都想挑几件！")
+                : LocUtil.Get("swap_s3_3_no_donate", "以前路过你这小店连口袋都不敢掏，今天总算有钱了，好吃的和遗物我都想挑几件！");
+
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
                 LocUtil.Get("swap_s3_1", "嘿嘿，老板，听出我声音没？是我，露比！"),
                 LocUtil.Get("swap_s3_2", "那天撞了一下，我直接住进了上层大别墅，卡里钱怎么花都花不完。"),
-                LocUtil.Get("swap_s3_3", "以前穷得揭不开锅时只有你肯接济我，今天好吃的和遗物我都想挑几件！"));
+                stage3Line3);
 
             RelicDialogueHelper.EndWithShop(tail, client, () =>
             {
@@ -646,11 +652,17 @@ namespace RelicArchive.Story
             StoreClient client = CreateShell(SylvieClientId, rubySpeaker, sprite, isUpper: true, budget: 2000, IsFoodOrRelicNonContraband);
             client.dismissable = false;
 
+            // 未接济过时不谈报答，改以来找原货主、懂旧时代物件为由摊牌。
+            bool hasDonated = RelicSaveData.GetBool(RubyStage0DonatedKey, false);
+            string stage4Line2 = hasDonated
+                ? LocUtil.Get("swap_s4p2_2", "这枚骰子出自你店里，以前我最落魄的时候也只有你帮过我。")
+                : LocUtil.Get("swap_s4p2_2_no_donate", "这枚骰子本来就是从你店里买走的，整条街也就你最懂这些旧时代物件。");
+
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 rubySpeaker,
                 LocUtil.Get("swap_s4p2_1", "老板，今天我不是来乱花钱的。"),
-                LocUtil.Get("swap_s4p2_2", "这枚骰子出自你店里，以前我最落魄的时候也只有你帮过我。"),
+                stage4Line2,
                 LocUtil.Get("swap_s4p2_3", "说实话我挺纠结的，既怕这古董反噬，占着别人的身子也睡不踏实。"),
                 LocUtil.Get("swap_s4p2_4", "你是原货主，我尊重你的意见——是按规矩换回去，还是干脆当场砸了它？"));
 
