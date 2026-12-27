@@ -1224,3 +1224,5 @@ enc_relic_battery_packer_machine_title,古代电池封装机　[特殊装置]
 enc_relic_battery_packer_machine_desc,功能：艾琳娜追加线解锁；通电后放入损坏的古代能源电池（真品与伪造品均可），消耗 1 次「古代冷核注能液」，每 3 晚封装修复为 1 块普通「古代能量电池」（全能模组可缩至 2 晚）。\n介绍：寒星能源工坊的自动化封装产线终端。
 enc_relic_leyline_infuser_machine_title,古代地脉重铸仪　[特殊装置]
 enc_relic_leyline_infuser_machine_desc,功能：伊芙琳追加线解锁；免电 3 合 1 同阶重铸，常驻真品「重铸台核心」并消耗「古代聚灵晶露」与 3 件同档次满耐久真品，立即炼成 1 件更高档次真品（品质取 3 件原料中位数，3 传世换不同传世并附带满 10 晚做旧）；完美核心 35% 概率省下晶露。\n介绍：以重铸台核心汇聚地脉灵力、将冗余遗物重铸新生的古代炼成仪。
+guide_relic_btn_copy_diag,复制诊断信息
+msg_diagnostics_copied,诊断信息已复制到剪贴板，可直接粘贴反馈！

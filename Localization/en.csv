@@ -1219,3 +1219,5 @@ enc_relic_battery_packer_machine_title,Ancient Battery Packer  [Special Device]
 enc_relic_battery_packer_machine_desc,"Use: Unlocked via Elena's follow-up quest; powered, repairs Damaged Energy Cells (genuine or counterfeit) using 1 Cryo-Core Electrolyte use into normal Ancient Energy Cells every 3 nights (2 nights with Omnipotent Module).\nInfo: Automated packaging terminal from a Froststar workshop."
 enc_relic_leyline_infuser_machine_title,Ancient Leyline Reforger  [Special Device]
 enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 same-tier reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 same-tier full-charge genuine relics to forge 1 higher-tier genuine relic (median quality of the 3 inputs; 3 Legendary yields a different Legendary with 10 aging nights). A Perfect core has a 35% chance to spare dew.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."
+guide_relic_btn_copy_diag,Copy Diagnostics
+msg_diagnostics_copied,Diagnostics copied to clipboard. You can paste it directly for feedback!

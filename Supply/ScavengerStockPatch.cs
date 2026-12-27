@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 using RelicArchive.Core;
+using RelicArchive.Items;
 
 namespace RelicArchive.Supply
 {
@@ -104,7 +105,7 @@ namespace RelicArchive.Supply
         {
             try
             {
-                if (PlayerStore.Instance == null)
+                if (PlayerStore.Instance == null || !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine))
                 {
                     return;
                 }

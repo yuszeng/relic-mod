@@ -38,6 +38,7 @@ namespace RelicArchive
 
         public void OnEnable()
         {
+            RelicDiagnostics.Install();
             RelicGuideShapeFix.Hook();
             RelicAuraManager.Install();
             ModHook.OnModItemDirectoryInit += OnItemDirectoryInit;
@@ -54,6 +55,7 @@ namespace RelicArchive
 
         public void OnDisable()
         {
+            RelicDiagnostics.Uninstall();
             RelicGuideShapeFix.Unhook();
             RelicAuraManager.Uninstall();
             ModHook.OnModItemDirectoryInit -= OnItemDirectoryInit;

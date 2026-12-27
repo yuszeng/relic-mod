@@ -40,7 +40,6 @@ namespace RelicArchive.Items
 
         public void OnEnable()
         {
-            RelicStateHelper.RegisterLabelerConditions();
             ModHook.OnCreateTooltipLate += AppendTooltip;
             ModHook.OnGameLoadedLate += NormalizeAllSavedRelics;
             try

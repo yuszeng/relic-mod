@@ -22,3 +22,10 @@
 - **每次更新同步产出双端公告**：
   - 准备发布/更新时，除更新 `workshop.vdf` 的 `"changenote"` 外，需同步提供：① **Steam 创意工坊简介更新**（附带最新更新说明，并校验整篇 BBCode 严格控制在 `8000` UTF-8 字节以内、标签完整闭合）；② **社区发布更新公告**（如小黑盒公告：标题严格不超过 `30` 字，仅附本次新增配图/动图，不重复附带此前已发过的旧图）。
 - **本地化文件**：`Localization/zh.csv` 与 `Localization/en.csv` 中的多行文本使用字面量 `\n` 表示换行。
+
+## 4. 初始化安全、来源校验与排查规范
+- **`OnEnable()` 保持轻量**：仅做事件订阅与 Harmony 补丁注册，**禁止**在 `OnEnable()` 中访问 `ItemConditionList`、`ItemFeatureList`、`LocHelper` 或存档/商店实例，避免在原版本地化与语言补丁（如韩语补丁）未初始化完成时触发静态构造异常（`Attempting to use an invalid operation handle`），导致 `ModLoader` 将整个模组标为 `Init failed`。相关注册统一延后至 `OnGameReady()` 并做好 `try/catch`。
+- **防止 `ModTrustState.Changed` 拦截**：保持 `manifest.xml` 的 `<Capabilities>` 与 `<Assemblies>` 稳定，不在 `Mods\relic_archive` 中残留未声明的 `.dll` 文件；避免引入 `network` / `files` / `process` 高危权限（诊断导出统一使用零权限剪贴板 `GUIUtility.systemCopyBuffer`）。
+- **发布前日志检查**：每次发版前检查 `Player.log` 是否有 `Init failed`、`Not loaded`、`Harmony` 参数不匹配等异常；模组更新说明中可保留提示——若更新后出现问号或设备无法打开，请在模组管理中确认「旧时代遗物」已重新批准并启用（或取消订阅→重启游戏→重新订阅）。
+- **本地/工坊来源切换**：`Mods\relic_archive` 优先于 Steam 创意工坊副本（`3863382855`）。需要切换本地开发版与工坊线上版测试时，统一使用 `toggle_mods.bat` 的 **`[5]`**（将本地副本移至同级 `Mods_Disabled\relic_archive`）。每次切换来源（`Local` ↔ `Workshop`）都会触发一次 `Not loaded: Changed` 提示，在模组管理界面重新批准即可。
+- **游戏内诊断导出**：《旧时代遗物指南》（`Books/guide_relic.json`）最后一页内置「复制诊断信息」按钮（`Core/RelicDiagnostics.cs`），方便玩家一键复制版本、已启用模组、关键进度与最近捕获的相关错误日志。

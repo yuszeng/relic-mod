@@ -973,8 +973,9 @@ namespace RelicArchive.Items
             return false;
         }
 
-        private static void OnItemBoughtPostfix(GameItem item)
+        private static void OnItemBoughtPostfix(GameItem gameItem)
         {
+            GameItem item = gameItem;
             if (item == null || !RelicStateHelper.IsRelic(item))
             {
                 return;

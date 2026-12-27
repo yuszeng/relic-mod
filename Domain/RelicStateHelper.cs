@@ -32,14 +32,21 @@ namespace RelicArchive.Domain
 
         public static void RegisterLabelerConditions()
         {
-            if (ItemConditionList.conditionLookup != null)
+            try
             {
-                ItemConditionList.conditionLookup[QualityFeatureCategory] = BuildQualityConditions();
+                if (ItemConditionList.conditionLookup != null)
+                {
+                    ItemConditionList.conditionLookup[QualityFeatureCategory] = BuildQualityConditions();
+                }
+                if (ItemFeatureList.CategoryNames != null)
+                {
+                    ItemFeatureList.CategoryNames[QualityFeatureCategory] =
+                        LocUtil.Get("labeler_category_relic_quality", "遗物品质");
+                }
             }
-            if (ItemFeatureList.CategoryNames != null)
+            catch (Exception ex)
             {
-                ItemFeatureList.CategoryNames[QualityFeatureCategory] =
-                    LocUtil.Get("labeler_category_relic_quality", "遗物品质");
+                ModContext.Log?.Error("RegisterLabelerConditions failed: " + ex);
             }
         }
 

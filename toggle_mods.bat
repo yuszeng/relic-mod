@@ -16,6 +16,11 @@ $saveFile = Join-Path $saveDir 'SaveFile.es3'
 $backupFile = Join-Path $saveDir 'modOrder.full_backup.json'
 $snapshotFile = Join-Path $saveDir 'modOrder.last_snapshot.json'
 $keepMods = @('F5ForceSave', 'voc.modifier', 'relic_archive')
+$modsDir = 'C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\Mods'
+$localModDir = Join-Path $modsDir 'relic_archive'
+$disabledModsDir = 'C:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\Mods_Disabled'
+$localModBakDir = Join-Path $disabledModsDir 'relic_archive'
+$workshopModDir = 'C:\Program Files (x86)\Steam\steamapps\workshop\content\4348910\3863382855'
 $defaultTypeStr = 'System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]],mscorlib'
 
 if (-not (Test-Path $saveFile)) {
@@ -88,10 +93,29 @@ $backupCount = $backupModsList.Count
 $snapshotModsList = Read-ModBackupList $snapshotFile
 $snapshotCount = $snapshotModsList.Count
 
+$hasLocalMod = Test-Path $localModDir
+$hasLocalBak = Test-Path $localModBakDir
+$hasWorkshopMod = Test-Path $workshopModDir
+$sourceLabel = if ($hasLocalMod) {
+    '本地开发版（Mods\relic_archive，优先覆盖工坊版）'
+} elseif ($hasWorkshopMod) {
+    '工坊线上版（Steam 创意工坊 3863382855）'
+} else {
+    '未检测到（本地与工坊均不存在）'
+}
+$toggleSourceText = if ($hasLocalMod) {
+    '[5] 切换为工坊线上版（将本地 relic_archive 移至 Mods_Disabled）'
+} elseif ($hasLocalBak) {
+    '[5] 切换为本地开发版（将 Mods_Disabled\relic_archive 移回 Mods）'
+} else {
+    '[5] 切换为本地开发版（未找到备份，需先执行 Release 编译）'
+}
+
 Write-Host '==========================================' -ForegroundColor Cyan
 Write-Host '   Probably Stolen - Mod 一键切换工具' -ForegroundColor Cyan
 Write-Host '==========================================' -ForegroundColor Cyan
 Write-Host "当前状态: $modeLabel" -ForegroundColor White
+Write-Host "遗物来源: $sourceLabel" -ForegroundColor White
 if ($backupCount -gt 0) {
     Write-Host "完整备份: $backupCount 个 Mod" -ForegroundColor Gray
 }
@@ -103,6 +127,7 @@ Write-Host '  [1] 精简模式（仅保留 F5ForceSave、voc.modifier、relic_ar
 Write-Host "  [2] 完整模式（恢复完整备份的 $backupCount 个 Mod）" -ForegroundColor Yellow
 Write-Host '  [3] 纯原版模式（关闭全部 Mod）' -ForegroundColor Magenta
 Write-Host "  [4] 读档模式（恢复上次切换前记录的 $snapshotCount 个 Mod）" -ForegroundColor Blue
+Write-Host "  $toggleSourceText" -ForegroundColor Cyan
 Write-Host '  [0] 退出' -ForegroundColor Gray
 Write-Host ''
 
@@ -110,13 +135,13 @@ if ($env:TOGGLE_MODS_ARG -ieq '-Check') {
     exit 0
 }
 
-$choice = (Read-Host '请输入数字选择 (1 / 2 / 3 / 4 / 0)').Trim()
+$choice = (Read-Host '请输入数字选择 (1 / 2 / 3 / 4 / 5 / 0)').Trim()
 if ($choice -eq '0' -or [string]::IsNullOrEmpty($choice)) {
     Write-Host '已退出。'
     exit 0
 }
-if ($choice -notin @('1', '2', '3', '4')) {
-    Write-Host '[错误] 无效选项，请输入 1、2、3、4 或 0。' -ForegroundColor Red
+if ($choice -notin @('1', '2', '3', '4', '5')) {
+    Write-Host '[错误] 无效选项，请输入 1、2、3、4、5 或 0。' -ForegroundColor Red
     exit 1
 }
 
@@ -170,6 +195,31 @@ switch ($choice) {
         }
         Write-ModOrder $raw $match $typeStr $snapshotModsList
         Write-Host "已切换为【读档模式】：已恢复上次记录的 $($snapshotModsList.Count) 个 Mod。" -ForegroundColor Green
+    }
+    '5' {
+        if ($hasLocalMod) {
+            if (-not (Test-Path $disabledModsDir)) {
+                New-Item -ItemType Directory -Path $disabledModsDir -Force | Out-Null
+            }
+            if (Test-Path $localModBakDir) {
+                Remove-Item -Path $localModBakDir -Recurse -Force
+            }
+            Move-Item -Path $localModDir -Destination $localModBakDir -Force
+            Write-Host '已切换为【工坊线上版】：已将本地 relic_archive 移至 Mods_Disabled。' -ForegroundColor Green
+            if (-not $hasWorkshopMod) {
+                Write-Host '[提示] 未检测到工坊目录 3863382855，请确认已在 Steam 订阅该模组。' -ForegroundColor Yellow
+            }
+            Write-Host '注意：如需重新发布工坊，请先切回本地开发版或重新执行 Release 编译。' -ForegroundColor Yellow
+        } elseif ($hasLocalBak) {
+            if (-not (Test-Path $modsDir)) {
+                New-Item -ItemType Directory -Path $modsDir -Force | Out-Null
+            }
+            Move-Item -Path $localModBakDir -Destination $localModDir -Force
+            Write-Host '已切换为【本地开发版】：已将 relic_archive 移回 Mods\。' -ForegroundColor Green
+        } else {
+            Write-Host '[错误] 未找到本地版备份 Mods_Disabled\relic_archive，请先运行 dotnet build RelicArchive.csproj -c Release。' -ForegroundColor Red
+            exit 1
+        }
     }
 }
 
