@@ -42,20 +42,6 @@ namespace RelicArchive.Supply
             RelicSaveData.SetInt(DaysMissedSaveKey, spawnedDealer ? 0 : GetDaysMissed() + 1);
         }
 
-        /// <summary>
-        /// 禁止进入贩子货池的高阶功能消耗品（仅通过封存块切开产出）。
-        /// </summary>
-        private static readonly HashSet<string> ExcludedFunctionalRelicIds = new HashSet<string>
-        {
-            RelicItemIds.IceFrozenFruit,
-            RelicItemIds.IceNeuralOverclockPowder,
-            RelicItemIds.IceGrowthSyringe,
-            RelicItemIds.IceCryoCatalyst,
-            RelicItemIds.EarthLeylineCompass,
-            RelicItemIds.EarthIllusionOintment,
-            RelicItemIds.EarthLeylineGunpowder,
-        };
-
         private static int cachedDay = -1;
         private static string cachedDealerId;
 
@@ -199,7 +185,8 @@ namespace RelicArchive.Supply
 
             for (int i = 0; i < count; i++)
             {
-                GameItem item = SpawnDealerRelic(isShady);
+                bool forceAuthenticMaterial = !isShady && i == 0 && UnityEngine.Random.Range(0, 100) < 40;
+                GameItem item = SpawnDealerRelic(isShady, forceAuthenticMaterial);
                 if (item != null)
                 {
                     PlayerStore.Instance.AddDirectSellingItemToTable(item);
@@ -207,10 +194,15 @@ namespace RelicArchive.Supply
             }
         }
 
-        private static GameItem SpawnDealerRelic(bool isShady)
+        private static GameItem SpawnDealerRelic(bool isShady, bool forceAuthenticMaterial = false)
         {
-            RelicTier tier = PickTier(isShady);
-            RelicDefinition def = PickDefinitionByTier(tier);
+            RelicDefinition def = forceAuthenticMaterial ? PickCoreMaterialDefinition() : null;
+            if (def == null)
+            {
+                forceAuthenticMaterial = false;
+                RelicTier tier = PickTier(isShady);
+                def = PickDefinitionByTier(tier);
+            }
             if (def == null)
             {
                 return null;
@@ -222,15 +214,17 @@ namespace RelicArchive.Supply
                 return null;
             }
 
-            RelicQuality realQuality = PickRealQuality(def, isShady);
+            RelicQuality realQuality = forceAuthenticMaterial
+                ? PickAuthenticQuality()
+                : PickRealQuality(def, isShady);
             int agingNights = (!item.IsTag(RelicItemIds.TagUseCharges) && UnityEngine.Random.Range(0, 100) < (isShady ? 15 : 22))
                 ? UnityEngine.Random.Range(1, 4)
                 : 0;
 
             RelicStateHelper.ApplyState(item, def, realQuality, agingNights);
 
-            // 不诚实贩子高概率给残缺/仿制遗物贴假标签；诚实贩子偶有眼拙看走眼的情况
-            if (ShouldApplyFakeLabel(def, realQuality, isShady))
+            // 不诚实贩子高概率给残缺/仿制遗物贴假标签；诚实贩子偶有眼拙看走眼的情况（定向材料位不贴假标签）
+            if (!forceAuthenticMaterial && ShouldApplyFakeLabel(def, realQuality, isShady))
             {
                 RelicQuality fakeQuality = PickFakeDisplayQuality(def, realQuality, isShady);
                 if (fakeQuality != realQuality)
@@ -248,7 +242,7 @@ namespace RelicArchive.Supply
             discountFeature.category = "relic_dealer_discount";
             discountFeature.valueStage = ItemFeature.ValueStage.Final;
             discountFeature.isDisabled = false;
-            string discountDisplay = LocUtil.Format("item_feature_dealer_discount", "贩子进货折扣 (-{0}%)", discountPct);
+            string discountDisplay = LocUtil.Get("item_feature_dealer_discount", "贩子进货折扣");
             discountFeature.SetPublicDisplay(discountDisplay);
             discountFeature.SetActualDisplay(discountDisplay);
             discountFeature.isFeatureMatch = true;
@@ -277,6 +271,28 @@ namespace RelicArchive.Supply
             return RelicTier.Mid;
         }
 
+        private static RelicDefinition PickCoreMaterialDefinition()
+        {
+            List<RelicDefinition> pool = new List<RelicDefinition>();
+            for (int i = 0; i < RelicCatalog.Relics.Count; i++)
+            {
+                RelicDefinition def = RelicCatalog.Relics[i];
+                if (def != null && def.Role == RelicRole.CoreMaterial && def.Tier != RelicTier.Top)
+                {
+                    pool.Add(def);
+                }
+            }
+            return pool.Count > 0 ? pool[UnityEngine.Random.Range(0, pool.Count)] : null;
+        }
+
+        private static RelicQuality PickAuthenticQuality()
+        {
+            int roll = UnityEngine.Random.Range(0, 100);
+            if (roll < 30) return RelicQuality.Damaged;
+            if (roll < 88) return RelicQuality.Normal;
+            return RelicQuality.Perfect;
+        }
+
         private static RelicDefinition PickDefinitionByTier(RelicTier tier)
         {
             List<RelicDefinition> pool = new List<RelicDefinition>();
@@ -286,7 +302,7 @@ namespace RelicArchive.Supply
                 if (def != null
                     && def.Tier == tier
                     && def.Tier != RelicTier.Top
-                    && !ExcludedFunctionalRelicIds.Contains(def.Id))
+                    && def.Role != RelicRole.Consumable)
                 {
                     pool.Add(def);
                 }
@@ -299,7 +315,7 @@ namespace RelicArchive.Supply
                     RelicDefinition def = RelicCatalog.Relics[i];
                     if (def != null
                         && def.Tier == RelicTier.Low
-                        && !ExcludedFunctionalRelicIds.Contains(def.Id))
+                        && def.Role != RelicRole.Consumable)
                     {
                         pool.Add(def);
                     }

@@ -595,7 +595,7 @@ tt_relic_mithril_scale_aura,传世特性（真品持有生效）：\n过夜结�
 tt_ancient_folding_box_locked,锁定状态：需要原主人的密码或声纹才能开启。
 tt_simple_folding_box_desc,折叠保鲜空间 (6×6)：内部食物不会变质。
 simple_folding_box_panel,折叠保鲜空间 (6×6)
-item_feature_illusion_coating,幻光镀层 (+{0}%)
+item_feature_illusion_coating,幻光镀层
 msg_folding_box_locked,古代空间折叠匣处于加密锁定状态，需要原主人的密码或声纹才能打开。
 msg_overclock_powder_limit,神经超频粉每晚仅限生效 1 次，今晚已使用过，请勿过量吸食。
 msg_overclock_powder_used,神经超频粉直冲脑海，你的精力瞬间亢奋——今晚可出门次数 +1！
@@ -630,6 +630,7 @@ item_relic_furnace_machine_desc,无需电网的高性能古代熔炉。放入完
 item_relic_furnace_machine_flavor,炉壁上刻满了耐火地脉铭文，只要核心不灭，炉膛便能昼夜不息地精炼金属。
 item_feature_leyline_charged_ammo,地脉装药
 item_feature_mutant_meat_prion,朊病毒/畸变病原体
+item_feature_dealer_discount,贩子进货折扣
 tt_relic_leyline_gunpowder,仅真品可用（残缺45/普通60/完美75次）：\n放入压弹机火药槽可压制子弹，\n产出附带「地脉装药」词条的高价弹药。
 tt_relic_cryo_catalyst,仅真品可用（随品质提升次数与除杂率）：\n拖至装液体的容器瓶，清除重金属/氯/有机废物/污染物杂质（残缺60%-80%/普通80%-95%/完美100%），\n严密保留药物有效成分与溶剂。
 tt_relic_growth_syringe,单次消耗品（仅真品可用）：\n拖至活体老鼠注射，即时显性良性「巨硕」或恶性「畸变」（巨硕概率：残缺35%/普通50%/完美75%）。
@@ -716,7 +717,7 @@ info_relic_scandal_last,风波大概会持续 {0} 天，条子给你备好了，
 item_relic_buy_sign_name,遗物收购灯牌
 item_relic_buy_sign_desc,将其放置在橱窗中，可吸引携带常规遗物与低级修复材料上门出售的贩子
 item_relic_scanner_name,遗物光谱鉴定仪
-item_relic_scanner_desc,超科技便携光谱鉴定仪。开启开关后，Tooltip 可直接显示已购遗物的真实品质；拖至柜台未购遗物上可弹出光谱检测屏，识破假标签并当场对质。
+item_relic_scanner_desc,超科技便携光谱鉴定仪。开启开关后，悬停查看已购遗物时可直接显示真实品质；拖至任意遗物上可打开光谱检测屏，识破假标签并当场对质或校准标签。
 item_relic_scanner_flavor,“肉眼看包浆，光谱看骨头——再高明的仿品也藏不住同位素断层。”
 npc_relic_dealer_honest_name,遗物贩子
 npc_relic_dealer_honest_greet,老板，听说你这儿收旧时代的老物件？我最近跑了几趟外围废墟，攒了些成色还算周正的货。
@@ -1021,3 +1022,167 @@ sam_gossip_3,例行来晃一圈～制作机和所有芯片都给你带齐了。\
 sam_idle_gossip_1,老板，看你货架上制作机和全套芯片都齐活了，我今天纯粹来串个门～\n对了，听说常来你这儿的那位大研究家当年在研究所熬夜写报告写到崩溃，把咖啡全泼在了档案上，差点连夜辞职呢哈哈！
 sam_idle_gossip_2,嘿，老板，设备芯片你全都有了，我今天空手来跟你唠两句～\n悄悄跟你说个乐子，别看那位研究家平时戴着眼镜一本正经的，她以前其实超怕黑，一停电就抱着仪器不敢动。
 sam_idle_gossip_3,例行来晃一圈～看你店里芯片都收全了，我就不重复摆货啦。\n话说我那位前同事最近心情是不是变好了？以前她整天板着脸，现在居然常来你这小店逛。
+
+item_relic_ice_battery_juice_name,古代冷核注能液
+item_relic_ice_battery_juice_desc,封装在防冻玻璃管中的高纯度冷核电解质，能直接激活报废的旧时代能源电池。
+item_relic_ice_battery_juice_flavor,管壁上凝结着细密的霜花，摇晃时内里泛起幽蓝的微光。
+item_relic_ice_star_projector_name,旧时代星轨投影仪
+item_relic_ice_star_projector_desc,能在店面橱窗中投射出旧时代星图全息影像的精密光学仪，极具吸引客流的观赏价值。
+item_relic_ice_star_projector_flavor,哪怕在暗无天日的下层区，也能让客人驻足仰望片刻星空。
+item_relic_ice_battery_blueprint_name,古代电池原型图
+item_relic_ice_battery_blueprint_desc,记录着旧时代高密度电池自动化封装工艺的加密蓝图手稿。
+item_relic_ice_battery_blueprint_flavor,艾琳娜一直在寻找的关键工艺资料，或许能还原当年的量产设备。
+item_relic_ice_weather_blackbox_name,寒星气象黑匣子
+item_relic_ice_weather_blackbox_desc,保存着寒星纪元极端气候数据的耐压记录仪，岁月的沉淀令其科研价值倍增。
+item_relic_ice_weather_blackbox_flavor,外壳经历了冰川挤压却依然完好，做旧后更显古朴厚重。
+item_relic_earth_leyline_censer_name,古代地脉香炉
+item_relic_earth_leyline_censer_desc,铭刻着聚灵古纹的青铜香炉，随着年份与包浆沉淀，收藏价值会以惊人速度攀升。
+item_relic_earth_leyline_censer_flavor,炉灰早已冷透，但指尖触碰炉身时仍能感到隐约的温热。
+item_relic_earth_aging_sand_name,古代陈化晶砂
+item_relic_earth_aging_sand_desc,蕴含时间加速微粒的古老炼金晶砂，撒在常规遗物表面可令其迅速生成厚重包浆。
+item_relic_earth_aging_sand_flavor,沙漏倾泻的不是时间，而是被压缩过的岁月。
+item_relic_earth_spirit_dew_name,古代聚灵晶露
+item_relic_earth_spirit_dew_desc,由地脉灵气凝结而成的澄澈晶露，可为消耗品遗物补充使用耐久。
+item_relic_earth_spirit_dew_flavor,一滴便足以唤醒沉睡法器中枯竭的灵力回路。
+item_relic_earth_infusion_conduit_name,注能台核心
+item_relic_earth_infusion_conduit_desc,旧时代炼金工坊用于汇聚地脉余烬的核心台座组件，结构精巧绝伦。
+item_relic_earth_infusion_conduit_flavor,伊芙琳的家族藏谱里正记载着这种注能台核心的调谐用途。
+tt_relic_battery_juice,仅真品可用（残缺1/普通2/完美3次）：\n拖至「损坏的古代能源电池」（真仿均可），\n消耗 1 次与电池直接生成 1 块满电「古代能量电池」。
+tt_relic_star_projector,橱窗展示加成（仅真品生效）：\n摆入店铺橱窗时，每件额外提供 +20 店铺吸引力（上限 +60）。
+tt_relic_battery_blueprint,关键研究遗物（仅真品可用）：\n艾琳娜正在寻找的量产工艺蓝图，可用于解锁「古代电池封装机」。
+tt_relic_weather_blackbox,高做旧收益遗物：\n放入做旧机时享受 ×1.5 做旧增值倍率。
+tt_relic_leyline_censer,高做旧收益遗物：\n放入做旧机时享受 ×2.0 做旧增值倍率。
+tt_relic_aging_sand,仅真品可用（残缺2/普通3/完美4次）：\n拖至未满 10 晚的非消耗品遗物上，\n立刻增加 +3/+4/+5 晚做旧（按晶砂品质，封顶 10 晚）。
+tt_relic_spirit_dew,仅真品可用（残缺2/普通3/完美4次）：\n拖至罗盘/魔膏/催化剂/晶砂/火药上，\n为其恢复 +1 次耐久（火药恢复 +20 次，不超过品质上限）。
+tt_relic_infusion_conduit,关键炼成遗物（仅真品可用）：\n伊芙琳正在寻找的地脉核心组件，可用于解锁「古代地脉注能仪」。
+msg_battery_juice_applied,古代冷核注能液瞬间激活了破损电池，直接凝聚出 1 块满电的「古代能量电池」！
+msg_spirit_dew_applied,古代聚灵晶露渗入「{0}」，已恢复 +{1} 次可用次数！
+msg_aging_sand_applied,古代陈化晶砂附着在「{0}」表面，立刻增加了 {1} 晚做旧！
+enc_relic_ice_battery_juice_title,古代冷核注能液　[精良]
+enc_relic_ice_battery_juice_desc,功能：真品可用 1/2/3 次（残/普/完），拖至损坏的古代能源电池（真仿均可）直接生成 1 块满电「古代能量电池」。\n介绍：封装在防冻玻璃管中的高纯度冷核电解质。
+enc_relic_ice_star_projector_title,旧时代星轨投影仪　[精良]
+enc_relic_ice_star_projector_desc,功能：真品摆入店铺橱窗时，每件提供 +20 店铺吸引力（上限 +60）。\n介绍：能投射旧时代星图全息影像的精密光学仪。
+enc_relic_ice_battery_blueprint_title,古代电池原型图　[珍稀]
+enc_relic_ice_battery_blueprint_desc,功能：集齐真品配合古代冷核注能液交给艾琳娜，可解锁「古代电池封装机」。\n介绍：记录着旧时代高密度电池自动化封装工艺的加密蓝图。
+enc_relic_ice_weather_blackbox_title,寒星气象黑匣子　[珍稀]
+enc_relic_ice_weather_blackbox_desc,功能：放入做旧机时享受 ×1.5 做旧增值倍率。\n介绍：保存着寒星纪元极端气候数据的耐压记录仪。
+enc_relic_earth_leyline_censer_title,古代地脉香炉　[精良]
+enc_relic_earth_leyline_censer_desc,功能：放入做旧机时享受 ×2.0 做旧增值倍率。\n介绍：铭刻着聚灵古纹的青铜香炉。
+enc_relic_earth_aging_sand_title,古代陈化晶砂　[精良]
+enc_relic_earth_aging_sand_desc,功能：真品可用 2/3/4 次，拖至非消耗品遗物立刻增加 +3/+4/+5 晚做旧（封顶 10 晚）。\n介绍：蕴含时间加速微粒的古老炼金晶砂。
+enc_relic_earth_spirit_dew_title,古代聚灵晶露　[精良]
+enc_relic_earth_spirit_dew_desc,功能：真品可用 2/3/4 次，拖至罗盘/魔膏/催化剂/晶砂/火药恢复 +1 次耐久（火药 +20）。\n介绍：由地脉灵气凝结而成的澄澈晶露。
+enc_relic_earth_infusion_conduit_title,注能台核心　[珍稀]
+enc_relic_earth_infusion_conduit_desc,功能：集齐真品配合古代聚灵晶露交给伊芙琳，可解锁「古代地脉注能仪」。\n介绍：旧时代炼金工坊汇聚地脉余烬的核心台座组件。
+machine_aging_header_v2,等级 Lv.{0}/{1} | 仓容 {2}×{3} | +{4}%/晚 (保底+{5}, 上限 {6} 晚)
+machine_aging_upgrade_max,扩容升级: 已满级
+machine_aging_upgrade_progress,扩容升级: {0}/{1}（拖入真品地脉凡品遗物）
+npc_swap_sylvie_name,希尔薇
+npc_swap_ruby_name,露比
+npc_swap_sylvie_in_ruby_name,“露比”（希尔薇）
+npc_swap_ruby_in_sylvie_name,“希尔薇”（露比）
+npc_swap_rich_guest_name,上层区阔佬
+pager_btn_swap_sylvie,呼叫：希尔薇（互换支线）
+pager_btn_swap_ruby,呼叫：露比（互换支线）
+swap_s0_sylvie_1,（她轻轻理了理丝绸披肩，声音清冷而优雅。）
+swap_s0_sylvie_2,听说下层区这家小店偶尔能淘到些有意思的旧时代物件，我路过进来看看。
+swap_s0_sylvie_accept,做工还算精致，就收下摆在琴房吧。
+swap_s0_sylvie_done,今天就先这样，下次有新鲜玩意儿我再来。
+swap_s0_sylvie_wrong,我对这些没兴趣，我只看旧时代遗物。
+swap_s0_ruby_1,（她嚼着口香糖，元气满满地趴在柜台边东张西望。）
+swap_s0_ruby_2,哟老板！我手头紧，有没有什么便宜带劲的违禁品小玩意儿？
+swap_s0_ruby_accept,哈哈，这东西够味儿！谢啦老板！
+swap_s0_ruby_done,兜里没几个子儿了，先溜啦！
+swap_s0_ruby_wrong,太正经的东西我可玩不来，我要找违禁品。
+swap_s1_1,（希尔薇的视线一下子落在你柜台后的「超古代互换骰子」上，罕见地露出一丝好奇。）
+swap_s1_2,店主，这枚石制骰子纹路很特别，我很喜欢——我出 {0} 信用点买下它，如何？
+swap_s1_choice_sell,成交，{0} 信用点归你了
+swap_s1_sold,谢谢，我会好好收着它的。顺便看看你店里还有什么别的遗物吧。
+swap_s1_choice_keep,这枚骰子暂时不卖，你先看看别的
+swap_s1_keep,真可惜……那我先挑点别的遗物好了。
+swap_s2_1,（顶着下层辣妹外貌的少女神情惊慌又拘谨，双手紧紧攥着衣角，压低声音靠近柜台。）
+swap_s2_2,店、店主！是我，希尔薇……前天我在街角和那个叫露比的女孩撞在一起，手里那枚骰子突然闪了一下，结果我们就互换身体了！
+swap_s2_3,她这副身体饿得快晕过去了，我身上又没带多少零钱……能先卖我点吃的吗？求你帮忙留意一下怎么换回来！
+swap_s2_accept,太谢谢你了……我先垫垫肚子。
+swap_s2_done,拜托你了店主，我过两天再来找你……
+swap_s2_wrong,我现在只想买点食物填饱肚子，别的东西真的吃不下……
+swap_s3_1,（这位优雅的“名媛”大摇大摆地晃进店里，把名牌手包往柜台上一甩，露出痞气的笑容。）
+swap_s3_2,嘿嘿，老板，认出来没？我是露比！那天撞了一下直接住进大别墅了，衣柜里全是高定，黑卡随便刷，简直爽翻了！
+swap_s3_3,不过那大小姐估计哭鼻子找你告状了吧？别急着站队啊老板——今天我来照顾你生意，违禁品和好烟好酒有多少我收多少！
+swap_s3_accept,爽快！有钱花的感觉真他妈棒！
+swap_s3_done,过两天再来看你态度咯，老板～
+swap_s3_wrong,本大爷现在只收违禁品和烟酒，正经东西滚一边去！
+swap_s4p1_1,（希尔薇再次匆匆跑进店里，眼圈微红却强撑着礼貌。）
+swap_s4p1_2,店主……我这两天虽然狼狈，却第一次不用被家族礼仪和日程表喘不过气地逼着走；不过，我还是想回到自己的生活里。
+swap_s4p1_3,我听说露比明天会带着那枚骰子来找你摊牌……无论你做什么决定，我都会记住你的恩情。先卖我一点食物吧。
+swap_s4p2_1,（露比晃着手里的「超古代互换骰子」，斜靠在柜台前挑眉看你。）
+swap_s4p2_2,老板，那大小姐昨天来哭诉过了吧？骰子在我这儿，你拿个主意：是帮她换回去、跟我一起砸了这骰子各过各的，还是……你有更好的点子？
+swap_choice_a,A：帮希尔薇换回身体（归还双方身体）
+swap_ending_a_1,切，真是个老好人啊……行吧，既然你都这么说了，我就按规则把身体还给她。
+swap_ending_a_2,（骰子发出一阵柔和的微光，随后化作尘埃消散。希尔薇很快恢复了清冷优雅的姿态，向你深深鞠了一躬。）
+swap_ending_a_3,谢谢你，店主。我会用上层区的人脉替你的小店美言几句——以后我也会常来微服私访。（永久店铺吸引力 +80）
+swap_choice_b,B：与露比共犯，彻底销毁骰子
+swap_ending_b_1,哈哈！就知道老板你是明白人！这破骰子留着也是祸害，砸了干脆！
+swap_ending_b_2,（她一脚将骰子碾得粉碎。）以后我就是真正的“希尔薇”了——你放心，你的铺子我罩着，明儿就叫上层区那帮阔佬来照顾你！（永久店铺吸引力 +100）
+swap_ending_b_accept,哈哈哈，够痛快！
+swap_ending_b_done,明天我还叫几个上层大款朋友过来捧场！
+swap_choice_c,C：提议「周末互换协议」，保留骰子
+swap_ending_c_1,……哈？平时各自归位，周末用骰子轮流体验彼此的人生？你这店主脑子转得真够鬼的！
+swap_ending_c_2,行，这协议我替大小姐应下了！这枚「超古代互换骰子」就交给你保管（解锁「命运置换」：每 3 天可拖至任意常规真品遗物，随机互换为同文明同档次另一件遗物）。
+swap_end_a_visit,（希尔薇摘下墨镜朝你微微一笑。）今天又抽空溜下来逛逛，看看你新收的旧时代遗物。
+swap_end_b_visit,老板！本大小姐又来扫货啦——遗物和违禁品全都要，明儿还给你带大金主来！
+swap_end_c_sylvie_swapped,嘘——今天周末协议生效中！我是露比，趁着顶这张脸赶紧来扫点违禁品和烟酒！
+swap_end_c_sylvie_normal,今天一切如常，过来看看你柜台上的旧时代遗物。
+swap_end_c_ruby_swapped,（她略带羞赧地压低帽檐）今天正好轮到我换到这边体验一天……顺便买点吃的和小遗物。
+swap_end_c_ruby_normal,哟老板！今天我本尊来逛街啦，有没有新鲜违禁品？
+swap_rich_guest_greet,听说希尔薇小姐常来这家小店捧场，我也特意下来挑几件体面的藏品！
+msg_swap_dice_cooldown,「命运置换」冷却中，还需等待 {0} 天。
+msg_swap_dice_success,命运骰子转动！「{0}」已置换为「{1}」（保留原品质）。
+item_relic_battery_packer_machine_name,古代电池封装机
+item_relic_battery_packer_machine_desc,通电后放入损坏的古代能源电池（真品与伪造品均可），消耗 1 次「古代冷核注能液」，每 3 晚封装修复为 1 块满电的普通「古代能量电池」（全能模组可缩至 2 晚）。
+item_relic_battery_packer_machine_flavor,寒星能源工坊的自动化封装产线终端，通电后便会稳步运转。
+item_relic_leyline_infuser_machine_name,古代地脉注能仪
+item_relic_leyline_infuser_machine_desc,无需电网，放入真品「注能台核心」后，消耗「古代聚灵晶露」点击按钮即可立刻为槽内可补能真品遗物增加耐久（+1 次，火药 +20 次）。
+item_relic_leyline_infuser_machine_flavor,以注能台核心调谐聚灵晶露、即时激发地脉灵力的古代炼成仪。
+mech_label_packer_input,废旧电池
+mech_label_packer_juice,注能液
+mech_label_infuser_core,注能台核心
+mech_label_infuser_dew,聚灵晶露
+mech_label_infuser_target,待注能遗物
+mech_btn_infuse,注入灵力
+mech_note_battery_packer_name,封装机操作便签
+mech_note_battery_packer_body,1. 放入电池或接入电网，将「损坏的古代能源电池」（真品与伪造品均可）放入废旧电池区。\n2. 在注能液区放入真品「古代冷核注能液」（每修复 1 块消耗 1 次）。\n3. 基础 3 晚修复出 1 块普通满电「古代能量电池」（全能模组可缩至 2 晚）。
+mech_note_leyline_infuser_name,注能仪操作便签
+mech_note_leyline_infuser_body,1. 无需接电，在核心槽放入真品「注能台核心」（不消耗）。\n2. 在晶露槽放入真品「古代聚灵晶露」，待注能槽放入未满耐久的真品罗盘、魔膏、催化剂、晶砂或地脉火药。\n3. 点击「注入灵力」按钮，立刻消耗 1 次聚灵晶露为其恢复 +1 次耐久（火药 +20 次）。
+machine_battery_packer_header,封装速度: {0}/晚 (单块 {1}) | 耗电: {2} kJ/晚
+machine_battery_packer_working,封装中: {0}/{1}
+machine_battery_packer_nopower,缺少电力: 暂停封装 ({0}/{1})
+machine_battery_packer_ready,就绪: 今晚开始封装废旧电池（待处理 {0} 块）
+machine_battery_packer_nojuice,缺少注能液: 请放入真品「古代冷核注能液」
+machine_battery_packer_nopower_idle,缺少电力: 请接入电池或电网
+machine_battery_packer_idle,待机: 请放入「损坏的古代能源电池」
+machine_leyline_infuser_header,免电即时注能: 消耗 1 次聚灵晶露 (+1 次耐久 / 火药 +20)
+machine_leyline_infuser_nocore,待机: 请放入真品「注能台核心」
+machine_leyline_infuser_nodew,待机: 请放入真品「古代聚灵晶露」
+machine_leyline_infuser_notarget,待机: 请放入未满耐久的可补能真品遗物
+machine_leyline_infuser_full,已满耐久: 请取出该遗物
+machine_leyline_infuser_ready,就绪: 点击「注入灵力」立刻充能（晶露剩余 {0} 次）
+msg_leyline_infuser_recharged,古代地脉注能仪消耗 1 次聚灵晶露，为「{0}」立刻恢复了 +{1} 次耐久！
+researcher_packer_ask,对了，如果店里集齐了货真价实的「古代电池原型图」与「古代冷核注能液」，随时交给我——我就能帮你把「古代电池封装机」复原出来！
+researcher_packer_choice_submit,我集齐了「古代电池原型图」和「古代冷核注能液」（解锁封装机）
+researcher_packer_missing,唔……好像还差其中一件真品，这两样都必须是货真价实的才行。没关系，我先看看你柜台上的寒星遗物。
+researcher_packer_done_1,太好了！蓝图参数和冷核注能液完全匹配，我已经按图纸帮你组装好了一台「古代电池封装机」，就放在你店里了！
+researcher_packer_done_2,以后只要接上电源，把损坏的古代能源电池（伪造品也可以）和「古代冷核注能液」放进去，就能修复出普通的「古代能量电池」；丢失了也能在博士那儿重新买回。
+researcher_packer_choice_later,还在收集中，你先看看店里别的遗物
+researcher_packer_later,好，不急，我先逛逛你柜台上的寒星遗物。
+collector_infuser_ask,顺便一提，本小姐最近在家族藏谱里找到了「古代地脉注能仪」的复原法门——只要你凑齐真品「注能台核心」和真品「古代聚灵晶露」交给我，我就帮你把这台宝贝做出来！
+collector_infuser_choice_submit,我凑齐了「注能台核心」和「古代聚灵晶露」（解锁注能仪）
+collector_infuser_missing,哼，少骗本小姐了，明明还缺其中一件真品嘛！先看看你柜台上别的地脉遗物吧。
+collector_infuser_done_1,哼，算你本事！这台「古代地脉注能仪」已经照着藏谱替你调校好了，直接放你店里啦！
+collector_infuser_done_2,放入真品「注能台核心」后，消耗「古代聚灵晶露」点击按钮就能立刻为罗盘、魔膏、催化剂、晶砂或地脉火药增加耐久（丢失可在博士处复购）！
+collector_infuser_choice_later,还没凑齐，你先在店里逛逛
+collector_infuser_later,切，那你可得加把劲，我先挑挑别的地脉老货。
+enc_relic_battery_packer_machine_title,古代电池封装机　[特殊装置]
+enc_relic_battery_packer_machine_desc,功能：艾琳娜追加线解锁；通电后放入损坏的古代能源电池（真品与伪造品均可），消耗 1 次「古代冷核注能液」，每 3 晚封装修复为 1 块普通「古代能量电池」（全能模组可缩至 2 晚）。\n介绍：寒星能源工坊的自动化封装产线终端。
+enc_relic_leyline_infuser_machine_title,古代地脉注能仪　[特殊装置]
+enc_relic_leyline_infuser_machine_desc,功能：伊芙琳追加线解锁；免电使用，放入真品「注能台核心」并消耗「古代聚灵晶露」，点击按钮立刻为罗盘/魔膏/催化剂/晶砂/火药增加耐久（+1 次，火药 +20）。\n介绍：以注能台核心调谐聚灵晶露、即时激发地脉灵力的古代炼成仪。

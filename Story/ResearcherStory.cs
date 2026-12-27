@@ -76,7 +76,58 @@ namespace RelicArchive.Story
                     doneTail = doneTail.NextDialogue().SetText(name, LocUtil.Get("researcher_appraiser_note", "另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。"));
                 }
                 doneTail = AppendSamInheritanceIfBetrayed(doneTail, name);
-                RelicDialogueHelper.EndWithShop(doneTail, client, stockElenaSamGoods);
+                if (!RelicQuestState.IsBatteryPackerUnlocked())
+                {
+                    doneTail = doneTail.NextDialogue().SetText(
+                        name,
+                        LocUtil.Get(
+                            "researcher_packer_ask",
+                            "对了，如果店里集齐了货真价实的「古代电池原型图」与「古代冷核注能液」，随时交给我——我就能帮你把「古代电池封装机」复原出来！"));
+
+                    string submitLabel = LocUtil.Get("researcher_packer_choice_submit", "我集齐了「古代电池原型图」和「古代冷核注能液」（解锁封装机）");
+                    RelicDialogueHelper.AddBranch(doneTail, "$", submitLabel, submitLabel, submitNode =>
+                    {
+                        GameItem bp = RelicQuestState.FindAuthenticOwnedRelic(RelicItemIds.IceBatteryBlueprint);
+                        GameItem juice = RelicQuestState.FindAuthenticOwnedRelic(RelicItemIds.IceBatteryJuice);
+                        if (bp == null || juice == null)
+                        {
+                            Dialogue miss = submitNode.NextDialogue().SetText(
+                                name,
+                                LocUtil.Get("researcher_packer_missing", "唔……好像还差其中一件真品，这两样都必须是货真价实的才行。没关系，我先看看你柜台上的寒星遗物。"));
+                            RelicDialogueHelper.EndWithShop(miss, client, stockElenaSamGoods);
+                            return;
+                        }
+
+                        bp.parentInventory?.Expel(bp);
+                        bp.Destroy();
+                        juice.parentInventory?.Expel(juice);
+                        juice.Destroy();
+
+                        RelicQuestState.UnlockBatteryPacker();
+                        RelicCollectionTracker.MarkUnlocked(RelicItemIds.BatteryPackerMachine);
+                        RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.BatteryPackerMachine);
+
+                        Dialogue unlocked = RelicDialogueHelper.ChainLines(
+                            submitNode.NextDialogue(),
+                            name,
+                            LocUtil.Get("researcher_packer_done_1", "太好了！蓝图参数和冷核注能液完全匹配，我已经按图纸帮你组装好了一台「古代电池封装机」，就放在你店里了！"),
+                            LocUtil.Get("researcher_packer_done_2", "以后只要接上电源，把损坏的古代能源电池（伪造品也可以）和「古代冷核注能液」放进去，就能修复出普通的「古代能量电池」；丢失了也能在博士那儿重新买回。"));
+                        RelicDialogueHelper.EndWithShop(unlocked, client, stockElenaSamGoods);
+                    });
+
+                    string browseLabel = LocUtil.Get("researcher_packer_choice_later", "还在收集中，你先看看店里别的遗物");
+                    RelicDialogueHelper.AddBranch(doneTail, null, browseLabel, browseLabel, browseNode =>
+                    {
+                        Dialogue later = browseNode.NextDialogue().SetText(
+                            name,
+                            LocUtil.Get("researcher_packer_later", "好，不急，我先逛逛你柜台上的寒星遗物。"));
+                        RelicDialogueHelper.EndWithShop(later, client, stockElenaSamGoods);
+                    });
+                }
+                else
+                {
+                    RelicDialogueHelper.EndWithShop(doneTail, client, stockElenaSamGoods);
+                }
 
                 client.AddBasicDialog();
                 RelicDialogueHelper.SetCustomTradeDialogues(

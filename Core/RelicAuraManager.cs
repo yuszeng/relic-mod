@@ -270,6 +270,39 @@ namespace RelicArchive.Core
             {
                 __result += CrownAttractivenessBonus;
             }
+
+            if (EmporiumEntry.Instance?.showcaseElement != null)
+            {
+                List<GameItem> showcaseItems = GraphUtils.FindAllChildrenType<GameItem>(EmporiumEntry.Instance.showcaseElement);
+                if (showcaseItems != null)
+                {
+                    int projectorCount = 0;
+                    for (int i = 0; i < showcaseItems.Count; i++)
+                    {
+                        GameItem item = showcaseItems[i];
+                        if (item != null
+                            && item.identifier == RelicItemIds.IceStarProjector
+                            && RelicStateHelper.IsAuthentic(item))
+                        {
+                            projectorCount++;
+                        }
+                    }
+                    if (projectorCount > 0)
+                    {
+                        __result += Math.Min(60, projectorCount * 20);
+                    }
+                }
+            }
+
+            int swapStage = Story.SwapDiceStory.GetStage();
+            if (swapStage == 5)
+            {
+                __result += 80;
+            }
+            else if (swapStage == 6)
+            {
+                __result += 100;
+            }
         }
     }
 }

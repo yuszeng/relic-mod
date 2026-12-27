@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RelicArchive.Core;
+using RelicArchive.Domain;
 using RelicArchive.Items;
 using RelicArchive.Trade;
 
@@ -37,11 +38,14 @@ namespace RelicArchive.Story
         {
             harmony = new Harmony("com.relicarchive.story");
             MoistureLimitPatch.InstallPatches(harmony);
+            SwapDiceStory.InstallPatches(harmony);
             RegisterAllClients();
             ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItemsEarly;
             ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItemsLate;
             ModHook.OnGenerateCustomerVeryEarly += OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal += OnGenerateScheduledVisitors;
+            RelicDropTable.RegisterQuestNeedProvider("researcher", GetResearcherQuestNeeds);
+            RelicDropTable.RegisterQuestNeedProvider("collector", GetCollectorQuestNeeds);
             CustomUIDebugPanel.Add(
                 "Special",
                 "Relic: 剧情与事件调试",
@@ -53,6 +57,8 @@ namespace RelicArchive.Story
 
         public void OnDisable()
         {
+            RelicDropTable.UnregisterQuestNeedProvider("researcher");
+            RelicDropTable.UnregisterQuestNeedProvider("collector");
             CustomUIDebugPanel.Remove("RelicArchive");
             ModHook.OnGenerateCustomerVeryEarly -= OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal -= OnGenerateScheduledVisitors;
@@ -76,6 +82,7 @@ namespace RelicArchive.Story
             FoldingBoxStory.RegisterClientFactories();
             RuinsNewsInformantStory.RegisterClientFactory();
             RelicConsignStory.RegisterClientFactories();
+            SwapDiceStory.RegisterClientFactories();
         }
 
         private static void OnGenerateEarlyVisitors(StoreClientManager manager)
@@ -140,6 +147,9 @@ namespace RelicArchive.Story
 
                 // 开窗赌石 / 代切掉包委托线
                 RelicConsignStory.TrySpawnVisitor(manager, day);
+
+                // 超古代互换骰子五阶段支线（希尔薇 × 露比）
+                SwapDiceStory.TrySpawnVisitors(manager, day);
             }
             catch (Exception ex)
             {
@@ -150,6 +160,42 @@ namespace RelicArchive.Story
         public static StoreClient CreateSamClient() => SamGaoStory.CreateSamClient();
 
         public static StoreClient CreateOfficerClient() => SamGaoStory.CreateOfficerClient();
+
+        private static IEnumerable<string> GetResearcherQuestNeeds()
+        {
+            int stage = RelicQuestState.GetResearcherStage();
+            if (stage < 3 && RelicQuestState.GetResearcherAssignedStage() == stage)
+            {
+                string targetId = RelicQuestState.GetOrRollResearcherTarget();
+                if (!string.IsNullOrEmpty(targetId))
+                {
+                    yield return targetId;
+                }
+            }
+            else if (stage >= 3 && !RelicQuestState.IsBatteryPackerUnlocked())
+            {
+                yield return RelicItemIds.IceBatteryBlueprint;
+                yield return RelicItemIds.IceBatteryJuice;
+            }
+        }
+
+        private static IEnumerable<string> GetCollectorQuestNeeds()
+        {
+            int stage = RelicQuestState.GetCollectorStage();
+            if (stage < 3 && RelicQuestState.GetCollectorAssignedStage() == stage)
+            {
+                string targetId = RelicQuestState.GetOrRollCollectorTarget();
+                if (!string.IsNullOrEmpty(targetId))
+                {
+                    yield return targetId;
+                }
+            }
+            else if (stage >= 3 && !RelicQuestState.IsLeylineInfuserUnlocked())
+            {
+                yield return RelicItemIds.EarthInfusionConduit;
+                yield return RelicItemIds.EarthSpiritDew;
+            }
+        }
 
         private static void OnPlaceInventorItemsEarly(List<GameItem> playerOwnedItems)
         {

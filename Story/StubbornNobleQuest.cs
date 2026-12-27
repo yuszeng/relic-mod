@@ -577,7 +577,7 @@ namespace RelicArchive.Story
             {
                 return;
             }
-            string[] ratIds = { "small_raw_meat", "meat_scrap", "small_raw_meat", "meat_scrap" };
+            string[] ratIds = { "small_raw_meat", "small_raw_meat", "small_raw_meat", "small_raw_meat" };
             foreach (string id in ratIds)
             {
                 GameItem meat = ItemSpawner.Spawn(id);

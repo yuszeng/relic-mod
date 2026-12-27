@@ -200,5 +200,43 @@ namespace RelicArchive.Machines
                 GraphUtils.EmporiumTryAdd(item);
             }
         }
+
+        public static void SanitizeStrayGuideNotes(params GameInventory[] nonNoteInventories)
+        {
+            if (nonNoteInventories == null)
+            {
+                return;
+            }
+
+            foreach (GameInventory inv in nonNoteInventories)
+            {
+                if (inv is GameSlotInventory slot)
+                {
+                    GameItem item = slot.childItem;
+                    if (IsGuideNoteItem(item))
+                    {
+                        slot.Expel(item);
+                        item.Destroy();
+                    }
+                }
+                else if (inv is GameGridInventory grid && grid.childItems != null)
+                {
+                    for (int i = grid.childItems.Count - 1; i >= 0; i--)
+                    {
+                        GameItem item = grid.childItems[i];
+                        if (IsGuideNoteItem(item))
+                        {
+                            grid.Expel(item);
+                            item.Destroy();
+                        }
+                    }
+                }
+            }
+        }
+
+        private static bool IsGuideNoteItem(GameItem item)
+        {
+            return item != null && (item.identifier == "postit" || item.IsTag("MACHINE_MANUAL_TAG"));
+        }
     }
 }

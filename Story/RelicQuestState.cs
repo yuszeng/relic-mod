@@ -26,6 +26,8 @@ namespace RelicArchive.Story
         private const string ResearcherSoldTopChipsKey = "researcher_sold_top_chips_once";
         private const string ResearcherGiftedEncyclopediaKey = "researcher_gifted_encyclopedia";
         private const string FabricatorUnlockedKey = "fabricator_unlocked";
+        private const string BatteryPackerUnlockedKey = "battery_packer_unlocked";
+        private const string LeylineInfuserUnlockedKey = "leyline_infuser_unlocked";
 
         public static int GetCollectorStage() => Math.Clamp(RelicSaveData.GetInt(CollectorStageKey, 0), 0, 3);
         public static void SetCollectorStage(int stage) => RelicSaveData.SetInt(CollectorStageKey, Math.Clamp(stage, 0, 3));
@@ -66,6 +68,12 @@ namespace RelicArchive.Story
 
         public static bool IsFabricatorUnlocked() => RelicSaveData.GetBool(FabricatorUnlockedKey, false);
         public static void UnlockFabricator() => RelicSaveData.SetBool(FabricatorUnlockedKey, true);
+
+        public static bool IsBatteryPackerUnlocked() => RelicSaveData.GetBool(BatteryPackerUnlockedKey, false);
+        public static void UnlockBatteryPacker() => RelicSaveData.SetBool(BatteryPackerUnlockedKey, true);
+
+        public static bool IsLeylineInfuserUnlocked() => RelicSaveData.GetBool(LeylineInfuserUnlockedKey, false);
+        public static void UnlockLeylineInfuser() => RelicSaveData.SetBool(LeylineInfuserUnlockedKey, true);
 
         public static string GetOrRollCollectorTarget()
         {

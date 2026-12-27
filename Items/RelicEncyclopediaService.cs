@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RelicArchive.Core;
@@ -15,6 +16,7 @@ namespace RelicArchive.Items
     {
         private const string EncyclopediaFullId = "relic_archive:relic_encyclopedia";
         private const string SpritePrefix = "relic_archive:";
+        private const int RelicsPerPage = 4;
 
         private static PaperBookData cachedTemplate;
 
@@ -58,73 +60,340 @@ namespace RelicArchive.Items
 
         private static void ApplyDynamicCollectionState(PaperBookData data)
         {
-            if (data?.pages == null)
+            if (data?.pages == null || data.pages.Count == 0)
             {
                 return;
             }
 
+            PaperPageData coverPage = FindCoverPage(data.pages);
+            PaperPageData specialPage = FindSpecialPage(data.pages, coverPage);
+
+            var iceRelics = new List<RelicDefinition>();
+            var earthRelics = new List<RelicDefinition>();
+            for (int i = 0; i < RelicCatalog.Relics.Count; i++)
+            {
+                RelicDefinition def = RelicCatalog.Relics[i];
+                if (def == null)
+                {
+                    continue;
+                }
+                if (def.Category == RelicCategory.TechIce)
+                {
+                    iceRelics.Add(def);
+                }
+                else
+                {
+                    earthRelics.Add(def);
+                }
+            }
+
+            List<PaperPageData> icePages = BuildCategoryPages(iceRelics, RelicCategory.TechIce);
+            List<PaperPageData> earthPages = BuildCategoryPages(earthRelics, RelicCategory.HistoryEarth);
+
             int total = RelicCatalog.Relics.Count;
             int unlockedCount = RelicCollectionTracker.CountUnlocked(RelicCatalog.Relics);
-            int specialTotal = 2;
+            int specialTotal = 4;
             int specialUnlocked = (RelicCollectionTracker.IsUnlocked(RelicItemIds.ChargerMachine) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.FurnaceMachine) ? 1 : 0);
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.FurnaceMachine) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.BatteryPackerMachine) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.LeylineInfuserMachine) ? 1 : 0);
 
-            foreach (PaperPageData page in data.pages)
+            data.pages.Clear();
+            if (coverPage != null)
             {
+                UpdateCoverPage(coverPage, unlockedCount, total, specialUnlocked, specialTotal, iceRelics.Count, icePages.Count, earthRelics.Count, earthPages.Count);
+                data.pages.Add(coverPage);
+            }
+
+            data.pages.AddRange(icePages);
+            data.pages.AddRange(earthPages);
+
+            if (specialPage != null)
+            {
+                ApplyPageSilhouetteState(specialPage);
+                data.pages.Add(specialPage);
+            }
+        }
+
+        private static PaperPageData FindCoverPage(List<PaperPageData> pages)
+        {
+            for (int i = 0; i < pages.Count; i++)
+            {
+                PaperPageData page = pages[i];
                 if (page?.elements == null)
                 {
                     continue;
                 }
-
-                for (int i = 0; i < page.elements.Count; i++)
+                for (int j = 0; j < page.elements.Count; j++)
                 {
-                    PaperElementData el = page.elements[i];
-                    if (el == null)
+                    if (page.elements[j]?.id == "encyclopedia_progress")
                     {
-                        continue;
+                        return page;
                     }
+                }
+            }
+            return pages[0];
+        }
 
-                    if (el.id == "encyclopedia_progress")
+        private static PaperPageData FindSpecialPage(List<PaperPageData> pages, PaperPageData coverPage)
+        {
+            for (int i = pages.Count - 1; i >= 0; i--)
+            {
+                PaperPageData page = pages[i];
+                if (page == null || page == coverPage || page.elements == null)
+                {
+                    continue;
+                }
+                for (int j = 0; j < page.elements.Count; j++)
+                {
+                    PaperElementData el = page.elements[j];
+                    if (el != null && (el.loc == "enc_p10_header"
+                        || el.sprite == SpritePrefix + RelicItemIds.ChargerMachine
+                        || el.sprite == SpritePrefix + RelicItemIds.FurnaceMachine))
                     {
-                        el.loc = null;
-                        el.text = LocUtil.Format(
-                            "encyclopedia_cover_progress",
-                            "已收录遗物：{0} / {1}　|　特殊装置：{2} / {3}\n\n第 2～5 页　寒星遗迹（16 件科技遗物）\n第 6～9 页　地脉遗迹（16 件历史收藏）\n第 10 页　特殊古代装置（充能炉 / 熔炉）\n\n未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。",
-                            unlockedCount,
-                            total,
-                            specialUnlocked,
-                            specialTotal);
-                        continue;
+                        return page;
                     }
+                }
+            }
+            return null;
+        }
 
-                    if (!el.IsImage || string.IsNullOrEmpty(el.sprite) || !el.sprite.StartsWith(SpritePrefix, StringComparison.Ordinal))
+        private static void UpdateCoverPage(
+            PaperPageData coverPage,
+            int unlockedCount,
+            int total,
+            int specialUnlocked,
+            int specialTotal,
+            int iceCount,
+            int icePageCount,
+            int earthCount,
+            int earthPageCount)
+        {
+            if (coverPage?.elements == null)
+            {
+                return;
+            }
+
+            int iceStart = 2;
+            int iceEnd = iceStart + Math.Max(1, icePageCount) - 1;
+            int earthStart = iceEnd + 1;
+            int earthEnd = earthStart + Math.Max(1, earthPageCount) - 1;
+            int specialPageNum = earthEnd + 1;
+            bool isZh = LocUtil.Get("cat_tech_ice", "寒星遗迹") == "寒星遗迹";
+
+            for (int i = 0; i < coverPage.elements.Count; i++)
+            {
+                PaperElementData el = coverPage.elements[i];
+                if (el != null && el.id == "encyclopedia_progress")
+                {
+                    el.loc = null;
+                    el.text = isZh
+                        ? $"已收录遗物：{unlockedCount} / {total}　|　特殊装置：{specialUnlocked} / {specialTotal}\n\n"
+                          + $"第 {iceStart}～{iceEnd} 页　寒星遗迹（{iceCount} 件科技遗物）\n"
+                          + $"第 {earthStart}～{earthEnd} 页　地脉遗迹（{earthCount} 件历史收藏）\n"
+                          + $"第 {specialPageNum} 页　特殊古代装置（充能炉 / 熔炉 / 封装机 / 注能仪）\n\n"
+                          + "未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。"
+                        : $"Collected Relics: {unlockedCount} / {total}  |  Devices: {specialUnlocked} / {specialTotal}\n\n"
+                          + $"Pages {iceStart}-{iceEnd}  Froststar Ruins ({iceCount} Tech Relics)\n"
+                          + $"Pages {earthStart}-{earthEnd}  Leyline Ruins ({earthCount} History Relics)\n"
+                          + $"Page {specialPageNum}  Special Ancient Devices\n\n"
+                          + "Uncollected entries appear as silhouettes until extracted with the Relic Cutter.";
+                    break;
+                }
+            }
+        }
+
+        private static List<PaperPageData> BuildCategoryPages(List<RelicDefinition> relics, RelicCategory category)
+        {
+            var pages = new List<PaperPageData>();
+            if (relics == null || relics.Count == 0)
+            {
+                return pages;
+            }
+
+            int totalPages = (relics.Count + RelicsPerPage - 1) / RelicsPerPage;
+            string catName = category == RelicCategory.TechIce
+                ? LocUtil.Get("cat_tech_ice", "寒星遗迹")
+                : LocUtil.Get("cat_history_earth", "地脉遗迹");
+
+            for (int pageIdx = 0; pageIdx < totalPages; pageIdx++)
+            {
+                int pageNumInCat = pageIdx + 1;
+                string headerText = ResolveCategoryPageHeader(category, catName, pageNumInCat, totalPages);
+                var page = new PaperPageData
+                {
+                    name = $"{catName} {pageNumInCat}",
+                    elements = new List<PaperElementData>()
+                };
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 23f,
+                    y = 30f,
+                    w = 268f,
+                    h = 22f,
+                    autoHeight = false,
+                    fontSize = 15f,
+                    align = "left",
+                    style = "header",
+                    text = headerText
+                });
+
+                int start = pageIdx * RelicsPerPage;
+                int end = Math.Min(relics.Count, start + RelicsPerPage);
+                for (int i = start; i < end; i++)
+                {
+                    int slot = i - start;
+                    float yOffset = slot * 76f;
+                    RelicDefinition def = relics[i];
+                    bool unlocked = RelicCollectionTracker.IsUnlocked(def.Id);
+
+                    page.elements.Add(new PaperElementData
                     {
-                        continue;
-                    }
+                        type = "image",
+                        x = 23f,
+                        y = 66f + yOffset,
+                        w = 38f,
+                        h = 38f,
+                        sprite = SpritePrefix + def.Id,
+                        fit = "fit",
+                        silhouette = !unlocked
+                    });
 
-                    string spriteId = el.sprite.Substring(SpritePrefix.Length);
-                    if (!IsCollectibleSprite(spriteId))
-                    {
-                        continue;
-                    }
-
-                    bool unlocked = RelicCollectionTracker.IsUnlocked(spriteId);
-                    el.silhouette = !unlocked;
-
+                    string titleText;
+                    string descText;
                     if (!unlocked)
                     {
-                        if (i + 1 < page.elements.Count && page.elements[i + 1] != null && page.elements[i + 1].IsText)
-                        {
-                            page.elements[i + 1].loc = "encyclopedia_locked_title";
-                            page.elements[i + 1].text = LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
-                        }
-                        if (i + 2 < page.elements.Count && page.elements[i + 2] != null && page.elements[i + 2].IsText)
-                        {
-                            page.elements[i + 2].loc = "encyclopedia_locked_desc";
-                            page.elements[i + 2].text = LocUtil.Get(
-                                "encyclopedia_locked_desc",
-                                "尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。");
-                        }
+                        titleText = LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
+                        descText = LocUtil.Get(
+                            "encyclopedia_locked_desc",
+                            "尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。");
+                    }
+                    else
+                    {
+                        titleText = ResolveRelicTitle(def);
+                        descText = ResolveRelicDesc(def);
+                    }
+
+                    page.elements.Add(new PaperElementData
+                    {
+                        x = 68f,
+                        y = 60f + yOffset,
+                        w = 223f,
+                        h = 16f,
+                        autoHeight = false,
+                        fontSize = 10.5f,
+                        align = "left",
+                        style = "subheader",
+                        text = titleText
+                    });
+
+                    page.elements.Add(new PaperElementData
+                    {
+                        x = 68f,
+                        y = 77f + yOffset,
+                        w = 223f,
+                        h = 54f,
+                        autoHeight = false,
+                        fontSize = 8.3f,
+                        align = "left",
+                        text = descText
+                    });
+                }
+
+                pages.Add(page);
+            }
+
+            return pages;
+        }
+
+        private static string ResolveCategoryPageHeader(RelicCategory category, string catName, int pageNumInCat, int totalPages)
+        {
+            if (pageNumInCat <= 4)
+            {
+                string legacyLocKey = category == RelicCategory.TechIce
+                    ? $"enc_p{1 + pageNumInCat}_header"
+                    : $"enc_p{5 + pageNumInCat}_header";
+                string legacy = LocUtil.Get(legacyLocKey, null);
+                if (!string.IsNullOrEmpty(legacy))
+                {
+                    return legacy;
+                }
+            }
+            return $"{catName} ({pageNumInCat}/{totalPages})";
+        }
+
+        private static string ResolveRelicTitle(RelicDefinition def)
+        {
+            string title = LocUtil.Get($"enc_{def.Id}_title", null);
+            if (!string.IsNullOrEmpty(title))
+            {
+                return title;
+            }
+            string itemName = LocUtil.Get($"item_{def.Id}_name", def.Id);
+            string tierLabel = GetTierLabel(def.Tier);
+            return $"{itemName}　[{tierLabel}]";
+        }
+
+        private static string ResolveRelicDesc(RelicDefinition def)
+        {
+            string desc = LocUtil.Get($"enc_{def.Id}_desc", null);
+            if (!string.IsNullOrEmpty(desc))
+            {
+                return desc;
+            }
+            return LocUtil.Get($"item_{def.Id}_desc", string.Empty);
+        }
+
+        private static string GetTierLabel(RelicTier tier)
+        {
+            switch (tier)
+            {
+                case RelicTier.Low: return LocUtil.Get("tier_low", "凡品");
+                case RelicTier.Mid: return LocUtil.Get("tier_mid", "精良");
+                case RelicTier.High: return LocUtil.Get("tier_high", "珍稀");
+                case RelicTier.Top: return LocUtil.Get("tier_top", "传世");
+                default: return string.Empty;
+            }
+        }
+
+        private static void ApplyPageSilhouetteState(PaperPageData page)
+        {
+            if (page?.elements == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < page.elements.Count; i++)
+            {
+                PaperElementData el = page.elements[i];
+                if (el == null || !el.IsImage || string.IsNullOrEmpty(el.sprite) || !el.sprite.StartsWith(SpritePrefix, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                string spriteId = el.sprite.Substring(SpritePrefix.Length);
+                if (!IsCollectibleSprite(spriteId))
+                {
+                    continue;
+                }
+
+                bool unlocked = RelicCollectionTracker.IsUnlocked(spriteId);
+                el.silhouette = !unlocked;
+
+                if (!unlocked)
+                {
+                    if (i + 1 < page.elements.Count && page.elements[i + 1] != null && page.elements[i + 1].IsText)
+                    {
+                        page.elements[i + 1].loc = "encyclopedia_locked_title";
+                        page.elements[i + 1].text = LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
+                    }
+                    if (i + 2 < page.elements.Count && page.elements[i + 2] != null && page.elements[i + 2].IsText)
+                    {
+                        page.elements[i + 2].loc = "encyclopedia_locked_desc";
+                        page.elements[i + 2].text = LocUtil.Get(
+                            "encyclopedia_locked_desc",
+                            "尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。");
                     }
                 }
             }
@@ -138,7 +407,9 @@ namespace RelicArchive.Items
             }
             return RelicCatalog.TryGetRelic(spriteId, out _)
                 || spriteId == RelicItemIds.ChargerMachine
-                || spriteId == RelicItemIds.FurnaceMachine;
+                || spriteId == RelicItemIds.FurnaceMachine
+                || spriteId == RelicItemIds.BatteryPackerMachine
+                || spriteId == RelicItemIds.LeylineInfuserMachine;
         }
     }
 }

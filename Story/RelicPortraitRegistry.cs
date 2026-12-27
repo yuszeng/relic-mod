@@ -21,6 +21,10 @@ namespace RelicArchive.Story
         public const string RolandCourtesan = "relic_npc_roland_courtesan";
         public const string RolandCourtesanEcstasy = "relic_npc_roland_courtesan_ecstasy";
         public const string RolandTycoon = "relic_npc_roland_tycoon";
+        public const string SylvieNormal = "relic_npc_sylvie";
+        public const string SylvieRubySoul = "relic_npc_sylvie_ruby";
+        public const string RubyNormal = "relic_npc_ruby";
+        public const string RubySylvieSoul = "relic_npc_ruby_sylvie";
 
         private static readonly string[] AllKeys =
         {
@@ -34,6 +38,10 @@ namespace RelicArchive.Story
             RolandCourtesan,
             RolandCourtesanEcstasy,
             RolandTycoon,
+            SylvieNormal,
+            SylvieRubySoul,
+            RubyNormal,
+            RubySylvieSoul,
         };
 
         public static void EnsureRegistered()

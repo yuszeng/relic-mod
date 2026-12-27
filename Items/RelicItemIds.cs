@@ -54,13 +54,15 @@ namespace RelicArchive.Items
         public const string EarthBlock3 = "relic_earth_block_3";
         public const string EarthBlock4 = "relic_earth_block_4";
 
-        // ---- 机器（6 台） ----
+        // ---- 机器（8 台） ----
         public const string CutterMachine = "relic_cutter_machine";
         public const string RefurbishMachine = "relic_refurbish_machine";
         public const string FabricatorMachine = "relic_fabricator_machine";
         public const string AgingMachine = "relic_aging_machine";
         public const string ChargerMachine = "relic_charger_machine";
         public const string FurnaceMachine = "relic_furnace_machine";
+        public const string BatteryPackerMachine = "relic_battery_packer_machine";
+        public const string LeylineInfuserMachine = "relic_leyline_infuser_machine";
 
         // ---- 灯牌、鉴定仪、书籍与剧情道具 ----
         public const string RelicSign = "relic_sign";
@@ -87,7 +89,7 @@ namespace RelicArchive.Items
         public const string AncientScapegoatDoll = "relic_ancient_scapegoat_doll";
         public const string MutantMeat = "relic_mutant_meat";
 
-        // ---- 16 种冰块科技遗物（4 低 / 5 中 / 5 高 / 2 顶） ----
+        // ---- 20 种冰块科技遗物（4 低 / 7 精 / 7 珍 / 2 顶） ----
         public const string IceElecComp = "relic_ice_elec_comp";
         public const string IceEnergyCell = "relic_ice_energy_cell";
         public const string IceMetalPart = "relic_ice_metal_part";
@@ -97,15 +99,19 @@ namespace RelicArchive.Items
         public const string IceMemoryChip = "relic_ice_memory_chip";
         public const string IceMechHeart = "relic_ice_mech_heart";
         public const string IceGrowthSyringe = "relic_ice_growth_syringe";
+        public const string IceBatteryJuice = "relic_ice_battery_juice";
+        public const string IceStarProjector = "relic_ice_star_projector";
         public const string IceFrozenFruit = "relic_ice_frozen_fruit";
         public const string IceNeuralLink = "relic_ice_neural_link";
         public const string IceNeuralOverclockPowder = "relic_ice_neural_overclock_powder";
         public const string IceHighEnergyCore = "relic_ice_high_energy_core";
         public const string IceCryoCatalyst = "relic_ice_cryo_catalyst";
+        public const string IceBatteryBlueprint = "relic_ice_battery_blueprint";
+        public const string IceWeatherBlackbox = "relic_ice_weather_blackbox";
         public const string IceZeroGenePlant = "relic_ice_zero_gene_plant";
         public const string IceQuantumDataCore = "relic_ice_quantum_data_core";
 
-        // ---- 16 种土块历史收藏品（4 低 / 4 中 / 6 高 / 2 顶） ----
+        // ---- 20 种土块历史收藏品（4 低 / 7 精 / 7 珍 / 2 顶） ----
         public const string EarthCoin = "relic_earth_coin";
         public const string EarthSupplyVoucher = "relic_earth_supply_voucher";
         public const string EarthHistDoc = "relic_earth_hist_doc";
@@ -114,12 +120,16 @@ namespace RelicArchive.Items
         public const string EarthAstroCrystal = "relic_earth_astro_crystal";
         public const string EarthMinePact = "relic_earth_mine_pact";
         public const string EarthLeylineGunpowder = "relic_earth_leyline_gunpowder";
+        public const string EarthLeylineCenser = "relic_earth_leyline_censer";
+        public const string EarthAgingSand = "relic_earth_aging_sand";
+        public const string EarthSpiritDew = "relic_earth_spirit_dew";
         public const string EarthLeylineCompass = "relic_earth_leyline_compass";
         public const string EarthRoyalGoldCoin = "relic_earth_royal_gold_coin";
         public const string EarthBronzeVessel = "relic_earth_bronze_vessel";
         public const string EarthIllusionOintment = "relic_earth_illusion_ointment";
         public const string EarthGoldStatue = "relic_earth_gold_statue";
         public const string EarthEternalFire = "relic_earth_eternal_fire";
+        public const string EarthInfusionConduit = "relic_earth_infusion_conduit";
         // 沿用原 ID 以保证老存档与芯片兼容，物品已调整为「古代秘银天平」
         public const string EarthImperialSeal = "relic_earth_imperial_seal";
         public const string EarthLostCrown = "relic_earth_lost_crown";

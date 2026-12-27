@@ -64,7 +64,7 @@ namespace RelicArchive.Items
 
             scanner.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.RelicScanner}_desc",
-                "超科技便携光谱鉴定仪。开启开关后，Tooltip 可直接显示已购遗物的真实品质；拖至柜台未购遗物上可弹出光谱检测屏，识破假标签并当场对质。");
+                "超科技便携光谱鉴定仪。开启开关后，悬停查看已购遗物时可直接显示真实品质；拖至任意遗物上可打开光谱检测屏，识破假标签并当场对质或校准标签。");
             scanner.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.RelicScanner}_flavor",
                 "“肉眼看包浆，光谱看骨头——再高明的仿品也藏不住同位素断层。”");

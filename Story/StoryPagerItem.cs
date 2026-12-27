@@ -96,6 +96,10 @@ namespace RelicArchive.Story
                 () => StubbornNobleQuest.CreateClient());
             AddCallButton(builder, LocUtil.Get("pager_btn_consign", "呼叫：代切委托人"),
                 () => RelicConsignStory.CreateDebugClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_swap_sylvie", "呼叫：希尔薇（互换支线）"),
+                () => SwapDiceStory.CreateSylvieClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_swap_ruby", "呼叫：露比（互换支线）"),
+                () => SwapDiceStory.CreateRubyClient());
             AddCallButton(builder, LocUtil.Get("pager_btn_dealer_honest", "呼叫：遗物贩子"),
                 () => RelicDealerNpc.CreateHonestDealer());
             AddCallButton(builder, LocUtil.Get("pager_btn_dealer_shady", "呼叫：黑市遗物贩子"),

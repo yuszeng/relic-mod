@@ -37,6 +37,7 @@ namespace RelicArchive.Machines
             CutterUpgrade.InstallPatches(harmony);
             ChargerUpgrade.Register();
             FurnaceUpgrade.InstallPatches(harmony);
+            AgingUpgrade.InstallPatches(harmony);
             ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItemsEarly;
             ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItemsLate;
         }
@@ -58,6 +59,8 @@ namespace RelicArchive.Machines
             directory.Add(RelicItemIds.AgingMachine, AgingMachine.Create);
             directory.Add(RelicItemIds.ChargerMachine, ChargerMachine.Create);
             directory.Add(RelicItemIds.FurnaceMachine, AncientFurnaceMachine.Create);
+            directory.Add(RelicItemIds.BatteryPackerMachine, BatteryPackerMachine.Create);
+            directory.Add(RelicItemIds.LeylineInfuserMachine, LeylineInfuserMachine.Create);
         }
 
         public void OnGameReady()
@@ -164,6 +167,16 @@ namespace RelicArchive.Machines
                     {
                         TryStockMachine(ownedIds, machineId);
                     }
+                }
+
+                if (RelicQuestState.IsBatteryPackerUnlocked())
+                {
+                    TryStockMachine(ownedIds, RelicItemIds.BatteryPackerMachine);
+                }
+
+                if (RelicQuestState.IsLeylineInfuserUnlocked())
+                {
+                    TryStockMachine(ownedIds, RelicItemIds.LeylineInfuserMachine);
                 }
             }
             catch (Exception ex)

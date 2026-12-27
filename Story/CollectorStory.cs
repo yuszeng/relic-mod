@@ -57,7 +57,58 @@ namespace RelicArchive.Story
                     doneTail = doneTail.NextDialogue().SetText(name, LocUtil.Get("collector_appraiser_warn", "对了，本小姐今天可是随身带了鉴定机的，可别想拿仿制品糊弄我。"));
                 }
 
-                RelicDialogueHelper.EndWithShop(doneTail, client);
+                if (!RelicQuestState.IsLeylineInfuserUnlocked())
+                {
+                    doneTail = doneTail.NextDialogue().SetText(
+                        name,
+                        LocUtil.Get(
+                            "collector_infuser_ask",
+                            "顺便一提，本小姐最近在家族藏谱里找到了「古代地脉注能仪」的复原法门——只要你凑齐真品「注能台核心」和真品「古代聚灵晶露」交给我，我就帮你把这台宝贝做出来！"));
+
+                    string infuserSubmitLabel = LocUtil.Get("collector_infuser_choice_submit", "我凑齐了「注能台核心」和「古代聚灵晶露」（解锁注能仪）");
+                    RelicDialogueHelper.AddBranch(doneTail, "$", infuserSubmitLabel, infuserSubmitLabel, submitNode =>
+                    {
+                        GameItem conduit = RelicQuestState.FindAuthenticOwnedRelic(RelicItemIds.EarthInfusionConduit);
+                        GameItem dew = RelicQuestState.FindAuthenticOwnedRelic(RelicItemIds.EarthSpiritDew);
+                        if (conduit == null || dew == null)
+                        {
+                            Dialogue miss = submitNode.NextDialogue().SetText(
+                                name,
+                                LocUtil.Get("collector_infuser_missing", "哼，少骗本小姐了，明明还缺其中一件真品嘛！先看看你柜台上别的地脉遗物吧。"));
+                            RelicDialogueHelper.EndWithShop(miss, client);
+                            return;
+                        }
+
+                        conduit.parentInventory?.Expel(conduit);
+                        conduit.Destroy();
+                        dew.parentInventory?.Expel(dew);
+                        dew.Destroy();
+
+                        RelicQuestState.UnlockLeylineInfuser();
+                        RelicCollectionTracker.MarkUnlocked(RelicItemIds.LeylineInfuserMachine);
+                        RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.LeylineInfuserMachine);
+
+                        Dialogue unlocked = RelicDialogueHelper.ChainLines(
+                            submitNode.NextDialogue(),
+                            name,
+                            LocUtil.Get("collector_infuser_done_1", "哼，算你本事！这台「古代地脉注能仪」已经照着藏谱替你调校好了，直接放你店里啦！"),
+                            LocUtil.Get("collector_infuser_done_2", "放入真品「注能台核心」后，消耗「古代聚灵晶露」点击按钮就能立刻为罗盘、魔膏、催化剂、晶砂或地脉火药增加耐久（丢失可在博士处复购）！"));
+                        RelicDialogueHelper.EndWithShop(unlocked, client);
+                    });
+
+                    string infuserBrowseLabel = LocUtil.Get("collector_infuser_choice_later", "还没凑齐，你先在店里逛逛");
+                    RelicDialogueHelper.AddBranch(doneTail, null, infuserBrowseLabel, infuserBrowseLabel, browseNode =>
+                    {
+                        Dialogue later = browseNode.NextDialogue().SetText(
+                            name,
+                            LocUtil.Get("collector_infuser_later", "切，那你可得加把劲，我先挑挑别的地脉老货。"));
+                        RelicDialogueHelper.EndWithShop(later, client);
+                    });
+                }
+                else
+                {
+                    RelicDialogueHelper.EndWithShop(doneTail, client);
+                }
                 client.AddBasicDialog();
                 RelicDialogueHelper.SetCustomTradeDialogues(
                     client,

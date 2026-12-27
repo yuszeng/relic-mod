@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RelicArchive.Items;
+using RelicArchive.Story;
 
 namespace RelicArchive.Domain
 {
@@ -14,6 +15,47 @@ namespace RelicArchive.Domain
     public static class RelicDropTable
     {
         private static readonly Random Rng = new Random();
+        private static readonly Dictionary<string, Func<IEnumerable<string>>> QuestNeedProviders =
+            new Dictionary<string, Func<IEnumerable<string>>>(StringComparer.Ordinal);
+
+        public static void RegisterQuestNeedProvider(string key, Func<IEnumerable<string>> provider)
+        {
+            if (string.IsNullOrEmpty(key) || provider == null)
+            {
+                return;
+            }
+            QuestNeedProviders[key] = provider;
+        }
+
+        public static void UnregisterQuestNeedProvider(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return;
+            }
+            QuestNeedProviders.Remove(key);
+        }
+
+        private static HashSet<string> CollectActiveQuestNeeds()
+        {
+            var needed = new HashSet<string>(StringComparer.Ordinal);
+            foreach (Func<IEnumerable<string>> provider in QuestNeedProviders.Values)
+            {
+                IEnumerable<string> ids = provider?.Invoke();
+                if (ids == null)
+                {
+                    continue;
+                }
+                foreach (string id in ids)
+                {
+                    if (!string.IsNullOrEmpty(id) && RelicQuestState.FindAuthenticOwnedRelic(id) == null)
+                    {
+                        needed.Add(id);
+                    }
+                }
+            }
+            return needed;
+        }
 
         public static int GetDamageChancePercent(int machineLevel)
         {
@@ -177,7 +219,69 @@ namespace RelicArchive.Domain
                 return null;
             }
 
-            return pool[Rng.Next(pool.Count)];
+            HashSet<string> questNeeds = CollectActiveQuestNeeds();
+            if (questNeeds.Count > 0)
+            {
+                var questPool = new List<RelicDefinition>();
+                var normalPool = new List<RelicDefinition>();
+                double questWeightSum = 0;
+                double normalWeightSum = 0;
+
+                for (int i = 0; i < pool.Count; i++)
+                {
+                    RelicDefinition def = pool[i];
+                    int w = Math.Max(1, def.DropWeight);
+                    if (questNeeds.Contains(def.Id))
+                    {
+                        questPool.Add(def);
+                        questWeightSum += w;
+                    }
+                    else
+                    {
+                        normalPool.Add(def);
+                        normalWeightSum += w;
+                    }
+                }
+
+                if (questPool.Count > 0 && normalPool.Count > 0)
+                {
+                    double boostedShare = (questWeightSum * 1.8) / (questWeightSum * 1.8 + normalWeightSum);
+                    double nativeShare = questWeightSum / (questWeightSum + normalWeightSum);
+                    double finalQuestShare = Math.Min(Math.Max(0.30, nativeShare), boostedShare);
+                    return Rng.NextDouble() < finalQuestShare
+                        ? PickWeighted(questPool)
+                        : PickWeighted(normalPool);
+                }
+            }
+
+            return PickWeighted(pool);
+        }
+
+        private static RelicDefinition PickWeighted(List<RelicDefinition> candidates)
+        {
+            if (candidates == null || candidates.Count == 0)
+            {
+                return null;
+            }
+
+            int totalWeight = 0;
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                totalWeight += Math.Max(1, candidates[i].DropWeight);
+            }
+
+            int roll = Rng.Next(totalWeight);
+            int acc = 0;
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                acc += Math.Max(1, candidates[i].DropWeight);
+                if (roll < acc)
+                {
+                    return candidates[i];
+                }
+            }
+
+            return candidates[candidates.Count - 1];
         }
 
         public static void GetQualityProbabilities(bool quantumScan, out int damagedPct, out int normalPct, out int perfectPct)

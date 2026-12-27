@@ -16,6 +16,7 @@ namespace RelicArchive.Domain
     {
         public const string QualityFeatureCategory = "CATEGORY_RELIC_QUALITY";
         public const string AuthFeatureCategory = "CATEGORY_RELIC_AUTHENTICITY";
+        public const string TagAgingValue = "RELIC_AGING_VALUE_INT";
         public const int MaxAgingNights = 10;
 
         public static List<ItemCondition> BuildQualityConditions()
@@ -96,13 +97,22 @@ namespace RelicArchive.Domain
             return GetQuality(item) != RelicQuality.Counterfeit;
         }
 
-        public static long GetAgingValuePerNight(RelicDefinition def)
+        public static long GetAgingValuePerNight(RelicDefinition def, int ratePct = 3, long minPerNight = 5L)
         {
             if (def == null)
             {
-                return 5L;
+                return minPerNight;
             }
-            return Math.Max(5L, (long)Math.Round(def.BaseValue * 0.03, MidpointRounding.AwayFromZero));
+            double mult = 1.0;
+            if (def.Id == RelicItemIds.EarthLeylineCenser)
+            {
+                mult = 2.0;
+            }
+            else if (def.Id == RelicItemIds.IceWeatherBlackbox)
+            {
+                mult = 1.5;
+            }
+            return Math.Max(minPerNight, (long)Math.Round(def.BaseValue * (ratePct / 100.0) * mult, MidpointRounding.AwayFromZero));
         }
 
         public static bool IsTopTier(RelicDefinition def)
@@ -146,7 +156,9 @@ namespace RelicArchive.Domain
                 int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
                 item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
             }
-            item.lateUnitValue = (long)clampedNights * GetAgingValuePerNight(def);
+            long baseAgingVal = (long)clampedNights * GetAgingValuePerNight(def);
+            long savedAgingVal = clampedNights > 0 && item.IsTag(TagAgingValue) ? Math.Max(0L, item.ReadTagInt(TagAgingValue)) : 0L;
+            item.lateUnitValue = Math.Max(baseAgingVal, savedAgingVal);
 
             SyncQualityFeature(item, def, effectiveQuality);
             SyncAuthenticityFeature(item, effectiveQuality);
@@ -376,13 +388,23 @@ namespace RelicArchive.Domain
             return GetAgingNights(item) < MaxAgingNights;
         }
 
-        public static void AddAgingNight(GameItem item, int nights = 1)
+        public static void AddAgingNight(GameItem item, int nights = 1, int ratePct = 3, long minPerNight = 5L)
         {
             if (item == null || nights <= 0 || item.IsTag(RelicItemIds.TagUseCharges) || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {
                 return;
             }
-            int nextNights = Math.Min(MaxAgingNights, GetAgingNights(item) + nights);
+            int currentNights = GetAgingNights(item);
+            int nextNights = Math.Min(MaxAgingNights, currentNights + nights);
+            int addedNights = nextNights - currentNights;
+            if (addedNights <= 0)
+            {
+                return;
+            }
+            long currentVal = Math.Max((long)currentNights * GetAgingValuePerNight(def), item.lateUnitValue);
+            long addedVal = (long)addedNights * GetAgingValuePerNight(def, ratePct, minPerNight);
+            long totalVal = currentVal + addedVal;
+            item.ModifyTag(TagAgingValue, t => t.Enable().SetInt((int)Math.Min(int.MaxValue, totalVal)), skipValidate: true);
             ApplyState(item, def, GetQuality(item), nextNights);
         }
 
@@ -417,7 +439,9 @@ namespace RelicArchive.Domain
                 ? 0
                 : Math.Max(0, Math.Min(MaxAgingNights, GetAgingNights(item)));
             item.ModifyTag(RelicItemIds.TagAgingNights, t => t.Enable().SetInt(clampedNights), skipValidate: true);
-            item.lateUnitValue = (long)clampedNights * GetAgingValuePerNight(def);
+            long baseAgingVal = (long)clampedNights * GetAgingValuePerNight(def);
+            long savedAgingVal = clampedNights > 0 && item.IsTag(TagAgingValue) ? Math.Max(0L, item.ReadTagInt(TagAgingValue)) : 0L;
+            item.lateUnitValue = Math.Max(baseAgingVal, savedAgingVal);
 
             ItemFeature feature = item.FindItemFeatureByID(RelicItemIds.TagQuality);
             if (feature != null && !(IsTopTier(def) && quality != RelicQuality.Counterfeit))
