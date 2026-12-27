@@ -15,7 +15,7 @@ namespace RelicArchive.Items
     {
         public const int RepairedBatteryEnergy = 300;
         public const int RepairedBatteryBandwidth = 20;
-        public const int RepairedBatterySelfChargePerNight = 3;
+        public const int RepairedBatterySelfChargePerNight = 6;
         public const int RepairedModuleBonusPct = 50;
         public const int RequiredRepairCount = 5;
         private const string TagRepairComps = "relic_repair_comp_count";
@@ -73,7 +73,7 @@ namespace RelicArchive.Items
             item.SetShape(new GridShapeBuilder(1, 2).SetDataFill(1, 2, 1));
             item.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedEnergyCell}_desc",
-                "经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +3 kJ 电量。");
+                "经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +6 kJ 电量。");
             item.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.RepairedEnergyCell}_flavor",
                 "指示灯重新亮起沉稳的幽蓝光芒，内部微型冷核仍在缓慢自发聚能。");

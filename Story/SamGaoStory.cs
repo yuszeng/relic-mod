@@ -384,7 +384,11 @@ namespace RelicArchive.Story
             }
 
             PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
-            PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
+            if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.ProgrammableRelicChip)
+                || UnityEngine.Random.Range(0, 100) < 20)
+            {
+                PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
+            }
             foreach (RelicDefinition relic in RelicCatalog.Relics)
             {
                 if (!SamRouteState.CanPurchaseChip(relic.Tier))

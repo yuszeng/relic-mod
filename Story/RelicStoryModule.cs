@@ -38,7 +38,8 @@ namespace RelicArchive.Story
             harmony = new Harmony("com.relicarchive.story");
             MoistureLimitPatch.InstallPatches(harmony);
             RegisterAllClients();
-            ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItems;
+            ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItemsEarly;
+            ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItemsLate;
             ModHook.OnGenerateCustomerVeryEarly += OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal += OnGenerateScheduledVisitors;
             CustomUIDebugPanel.Add(
@@ -55,7 +56,8 @@ namespace RelicArchive.Story
             CustomUIDebugPanel.Remove("RelicArchive");
             ModHook.OnGenerateCustomerVeryEarly -= OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal -= OnGenerateScheduledVisitors;
-            ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItems;
+            ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItemsEarly;
+            ModHook.OnPlaceInventorInventoryItemLate -= OnPlaceInventorItemsLate;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }
@@ -149,7 +151,28 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateOfficerClient() => SamGaoStory.CreateOfficerClient();
 
-        private static void OnPlaceInventorItems(List<GameItem> playerOwnedItems)
+        private static void OnPlaceInventorItemsEarly(List<GameItem> playerOwnedItems)
+        {
+            try
+            {
+                if (PlayerStore.Instance == null || !RelicQuestState.IsFabricatorUnlocked())
+                {
+                    return;
+                }
+
+                if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine)
+                    || RNG.Roll(55))
+                {
+                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicStoryModule OnPlaceInventorItemsEarly failed: " + ex);
+            }
+        }
+
+        private static void OnPlaceInventorItemsLate(List<GameItem> playerOwnedItems)
         {
             try
             {
@@ -163,24 +186,40 @@ namespace RelicArchive.Story
                     TryStockItem(playerOwnedItems, RelicItemIds.HydroreedFilterChip);
                 }
 
-                if (RelicQuestState.IsFabricatorUnlocked())
+                if (RelicQuestState.IsFabricatorUnlocked()
+                    || PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
                 {
-                    if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine)
-                        || RNG.Roll(25))
+                    bool ownsProgChip = HasOwnedItem(playerOwnedItems, RelicItemIds.ProgrammableRelicChip);
+                    int chance = ownsProgChip ? 10 : 50;
+                    if (RNG.Roll(chance))
                     {
-                        PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
+                        PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
                     }
-                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
-                }
-                else if (PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
-                {
-                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
                 }
             }
             catch (Exception ex)
             {
-                ModContext.Log?.Error("RelicStoryModule OnPlaceInventorItems failed: " + ex);
+                ModContext.Log?.Error("RelicStoryModule OnPlaceInventorItemsLate failed: " + ex);
             }
+        }
+
+        private static bool HasOwnedItem(List<GameItem> playerOwnedItems, string itemId)
+        {
+            if (PlayerStore.Instance != null && PlayerStore.Instance.IsPlayerOwnThisItem(itemId))
+            {
+                return true;
+            }
+            if (playerOwnedItems != null)
+            {
+                foreach (GameItem item in playerOwnedItems)
+                {
+                    if (item != null && item.identifier == itemId)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
 
         private static void TryStockItem(List<GameItem> playerOwnedItems, string itemId)

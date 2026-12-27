@@ -19,9 +19,9 @@ namespace RelicArchive.Domain
         {
             switch (machineLevel)
             {
-                case 0: return 22;
-                case 1: return 12;
-                case 2: return 5;
+                case 0: return 15;
+                case 1: return 8;
+                case 2: return 3;
                 default: return 0;
             }
         }
@@ -37,8 +37,8 @@ namespace RelicArchive.Domain
             {
                 switch (grade)
                 {
-                    case SealedGrade.Grade1: return 12;
-                    case SealedGrade.Grade2: return 7;
+                    case SealedGrade.Grade1: return 7;
+                    case SealedGrade.Grade2: return 5;
                     case SealedGrade.Grade3: return 2;
                     default: return 0;
                 }
@@ -46,8 +46,8 @@ namespace RelicArchive.Domain
 
             switch (grade)
             {
-                case SealedGrade.Grade1: return 25;
-                case SealedGrade.Grade2: return 15;
+                case SealedGrade.Grade1: return 15;
+                case SealedGrade.Grade2: return 10;
                 case SealedGrade.Grade3: return 5;
                 default: return 0;
             }
@@ -83,18 +83,18 @@ namespace RelicArchive.Domain
                     case SealedGrade.Grade3:
                         lowPct = 10; midPct = 35; highPct = 47; topPct = 8; return;
                     default:
-                        midPct = 5; highPct = 65; topPct = 30; return;
+                        midPct = 5; highPct = 60; topPct = 35; return;
                 }
             }
 
             switch (grade)
             {
                 case SealedGrade.Grade1:
-                    lowPct = 100; return;
+                    lowPct = 85; midPct = 15; return;
                 case SealedGrade.Grade2:
-                    lowPct = 75; midPct = 25; return;
+                    lowPct = 58; midPct = 37; highPct = 5; return;
                 case SealedGrade.Grade3:
-                    lowPct = 25; midPct = 55; highPct = 18; topPct = 2; return;
+                    lowPct = 15; midPct = 55; highPct = 26; topPct = 4; return;
                 default:
                     midPct = 20; highPct = 72; topPct = 8; return;
             }
@@ -123,7 +123,7 @@ namespace RelicArchive.Domain
 
                     default:
                         if (roll < 50) return RelicTier.Mid;
-                        if (roll < 700) return RelicTier.High;
+                        if (roll < 650) return RelicTier.High;
                         return RelicTier.Top;
                 }
             }
@@ -131,15 +131,17 @@ namespace RelicArchive.Domain
             switch (grade)
             {
                 case SealedGrade.Grade1:
-                    return RelicTier.Low;
+                    return roll < 850 ? RelicTier.Low : RelicTier.Mid;
 
                 case SealedGrade.Grade2:
-                    return roll < 750 ? RelicTier.Low : RelicTier.Mid;
+                    if (roll < 580) return RelicTier.Low;
+                    if (roll < 950) return RelicTier.Mid;
+                    return RelicTier.High;
 
                 case SealedGrade.Grade3:
-                    if (roll < 250) return RelicTier.Low;
-                    if (roll < 800) return RelicTier.Mid;
-                    if (roll < 980) return RelicTier.High;
+                    if (roll < 150) return RelicTier.Low;
+                    if (roll < 700) return RelicTier.Mid;
+                    if (roll < 960) return RelicTier.High;
                     return RelicTier.Top;
 
                 default:
@@ -180,9 +182,9 @@ namespace RelicArchive.Domain
 
         public static void GetQualityProbabilities(bool quantumScan, out int damagedPct, out int normalPct, out int perfectPct)
         {
-            damagedPct = quantumScan ? 30 : 40;
-            normalPct = 45;
-            perfectPct = quantumScan ? 25 : 15;
+            damagedPct = quantumScan ? 20 : 30;
+            normalPct = 50;
+            perfectPct = quantumScan ? 30 : 20;
         }
 
         public static RelicQuality RollNormalQuality(bool quantumScan = false)
@@ -228,6 +230,16 @@ namespace RelicArchive.Domain
             }
 
             finalQuality = RollNormalQuality(quantumScan);
+            if (leylineResonant)
+            {
+                if (finalQuality == RelicQuality.Damaged)
+                {
+                    finalQuality = RelicQuality.Normal;
+                }
+                wasDamaged = false;
+                return true;
+            }
+
             int damagePct = GetDamageChancePercent(machineLevel);
             if (damagePct > 0 && Rng.Next(100) < damagePct)
             {

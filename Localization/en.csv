@@ -179,11 +179,11 @@ mech_label_material,Input
 mech_label_output,Output
 mech_label_status,Status
 mech_note_cutter_name,Relic Cutter Manual
-mech_note_cutter_body,Works overnight when powered, cutting sealed blocks top-to-bottom, left-to-right (12 work normal, 24 Cryo Core/Gilded Relief). Upgrades take 4/8/12 pts: Lv.0-2 accept wire/electronics (+1) or genuine Ancient Electronic Components (+3); Lv.2-3 requires genuine Ancient Electronic Components or their tray (+3). Lv.3 drops damage to 0% (5% on consigned cuts) and halves empty odds.\n[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Work per Night (carries over)\n  Quality: No Effect
+mech_note_cutter_body,Works overnight when powered, cutting sealed blocks top-to-bottom, left-to-right (12 work normal, 24 Cryo Core/Gilded Relief). Upgrades take 3/6/9 pts: Lv.0-2 accept wire/electronics (+1) or genuine Ancient Electronic Components (+3); Lv.2-3 requires genuine Ancient Electronic Components or their tray (+3). Lv.3 drops damage to 0% (5% on consigned cuts) and halves empty odds.\n[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Work per Night (carries over)\n  Quality: No Effect
 courier_miner_empty,Sorry boss, the tunnel collapsed this run—not a single decent sealed block came out!
 courier_miner_deliver,Boss, our expedition salvaged {0} sealed block(s) from the Froststar and Leyline ruins. Pick what you want from the counter!
 item_relic_refurbish_machine_name,Relic Restorer
-item_relic_refurbish_machine_desc,Select target quality to restore relics by workload (100% success). Normal (0/1) night: Scrap Metal x2 + Wire x1; Perfect (0/2) nights: Scrap Metal x3 + Wire x2 + Common Electronic x1 (High-tier relics also require Authentic Ancient Alloy Ingot x1). Counterfeits cannot be restored.
+item_relic_refurbish_machine_desc,Select target quality to restore relics by workload (100% success). Normal (0/1) night: Scrap Metal x2 + Wire x1; Perfect (0/1) night: Scrap Metal x3 + Wire x2 + Common Electronic x1 (High-tier relics also require Metal Ingot x2). Counterfeits cannot be restored.
 item_relic_refurbish_machine_flavor,A precision archaeological restoration bench.
 item_relic_aging_machine_name,Relic Aging Chamber
 item_relic_aging_machine_desc,Adds 1 aging night (+10 flat final value, up to 10 nights) per night to non-consumable relics inside. Does not alter quality or authenticity; progress is kept if removed.
@@ -192,7 +192,7 @@ mech_label_relic_in,Relic
 mech_label_material_parts,Materials
 mech_label_aging_chamber,Chamber
 mech_note_refurbish_name,Restorer Manual
-mech_note_refurbish_body,Restores Damaged or Normal authentic relics to Normal or Perfect by workload (100% success; counterfeits, Perfect relics, and Top-tier relics cannot be restored; Normal takes (0/1) night, Perfect takes (0/2) nights, and High-tier relics to Perfect also require 1 Authentic Ancient Alloy Ingot). Accepts loose or vanilla compacted Scrap Metal, Wire, and Electronics. Target cannot be switched while working. Needs sufficient power; no module slots.
+mech_note_refurbish_body,Restores Damaged or Normal authentic relics to Normal or Perfect by workload (100% success; counterfeits, Perfect relics, and Top-tier relics cannot be restored; Normal takes (0/1) night, Perfect takes (0/1) night, and High-tier relics to Perfect also require 2 Metal Ingots). Accepts loose or vanilla compacted Scrap Metal, Wire, and Electronics. Target cannot be switched while working. Needs sufficient power; no module slots.
 mech_label_control,Control
 mech_btn_restore,Restore
 mech_btn_cancel_restore,Cancel
@@ -212,7 +212,7 @@ item_relic_fabricator_machine_desc,Insert a relic chip and matching materials to
 item_relic_fabricator_machine_flavor,A reverse-engineered precision replicator tuned for old-world artifacts.
 mech_label_chip,Chip
 mech_note_fabricator_name,Fabricator Manual
-mech_note_fabricator_body,Works overnight when powered, using a Relic Chip (not consumed) and loose or compacted materials (24-96 work) to fabricate counterfeit relics.\n[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Fabrication Progress per Night\n  Quality: No Effect
+mech_note_fabricator_body,Works overnight when powered, using a Relic Chip (not consumed) and loose or compacted materials (12-72 work) to fabricate counterfeit relics.\n[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Fabrication Progress per Night\n  Quality: Reduces Fraud Backlash Chance
 mech_fabricator_cancel_confirm,Cancel current fabrication? Consumed materials will not be refunded.
 item_relic_chip_fmt,Relic Chip ({0})
 item_relic_chip_desc,Insert into the Relic Fabricator to produce a counterfeit relic. Reusable and never consumed.
@@ -243,13 +243,13 @@ npc_relic_officer_name,Upper-Level Officer
 item_relic_sign_name,Sealed Block Neon Sign
 item_relic_sign_desc,Place it in the Showcase to attract excavators selling sealed ice and earth blocks.
 item_relic_repaired_energy_cell_name,Ancient Energy Battery
-item_relic_repaired_energy_cell_desc,An old-world high-density power cell restored with ancient parts. 300 kJ capacity, 20 kW output, self-charges +3 kJ per night.
+item_relic_repaired_energy_cell_desc,An old-world high-density power cell restored with ancient parts. 300 kJ capacity, 20 kW output, self-charges +6 kJ per night.
 item_relic_repaired_energy_cell_flavor,Its indicator glows a steady azure as its micro cryo-core slowly recharges itself.
 item_relic_repaired_neural_module_name,Ancient Omni System Module
 item_relic_repaired_neural_module_desc,A restored old-world neural bridge module compatible with any universal module bay: +50% Performance, +50% Efficiency, +50% Quality.
 item_relic_repaired_neural_module_flavor,Micro-fins and gold contacts hum back to life, far surpassing wasteland mods.
 tt_relic_repair_comp,With 5 genuine components and 5 genuine metal parts:\ndrag onto (or from) a Damaged Ancient Energy Cell\nor Damaged Ancient Omni-Module to repair.
-tt_relic_repair_battery,Repair with 5 genuine components & 5 metal parts:\ninto a 300 kJ Ancient Energy Battery\n(20 kW output, +3 kJ/night self-charge).
+tt_relic_repair_battery,Repair with 5 genuine components & 5 metal parts:\ninto a 300 kJ Ancient Energy Battery\n(20 kW output, +6 kJ/night self-charge).
 tt_relic_repair_module,Repair with 5 genuine components & 5 metal parts:\ninto an Ancient Omni-System Module\n(+50% performance / efficiency / quality).
 item_relic_chip_hydroreed_filter_name,3D Printer Chip (Hydroreed Filter)
 item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. Insert into the 3D Printer to print a Hydroreed Filter.
@@ -529,7 +529,7 @@ tt_relic_auth_counterfeit,Replica
 tt_relic_auth_line,Status: {0}
 tt_relic_overclock_powder,Genuine only:\nActivate to gain +1 night outing tonight (1/night max).
 tt_relic_leyline_compass,Genuine only (2/3/4 charges by quality):\nDrag onto a sealed block to cast Leyline Resonance (0% empty cut & higher tier odds).
-tt_relic_illusion_ointment,Genuine only (charges & bonus scale with quality):\nDrag onto merchandise valued <= 500 to apply Illusion Coating (Damaged +10%-15% / Normal +15%-20% / Perfect +22%-30%).
+tt_relic_illusion_ointment,Genuine only (charges & bonus scale with quality):\nDrag onto merchandise valued <= 1000 to apply Illusion Coating (Damaged +12%-18% / Normal +20%-25% / Perfect +25%-32%).
 tt_relic_repair_comp_label,Elec. Components: 
 tt_relic_repair_part_label,Metal Parts: 
 tt_relic_quantum_aura,Heirloom Trait (Genuine owned):\nCutting sealed blocks never yields empty (even at Lv.0/Lv.1),\nand base Perfect quality chance +{0}%.
@@ -659,23 +659,23 @@ item_relic_compacted_metal_part_flavor,Dense blocks of genuine old-world precisi
 tt_compacted_relic_count,{0}: ({1}/{2})
 tt_compacted_elec_usage,Genuine only: Drag onto Ancient Energy Cell/Neural Module to repair or Cutter to upgrade. Activate to take one out.
 tt_compacted_metal_usage,Genuine only: Drag onto Ancient Energy Cell/Neural Module to repair. Activate to take one out.
-mech_refurb_missing_4,Missing materials:\nScrap {0}/{1} Wire {2}/{3}\nElec {4}/{5} Alloy Ingot {6}/{7}
+mech_refurb_missing_4,Missing materials:\nScrap {0}/{1} Wire {2}/{3}\nElec {4}/{5} Metal Ingot {6}/{7}
 researcher_sam_will_pre,...I heard Sam Gao was taken away at the Dumping Grounds. No matter how reckless he was at the Institute, his research shouldn't just die out.
 researcher_sam_will_direct,I'll carry on Sam Gao's work—I've laid out the Relic Fabricator and the full chip set on your counter, and I'll also browse any Froststar relics you have in stock.
 researcher_sam_will_intro_bundle,I will inherit Sam Gao's will—if the Institute and those arrogant Upper District collectors couldn't stand him, let's bleed them dry with these lifelike counterfeits! I brought his Relic Fabricator along with the 4 Legacy encrypted chips for {0} credits total. Will you take them?
 researcher_buy_top_bundle_btn,Buy Fabricator + 4 Legacy Chips ({0} credits)
 researcher_buy_top_bundle_reply,The Relic Fabricator and 4 Legacy encrypted chips are yours. Help Sam and me flood those arrogant Upper District collectors with lifelike counterfeits!
 elena_folding_box_gift_2,I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you! No password needed, with a 6x6 preservation grid that keeps food fresh.
-fraud_refuse_reply,Refusing to pay?! Just you wait—by tomorrow the whole street will know you peddle fakes, and no relic buyers will set foot here for {0} days!
+fraud_refuse_reply,Refusing to pay?! Just you wait—by tomorrow the whole street will know you peddle fake labels!
 fraud_refuse_reply_no_ban,Refusing to pay?! Just you wait—I'm going to tell the whole street what a crooked shop you run!
 fraud_confront_1,You crooked shopkeeper—you still have the nerve to open for business?!
 fraud_confront_reason_fake,I had an expert with an appraiser scan the '{0}' you sold me—it's a total counterfeit!
 fraud_confront_reason_label,I had the '{0}' you sold me re-checked—the quality label is completely forged and nowhere near what you claimed!
-fraud_confront_2,You owe me a full refund of {0} credits for this piece—or I'm exposing your scam to the entire street!
-fraud_choice_pay,Refund in full to settle (-{0} credits)
+fraud_confront_2,You owe me {0} credits in compensation to settle this—or I'm exposing your scam to the entire street!
+fraud_choice_pay,Pay compensation to settle (-{0} credits)
 fraud_pay_no_cash,You don't even have {0} credits on hand? Don't give me empty excuses—no cash, no deal!
 fraud_pay_reply,Hmph, smart choice. I'll take the compensation—stop pulling shady stunts like this.
-fraud_choice_refuse,Deny everything and kick them out (-15 Rep, no relic buyers for {0} days, high scandal risk)
+fraud_choice_refuse,Deny everything and kick them out (-8 Rep, 30% scandal risk)
 pager_ui_title,Story & Event Debugger
 pager_ui_event_hint,Trigger Market Event Tomorrow:
 machine_cutter_upg_mat_low,Wire/Elec +1, Ancient Elec +3
@@ -911,17 +911,17 @@ guide_relic_p1_t3,"This manual records the complete workflow of old-world relics
 guide_relic_p2_t1,Sealed Block Sources
 guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
 guide_relic_p2_t3,Three Supply Channels
-guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost early starts (rarely brings top-grade blocks).\n\n2. Relic Excavator (Block Sign): Placing the ""Sealed Block Neon Sign"" in your showcase attracts him daily with sealed blocks; placing the ""Relic Buy Sign"" attracts regular relic dealers (low-tier parts & mid/low relics)—pair with the ""Relic Spectrum Appraiser"" to verify authenticity.\n\n3. Expedition Crew: Dial 8842 to dispatch a crew to Froststar & Leyline ruins, delivering 1-3 blocks in 2 days; spending 500 Credits total unlocks Heavy Squads (3-5 blocks, higher odds for Deep & Grade 4)."
+guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost early starts (rarely brings top-grade blocks).\n\n2. Relic Excavator (Block Sign): Placing the ""Sealed Block Neon Sign"" in your showcase attracts him daily with sealed blocks; placing the ""Relic Buy Sign"" attracts regular relic dealers (low-tier parts & mid/low relics)—pair with the ""Relic Spectrum Appraiser"" to verify authenticity.\n\n3. Expedition Crew: Dial 8842 to dispatch a crew to Froststar & Leyline ruins, delivering 3-5 blocks in 2 days; spending 500 Credits total unlocks Heavy Squads (5-7 blocks, higher odds for Deep & Grade 4)."
 guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
 guide_relic_p3_t1,Cutting & Quality System
-guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 22% / 12% / 5% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Upgrades need 4/8/12 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
+guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
 guide_relic_p3_t3,Empty Rates & Tier Drop Odds
-guide_relic_p3_t4,· Empty Rate: Shallow 25% / Dense 15% / Deep 5% / Grade 4 0% (Lv.3 halves to 12% / 7% / 2% / 0%; Leyline Resonance or Quantum Data Core reduces to 0%)\n· Shallow: 100% Common | Dense: 75% Common / 25% Fine\n· Deep: 25% Common / 55% Fine / 18% Rare / 2% Heirloom\n· Cryo Core / Gilded Relief: 20% Fine / 72% Rare / 8% Heirloom\n· Undamaged Quality: 40% Damaged / 45% Normal / 15% Perfect (Quantum Core raises Perfect to 25%)
+guide_relic_p3_t4,"· Empty Rate: Shallow 15% / Dense 10% / Deep 5% / Grade 4 0% (Lv.3 halves to 7% / 5% / 2% / 0%; Leyline Resonance or Quantum Data Core reduces to 0%)\n· Shallow: 85% Common / 15% Fine | Dense: 58% Common / 37% Fine / 5% Rare\n· Deep: 15% Common / 55% Fine / 26% Rare / 4% Heirloom\n· Cryo Core / Gilded Relief: 20% Fine / 72% Rare / 8% Heirloom (Leyline Resonance boosts Heirloom to 35% and never drops Damaged)\n· Undamaged Quality: 30% Damaged / 50% Normal / 20% Perfect (Quantum Core raises Perfect to 30%)"
 guide_relic_p3_t5,Four Qualities & Labeling
 guide_relic_p3_t6,"Relics come in Damaged, Counterfeit, Normal, and Perfect qualities. Only one Heirloom relic of each kind can exist in the shop at a time until sold or destroyed."
 guide_relic_p4_t1,"Restoration, Aging & Fabrication"
 guide_relic_p4_t2,Relic Restorer (Left) & Practical Mods
-guide_relic_p4_t3,"· The Restorer polishes Damaged/Normal authentic relics up to Perfect (Rare→Perfect also needs 1 Metal Ingot; vanilla compacted materials supported).\n· Authentic Ancient Elec. Components / Metal Parts can be compacted via Parts Organizer / Scrap Compactor (cap 20, click to extract 1) and dragged to repair Ancient Energy Cells (+3 kJ/night), Omni-Modules, or upgrade the Cutter."
+guide_relic_p4_t3,"· The Restorer polishes Damaged/Normal authentic relics up to Perfect (Rare→Perfect also needs 2 Metal Ingots; vanilla compacted materials supported).\n· Authentic Ancient Elec. Components / Metal Parts can be compacted via Parts Organizer / Scrap Compactor (cap 20, click to extract 1) and dragged to repair Ancient Energy Cells (+6 kJ/night), Omni-Modules, or upgrade the Cutter."
 guide_relic_p4_t4,Relic Aging Machine (Center)
 guide_relic_p4_t5,"· When powered, adds +3% base value per night to non-consumable relics inside (min +5/night, max 10 nights; does not alter quality or authenticity). Withdraw anytime while keeping accumulated value."
 guide_relic_p4_t6,Relic Fabricator & Chips (Right)
@@ -930,14 +930,14 @@ guide_relic_p5_t1,Relic Buyers & Dynamic Budgets
 guide_relic_p5_t2,Three Tiers of General Buyers
 guide_relic_p5_t3,"General buyers accept all relic grades (including compacted packs). Higher showcase value attracts wealthier Upper District buyers (high-value counterfeits or fake labels can act as bait), and higher shop attractiveness boosts visit rate & budget:\n· Curio Browser (Tier 1): Budget 200-400, 0% appraiser.\n· Upper Connoisseur (Tier 2): Unlocks at single >=180 or total >=350; budget 900-2400, 25% appraiser.\n· Upper Tycoon (Tier 3): Unlocks at single >=450 or total >=1000 (replaces Tier 1); budget 1800-5500, 50% appraiser."
 guide_relic_p5_t4,Story Buyers & Fraud Backlash
-guide_relic_p5_t5,"· Elena (Researcher): Buys Froststar (Ice) relics; Evelyn (Collector): Buys Leyline (Earth) relics. Both carry an appraiser 75% of the time; advancing their commissions (Stage 0→3) raises their budgets.\n· Fraud Backlash: Buyers with appraisers spot fakes and fake labels on the spot. Selling to unequipped buyers risks later confrontation (fake label 20%-25%, counterfeit 10%-15%, capped at 45%).\n· Response: Refunding 45% of the price settles it quietly (no Rep loss); kicking them out costs -8 Rep and has a 30% chance to trigger a short counterfeit scandal (never permanently bans buyers)."
+guide_relic_p5_t5,"· Elena (Researcher): Buys Froststar (Ice) relics; Evelyn (Collector): Buys Leyline (Earth) relics. Both carry an appraiser 75% of the time; advancing their commissions (Stage 0→3) raises their budgets.\n· Fraud Backlash: Buyers with appraisers spot fakes and fake labels on the spot. Selling honestly labeled Counterfeits has 0% backlash; only selling inflated fake labels to unequipped buyers risks later confrontation (Lower 12% / Upper 18%, -1% per aging night, -3% per +25% Fabricator quality module up to -12%, min 5%).\n· Response: Paying 40% of the sold price settles it quietly (no Rep loss); kicking them out costs -8 Rep and has a 30% chance to trigger a short counterfeit scandal (never permanently bans buyers)."
 enc_cover_title,Relic Encyclopedia
 enc_cover_subtitle,Froststar Ruins x Leyline Ruins · Complete Relic Archive
 enc_p2_header,Froststar Ruins Relics (I)
 enc_relic_ice_elec_comp_title,Ancient Elec. Component  [Common]
 enc_relic_ice_elec_comp_desc,Use: Collect 5 authentic components & 5 authentic metal parts to repair cells or neural modules; also upgrades the Cutter.\nInfo: Standard old-world circuit module for civilian prosthetics and greenhouse gear.
 enc_relic_ice_energy_cell_title,Damaged Ancient Energy Cell  [Common]
-enc_relic_ice_energy_cell_desc,"Use: Repair with 5 components & 5 parts into a 300 kJ ""Ancient Energy Cell"" (+3 kJ/night self-charge).\nInfo: High-density old-world power unit once stocked in almost every household."
+enc_relic_ice_energy_cell_desc,"Use: Repair with 5 components & 5 parts into a 300 kJ ""Ancient Energy Cell"" (+6 kJ/night self-charge).\nInfo: High-density old-world power unit once stocked in almost every household."
 enc_relic_ice_metal_part_title,Ancient Precision Metal Part  [Common]
 enc_relic_ice_metal_part_desc,"Use: Essential material to repair ""Damaged Ancient Energy Cell"" & ""Damaged Ancient Omni-Module"" (5 per repair).\nInfo: Ultra-tight-tolerance bearings and gears common in prosthetics and farm machinery."
 enc_relic_ice_alloy_ingot_title,Ancient Alloy Ingot  [Common]
@@ -993,7 +993,7 @@ enc_relic_earth_royal_gold_coin_desc,"Use: Standard high-tier relic; can be rest
 enc_relic_earth_bronze_vessel_title,Ancient Bronze Vessel  [Rare]
 enc_relic_earth_bronze_vessel_desc,"Use: Standard high-tier relic; can be restored, aged, or sold.\nInfo: Heavy ritual bronze vessel inscribed with runes meant to pacify leyline tremors."
 enc_relic_earth_illusion_ointment_title,Ancient Illusion Ointment  [Rare]
-enc_relic_earth_illusion_ointment_desc,"Use: Authentic has 3 uses; drag onto goods to apply ""Illusion Coating"" (+25%-30% temporary appraisal).\nInfo: Pearlescent alchemical coating balm that refracts an aura of luxury."
+enc_relic_earth_illusion_ointment_desc,"Use: Authentic has 3 uses (2-4 by quality); drag onto goods valued <= 1000 to apply ""Illusion Coating"" (Normal +20%-25% temporary appraisal).\nInfo: Pearlescent alchemical coating balm that refracts an aura of luxury."
 enc_relic_earth_gold_statue_title,Ancient Gold Statue  [Rare]
 enc_relic_earth_gold_statue_desc,"Use: Standard high-tier relic; can be restored, aged, or sold.\nInfo: Ornate pure-gold miniature idol dedicated to the deities of earthfire and ore veins."
 enc_p9_header,Leyline Ruins Relics (IV)
@@ -1004,7 +1004,7 @@ enc_relic_earth_imperial_seal_desc,"Use: While holding authentic, nightly settle
 enc_relic_earth_lost_crown_title,Ancient Lost Kingdom Crown  [Heirloom]
 enc_relic_earth_lost_crown_desc,"Use: While holding authentic, permanently grants +150 Shop Attractiveness.\nInfo: Crown of a fallen dynasty set with the last peerless gems before the leylines ran dry."
 enc_relic_earth_leyline_gunpowder_title,Ancient Leyline Gunpowder  [Fine]
-enc_relic_earth_leyline_gunpowder_desc,"Use: Authentic can be loaded into an Ammo Press for 4 presses (1 durability each), crafting high-value ""Leyline Charged"" ammo.\nInfo: Ancient alchemical propellant laced with leyline dust—far more explosive than modern smokeless powder."
+enc_relic_earth_leyline_gunpowder_desc,"Use: Authentic can be loaded into an Ammo Press for 45/60/75 presses (Damaged/Normal/Perfect, 1 durability each), crafting high-value ""Leyline Charged"" ammo.\nInfo: Ancient alchemical propellant laced with leyline dust—far more explosive than modern smokeless powder."
 enc_p10_header,Special Ancient Devices
 enc_relic_charger_machine_title,Ancient Charger  [Special Device]
 enc_relic_charger_machine_desc,Use: Rare drop from high-grade Ice blocks; grid-free. Insert a Perfect High-Energy Core (or Eternal Fire) to charge all batteries in the bay nightly (base +10/night); drag authentic Ancient Alloy Ingots to upgrade.\nInfo: Mysterious power device blending leyline runes with cryo-core conduits.

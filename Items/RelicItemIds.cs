@@ -38,6 +38,7 @@ namespace RelicArchive.Items
         public const string TagCompactedRelicCount = "RELIC_COMPACTED_PACK_COUNT_INT";
         public const string TagCompactedRelicTargetId = "RELIC_COMPACTED_PACK_TARGET_STRING";
         public const string TagRelicScanned = "RELIC_SCANNED_TAG";
+        public const string TagFakeCraftQuality = "RELIC_FAKE_CRAFT_QUALITY";
 
         // ---- 遗物压缩耗材包 ----
         public const string CompactedElecComp = "relic_compacted_elec_comp";

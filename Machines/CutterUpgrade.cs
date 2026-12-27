@@ -17,7 +17,7 @@ namespace RelicArchive.Machines
         public const string TagPoints = "relic_cutter_upgrade_points";
         public const int MaxLevel = 3;
 
-        private static readonly int[] LevelRequirements = { 4, 8, 12 };
+        private static readonly int[] LevelRequirements = { 3, 6, 9 };
 
         public static event Action<GameItem> Upgraded;
 

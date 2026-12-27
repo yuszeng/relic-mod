@@ -31,7 +31,7 @@ namespace RelicArchive.Trade
 
         public static bool IsRelicBuyersBanned(int day)
         {
-            return day < RelicSaveData.GetInt(FraudBanUntilDayKey, 0);
+            return false;
         }
 
         public static void RegisterClientFactory()
@@ -87,19 +87,11 @@ namespace RelicArchive.Trade
                 int soldPrice = Math.Max(1, (int)item.GetNegociatedValue());
                 bool isUpper = string.Equals(client.clientFaction, StoreReputation.FACTION_UPPER_LEVEL, StringComparison.Ordinal);
 
-                int baseChance = 0;
-                if (isFakeLabel && isCounterfeit)
-                {
-                    baseChance = isUpper ? 35 : 30;
-                }
-                else if (isFakeLabel)
-                {
-                    baseChance = isUpper ? 25 : 20;
-                }
-                else if (isCounterfeit)
-                {
-                    baseChance = isUpper ? 15 : 10;
-                }
+                int baseChance = isUpper ? 18 : 12;
+                int agingReduction = RelicStateHelper.GetAgingNights(item);
+                int craftQualityPct = Math.Max(0, item.ReadTagInt(RelicItemIds.TagFakeCraftQuality));
+                int qualityReduction = Math.Min(12, (craftQualityPct / 25) * 3);
+                int finalChance = Math.Max(5, baseChance - agingReduction - qualityReduction);
 
                 string itemName = LocUtil.Get($"item_{item.identifier}_name", item.name ?? item.identifier);
                 string clientName = !string.IsNullOrEmpty(client.displayName)
@@ -113,7 +105,7 @@ namespace RelicArchive.Trade
                     if (soldPrice >= existingPrice)
                     {
                         RelicSaveData.SetInt(SoldPriceKey, soldPrice);
-                        RelicSaveData.SetInt(ChanceKey, Math.Min(95, baseChance));
+                        RelicSaveData.SetInt(ChanceKey, finalChance);
                         RelicSaveData.SetString(ClientNameKey, clientName);
                         RelicSaveData.SetString(ClientSpriteKey, client.spriteName ?? string.Empty);
                         RelicSaveData.SetBool(IsUpperKey, isUpper);
@@ -131,7 +123,7 @@ namespace RelicArchive.Trade
                     RelicSaveData.SetString(ItemNameKey, itemName);
                     RelicSaveData.SetInt(SoldPriceKey, soldPrice);
                     RelicSaveData.SetBool(IsCounterfeitKey, isCounterfeit);
-                    RelicSaveData.SetInt(ChanceKey, Math.Min(95, baseChance));
+                    RelicSaveData.SetInt(ChanceKey, finalChance);
                 }
 
                 ModContext.Log?.Log($"Tracked fraudulent relic sale: {item.identifier} (fakeLabel={isFakeLabel}, counterfeit={isCounterfeit}, price={soldPrice}, upper={isUpper}).");
@@ -157,9 +149,7 @@ namespace RelicArchive.Trade
                 isFakeLabel = true;
             }
 
-            ItemFeature authFeature = item.FindItemFeatureByID("relic_authenticity");
-            bool unexposedCounterfeit = isCounterfeit && (authFeature == null || !authFeature.IsExposed());
-            return isFakeLabel || unexposedCounterfeit;
+            return isFakeLabel;
         }
 
         public static void TrySpawnConfrontClient(StoreClientManager manager)
@@ -201,8 +191,7 @@ namespace RelicArchive.Trade
             string itemName = RelicSaveData.GetString(ItemNameKey, LocUtil.Get("relic_fraud_default_item_name", "旧时代遗物"));
             int soldPrice = Math.Max(80, RelicSaveData.GetInt(SoldPriceKey, 200));
             bool isCounterfeit = RelicSaveData.GetBool(IsCounterfeitKey, false);
-            int penalty = soldPrice;
-            const int FraudBanDays = 3;
+            int penalty = Math.Max(1, (int)Math.Round(soldPrice * 0.40));
 
             StoreClient client = new StoreClient();
             client.identifier = ConfrontClientId;
@@ -231,9 +220,9 @@ namespace RelicArchive.Trade
                 name,
                 LocUtil.Get("fraud_confront_1", "黑心老板，你还敢开门做生意？！"),
                 reason,
-                LocUtil.Format("fraud_confront_2", "今天你必须把这单的 {0} 信用点全额退给我，不然我就把这事捅到街面上！", penalty));
+                LocUtil.Format("fraud_confront_2", "今天你必须赔付我 {0} 信用点息事宁人，不然我就把这事捅到街面上！", penalty));
 
-            string payBtn = LocUtil.Format("fraud_choice_pay", "全额退款息事宁人（-{0} 信用点）", penalty);
+            string payBtn = LocUtil.Format("fraud_choice_pay", "赔付息事宁人（-{0} 信用点）", penalty);
             RelicDialogueHelper.AddBranch(tail, "$", payBtn, payBtn, node =>
             {
                 Dialogue reply = new Dialogue();
@@ -256,13 +245,11 @@ namespace RelicArchive.Trade
                         LocUtil.Get("fraud_pay_reply", "哼，算你识相！这笔赔偿我收下了，以后少干这种缺德买卖。")));
             });
 
-            string refuseBtn = LocUtil.Format("fraud_choice_refuse", "死不认账，赶他出门（声望 -15，{0} 天内无遗物买家上门，高概率引发假货风波）", FraudBanDays);
+            string refuseBtn = LocUtil.Get("fraud_choice_refuse", "死不认账，赶他出门（声望 -8，30% 概率引发假货风波）");
             RelicDialogueHelper.AddBranch(tail, null, refuseBtn, refuseBtn, node =>
             {
-                StoreReputation.ModReputation(client.clientFaction, -15, notify: true);
-                int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-                RelicSaveData.SetInt(FraudBanUntilDayKey, today + FraudBanDays);
-                if (UnityEngine.Random.Range(0, 100) < 60)
+                StoreReputation.ModReputation(client.clientFaction, -8, notify: true);
+                if (UnityEngine.Random.Range(0, 100) < 30)
                 {
                     RelicMarketEvents.TryQueueCounterfeitScandal();
                 }
@@ -270,7 +257,7 @@ namespace RelicArchive.Trade
                 RelicDialogueHelper.EndWithLeave(
                     node.NextDialogue().SetText(
                         name,
-                        LocUtil.Format("fraud_refuse_reply", "好啊，还敢赖账！你等着，不出明天全街都会知道你这儿专门拿假货坑人，{0} 天内别想再有遗物买家上门！", FraudBanDays)));
+                        LocUtil.Get("fraud_refuse_reply", "好啊，还敢赖账！你等着，不出明天全街都会知道你这儿拿假标签坑人！")));
             });
 
             client.AddBasicDialog();

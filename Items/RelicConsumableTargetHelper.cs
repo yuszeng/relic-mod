@@ -136,7 +136,7 @@ namespace RelicArchive.Items
                 && !target.IsGameItemType("MACHINE")
                 && !target.IsTag("CONTAINER_TAG")
                 && target.unitValue > 0
-                && target.unitValue <= 500;
+                && target.unitValue <= 1000;
         }
 
         private static bool CanUseCryoCatalystOn(GameItem catalyst, GameItem target)
@@ -237,13 +237,13 @@ namespace RelicArchive.Items
                 switch (quality)
                 {
                     case RelicQuality.Damaged:
-                        bonusPct = UnityEngine.Random.Range(10, 16);
+                        bonusPct = UnityEngine.Random.Range(12, 19);
                         break;
                     case RelicQuality.Perfect:
-                        bonusPct = UnityEngine.Random.Range(22, 31);
+                        bonusPct = UnityEngine.Random.Range(25, 33);
                         break;
                     default:
-                        bonusPct = UnityEngine.Random.Range(15, 21);
+                        bonusPct = UnityEngine.Random.Range(20, 26);
                         break;
                 }
                 targetItem.EnableTag(RelicItemIds.TagIllusionCoating, skipValidate: true);

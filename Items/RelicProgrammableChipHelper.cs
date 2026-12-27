@@ -107,6 +107,7 @@ namespace RelicArchive.Items
 
             chip.EnableTag(RelicItemIds.TagRelicChip);
             chip.EnableTag(RelicItemIds.TagProgrammableRelicChip);
+            chip.EnableTag("IMPORTANT_TAG");
             chip.ModifyTag(RelicItemIds.TagProgrammableChipMemory, s => s.Enable().SetString(""), skipValidate: true);
             chip.ModifyTag(RelicItemIds.TagProgrammableChipActive, s => s.Enable().SetString(""), skipValidate: true);
             chip.ModifyTag(RelicItemIds.TagProgrammableChipCopiedTags, s => s.Enable().SetString(""), skipValidate: true);

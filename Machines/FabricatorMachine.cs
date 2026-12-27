@@ -277,6 +277,12 @@ namespace RelicArchive.Machines
                 if (relic != null)
                 {
                     RelicStateHelper.ApplyState(relic, relicDef, RelicQuality.Counterfeit, 0);
+                    int qualityBonusPct = Math.Max(0, machine.GetTagReadonly(ModuleHelper.TOTAL_PERCENTAGE_QUALITY_BONUS_INT).GetInt());
+                    if (qualityBonusPct > 0)
+                    {
+                        relic.ModifyTag(RelicItemIds.TagFakeCraftQuality, t => t.Enable().SetInt(qualityBonusPct), skipValidate: true);
+                        relic.SyncModifiedState();
+                    }
                     RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
                 }
                 ModContext.Log?.Log($"Fabricator produced counterfeit {relicDef.Id}.");

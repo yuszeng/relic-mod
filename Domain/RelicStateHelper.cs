@@ -142,7 +142,7 @@ namespace RelicArchive.Domain
             item.unitValue = def.BaseValue;
             if (item.IsTag(RelicItemIds.TagUseCharges))
             {
-                int maxCharges = item.identifier == RelicItemIds.EarthLeylineGunpowder ? 4 : 3;
+                int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(item, effectiveQuality);
                 int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
                 item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
             }
@@ -404,7 +404,7 @@ namespace RelicArchive.Domain
             item.unitValue = def.BaseValue;
             if (item.IsTag(RelicItemIds.TagUseCharges))
             {
-                int maxCharges = item.identifier == RelicItemIds.EarthLeylineGunpowder ? 4 : 3;
+                int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(item, effectiveQuality);
                 int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
                 if (effectiveQuality == RelicQuality.Damaged && remaining >= maxCharges)
                 {
@@ -443,14 +443,7 @@ namespace RelicArchive.Domain
 
         private static void SyncContrabandTag(GameItem item, RelicQuality quality)
         {
-            if (quality == RelicQuality.Counterfeit)
-            {
-                ContrabandHelper.InitContrabandItem(item);
-            }
-            else
-            {
-                ContrabandHelper.RemoveContrabandStatus(item);
-            }
+            ContrabandHelper.RemoveContrabandStatus(item);
         }
 
         private static int GetModValueFromIdentifier(string id)

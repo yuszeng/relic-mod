@@ -70,51 +70,51 @@ namespace RelicArchive.Domain
         private static readonly List<(string itemId, int count)> IceLow = new List<(string, int)>
         {
             ("common_electronic", 1),
-            ("printer_plastic", 2),
+            ("printer_plastic", 1),
         };
 
         private static readonly List<(string itemId, int count)> IceMid = new List<(string, int)>
         {
-            ("common_electronic", 2),
+            ("common_electronic", 1),
             ("printer_plastic", 2),
         };
 
         private static readonly List<(string itemId, int count)> IceHigh = new List<(string, int)>
         {
-            ("metal_ingot", 3),
-            ("common_electronic", 3),
-            ("printer_plastic", 2),
+            ("metal_ingot", 1),
+            ("common_electronic", 1),
+            ("printer_plastic", 1),
         };
 
         private static readonly List<(string itemId, int count)> IceTop = new List<(string, int)>
         {
-            ("metal_ingot", 4),
-            ("common_electronic", 5),
-            ("printer_plastic", 2),
+            ("metal_ingot", 2),
+            ("common_electronic", 2),
+            ("printer_plastic", 1),
         };
 
         private static readonly List<(string itemId, int count)> EarthLow = new List<(string, int)>
         {
-            ("scrap_metal", 3),
-            ("printer_plastic", 2),
+            ("scrap_metal", 1),
+            ("printer_plastic", 1),
         };
 
         private static readonly List<(string itemId, int count)> EarthMid = new List<(string, int)>
         {
-            ("metal_ingot", 1),
-            ("printer_plastic", 3),
+            ("scrap_metal", 2),
+            ("printer_plastic", 1),
         };
 
         private static readonly List<(string itemId, int count)> EarthHigh = new List<(string, int)>
         {
-            ("metal_ingot", 4),
-            ("printer_plastic", 4),
+            ("metal_ingot", 2),
+            ("printer_plastic", 1),
         };
 
         private static readonly List<(string itemId, int count)> EarthTop = new List<(string, int)>
         {
-            ("metal_ingot", 7),
-            ("printer_plastic", 3),
+            ("metal_ingot", 3),
+            ("printer_plastic", 2),
         };
 
         public static List<(string itemId, int count)> GetMaterials(RelicCategory category, RelicTier tier)
@@ -147,11 +147,11 @@ namespace RelicArchive.Domain
         {
             switch (tier)
             {
-                case RelicTier.Low: return 24;
-                case RelicTier.Mid: return 48;
-                case RelicTier.High: return 72;
-                case RelicTier.Top: return 96;
-                default: return 24;
+                case RelicTier.Low: return 12;
+                case RelicTier.Mid: return 24;
+                case RelicTier.High: return 48;
+                case RelicTier.Top: return 72;
+                default: return 12;
             }
         }
 

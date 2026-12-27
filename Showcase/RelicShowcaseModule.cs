@@ -34,13 +34,13 @@ namespace RelicArchive.Showcase
             harmony = new Harmony("com.relicarchive.showcase");
             RelicShowcasePatches.InstallPatches(harmony);
             RelicScannerHelper.InstallPatches(harmony);
-            ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItems;
+            ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItems;
             ModHook.OnLeavingStoreEarly += RelicScannerHelper.CloseWindow;
         }
 
         public void OnDisable()
         {
-            ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItems;
+            ModHook.OnPlaceInventorInventoryItemLate -= OnPlaceInventorItems;
             ModHook.OnLeavingStoreEarly -= RelicScannerHelper.CloseWindow;
             RelicScannerHelper.CloseWindow();
             harmony?.UnpatchAll(harmony.Id);

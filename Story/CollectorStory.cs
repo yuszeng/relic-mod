@@ -29,7 +29,7 @@ namespace RelicArchive.Story
                 budget: budget,
                 hasAppraiser: hasAppraiser,
                 item => RelicStateHelper.IsRelic(item) && item.IsTag(RelicItemIds.TagEarthCategory),
-                acceptRetailMarkup: false,
+                acceptRetailMarkup: true,
                 spriteOverride: RelicPortraitRegistry.Resolve(
                     RelicPortraitRegistry.Collector,
                     SpriteDict.GetRandomUpperFemaleSpriteName()));

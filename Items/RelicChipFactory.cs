@@ -26,6 +26,7 @@ namespace RelicArchive.Items
                 "item_relic_chip_desc",
                 "放入遗物制作机即可制造对应仿制遗物。购买后不会消耗，可重复使用。");
             chip.unitValue = RelicFabricationRecipe.GetChipPrice(def.Tier);
+            chip.SetGameItemType("TOOL");
 
             chip.EnableTag(RelicItemIds.TagRelicChip);
             chip.EnableTag(def.Category == RelicCategory.TechIce

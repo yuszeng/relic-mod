@@ -83,7 +83,7 @@ namespace RelicArchive.Machines
                 bool valid = matId == "scrap_metal"
                     || matId == "wire"
                     || matId == "common_electronic"
-                    || (item.identifier == RelicItemIds.IceAlloyIngot && RelicStateHelper.IsAuthentic(item));
+                    || matId == "metal_ingot";
                 return valid && (prevMatRule == null || prevMatRule(item, inv));
             };
             RelicMachineCommon.RefuseTurboBoosters(materialGrid);
@@ -177,7 +177,7 @@ namespace RelicArchive.Machines
         {
             if (targetIndex == 1 && relic != null && RelicCatalog.TryGetRelic(relic.identifier, out RelicDefinition def))
             {
-                return def.Tier == RelicTier.High ? 1 : 0;
+                return def.Tier == RelicTier.High ? 2 : 0;
             }
             return 0;
         }
@@ -240,7 +240,7 @@ namespace RelicArchive.Machines
                     RefundMaterials("common_electronic", 1);
                     if (relic != null && RelicCatalog.TryGetRelic(relic.identifier, out RelicDefinition def) && def.Tier == RelicTier.High)
                     {
-                        RefundAuthenticAlloyIngot();
+                        RefundMaterials("metal_ingot", 2);
                     }
                 }
 
@@ -310,12 +310,10 @@ namespace RelicArchive.Machines
             ConsumeMaterials("scrap_metal", ReqScrap);
             ConsumeMaterials("wire", ReqWire);
             ConsumeMaterials("common_electronic", ReqElec);
-            ConsumeAuthenticAlloyIngots(ReqIngot(relic));
+            ConsumeMaterials("metal_ingot", ReqIngot(relic));
 
             RelicQuality nextQuality = TargetQuality;
-            int workload = nextQuality == RelicQuality.Perfect
-                ? Math.Max(1, RelicBalance.RefurbishWork * 2)
-                : Math.Max(1, RelicBalance.RefurbishWork);
+            int workload = Math.Max(1, RelicBalance.RefurbishWork);
 
             machine.ModifyTag(BatchQualityTag, s => s.Enable().SetInt((int)nextQuality), skipValidate: true);
             GeneralHelper.LockItem(relic);
@@ -387,7 +385,7 @@ namespace RelicArchive.Machines
                 string qualityLabel = TargetQuality == RelicQuality.Perfect
                     ? LocUtil.Get(RelicTextKeys.QualityPerfect, "完美")
                     : LocUtil.Get(RelicTextKeys.QualityNormal, "普通");
-                int nights = TargetQuality == RelicQuality.Perfect ? 2 : 1;
+                int nights = 1;
                 string readyText = RelicMachineCommon.IsPowered(machine, batterySlot)
                     ? LocUtil.Format(RelicTextKeys.MachineRefurbReady, "就绪:\n修复至 {0} (0/{1})晚", qualityLabel, nights)
                     : LocUtil.Get(RelicTextKeys.MachineRefurbNoPower, "就绪:\n缺少电力");
@@ -432,12 +430,12 @@ namespace RelicArchive.Machines
             int wire = CountMaterial("wire");
             int elec = CountMaterial("common_electronic");
             int reqIngot = ReqIngot(relic);
-            int ingot = CountAuthenticAlloyIngots();
+            int ingot = CountMaterial("metal_ingot");
             if (scrap < ReqScrap || wire < ReqWire || elec < ReqElec || ingot < reqIngot)
             {
                 if (reqIngot > 0)
                 {
-                    return LocUtil.Format("mech_refurb_missing_4", "缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}\n电子元件 {4}/{5} 古代合金锭 {6}/{7}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec, ingot, reqIngot);
+                    return LocUtil.Format("mech_refurb_missing_4", "缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}\n电子元件 {4}/{5} 金属锭 {6}/{7}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec, ingot, reqIngot);
                 }
                 return targetIndex == 1
                     ? LocUtil.Format(RelicTextKeys.MachineRefurbMissing3, "缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}\n电子元件 {4}/{5}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec)
@@ -488,7 +486,7 @@ namespace RelicArchive.Machines
             return CountMaterial("scrap_metal") >= ReqScrap
                 && CountMaterial("wire") >= ReqWire
                 && CountMaterial("common_electronic") >= ReqElec
-                && CountAuthenticAlloyIngots() >= ReqIngot(relic);
+                && CountMaterial("metal_ingot") >= ReqIngot(relic);
         }
 
         private GameItem FindFirstRelic()

@@ -239,6 +239,24 @@ namespace RelicArchive.Supply
                 }
             }
 
+            // 诚实贩子进货价 75%~85% 折，黑市贩子进货价 80%~90% 折（买入后自动清除 TemporaryBuying）
+            int discountPct = isShady
+                ? UnityEngine.Random.Range(10, 21)
+                : UnityEngine.Random.Range(15, 26);
+            ItemFeature discountFeature = new ItemFeature(ItemFeature.FeatureType.TemporaryBuying);
+            discountFeature.identifier = "relic_dealer_discount";
+            discountFeature.category = "relic_dealer_discount";
+            discountFeature.valueStage = ItemFeature.ValueStage.Final;
+            discountFeature.isDisabled = false;
+            string discountDisplay = LocUtil.Format("item_feature_dealer_discount", "贩子进货折扣 (-{0}%)", discountPct);
+            discountFeature.SetPublicDisplay(discountDisplay);
+            discountFeature.SetActualDisplay(discountDisplay);
+            discountFeature.isFeatureMatch = true;
+            discountFeature.isExposable = false;
+            discountFeature.SetPreExposedValueMod(-discountPct);
+            item.AddItemFeature(discountFeature);
+            item.SyncModifiedState();
+
             return item;
         }
 

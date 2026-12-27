@@ -24,7 +24,6 @@ namespace RelicArchive.Machines
         {
             RelicItemIds.RefurbishMachine,
             RelicItemIds.AgingMachine,
-            RelicItemIds.RelicGuide,
         };
 
         private Harmony harmony;
@@ -38,13 +37,15 @@ namespace RelicArchive.Machines
             CutterUpgrade.InstallPatches(harmony);
             ChargerUpgrade.Register();
             FurnaceUpgrade.InstallPatches(harmony);
-            ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItems;
+            ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItemsEarly;
+            ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItemsLate;
         }
 
         public void OnDisable()
         {
             networkRegistered = false;
-            ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItems;
+            ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItemsEarly;
+            ModHook.OnPlaceInventorInventoryItemLate -= OnPlaceInventorItemsLate;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }
@@ -141,7 +142,7 @@ namespace RelicArchive.Machines
             }
         }
 
-        private static void OnPlaceInventorItems(List<GameItem> playerOwnedItems)
+        private static void OnPlaceInventorItemsEarly(List<GameItem> playerOwnedItems)
         {
             try
             {
@@ -150,42 +151,70 @@ namespace RelicArchive.Machines
                     return;
                 }
 
-                HashSet<string> ownedIds = new HashSet<string>();
-                if (playerOwnedItems != null)
-                {
-                    foreach (GameItem item in playerOwnedItems)
-                    {
-                        if (item != null && !string.IsNullOrEmpty(item.identifier))
-                        {
-                            ownedIds.Add(item.identifier);
-                        }
-                    }
-                }
+                HashSet<string> ownedIds = CollectOwnedIds(playerOwnedItems);
 
                 foreach (string machineId in AlwaysShopIds)
                 {
-                    if (ownedIds.Contains(machineId) || PlayerStore.Instance.IsPlayerOwnThisItem(machineId))
-                    {
-                        continue;
-                    }
-                    PlayerStore.Instance.AddDirectSellingItemToTable(machineId);
+                    TryStockMachine(ownedIds, machineId);
                 }
 
                 if (RelicQuestState.IsRestorationUnlocked())
                 {
                     foreach (string machineId in RestorationShopIds)
                     {
-                        if (ownedIds.Contains(machineId) || PlayerStore.Instance.IsPlayerOwnThisItem(machineId))
-                        {
-                            continue;
-                        }
-                        PlayerStore.Instance.AddDirectSellingItemToTable(machineId);
+                        TryStockMachine(ownedIds, machineId);
                     }
                 }
             }
             catch (Exception ex)
             {
-                ModContext.Log?.Error("RelicMachineModule OnPlaceInventorItems failed: " + ex);
+                ModContext.Log?.Error("RelicMachineModule OnPlaceInventorItemsEarly failed: " + ex);
+            }
+        }
+
+        private static void OnPlaceInventorItemsLate(List<GameItem> playerOwnedItems)
+        {
+            try
+            {
+                if (PlayerStore.Instance == null || !RelicQuestState.IsRestorationUnlocked())
+                {
+                    return;
+                }
+
+                HashSet<string> ownedIds = CollectOwnedIds(playerOwnedItems);
+                if (!ownedIds.Contains(RelicItemIds.RelicGuide) && !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicGuide))
+                {
+                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.RelicGuide);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicMachineModule OnPlaceInventorItemsLate failed: " + ex);
+            }
+        }
+
+        private static HashSet<string> CollectOwnedIds(List<GameItem> playerOwnedItems)
+        {
+            HashSet<string> ownedIds = new HashSet<string>();
+            if (playerOwnedItems != null)
+            {
+                foreach (GameItem item in playerOwnedItems)
+                {
+                    if (item != null && !string.IsNullOrEmpty(item.identifier))
+                    {
+                        ownedIds.Add(item.identifier);
+                    }
+                }
+            }
+            return ownedIds;
+        }
+
+        private static void TryStockMachine(HashSet<string> ownedIds, string machineId)
+        {
+            bool owned = ownedIds.Contains(machineId) || PlayerStore.Instance.IsPlayerOwnThisItem(machineId);
+            if (!owned || RNG.Roll(55))
+            {
+                PlayerStore.Instance.AddDirectSellingItemToTable(machineId);
             }
         }
     }
