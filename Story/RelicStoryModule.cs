@@ -172,10 +172,16 @@ namespace RelicArchive.Story
                     yield return targetId;
                 }
             }
-            else if (stage >= 3 && !RelicQuestState.IsBatteryPackerUnlocked())
+            else if (stage >= 3 && !RelicQuestState.IsBatteryPackerUnlocked() && RelicQuestState.GetResearcherPackerReadyDay() < 0)
             {
-                yield return RelicItemIds.IceBatteryBlueprint;
-                yield return RelicItemIds.IceBatteryJuice;
+                if (!RelicQuestState.HasResearcherSoldBlueprint())
+                {
+                    yield return RelicItemIds.IceBatteryBlueprint;
+                }
+                if (!RelicQuestState.HasResearcherSoldBatteryJuice())
+                {
+                    yield return RelicItemIds.IceBatteryJuice;
+                }
             }
         }
 

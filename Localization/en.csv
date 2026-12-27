@@ -388,8 +388,10 @@ researcher_complete_0_a,数据核验完全吻合！这是 {0} 信用点研究拨
 researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。
 researcher_complete_1_a,太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。
 researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。
-researcher_complete_2_a,It's finally done... Here is {0} credits for the commission sample.
-researcher_complete_2_b,If relics capable of recreating that battery tech ever surface on the market, I'll come ask for your help collecting them! For now, let me see what other cryo-ruin relics you have on display.
+researcher_complete_2_a,It's finally done... Here is {0} credits in research funding.
+researcher_complete_2_b,"Oh, while sorting the Froststar archives, I found incomplete blueprints for an 'Ancient Battery Packer'."
+researcher_complete_2_c,"If you ever turn up a genuine 'Ancient Battery Prototype Blueprint' and 'Ancient Cryo-Core Electrolyte', just sell them to me."
+researcher_complete_2_d,"Once I have both, I can rebuild the machine back at the institute. For now, let me browse the Froststar relics on your counter."
 researcher_choice_not_yet,暂时还没收到，你先在店里逛逛
 researcher_choice_browse_done,先看看店里的货吧
 researcher_choice_refresh,更换研究样本
@@ -1046,7 +1048,7 @@ tt_relic_battery_juice,Genuine only (1/2/3 uses by quality):\nDrag onto a non-fu
 tt_relic_battery_blueprint,Key Research Relic (genuine only):\nBlueprint sought by Elena to unlock the Ancient Battery Packer.
 tt_relic_aging_sand,Genuine only (2/3/4 uses by quality):\nDrag onto a non-consumable relic (<10 nights) to add +2/+3/+4 aging nights immediately (cap 10).
 tt_relic_spirit_dew,Genuine only (2/3/4 uses by quality):\nDedicated catalyst for the Ancient Leyline Reforger (1 use per reforge).
-tt_relic_infusion_conduit,Key Alchemy Relic (genuine only):\nPermanent core component for the Ancient Leyline Reforger.\nPerfect quality greatly boosts output quality with a 35% chance to spare dew.
+tt_relic_infusion_conduit,Key Alchemy Relic (genuine only):\nPermanent core component for the Ancient Leyline Reforger.\nDuring same-tier reforging, Perfect quality guarantees Normal output quality and grants a 35% chance to spare dew.
 msg_battery_juice_applied,Cryo-Core Electrolyte gave "{0}" +{1} kJ emergency charge ({2}/{3} kJ)!
 msg_aging_sand_applied,Ancient Aging Sand settled on "{0}", immediately adding {1} aging night(s)!
 enc_relic_ice_battery_juice_title,Ancient Cryo-Core Electrolyte  [Fine]
@@ -1166,7 +1168,7 @@ mech_btn_infuse,Reforge
 mech_note_battery_packer_name,Packer Guide
 mech_note_battery_packer_body,[Elena's Packer Memo]\n- Connect power or insert a battery to run; supports performance/efficiency modules (Omnipotent Module cuts time to 2 nights).\n- Left bay: Damaged Ancient Energy Cells (both genuine and counterfeit shells accepted).\n- Right bay: genuine Ancient Cryo-Core Electrolyte (1 use per cell). Outputs a full Ancient Energy Cell.
 mech_note_leyline_infuser_name,Reforger Guide
-mech_note_leyline_infuser_body,[Evelyn's Reforger Notes]\n- Grid-free! Keep 1 genuine Reforger Pedestal Core in the core slot (not consumed) and place genuine Ancient Spirit-Gathering Dew in the dew slot.\n- Load 3 surplus genuine relics (no counterfeits) and press Reforge to consume 1 dew use and forge 1 new genuine relic.\n- Higher-tier inputs yield rarer outputs: 3 Rare guarantees Legendary; 3 Legendary yields max 10 aging nights. A Perfect core boosts output quality and may spare the dew.
+mech_note_leyline_infuser_body,[Evelyn's Reforger Notes]\n- Grid-free! Keep 1 genuine Reforger Pedestal Core in the core slot (not consumed) and place genuine Ancient Spirit-Gathering Dew in the dew slot.\n- Load 3 genuine relics of the same tier (no counterfeits or depleted consumables) and press Reforge to consume 1 dew use and forge 1 higher-tier genuine relic.\n- 3 Common->Uncommon, 3 Uncommon->Rare, 3 Rare->Legendary, 3 Legendary->different Legendary (with max 10 aging nights). A Perfect core guarantees Normal quality with a 35% chance to spare dew.
 machine_battery_packer_header,Speed: {0}/night ({1} per cell) | Power: {2} kJ/night
 machine_battery_packer_working,Packaging: {0}/{1}
 machine_battery_packer_nopower,No Power: Paused ({0}/{1})
@@ -1174,21 +1176,25 @@ machine_battery_packer_ready,Ready: Packaging starts tonight ({0} cell(s) queued
 machine_battery_packer_nojuice,No Electrolyte: Insert genuine Ancient Cryo-Core Electrolyte
 machine_battery_packer_nopower_idle,No Power: Connect battery or grid
 machine_battery_packer_idle,Idle: Insert Damaged Ancient Energy Cells
-machine_leyline_infuser_header,Grid-Free 3-to-1 Reforge (uses first 3 genuine relics & 1 dew)
+machine_leyline_infuser_header,Grid-Free 3-to-1 Same-Tier Reforge (3 same-tier genuine relics & 1 dew)
 machine_leyline_infuser_nocore,Idle: Insert genuine Reforger Pedestal Core
 machine_leyline_infuser_nodew,Idle: Insert genuine Ancient Spirit-Gathering Dew
-machine_leyline_infuser_notarget,Idle: Insert at least 3 genuine relics ({0}/3)
+machine_leyline_infuser_notarget,Idle: Insert 3 genuine relics of the same tier
 machine_leyline_infuser_perfect_core,(Perfect Core bonus active)
-machine_leyline_infuser_ready,Ready: Est. score {0} | {1} dew use(s) left {2}
+machine_leyline_infuser_ready,Ready: 3x [{0}] -> 1x [{1}] | {2} dew left {3}
 msg_leyline_infuser_recharged,Reforge complete! Consumed 3 relics and 1 dew use to craft "{0}"!
 msg_leyline_infuser_recharged_saved,Reforge complete! Crafted "{0}" (Perfect Core resonance spared the dew!).
-researcher_packer_ask,"By the way, if you gather a genuine 'Ancient Battery Prototype Blueprint' and 'Ancient Cryo-Core Electrolyte', bring them to me—I can assemble the Ancient Battery Packer for you!"
-researcher_packer_choice_submit,Hand over Blueprint & Cryo-Core Electrolyte (Unlock Battery Packer)
-researcher_packer_missing,"Hmm... looks like you're still missing one of the genuine pieces. Let me browse your Froststar relics first."
-researcher_packer_done_1,"Wonderful! The blueprint and electrolyte match perfectly—I've assembled an Ancient Battery Packer right in your shop!"
-researcher_packer_done_2,"Just connect power, feed in Damaged Ancient Energy Cells (even counterfeit ones) and Cryo-Core Electrolyte to repair them into normal Ancient Energy Cells; you can also rebuy it from the Doctor if lost."
-researcher_packer_choice_later,Still gathering them—feel free to browse
-researcher_packer_later,"No rush. Let me look at the Froststar relics on your counter."
+researcher_done_daily_1,"Thanks to the samples you provided, the water collection and filtration project is completely wrapped up."
+researcher_done_daily_2,"I'm just stopping by today—do you have any new Froststar ruin relics on your counter?"
+msg_researcher_packer_collected_one,"Elena accepted genuine '{0}' (Packer materials 1/2). Still needs genuine '{1}'."
+msg_researcher_packer_collected_all,"Elena has gathered both 'Ancient Battery Prototype Blueprint' and 'Ancient Cryo-Core Electrolyte'! She will return in 7 days to deliver the Ancient Battery Packer."
+researcher_packer_collected_accept,"Wonderful! With both the blueprint parameters and the cryo-core electrolyte, I can head back to the institute and rebuild the Ancient Battery Packer!"
+researcher_packer_collected_done,"I've got both key materials now. I'll get straight to calibrating it and bring the packer back in about a week!"
+researcher_packer_waiting_1,"The packer is still undergoing final calibration at the institute. It should be ready in about {0} day(s)."
+researcher_packer_waiting_2,"Let me browse the Froststar relics on your counter in the meantime."
+researcher_packer_deliver_1,"Thanks for waiting, shopkeeper! I've finally rebuilt the 'Ancient Battery Packer'."
+researcher_packer_deliver_2,"I've placed it in your shop. Connect power and feed in damaged energy cells (even counterfeits) plus cryo-core electrolyte to pack full Ancient Energy Cells."
+researcher_packer_deliver_3,"If you ever misplace it, you can rebuy one from the Doctor. Mind if I browse your Froststar relics today?"
 collector_infuser_ask,"Oh, and I found the restoration method for the 'Ancient Leyline Reforger' in my family archives—bring me a genuine 'Reforger Pedestal Core' and 'Ancient Spirit-Gathering Dew' and I'll have it made for you!"
 collector_infuser_choice_submit,Hand over Core & Spirit Dew (Unlock Leyline Reforger)
 collector_infuser_missing,"Hmph, don't try to fool me—you're still missing one of the genuine pieces! Let's see what else you have."
@@ -1199,4 +1205,4 @@ collector_infuser_later,"Tch, hurry up then. Let me inspect your other Leyline a
 enc_relic_battery_packer_machine_title,Ancient Battery Packer  [Special Device]
 enc_relic_battery_packer_machine_desc,"Use: Unlocked via Elena's follow-up quest; powered, repairs Damaged Energy Cells (genuine or counterfeit) using 1 Cryo-Core Electrolyte use into normal Ancient Energy Cells every 3 nights (2 nights with Omnipotent Module).\nInfo: Automated packaging terminal from a Froststar workshop."
 enc_relic_leyline_infuser_machine_title,Ancient Leyline Reforger  [Special Device]
-enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 point reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 genuine relics to forge 1 new genuine relic.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."
+enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 same-tier reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 same-tier genuine relics (full charges if consumable) to forge 1 higher-tier genuine relic (3 Legendary yields a different Legendary with 10 aging nights). A Perfect core guarantees Normal quality with a 35% chance to spare dew.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."

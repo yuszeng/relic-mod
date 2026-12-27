@@ -417,8 +417,16 @@ namespace RelicArchive.Story
             string name = LocUtil.Get("npc_swap_ruby_name", "露比");
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RubyNormal, SpriteDict.GetRandomLowerLevelSpriteName());
             StoreClient client = CreateShell(RubyClientId, name, sprite, isUpper: false, budget: 0, IsFoodItem, acceptMarkup: false);
-            client.SetBudget(0);
-            client.SetClientBudget(0);
+            client.clientIntent = StoreClient.ClientIntent.BUY;
+            client.useClientBudget = false;
+            if (client.clientItemFeatureBuying == null)
+            {
+                client.clientItemFeatureBuying = new List<string>();
+            }
+            if (!client.clientItemFeatureBuying.Contains("bribeDonation"))
+            {
+                client.clientItemFeatureBuying.Add("bribeDonation");
+            }
             client.isBargainAvailable = false;
             client.dismissable = true;
 
@@ -461,7 +469,11 @@ namespace RelicArchive.Story
                 (Action)(() => RelicSaveData.SetBool(RubyStage0DonatedKey, true)));
             client.onItemBought = (Action<GameItem, int>)Delegate.Combine(
                 client.onItemBought,
-                (Action<GameItem, int>)((_, __) => RelicSaveData.SetBool(RubyStage0DonatedKey, true)));
+                (Action<GameItem, int>)((item, _) =>
+                {
+                    item?.RemoveItemFeatureByID("bribeDonation");
+                    RelicSaveData.SetBool(RubyStage0DonatedKey, true);
+                }));
 
             Dialogue tail = RelicDialogueHelper.ChainLines(client.mainDialogue, name, lines);
             RelicDialogueHelper.EndWithShop(tail, client);

@@ -393,8 +393,10 @@ researcher_complete_0_a,数据核验完全吻合！这是 {0} 信用点研究拨
 researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。
 researcher_complete_1_a,太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。
 researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。
-researcher_complete_2_a,终于完成了……这是 {0} 信用点委托收购款，请收下。
-researcher_complete_2_b,要是以后市面上新出现了能复现电池工艺的遗物，我再来找你帮忙收集！现在先看看你柜台上还有什么寒星遗迹遗物吧。
+researcher_complete_2_a,终于完成了……这是 {0} 信用点研究拨款，请收下。
+researcher_complete_2_b,对了，整理寒星档案时，我发现了一套「古代电池封装机」的残缺资料。
+researcher_complete_2_c,以后你若开出真品「古代电池原型图」和「古代冷核注能液」，直接卖给我就行。
+researcher_complete_2_d,凑齐这两样，我就能在研究所把机器复原出来。今天先看看柜台上的寒星遗物吧。
 researcher_choice_not_yet,暂时还没收到，你先在店里逛逛
 researcher_choice_browse_done,先看看店里的货吧
 researcher_choice_refresh,换个研究样本
@@ -1051,7 +1053,7 @@ tt_relic_battery_juice,仅真品可用（残缺1/普通2/完美3次）：\n拖�
 tt_relic_battery_blueprint,关键研究遗物（仅真品可用）：\n艾琳娜正在寻找的量产工艺蓝图，可用于解锁「古代电池封装机」。
 tt_relic_aging_sand,仅真品可用（残缺2/普通3/完美4次）：\n拖至未满 10 晚的非消耗品遗物上，\n立刻增加 +2/+3/+4 晚做旧（按晶砂品质，封顶 10 晚）。
 tt_relic_spirit_dew,仅真品可用（残缺2/普通3/完美4次）：\n「古代地脉重铸仪」专用炼成触媒（每次重铸消耗 1 次）。
-tt_relic_infusion_conduit,关键炼成遗物（仅真品可用）：\n伊芙琳正在寻找的「古代地脉重铸仪」常驻核心组件，\n完美品质可大幅提升重铸品质并有 35% 概率不消耗晶露。
+tt_relic_infusion_conduit,关键炼成遗物（仅真品可用）：\n伊芙琳正在寻找的「古代地脉重铸仪」常驻核心组件，\n同阶重铸时，完美品质保底普通品质且有 35% 概率省下晶露。
 msg_battery_juice_applied,古代冷核注能液为「{0}」应急补电 +{1} kJ（当前 {2}/{3} kJ）！
 msg_aging_sand_applied,古代陈化晶砂附着在「{0}」表面，立刻增加了 {1} 晚做旧！
 enc_relic_ice_battery_juice_title,古代冷核注能液　[精良]
@@ -1171,7 +1173,7 @@ mech_btn_infuse,地脉重铸
 mech_note_battery_packer_name,封装机操作便签
 mech_note_battery_packer_body,【艾琳娜的封装机备忘】\n· 接通电源或放入电池即可运转，支持安装性能/效率模组（全能模组可将耗时缩至 2 晚）。\n· 左侧放「损坏的古代能源电池」——真品与仿品外壳均可回收重封。\n· 右侧放真品「古代冷核注能液」，每封装 1 块消耗 1 次，完成后输出满电「古代能量电池」。
 mech_note_leyline_infuser_name,重铸仪操作便签
-mech_note_leyline_infuser_body,【伊芙琳的重铸仪手记】\n· 免接电网！核心槽常驻 1 件真品「重铸台核心」（不消耗），晶露槽放入真品「古代聚灵晶露」。\n· 原料仓放入 3 件多余的真品遗物（严禁仿制品），点击「地脉重铸」消耗 1 次晶露，立刻炼成 1 件全新真品遗物。\n· 品质越高产出越珍稀：3 珍稀必出传世；投入传世可重铸不同传世（3 传世附带满 10 晚做旧）；完美核心可大幅提升品质并有概率省下晶露。
+mech_note_leyline_infuser_body,【伊芙琳的重铸仪手记】\n· 免接电网！核心槽常驻 1 件真品「重铸台核心」（不消耗），晶露槽放入真品「古代聚灵晶露」。\n· 原料仓放入 3 件同档次的真品遗物（严禁仿制品与残血消耗品），点击「地脉重铸」消耗 1 次晶露，立刻炼成 1 件更高档次的新真品。\n· 3 凡品→精良、3 精良→珍稀、3 珍稀→传世、3 传世→不同传世（附带满 10 晚做旧）；完美核心保底普通品质且有 35% 概率省下晶露。
 machine_battery_packer_header,封装速度: {0}/晚 (单块 {1}) | 耗电: {2} kJ/晚
 machine_battery_packer_working,封装中: {0}/{1}
 machine_battery_packer_nopower,缺少电力: 暂停封装 ({0}/{1})
@@ -1179,21 +1181,25 @@ machine_battery_packer_ready,就绪: 今晚开始封装废旧电池（待处理 
 machine_battery_packer_nojuice,缺少注能液: 请放入真品「古代冷核注能液」
 machine_battery_packer_nopower_idle,缺少电力: 请接入电池或电网
 machine_battery_packer_idle,待机: 请放入「损坏的古代能源电池」
-machine_leyline_infuser_header,免电 3 合 1 积分重铸（消耗前 3 件真品遗物与 1 次晶露）
+machine_leyline_infuser_header,免电 3 合 1 同阶重铸（消耗 3 件同档次真品与 1 次晶露）
 machine_leyline_infuser_nocore,待机: 请放入真品「重铸台核心」
 machine_leyline_infuser_nodew,待机: 请放入真品「古代聚灵晶露」
-machine_leyline_infuser_notarget,待机: 请至少放入 3 件真品遗物（当前 {0}/3）
+machine_leyline_infuser_notarget,待机: 请放入 3 件同档次真品遗物
 machine_leyline_infuser_perfect_core,（完美核心加成中）
-machine_leyline_infuser_ready,就绪: 预计积分 {0} | 晶露剩余 {1} 次 {2}
+machine_leyline_infuser_ready,就绪: 3 件[{0}] → 1 件[{1}] | 晶露剩余 {2} 次 {3}
 msg_leyline_infuser_recharged,地脉重铸成功！消耗 3 件遗物与 1 次晶露，炼成「{0}」！
 msg_leyline_infuser_recharged_saved,地脉重铸成功！炼成「{0}」（完美核心共鸣，本次未消耗聚灵晶露）。
-researcher_packer_ask,对了，如果店里集齐了货真价实的「古代电池原型图」与「古代冷核注能液」，随时交给我——我就能帮你把「古代电池封装机」复原出来！
-researcher_packer_choice_submit,我集齐了「古代电池原型图」和「古代冷核注能液」（解锁封装机）
-researcher_packer_missing,唔……好像还差其中一件真品，这两样都必须是货真价实的才行。没关系，我先看看你柜台上的寒星遗物。
-researcher_packer_done_1,太好了！蓝图参数和冷核注能液完全匹配，我已经按图纸帮你组装好了一台「古代电池封装机」，就放在你店里了！
-researcher_packer_done_2,以后只要接上电源，把损坏的古代能源电池（伪造品也可以）和「古代冷核注能液」放进去，就能修复出普通的「古代能量电池」；丢失了也能在博士那儿重新买回。
-researcher_packer_choice_later,还在收集中，你先看看店里别的遗物
-researcher_packer_later,好，不急，我先逛逛你柜台上的寒星遗物。
+researcher_done_daily_1,多亏你之前提供的样本，集水与过滤课题已经彻底结题了。
+researcher_done_daily_2,今天只是顺路过来看看，柜台上有新收的寒星遗迹遗物吗？
+msg_researcher_packer_collected_one,艾琳娜已收下真品「{0}」（封装机材料 1/2），还差真品「{1}」。
+msg_researcher_packer_collected_all,艾琳娜已集齐「古代电池原型图」与「古代冷核注能液」，将于 7 天后来访并交付「古代电池封装机」！
+researcher_packer_collected_accept,太好了！蓝图参数和冷核注能液这下彻底齐了，我这就回研究所着手复原「古代电池封装机」！
+researcher_packer_collected_done,两样关键材料都到手了，我得赶紧回去调试，大约一周后把封装机给你带过来！
+researcher_packer_waiting_1,封装机还在研究所里做最后调试，大概再过 {0} 天就能带给你。
+researcher_packer_waiting_2,今天先顺路看看你柜台上的寒星遗物吧。
+researcher_packer_deliver_1,久等了，店主！我终于把「古代电池封装机」复原出来了。
+researcher_packer_deliver_2,机器已经放你店里了，接上电源放入破损电池（仿品也行）和冷核注能液，就能封装出满电的古代能量电池。
+researcher_packer_deliver_3,要是以后不小心弄丢了，也能去博士那儿补购。今天顺便看看你店里的寒星遗物吧。
 collector_infuser_ask,顺便一提，本小姐最近在家族藏谱里找到了「古代地脉重铸仪」的复原法门——只要你凑齐真品「重铸台核心」和真品「古代聚灵晶露」交给我，我就帮你把这台宝贝做出来！
 collector_infuser_choice_submit,我凑齐了「重铸台核心」和「古代聚灵晶露」（解锁重铸仪）
 collector_infuser_missing,哼，少骗本小姐了，明明还缺其中一件真品嘛！先看看你柜台上别的地脉遗物吧。
@@ -1204,4 +1210,4 @@ collector_infuser_later,切，那你可得加把劲，我先挑挑别的地脉�
 enc_relic_battery_packer_machine_title,古代电池封装机　[特殊装置]
 enc_relic_battery_packer_machine_desc,功能：艾琳娜追加线解锁；通电后放入损坏的古代能源电池（真品与伪造品均可），消耗 1 次「古代冷核注能液」，每 3 晚封装修复为 1 块普通「古代能量电池」（全能模组可缩至 2 晚）。\n介绍：寒星能源工坊的自动化封装产线终端。
 enc_relic_leyline_infuser_machine_title,古代地脉重铸仪　[特殊装置]
-enc_relic_leyline_infuser_machine_desc,功能：伊芙琳追加线解锁；免电 3 合 1 积分重铸，常驻真品「重铸台核心」并消耗「古代聚灵晶露」与 3 件真品遗物，立即炼成 1 件全新真品遗物。\n介绍：以重铸台核心汇聚地脉灵力、将冗余遗物重铸新生的古代炼成仪。
+enc_relic_leyline_infuser_machine_desc,功能：伊芙琳追加线解锁；免电 3 合 1 同阶重铸，常驻真品「重铸台核心」并消耗「古代聚灵晶露」与 3 件同档次真品遗物（不可放残血消耗品），立即炼成 1 件更高档次真品（3 传世换不同传世并附带满 10 晚做旧）；完美核心保底普通品质且有 35% 概率省下晶露。\n介绍：以重铸台核心汇聚地脉灵力、将冗余遗物重铸新生的古代炼成仪。

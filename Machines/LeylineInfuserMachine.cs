@@ -131,13 +131,25 @@ namespace RelicArchive.Machines
 
         public static bool IsValidInputRelic(GameItem item)
         {
-            return item != null
-                && GeneralHelper.IsItemOwned(item)
-                && !item.IsTag("CONTAINER_TAG")
-                && !item.IsGameItemType("MACHINE")
-                && RelicStateHelper.IsRelic(item)
-                && RelicStateHelper.IsAuthentic(item)
-                && RelicCatalog.TryGetRelic(item.identifier, out _);
+            if (item == null
+                || !GeneralHelper.IsItemOwned(item)
+                || item.IsTag("CONTAINER_TAG")
+                || item.IsGameItemType("MACHINE")
+                || !RelicStateHelper.IsRelic(item)
+                || !RelicStateHelper.IsAuthentic(item)
+                || !RelicCatalog.TryGetRelic(item.identifier, out _))
+            {
+                return false;
+            }
+            if (item.IsTag(RelicItemIds.TagUseCharges))
+            {
+                int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(item, RelicStateHelper.GetQuality(item));
+                if (RelicConsumableTargetHelper.GetRemainingCharges(item, maxCharges) < maxCharges)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 
@@ -170,78 +182,81 @@ namespace RelicArchive.Machines
         {
             return LeylineInfuserMachine.IsValidCore(coreSlot?.childItem)
                 && LeylineInfuserMachine.IsValidDew(dewSlot?.childItem)
-                && GetFirstThreeValidInputs().Count >= 3;
+                && FindThreeSameTierInputs(out _).Count >= 3;
         }
 
-        private List<GameItem> GetFirstThreeValidInputs()
+        private List<GameItem> FindThreeSameTierInputs(out RelicTier matchedTier)
         {
-            var result = new List<GameItem>(3);
+            matchedTier = RelicTier.Low;
             List<GameItem> items = inputGrid?.childItems;
             if (items == null)
             {
-                return result;
+                return new List<GameItem>();
             }
-            for (int i = 0; i < items.Count && result.Count < 3; i++)
+
+            var buckets = new Dictionary<RelicTier, List<GameItem>>();
+            for (int i = 0; i < items.Count; i++)
             {
-                if (LeylineInfuserMachine.IsValidInputRelic(items[i]))
+                GameItem item = items[i];
+                if (!LeylineInfuserMachine.IsValidInputRelic(item)
+                    || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
                 {
-                    result.Add(items[i]);
+                    continue;
+                }
+                if (!buckets.TryGetValue(def.Tier, out List<GameItem> list))
+                {
+                    list = new List<GameItem>(3);
+                    buckets[def.Tier] = list;
+                }
+                if (list.Count < 3)
+                {
+                    list.Add(item);
+                    if (list.Count == 3)
+                    {
+                        matchedTier = def.Tier;
+                        return list;
+                    }
                 }
             }
-            return result;
+
+            return new List<GameItem>();
         }
 
-        private static int GetItemScore(GameItem item, RelicDefinition def)
+        private static RelicTier GetOutputTierForInput(RelicTier inputTier)
         {
-            if (item == null || def == null)
+            switch (inputTier)
             {
-                return 1;
-            }
-            if (item.IsTag(RelicItemIds.TagUseCharges))
-            {
-                int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(item, RelicStateHelper.GetQuality(item));
-                int remaining = RelicConsumableTargetHelper.GetRemainingCharges(item, maxCharges);
-                if (remaining < maxCharges)
-                {
-                    return 1;
-                }
-            }
-            switch (def.Tier)
-            {
-                case RelicTier.Low: return 1;
-                case RelicTier.Mid: return 2;
-                case RelicTier.High: return 3;
-                case RelicTier.Top: return 4;
-                default: return 1;
+                case RelicTier.Low: return RelicTier.Mid;
+                case RelicTier.Mid: return RelicTier.High;
+                case RelicTier.High: return RelicTier.Top;
+                case RelicTier.Top: return RelicTier.Top;
+                default: return RelicTier.Mid;
             }
         }
 
-        private static RelicQuality RollOutputQuality(RelicTier tier, bool perfectCore, bool forcePerfectHigh)
+        private static string GetTierDisplayName(RelicTier tier)
+        {
+            switch (tier)
+            {
+                case RelicTier.Low: return LocUtil.Get("tier_low", "凡品");
+                case RelicTier.Mid: return LocUtil.Get("tier_mid", "精良");
+                case RelicTier.High: return LocUtil.Get("tier_high", "珍稀");
+                case RelicTier.Top: return LocUtil.Get("tier_top", "传世");
+                default: return LocUtil.Get("tier_low", "凡品");
+            }
+        }
+
+        private static RelicQuality RollOutputQuality(RelicTier tier, bool perfectCore)
         {
             if (tier == RelicTier.Top)
             {
                 return RelicQuality.Normal;
             }
-            if (forcePerfectHigh)
-            {
-                return RelicQuality.Perfect;
-            }
             if (perfectCore)
-            {
-                return UnityEngine.Random.Range(0, 100) < 45 ? RelicQuality.Perfect : RelicQuality.Normal;
-            }
-
-            RelicDropTable.GetQualityProbabilities(false, out int damagedPct, out int normalPct, out _);
-            int roll = UnityEngine.Random.Range(0, 100);
-            if (roll < damagedPct)
-            {
-                return RelicQuality.Damaged;
-            }
-            if (roll < damagedPct + normalPct)
             {
                 return RelicQuality.Normal;
             }
-            return RelicQuality.Perfect;
+            return UnityEngine.Random.Range(0, 100) < 50 ? RelicQuality.Damaged : RelicQuality.Normal;
         }
 
         private static RelicDefinition PickOutputDefinition(
@@ -326,7 +341,7 @@ namespace RelicArchive.Machines
 
                 GameItem core = coreSlot?.childItem;
                 GameItem dew = dewSlot?.childItem;
-                List<GameItem> inputs = GetFirstThreeValidInputs();
+                List<GameItem> inputs = FindThreeSameTierInputs(out RelicTier matchedTier);
 
                 if (!LeylineInfuserMachine.IsValidCore(core)
                     || !LeylineInfuserMachine.IsValidDew(dew)
@@ -337,7 +352,6 @@ namespace RelicArchive.Machines
                     return;
                 }
 
-                int totalScore = 0;
                 int iceCount = 0;
                 int earthCount = 0;
                 var excludedIds = new HashSet<string>();
@@ -349,7 +363,6 @@ namespace RelicArchive.Machines
                     {
                         continue;
                     }
-                    totalScore += GetItemScore(inp, def);
                     excludedIds.Add(def.Id);
                     if (def.Category == RelicCategory.TechIce)
                     {
@@ -371,44 +384,9 @@ namespace RelicArchive.Machines
                     lockedCategory = RelicCategory.HistoryEarth;
                 }
 
-                RelicTier outputTier;
-                bool forcePerfectHigh = false;
-                bool preferUncollectedTop = false;
-                int initialAgingNights = 0;
-
-                if (totalScore <= 4)
-                {
-                    outputTier = RelicTier.Mid;
-                }
-                else if (totalScore <= 7)
-                {
-                    outputTier = RelicTier.High;
-                }
-                else if (totalScore == 8)
-                {
-                    if (UnityEngine.Random.Range(0, 100) < 60)
-                    {
-                        outputTier = RelicTier.High;
-                        forcePerfectHigh = true;
-                    }
-                    else
-                    {
-                        outputTier = RelicTier.Top;
-                    }
-                }
-                else if (totalScore == 9)
-                {
-                    outputTier = RelicTier.Top;
-                }
-                else
-                {
-                    outputTier = RelicTier.Top;
-                    preferUncollectedTop = true;
-                    if (totalScore >= 12)
-                    {
-                        initialAgingNights = RelicStateHelper.MaxAgingNights;
-                    }
-                }
+                RelicTier outputTier = GetOutputTierForInput(matchedTier);
+                bool preferUncollectedTop = matchedTier == RelicTier.Top;
+                int initialAgingNights = matchedTier == RelicTier.Top ? RelicStateHelper.MaxAgingNights : 0;
 
                 bool perfectCore = RelicStateHelper.GetQuality(core) == RelicQuality.Perfect;
                 RelicDefinition picked = PickOutputDefinition(outputTier, lockedCategory, excludedIds, preferUncollectedTop);
@@ -434,7 +412,7 @@ namespace RelicArchive.Machines
                     RelicConsumableTargetHelper.ConsumeCharge(dew);
                 }
 
-                RelicQuality outQuality = RollOutputQuality(outputTier, perfectCore, forcePerfectHigh);
+                RelicQuality outQuality = RollOutputQuality(outputTier, perfectCore);
                 GameItem spawned = ItemSpawner.Spawn(picked.Id);
                 if (spawned != null)
                 {
@@ -485,11 +463,11 @@ namespace RelicArchive.Machines
             bool hasCore = LeylineInfuserMachine.IsValidCore(core);
             GameItem dew = dewSlot?.childItem;
             bool hasDew = LeylineInfuserMachine.IsValidDew(dew);
-            List<GameItem> inputs = GetFirstThreeValidInputs();
+            List<GameItem> inputs = FindThreeSameTierInputs(out RelicTier matchedTier);
 
             string header = LocUtil.Get(
                 "machine_leyline_infuser_header",
-                "免电 3 合 1 积分重铸（消耗前 3 件真品遗物与 1 次晶露）");
+                "免电 3 合 1 同阶重铸（消耗 3 件同档次真品与 1 次晶露）");
 
             if (!hasCore)
             {
@@ -505,21 +483,13 @@ namespace RelicArchive.Machines
 
             if (inputs.Count < 3)
             {
-                statusText.SetText(header + "\n" + LocUtil.Format(
+                statusText.SetText(header + "\n" + LocUtil.Get(
                     "machine_leyline_infuser_notarget",
-                    "待机: 请至少放入 3 件真品遗物（当前 {0}/3）",
-                    inputs.Count));
+                    "待机: 请放入 3 件同档次真品遗物"));
                 return;
             }
 
-            int score = 0;
-            for (int i = 0; i < 3; i++)
-            {
-                if (RelicCatalog.TryGetRelic(inputs[i].identifier, out RelicDefinition def))
-                {
-                    score += GetItemScore(inputs[i], def);
-                }
-            }
+            RelicTier outputTier = GetOutputTierForInput(matchedTier);
             int dewCharges = RelicConsumableTargetHelper.GetRemainingCharges(dew);
             string coreNote = RelicStateHelper.GetQuality(core) == RelicQuality.Perfect
                 ? LocUtil.Get("machine_leyline_infuser_perfect_core", "（完美核心加成中）")
@@ -527,8 +497,9 @@ namespace RelicArchive.Machines
 
             statusText.SetText(header + "\n" + LocUtil.Format(
                 "machine_leyline_infuser_ready",
-                "就绪: 预计积分 {0} | 晶露剩余 {1} 次 {2}",
-                score,
+                "就绪: 3 件[{0}] → 1 件[{1}] | 晶露剩余 {2} 次 {3}",
+                GetTierDisplayName(matchedTier),
+                GetTierDisplayName(outputTier),
                 dewCharges,
                 coreNote));
         }

@@ -27,6 +27,9 @@ namespace RelicArchive.Story
         private const string ResearcherGiftedEncyclopediaKey = "researcher_gifted_encyclopedia";
         private const string FabricatorUnlockedKey = "fabricator_unlocked";
         private const string BatteryPackerUnlockedKey = "battery_packer_unlocked";
+        private const string ResearcherSoldBlueprintKey = "researcher_sold_blueprint";
+        private const string ResearcherSoldBatteryJuiceKey = "researcher_sold_battery_juice";
+        private const string ResearcherPackerReadyDayKey = "researcher_packer_ready_day";
         private const string LeylineInfuserUnlockedKey = "leyline_infuser_unlocked";
 
         public static int GetCollectorStage() => Math.Clamp(RelicSaveData.GetInt(CollectorStageKey, 0), 0, 3);
@@ -71,6 +74,15 @@ namespace RelicArchive.Story
 
         public static bool IsBatteryPackerUnlocked() => RelicSaveData.GetBool(BatteryPackerUnlockedKey, false);
         public static void UnlockBatteryPacker() => RelicSaveData.SetBool(BatteryPackerUnlockedKey, true);
+
+        public static bool HasResearcherSoldBlueprint() => RelicSaveData.GetBool(ResearcherSoldBlueprintKey, false);
+        public static void MarkResearcherSoldBlueprint() => RelicSaveData.SetBool(ResearcherSoldBlueprintKey, true);
+
+        public static bool HasResearcherSoldBatteryJuice() => RelicSaveData.GetBool(ResearcherSoldBatteryJuiceKey, false);
+        public static void MarkResearcherSoldBatteryJuice() => RelicSaveData.SetBool(ResearcherSoldBatteryJuiceKey, true);
+
+        public static int GetResearcherPackerReadyDay() => RelicSaveData.GetInt(ResearcherPackerReadyDayKey, -1);
+        public static void SetResearcherPackerReadyDay(int day) => RelicSaveData.SetInt(ResearcherPackerReadyDayKey, day);
 
         public static bool IsLeylineInfuserUnlocked() => RelicSaveData.GetBool(LeylineInfuserUnlockedKey, false);
         public static void UnlockLeylineInfuser() => RelicSaveData.SetBool(LeylineInfuserUnlockedKey, true);
