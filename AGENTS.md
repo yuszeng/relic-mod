@@ -5,6 +5,7 @@
 - **加载方式**：`Textures/Items/{spriteKey}.png` 由 `ModContext.ApplySpriteWithFallback` 优先加载；每张 PNG 为单个静态精灵（不是多帧雪碧图）。代码中的 `gridWidth` / `gridHeight` 必须与 PNG 尺寸除以 `16` 一致。
 - **旧存档贴图兼容**：原版 `SaveManager.Load` 会用旧存档的 `spriteAtlasPath` / `spritePath` 覆盖物品，但不会重置 `useSpriteFromMod`。为已有物品补加新 PNG 时，必须在 `RelicItemModule.NormalizeSavedModSprite` 中（且当 `identifier != spriteKey` 时显式处理）将旧路径切回模组贴图，避免读档出现 `unknownSprite` 错误。
 - **仿原版改图/换色**：以 `vanilla_assets/items/` 中对应原版贴图为底图，严格保留原版像素尺寸、外轮廓、金手指/引脚与明暗层次，仅替换主体配色（如寒星冰青色、地脉琥珀古铜色，集成芯片采用平滑渐变过渡）。
+- **NPC 立绘出图规范**：详见 `docs/art/NPC_PORTRAIT_GUIDE.md`（新建角色严格垫 2 张图：画风锚点 `relic_npc_sylvie.png` / `relic_npc_ruby.png` + 1 张原版服饰参考；表情/换魂变体严格只垫 1 张本尊图；`768×768` 透明底、底边对齐、顶部留白约 `28%`）。
 - **预览对比图**：向用户展示像素图对比时使用 `NEAREST` 最近邻放大；更新预览图时更换文件名，避免界面按同路径缓存旧图。
 
 ## 2. 构建、扫描与部署规则
