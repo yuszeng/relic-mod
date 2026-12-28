@@ -1223,8 +1223,11 @@ guide_relic_btn_copy_diag,Copy Diagnostics
 msg_diagnostics_copied,Diagnostics copied to clipboard. You can paste it directly for feedback!
 network_starter_pack_title,Relic Starter Pack (Cutter + Block Sign)
 network_starter_pack_desc,"Purchase your first Relic Cutter and Sealed Block Neon Sign to kick off relic excavation and block sourcing; once unlocked, replacements can also be bought from the Doctor."
+network_starter_pack_already,Relic Starter Pack already purchased.
+network_miner_unlock_already,Expedition crew contact already established.
 network_miner_upgrade_1_title,Expedition Upgrade Lv.1: Heavy Gear
 network_miner_upgrade_1_desc,"Equip the 8842 crew with heavy icebreakers and deep-core drills. Heavy squads deliver 5-7 blocks per run (no Grade 1 blocks, guaranteed at least 1 Grade 3+ block)."
+network_miner_upgrade_1_already,Heavy expedition gear already unlocked.
 network_miner_upgrade_2_title,Expedition Upgrade Lv.2: Abyss Task Force
 network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 5-7 blocks per run (no Grade 1 blocks, boosted Grade 4 odds, guaranteed at least 2 Grade 4 blocks)."
 phone_miner_ask_abyss,"Good to hear from a regular. Standard squad, heavy crew, or should we deploy the Abyss Task Force?"

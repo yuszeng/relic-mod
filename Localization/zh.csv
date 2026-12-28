@@ -1228,8 +1228,11 @@ guide_relic_btn_copy_diag,复制诊断信息
 msg_diagnostics_copied,诊断信息已复制到剪贴板，可直接粘贴反馈！
 network_starter_pack_title,遗物起步套组（切开机 + 封块灯牌）
 network_starter_pack_desc,购置第一台「遗物切开机」与「封块霓虹灯牌」，正式开启遗物发掘与封存块收购渠道；解锁后亦可在博士处复购补买。
+network_starter_pack_already,已购入遗物起步套组。
+network_miner_unlock_already,已打通遗物勘探队联络线。
 network_miner_upgrade_1_title,探险队升级 Lv.1：重装勘探装备
 network_miner_upgrade_1_desc,为 8842 勘探队配发重型破冰与深层钻探装备。派遣重装编队单趟带回 5-7 块（剔除 1 阶浅层块，保底至少 1 块 3 阶及以上）。
+network_miner_upgrade_1_already,已完成重装勘探装备升级。
 network_miner_upgrade_2_title,探险队升级 Lv.2：深渊特遣编队
 network_miner_upgrade_2_desc,组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 5-7 块（剔除 1 阶浅层块，大幅提升 4 阶权重，保底至少 2 块 4 阶封存块）。
 phone_miner_ask_abyss,老主顾了，这趟派普通小队、重装编队，还是直接出动深渊特遣编队？

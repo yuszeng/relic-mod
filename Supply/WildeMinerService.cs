@@ -187,7 +187,7 @@ namespace RelicArchive.Supply
                         prerequisites: null,
                         cooldownDays: 0,
                         subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
-                        alreadyBought: null,
+                        alreadyBought: () => LocUtil.Get("network_starter_pack_already", "已购入遗物起步套组。"),
                         recommended: true);
 
                     ModHelper.AddNetworkUpgrade(
@@ -200,10 +200,10 @@ namespace RelicArchive.Supply
                         onUnlock: OnMinerNetworkUnlocked,
                         tab: null,
                         iconKey: modId + ":relic_network_miner",
-                        prerequisites: null,
+                        prerequisites: new[] { StarterPackUpgradeId },
                         cooldownDays: 0,
                         subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
-                        alreadyBought: null,
+                        alreadyBought: () => LocUtil.Get("network_miner_unlock_already", "已打通遗物勘探队联络线。"),
                         recommended: true);
 
                     ModHelper.AddNetworkUpgrade(
@@ -219,7 +219,7 @@ namespace RelicArchive.Supply
                         prerequisites: new[] { MinerUnlockUpgradeId },
                         cooldownDays: 0,
                         subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
-                        alreadyBought: null,
+                        alreadyBought: () => LocUtil.Get("network_miner_upgrade_1_already", "已完成重装勘探装备升级。"),
                         recommended: false);
 
                     ModHelper.AddNetworkUpgrade(
@@ -246,9 +246,37 @@ namespace RelicArchive.Supply
                 }
             }
 
+            // alreadyBought 仅提供已购文案；IsUnlocked / 前置校验只认内部 state==2。
+            // 旧存档需在注册后静默补记，避免重复扣钱，并让后续阶梯前置生效。
+            BackfillLegacyNetworkUnlocks();
+
             if (ModHelper.IsNetworkUpgradeUnlocked(MinerUnlockUpgradeId))
             {
                 EnsurePhoneClientRegistered();
+            }
+        }
+
+        /// <summary>
+        /// 将旧存档已满足的起步套组 / 重装编队条件静默写入人脉解锁列表，不触发发物品回调。
+        /// </summary>
+        private static void BackfillLegacyNetworkUnlocks()
+        {
+            try
+            {
+                if (IsStarterUnlocked() && !ModHelper.IsNetworkUpgradeUnlocked(StarterPackUpgradeId))
+                {
+                    NetworkUpgrade.MarkUnlockedSilently(StarterPackUpgradeId);
+                    RelicSaveData.SetBool(StarterUnlockedKey, true);
+                }
+
+                if (HasMinerUpgrade1() && !ModHelper.IsNetworkUpgradeUnlocked(MinerUpgrade1Id))
+                {
+                    NetworkUpgrade.MarkUnlockedSilently(MinerUpgrade1Id);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("WildeMinerService BackfillLegacyNetworkUnlocks failed: " + ex);
             }
         }
 
