@@ -214,7 +214,7 @@ namespace RelicArchive.Machines
             GameSlotInventory batterySlot = new GameSlotInventory();
             GameGridInventory chamberGrid = new GameGridInventory(GridW, GridH);
             GameSlotInventory noteSlot = new GameSlotInventory();
-            MachineryText statusText = new MachineryText(null, 6, TMPro.HorizontalAlignmentOptions.Left, false).SetFillWidth(false);
+            MachineryText statusText = new MachineryText();
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.PowerPanel(batterySlot),

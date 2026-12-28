@@ -122,16 +122,17 @@ namespace RelicArchive.Story
             RelicSaveData.SetString(SpriteNameKey, spriteName);
             StoreClient client = CreateShell(OfferClientId, name, isUpper, spriteName);
 
-            RelicDefinition targetDef = RollConsignTarget();
-            RelicQuality expectedQuality = UnityEngine.Random.Range(0, 100) < 35
+            int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            RelicDefinition targetDef = RollConsignTarget(day);
+            int perfectChance = day >= 50 ? 65 : (day >= 20 ? 50 : 35);
+            RelicQuality expectedQuality = UnityEngine.Random.Range(0, 100) < perfectChance
                 ? RelicQuality.Perfect
                 : RelicQuality.Normal;
 
             string targetName = LocUtil.Get($"item_{targetDef.Id}_name", targetDef.Id);
             string qualityLabel = RelicStateHelper.GetQualityDisplay(expectedQuality);
             int expectedValue = ComputeExpectedValue(targetDef, expectedQuality);
-            int fee = Math.Max(60, (int)Math.Round(expectedValue * 0.25, MidpointRounding.AwayFromZero));
-            int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            int fee = Math.Max(120, (int)Math.Round(expectedValue * 0.35, MidpointRounding.AwayFromZero));
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
@@ -216,7 +217,7 @@ namespace RelicArchive.Story
             string targetName = LocUtil.Get($"item_{targetDef.Id}_name", targetDef.Id);
             string qualityLabel = RelicStateHelper.GetQualityDisplay(expectedQuality);
             int expectedValue = ComputeExpectedValue(targetDef, expectedQuality);
-            int fee = Math.Max(60, (int)Math.Round(expectedValue * 0.25, MidpointRounding.AwayFromZero));
+            int fee = Math.Max(120, (int)Math.Round(expectedValue * 0.35, MidpointRounding.AwayFromZero));
             int damagedCompensation = Math.Max(60, (int)Math.Round(expectedValue * 0.50, MidpointRounding.AwayFromZero));
             int lostCompensation = Math.Max(150, (int)Math.Round(expectedValue * 1.50, MidpointRounding.AwayFromZero));
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
@@ -437,9 +438,10 @@ namespace RelicArchive.Story
             return client;
         }
 
-        private static RelicDefinition RollConsignTarget()
+        private static RelicDefinition RollConsignTarget(int day)
         {
-            RelicTier desiredTier = UnityEngine.Random.Range(0, 100) < 50
+            int midChance = day >= 50 ? 10 : (day >= 20 ? 25 : 50);
+            RelicTier desiredTier = UnityEngine.Random.Range(0, 100) < midChance
                 ? RelicTier.Mid
                 : RelicTier.High;
             var pool = new List<RelicDefinition>();
@@ -503,7 +505,7 @@ namespace RelicArchive.Story
                 string title = LocUtil.Get("item_consign_slip_title", "代切委托单");
                 string body = LocUtil.Format(
                     "item_consign_slip_body",
-                    "委托遗物：{0}\n约定成色：{1}\n取货日期：第 {2} 天（2 天后）\n约定手工费：{3} 信用点\n\n※ 切坏须交还残件并赔 50%，遗失按 150% 赔偿。",
+                    "委托遗物：{0}\n约定成色：{1}\n取货日期：第 {2} 天（2 天后）\n约定手工费：{3} 信用点\n\n※ 若切坏，请务必保留并交还残件（赔 50%）；丢弃或遗失按 150% 赔偿。",
                     targetName,
                     qualityLabel,
                     dueDay,

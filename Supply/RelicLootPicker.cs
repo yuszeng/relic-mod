@@ -32,16 +32,16 @@ namespace RelicArchive.Supply
             switch (channel)
             {
                 case SupplyChannel.WildeMinerAbyss:
-                    // 深渊特遣编队：0% / 10% / 35% / 55%
-                    if (roll < 10) return SealedGrade.Grade2;
-                    if (roll < 45) return SealedGrade.Grade3;
+                    // 深渊特遣编队：0% / 5% / 30% / 65%（绝对 4 阶顶配渠道）
+                    if (roll < 5) return SealedGrade.Grade2;
+                    if (roll < 35) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
 
                 case SupplyChannel.WildeMinerHeavy:
-                    // 重装运载编队：10% / 35% / 35% / 20%（保留 1 阶便于刷低中阶材料与补图鉴）
+                    // 重装运载编队：10% / 30% / 38% / 22%（保留 1 阶便于刷低中阶材料与补图鉴）
                     if (roll < 10) return SealedGrade.Grade1;
-                    if (roll < 45) return SealedGrade.Grade2;
-                    if (roll < 80) return SealedGrade.Grade3;
+                    if (roll < 40) return SealedGrade.Grade2;
+                    if (roll < 78) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
 
                 case SupplyChannel.WildeMiner:
@@ -52,11 +52,31 @@ namespace RelicArchive.Supply
                     return SealedGrade.Grade4;
 
                 case SupplyChannel.Excavator:
-                    // 遗物挖掘师（周三/灯牌）：35% / 35% / 25% / 5%
+                {
+                    // 遗物挖掘师（灯牌）：随天数提升高阶封存块概率
+                    int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+                    if (day >= 50)
+                    {
+                        // 10% / 25% / 40% / 25%
+                        if (roll < 10) return SealedGrade.Grade1;
+                        if (roll < 35) return SealedGrade.Grade2;
+                        if (roll < 75) return SealedGrade.Grade3;
+                        return SealedGrade.Grade4;
+                    }
+                    if (day >= 20)
+                    {
+                        // 20% / 30% / 35% / 15%
+                        if (roll < 20) return SealedGrade.Grade1;
+                        if (roll < 50) return SealedGrade.Grade2;
+                        if (roll < 85) return SealedGrade.Grade3;
+                        return SealedGrade.Grade4;
+                    }
+                    // 前期：35% / 35% / 25% / 5%
                     if (roll < 35) return SealedGrade.Grade1;
                     if (roll < 70) return SealedGrade.Grade2;
                     if (roll < 95) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
+                }
 
                 default:
                     // 拾荒客：52% / 35% / 11% / 2%
@@ -68,20 +88,24 @@ namespace RelicArchive.Supply
         }
 
         /// <summary>
-        /// 按勘探队档位抽取单趟产量：普通/深渊 3~5 块，重装运载 6~8 块。
+        /// 按勘探队档位抽取单趟产量：普通 4~5 块，重装运载 7~9 块，深渊特遣 4~6 块。
         /// </summary>
         public static int PickMinerYieldCount(int tier)
         {
             int roll = Rng.Next(100);
             if (tier == 1)
             {
-                if (roll < 35) return 6;
-                if (roll < 80) return 7;
-                return 8;
+                if (roll < 35) return 7;
+                if (roll < 80) return 8;
+                return 9;
             }
-            if (roll < 35) return 3;
-            if (roll < 80) return 4;
-            return 5;
+            if (tier == 2)
+            {
+                if (roll < 35) return 4;
+                if (roll < 80) return 5;
+                return 6;
+            }
+            return roll < 60 ? 4 : 5;
         }
 
         public static bool RollPercent(int percent)

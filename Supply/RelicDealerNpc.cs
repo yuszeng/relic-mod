@@ -113,7 +113,7 @@ namespace RelicArchive.Supply
             client.isBargainAvailable = true;
             client.acceptRetailMarkup = false;
 
-            int count = UnityEngine.Random.Range(2, 5);
+            int count = RollStockCount();
             client.mainDialogue
                 .SetText(displayName, greeting)
                 .NextDialogue()
@@ -155,7 +155,7 @@ namespace RelicArchive.Supply
             client.isBargainAvailable = true;
             client.acceptRetailMarkup = false;
 
-            int count = UnityEngine.Random.Range(2, 5);
+            int count = RollStockCount();
             client.mainDialogue
                 .SetText(displayName, greeting)
                 .NextDialogue()
@@ -183,25 +183,28 @@ namespace RelicArchive.Supply
                 return;
             }
 
+            bool bringMaterial = UnityEngine.Random.Range(0, 100) < (isShady ? 30 : 50);
+            var usedIds = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < count; i++)
             {
-                bool forceAuthenticMaterial = !isShady && i == 0 && UnityEngine.Random.Range(0, 100) < 40;
-                GameItem item = SpawnDealerRelic(isShady, forceAuthenticMaterial);
+                bool spawnMaterialSlot = bringMaterial && i == 0;
+                GameItem item = SpawnDealerRelic(isShady, spawnMaterialSlot, usedIds);
                 if (item != null)
                 {
+                    usedIds.Add(item.identifier);
                     PlayerStore.Instance.AddDirectSellingItemToTable(item);
                 }
             }
         }
 
-        private static GameItem SpawnDealerRelic(bool isShady, bool forceAuthenticMaterial = false)
+        private static GameItem SpawnDealerRelic(bool isShady, bool spawnMaterialSlot, HashSet<string> usedIds)
         {
-            RelicDefinition def = forceAuthenticMaterial ? PickCoreMaterialDefinition() : null;
+            RelicDefinition def = spawnMaterialSlot
+                ? PickCoreMaterialDefinition()
+                : PickDefinitionByTier(PickTier(isShady), allowCoreMaterial: false, usedIds);
             if (def == null)
             {
-                forceAuthenticMaterial = false;
-                RelicTier tier = PickTier(isShady);
-                def = PickDefinitionByTier(tier);
+                def = PickDefinitionByTier(PickTier(isShady), allowCoreMaterial: false, usedIds);
             }
             if (def == null)
             {
@@ -214,17 +217,15 @@ namespace RelicArchive.Supply
                 return null;
             }
 
-            RelicQuality realQuality = forceAuthenticMaterial
-                ? PickAuthenticQuality()
-                : PickRealQuality(def, isShady);
+            RelicQuality realQuality = PickRealQuality(def, isShady);
             int agingNights = (!item.IsTag(RelicItemIds.TagUseCharges) && UnityEngine.Random.Range(0, 100) < (isShady ? 15 : 22))
                 ? UnityEngine.Random.Range(1, 4)
                 : 0;
 
             RelicStateHelper.ApplyState(item, def, realQuality, agingNights);
 
-            // 不诚实贩子高概率给残缺/仿制遗物贴假标签；诚实贩子偶有眼拙看走眼的情况（定向材料位不贴假标签）
-            if (!forceAuthenticMaterial && ShouldApplyFakeLabel(def, realQuality, isShady))
+            // 不诚实贩子高概率给残缺/仿制遗物贴假标签；诚实贩子偶有眼拙看走眼的情况
+            if (ShouldApplyFakeLabel(def, realQuality, isShady))
             {
                 RelicQuality fakeQuality = PickFakeDisplayQuality(def, realQuality, isShady);
                 if (fakeQuality != realQuality)
@@ -254,19 +255,45 @@ namespace RelicArchive.Supply
             return item;
         }
 
+        private static int RollStockCount()
+        {
+            int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            if (today >= 60) return UnityEngine.Random.Range(4, 7);
+            if (today >= 30) return UnityEngine.Random.Range(3, 6);
+            return UnityEngine.Random.Range(2, 5);
+        }
+
         private static RelicTier PickTier(bool isShady)
         {
             int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-            bool allowHigh = today >= HighTierUnlockDay;
             int roll = UnityEngine.Random.Range(0, 100);
 
             if (isShady)
             {
+                if (today >= 40)
+                {
+                    if (roll < 30) return RelicTier.Low;
+                    if (roll < 80) return RelicTier.Mid;
+                    return RelicTier.High;
+                }
+                bool allowHigh = today >= HighTierUnlockDay;
                 if (roll < 50) return RelicTier.Low;
                 if (roll < 85 || !allowHigh) return RelicTier.Mid;
                 return RelicTier.High;
             }
 
+            if (today >= 50)
+            {
+                if (roll < 30) return RelicTier.Low;
+                if (roll < 85) return RelicTier.Mid;
+                return RelicTier.High;
+            }
+            if (today >= 20)
+            {
+                if (roll < 45) return RelicTier.Low;
+                if (roll < 90) return RelicTier.Mid;
+                return RelicTier.High;
+            }
             if (roll < 75) return RelicTier.Low;
             return RelicTier.Mid;
         }
@@ -285,15 +312,7 @@ namespace RelicArchive.Supply
             return pool.Count > 0 ? pool[UnityEngine.Random.Range(0, pool.Count)] : null;
         }
 
-        private static RelicQuality PickAuthenticQuality()
-        {
-            int roll = UnityEngine.Random.Range(0, 100);
-            if (roll < 30) return RelicQuality.Damaged;
-            if (roll < 88) return RelicQuality.Normal;
-            return RelicQuality.Perfect;
-        }
-
-        private static RelicDefinition PickDefinitionByTier(RelicTier tier)
+        private static RelicDefinition PickDefinitionByTier(RelicTier tier, bool allowCoreMaterial, HashSet<string> usedIds)
         {
             List<RelicDefinition> pool = new List<RelicDefinition>();
             for (int i = 0; i < RelicCatalog.Relics.Count; i++)
@@ -302,7 +321,9 @@ namespace RelicArchive.Supply
                 if (def != null
                     && def.Tier == tier
                     && def.Tier != RelicTier.Top
-                    && def.Role != RelicRole.Consumable)
+                    && def.Role != RelicRole.Consumable
+                    && (allowCoreMaterial || def.Role != RelicRole.CoreMaterial)
+                    && (usedIds == null || !usedIds.Contains(def.Id)))
                 {
                     pool.Add(def);
                 }
@@ -314,8 +335,10 @@ namespace RelicArchive.Supply
                 {
                     RelicDefinition def = RelicCatalog.Relics[i];
                     if (def != null
-                        && def.Tier == RelicTier.Low
-                        && def.Role != RelicRole.Consumable)
+                        && def.Tier != RelicTier.Top
+                        && def.Role != RelicRole.Consumable
+                        && (allowCoreMaterial || def.Role != RelicRole.CoreMaterial)
+                        && (usedIds == null || !usedIds.Contains(def.Id)))
                     {
                         pool.Add(def);
                     }

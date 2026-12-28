@@ -152,9 +152,10 @@ item_relic_earth_lost_crown_flavor,Soot clings permanently to its gold filigree�
 
 npc_relic_excavator_name,Relic Excavator
 npc_relic_excavator_greet,Just pried a few sealed blocks out of the old-world strata—take your pick.
-npc_relic_excavator_offer,No need to buy the whole lot—pick whichever blocks you like.
+npc_relic_excavator_offer,Been sealed up for ages—might make you rich, might be scrap. Your call.
 network_relic_group_title,Relic Expedition
-network_miner_unlock_title,Expedition Crew Contact (Call 8842)
+network_relic_setup_group_title,Relic Workshop
+network_miner_unlock_title,Expedition Crew Contact
 network_miner_unlock_desc,Establish contact with Wilde's old-world relic expedition crew. Grants the Calling Card; dial 8842 to dispatch teams to Froststar & Leyline ruins. Upgrade to higher-tier squads via Wilde's network.
 npc_relic_miner_crew_name,Relic Expedition Crew
 phone_miner_cooldown,The crew just got back from the ruins and is still resupplying. Call back in {0} day(s).
@@ -164,8 +165,8 @@ phone_miner_intro2,We run salvage into the Froststar abyss and Leyline depths. P
 phone_miner_regular1,Hey again. Looking for another ruin haul?
 phone_miner_ask,So, want us to send a squad out?
 phone_miner_ask_heavy,Good to hear from a regular. Standard squad, or should we roll out the heavy haul crew?
-phone_miner_choice_hire,Send a standard squad for {0} credits (3-5 blocks, 2-day delivery).
-phone_miner_choice_hire_heavy,Send the heavy haul crew for {0} credits (6-8 bulk blocks, 2-day delivery).
+phone_miner_choice_hire,Send a standard squad for 4-5 blocks ({0} credits, 2-day delivery).
+phone_miner_choice_hire_heavy,Send the heavy crew for 7-9 blocks ({0} credits, 2-day delivery).
 phone_miner_choice_hangup,Nothing for now. Hanging up.
 phone_miner_no_cash,You don't have {0} credits on hand, boss. Call back when you've got it.
 phone_miner_hired_ok,Got it. Squad's heading out now—delivery in two days.
@@ -252,7 +253,7 @@ item_relic_repaired_neural_module_name,Ancient Omni System Module
 item_relic_repaired_neural_module_desc,A restored old-world neural bridge module compatible with any universal module bay: +50% Performance, +50% Efficiency, +50% Quality.
 item_relic_repaired_neural_module_flavor,Micro-fins and gold contacts hum back to life, far surpassing wasteland mods.
 tt_relic_repair_comp,With 5 genuine components and 5 genuine metal parts:\ndrag onto (or from) a Damaged Ancient Energy Cell\nor Damaged Ancient Omni-Module to repair.
-tt_relic_repair_battery,Repair with 5 genuine components & 5 metal parts:\ninto a 300 kJ Ancient Energy Battery\n(20 kW output, +6 kJ/night self-charge).
+tt_relic_repair_battery,Repair with 5 genuine components & 5 metal parts:\ninto an Ancient Energy Battery (20 kW output)\nDamaged/Fake 240kJ (+4/night) | Normal 300kJ (+6) | Perfect 360kJ (+8).
 tt_relic_repair_module,Repair with 5 genuine components & 5 metal parts:\ninto an Ancient Omni-System Module\n(+50% performance / efficiency / quality).
 item_relic_chip_hydroreed_filter_name,3D Printer Chip (Hydroreed Filter)
 item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. Insert into the 3D Printer to print a Hydroreed Filter.
@@ -283,7 +284,7 @@ npc_stubborn_tycoon_name,Roland
 cfg_machine_restoration_unlock_cost,Wilde Restoration Unlock Cost
 cfg_machine_fabricator_unlock_cost,Sam Fabricator Unlock Cost
 network_restoration_unlock_title,Relic Restoration & Aging Channel
-network_restoration_unlock_desc,Unlock the relic restoration line. Grants Cutter, Refurbish, Aging machines and the Relic Guide on unlock; lost items can be rebought from the Inventor.
+network_restoration_unlock_desc,Unlock the relic restoration line. Grants Refurbish and Aging machines on unlock; lost items can be rebought from the Inventor.
 
 item_relic_ancient_soul_dice_name,Ancient Swap Dice
 item_relic_ancient_soul_dice_desc,A mysterious die engraved with swap runes, paired with an ancient stone shaker cup. An illicit old-world lab toy that triggers bizarre reactions with whoever is nearby.
@@ -373,13 +374,16 @@ researcher_stage_label_1,深入研究
 researcher_stage_label_2,古代技术
 researcher_stage0_greet,（她推了推鼻梁上的黑框眼镜，神情紧绷地打量着四周。）\n抱歉，我是周三例行过来采集旧时代科技样本的研究员。我随身带着高精度鉴定机，店里如果有冰块里切出来的科技遗物，只要是真品我都会按研究预算收下。
 researcher_stage0,研究所那边的老设备太缺乏有效对照组了，只有封存在极寒冰层里的旧时代零件才足够完整。\n【{0}任务】目前急需真品「{1}」作为对照样本，拜托你帮我留意一下。
-researcher_stage0_ask,最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，我也顺便看看你柜台上有没其他寒星遗迹零件。
-researcher_stage1_greet,（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，露出的眉眼比上次柔和好看得多。）\n周三好，店主。上次你提供的样本数据比研究所预期的还要干净，让我少熬了好几个通宵呢。
+researcher_stage0_ask,最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，就先帮我留着吧。
+researcher_stage0_ask_2,不急着今天交，下周我再来取。既然来了，我也顺便看看你柜台上的其他寒星遗迹零件。
+researcher_stage1_greet,（她今天似乎没那么拘谨了，合上随身的实验记录本收进包里，露出的眉眼比上次柔和好看得多。）\n周三好，店主。上次你提供的样本数据比研究所预期的还要干净，让我少熬了好几个通宵呢。
 researcher_stage1,说起来，每次来你这儿挑样本，总比在研究所里被一帮老学究盯着写报告自在多了。\n【{0}任务】这周我需要真品「{1}」，要是柜台上有其他寒星遗迹遗物我也会一并看看。
-researcher_stage1_ask,接下来我需要一件货真价实的「{0}」做深入对照，不急着今天交，下周我再过来取，先看看你店里别的寒星遗迹科技件。
+researcher_stage1_ask,接下来我需要一件货真价实的「{0}」做深入对照。
+researcher_stage1_ask_2,不急着今天交，下周我再来取，现在先看看你店里别的寒星遗迹科技件。
 researcher_stage2_greet,（她轻笑着走进店里，早已没了初见时那种生人勿近的学者架子，神态舒展又动人。）\n又是周三了，老实说，每周来你这里挑样本是我整周最轻松的时候——连实验室的咖啡喝起来都没你店里的空气顺口。
 researcher_stage2,我的寒星遗迹对照课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的寒星遗迹遗物。\n【{0}任务】只要再拿到真品「{1}」，这项技术就能彻底突破瓶颈了。
-researcher_stage2_ask,手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。你先帮忙留意着，下周我再来取，现在先看看你柜台上别的寒星遗物吧。
+researcher_stage2_ask,手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。
+researcher_stage2_ask_2,你先帮忙留意着，下周我再来取。现在先看看你柜台上别的寒星遗物吧。
 researcher_revisit_0_ask,你好，店主。上次拜托你留意的寒星遗迹原装样本「{0}」，这次有找到吗？
 researcher_revisit_1_ask,又见面啦，店主。上次说的那件「{0}」，这周实验室能拿到原装样品吗？
 researcher_revisit_2_ask,课题就差最后这件「{0}」就能彻底跑通了，这周有收到原装的吗？
@@ -389,9 +393,11 @@ researcher_choice_submit,提交研究样本「{0}」（真品）
 researcher_missing,唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。
 researcher_tech_unlock_msg,I heard that ancient civilization not only built the Ancient Energy Cell, but also had a mass-production process for batteries—one we could recreate with their old tech notes, chips, or hard drives. None of those relics have been discovered yet, so I'm still investigating; for now, please accept {0} credits as your research reward.
 researcher_complete_0_a,数据核验完全吻合！这是 {0} 信用点研究拨款。
-researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。
+researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取。
+researcher_complete_0_c,今天先看看柜台上的其他寒星遗物吧。
 researcher_complete_1_a,太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。
-researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。
+researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取。
+researcher_complete_1_c,我先在店里逛逛，看看有没有别的寒星遗物。
 researcher_complete_2_a,It's finally done... Here is {0} credits in research funding.
 researcher_complete_2_b,"Oh, while sorting the Froststar archives, I found incomplete blueprints for an 'Ancient Battery Packer'."
 researcher_complete_2_c,"If you ever turn up a genuine 'Ancient Battery Prototype Blueprint' and 'Ancient Cryo-Core Electrolyte', just sell them to me."
@@ -413,12 +419,12 @@ researcher_rebuy_no_cash,You are short of {0} credits. Come back for the Fabrica
 researcher_rebuy_success,I will inherit Sam Gao's will—this Relic Fabricator is yours. Use these lifelike counterfeits to empty the pockets of those arrogant Upper District collectors!
 sam_betrayed_line,……（山姆·高已在拾荒场被警官带走。）
 sam_stage0_line1,老板，初次见面，我叫山姆·高！听说每周三都有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
-sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。我手里留着当年实验室流出来的遗物制作机和低、中、高档仿制芯片——只要付解锁费，我就能把制作机和全套芯片货源都给你摆上！
+sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。
 sam_stage1_line1,又到周五啦，老板！今天我也带了批仿制芯片过来。
-sam_stage1_line2,跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走，大概还记着我当年偷偷把她的研究数据拿去换宵夜的事吧。说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。
-sam_stage1_line3,坏消息是，上层区稽查队最近顺着老研究所的芯片序列号在查人，下周风声要是更紧，我可能得避一避。
+sam_stage1_line2,跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走。
+sam_stage1_line3,说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。
 sam_stage2_line1,老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。
-sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！要是待会儿或这几天有穿制服的警官上门打听我的下落，你可千万帮我兜着点，下回见！
+sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！
 sam_choice_unlock_btn,解锁遗物制作机（{0} 信用点）
 sam_choice_unlock_player,花 {0} 信用点解锁「遗物制作机」与芯片渠道
 sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。等凑够了下次再来找我吧！
@@ -496,7 +502,7 @@ item_relic_story_pager_flavor,All channels open—press a button to summon anyon
 item_relic_card_miner_name,Relic Expedition Card
 item_relic_card_miner_desc,Phone: 8842. Click to view details. Dial to dispatch expedition squads to Froststar and Leyline ruins.
 item_relic_card_miner_flavor,"In the cryo-abyss and deep strata, only regulars get priority."
-card_miner_paper_body,"Old-World Relic Expedition Crew\n\nPhone: 8842\n\nExpedition Zones:\n- Froststar Ruins Cryo-Rifts (Sealed Ice Blocks)\n- Leyline Ruins Ancient Tombs (Sealed Earth Blocks)\n\nTiers:\n- Standard Squad: 180 Credits (3-5 blocks)\n- Heavy Haul Crew: 320 Credits (6-8 blocks, guaranteed 1 Grade 3+, unlock at Wilde)\n- Abyss Task Force: 480 Credits (3-5 blocks, no Grade 1, guaranteed 2 Grade 4, unlock at Wilde)\n\nDelivery: 2 days later"
+card_miner_paper_body,"Old-World Relic Expedition Crew\n\nPhone: 8842\n\nExpedition Zones:\n- Froststar Ruins Cryo-Rifts (Sealed Ice Blocks)\n- Leyline Ruins Ancient Tombs (Sealed Earth Blocks)\n\nTiers:\n- Standard Squad: 180 Credits (3-5 blocks)\n- Heavy Haul Crew: 320 Credits (6-8 blocks, 60% Grade 3-4, unlock at Wilde)\n- Abyss Task Force: 480 Credits (3-5 blocks, no Grade 1, 60% Grade 4, unlock at Wilde)\n\nDelivery: 2 days later"
 pager_ui_title,Story & Event Debugger
 pager_ui_status,Sam:{0} | Researcher:{1} | Collector:{2} | Noble:{3}
 pager_ui_hint,Click to insert the NPC at the front of the customer queue:
@@ -592,12 +598,13 @@ encyclopedia_locked_desc,Not yet extracted from a sealed block.\nUse the Relic C
 researcher_encyclopedia_gift,Oh, and since this is our first time working together, please take this Relic Encyclopedia—whenever you extract a new relic with the Cutter, its entry will unlock automatically.
 tt_sealed_consign_info,Consigned Cut: {0} (Expected: {1})
 tt_relic_consign_mark,[Consigned Relic] Reserved for pickup (Expected: {0})
+tt_relic_consign_damaged_mark,[Consigned Relic - Damaged] Expected: {0} (Do not discard; return for 50% penalty)
 item_consign_slip_title,Cutting Consignment Slip
-item_consign_slip_body,Target Relic: {0}\nExpected Quality: {1}\nPickup Day: Day {2} (in 2 days)\nService Fee: {3} credits\n\n* Return damaged relic + 50% penalty if broken; 150% penalty if lost.
+item_consign_slip_body,Target Relic: {0}\nExpected Quality: {1}\nPickup Day: Day {2} (in 2 days)\nService Fee: {3} credits\n\n* If damaged, keep and return the damaged relic (50% penalty); discarded or lost incurs 150% penalty.
 npc_relic_consign_name,Window-Cut Prospector
 consign_offer_1,Boss, I heard you've got a Relic Cutter that can slice open sealed blocks cleanly?
 consign_offer_2,Mine already has a crack in it—I had it scanned, and inside is a "{0}" in "{1}" condition!
-consign_offer_3,If I smash it myself I'll ruin it. Cut it for me and I'll pick it up in 2 days for a {0} credit fee; if you damage it, you compensate me 80% of its value.
+consign_offer_3,If I smash it myself I'll ruin it. Cut it for me and I'll pick it up in 2 days for a {0} credit fee; if damaged, return it and pay 50%—if lost, you owe 150%!
 consign_choice_accept,Accept cut commission (2 days, {0} fee)
 consign_accept_reply,Deal! I've left the block and consignment slip on your counter—I'll be back in two days to pick it up.
 consign_choice_decline,Too risky, pass
@@ -607,7 +614,7 @@ consign_choice_honest,Deliver genuine "{0}" honestly (+{1} fee)
 consign_honest_reply,Not a scratch on it! Worth every credit of that {0} fee—I'll bring more good finds your way!
 consign_choice_cheat,Swap in relabeled "{0}" (+{1} fee)
 consign_cheat_reply,Looks just like "{0}" to me, thanks boss! Leaving the {1} credit fee on the counter.
-consign_choice_broken,Admit it was damaged, pay 80% (-{0} credits)
+consign_choice_broken,Admit it was damaged, return it and pay 50% (-{0} credits)
 consign_broken_no_cash,You don't even have {0} credits to cover the damage? I'll be back tomorrow!
 consign_broken_reply,Tough luck... I'll take the {0} credits. Be more careful next time.
 consign_choice_delay,Not ready yet, give me 2 more days
@@ -671,12 +678,16 @@ tt_compacted_relic_count,{0}: ({1}/{2})
 tt_compacted_elec_usage,Genuine only: Drag onto Ancient Energy Cell/Neural Module to repair or Cutter to upgrade. Activate to take one out.
 tt_compacted_metal_usage,Genuine only: Drag onto Ancient Energy Cell/Neural Module to repair. Activate to take one out.
 mech_refurb_missing_4,Missing materials:\nScrap {0}/{1} Wire {2}/{3}\nElec {4}/{5} Metal Ingot {6}/{7}
-researcher_sam_will_pre,...I heard Sam Gao was taken away at the Dumping Grounds. No matter how reckless he was at the Institute, his research shouldn't just die out.
-researcher_sam_will_direct,I'll carry on Sam Gao's work—I've laid out the Relic Fabricator and the full chip set on your counter, and I'll also browse any Froststar relics you have in stock.
+researcher_sam_will_pre,"...I heard Sam Gao was taken away at the Dumping Grounds."
+researcher_sam_will_pre_2,"No matter how reckless he was at the Institute, his research shouldn't just die out."
+researcher_sam_will_direct,"I'll carry on Sam Gao's work—I've laid out the Relic Fabricator and the full chip set on your counter."
+researcher_sam_will_direct_2,"I'll also browse any Froststar relics you have in stock."
+researcher_sam_stock_again,"Oh, and I've laid out the Relic Fabricator and any missing chips on your counter—take whatever you need."
 researcher_sam_will_intro_bundle,I will inherit Sam Gao's will—if the Institute and those arrogant Upper District collectors couldn't stand him, let's bleed them dry with these lifelike counterfeits! I brought his Relic Fabricator along with the 4 Legacy encrypted chips for {0} credits total. Will you take them?
 researcher_buy_top_bundle_btn,Buy Fabricator + 4 Legacy Chips ({0} credits)
 researcher_buy_top_bundle_reply,The Relic Fabricator and 4 Legacy encrypted chips are yours. Help Sam and me flood those arrogant Upper District collectors with lifelike counterfeits!
-elena_folding_box_gift_2,I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you! No password needed, with a 6x6 preservation grid that keeps food fresh.
+elena_folding_box_gift_2,I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you!
+elena_folding_box_gift_3,"No password needed, with a 6x6 preservation grid that keeps food fresh."
 fraud_refuse_reply,Refusing to pay?! Just you wait—by tomorrow the whole street will know you peddle fake labels!
 fraud_refuse_reply_no_ban,Refusing to pay?! Just you wait—I'm going to tell the whole street what a crooked shop you run!
 fraud_confront_1,You crooked shopkeeper—you still have the nerve to open for business?!
@@ -757,7 +768,7 @@ msg_mutant_rat_starved_dead,A mutant lab rat starved to death tonight due to ins
 cat_hist_earth,Leyline Ruins
 machine_aging_maxed,Idle: All relics in chamber have reached the aging limit
 machine_cutter_unknown_block,Sealed Block
-machine_cutter_chain_cut,Tonight's Chain Cut: {0}
+machine_cutter_chain_cut,Tonight's Chain Cut:\n{0}
 machine_cutter_consign_prob,Commissioned Cut: Guaranteed Drop (Damage Rate {0}%)
 machine_cutter_tier_low,Common {0}%
 machine_cutter_tier_mid,Fine {0}%
@@ -816,12 +827,12 @@ researcher_trade_done,"That's all for today. Thank you, shopkeeper."
 researcher_trade_wrong,"Sorry, I don't know much about Leyline Ruins antiques—I only research tech artifacts from Froststar Ruins."
 researcher_stage0_action,(She pushes up her black-rimmed glasses and eyes the counter somewhat stiffly.)
 researcher_stage0_intro,"Hello, I'm from the nearby Institute. I'm usually looking for old-world tech parts sealed in Froststar Ruins."
-researcher_stage1_action,"(She seems less guarded today, taking off her heavy goggles to tuck into her bag with a softer expression.)"
+researcher_stage1_action,"(She seems less guarded today, closing her lab notebook to tuck into her bag with a softer expression.)"
 researcher_stage1_intro,"Hi there, shopkeeper. The sample data I took back last time was super clean—saved me several all-nighters."
 researcher_stage2_action,"(She walks in with a light smile, all the aloofness from your first meeting long gone.)"
 researcher_stage2_intro,"Just wrapped up an experiment and stopped by for a breather—honestly, the lab's coffee doesn't taste half as nice as the air in your shop."
 researcher_revisit_0_action,(She adjusts her glasses and gives you a polite nod.)
-researcher_revisit_1_action,(She takes off her goggles and offers you an easy smile.)
+researcher_revisit_1_action,(She tucks away her lab notebook and offers you an easy smile.)
 researcher_revisit_2_action,"(She walks in with a light smile, completely at ease.)"
 researcher_decline_1,"No worries, old-world parts like that are hard to come by anyway."
 researcher_decline_2,Let me check if you have any other Froststar Ruins tech pieces on the counter.
@@ -900,7 +911,7 @@ noble_stage4_line1,"Shopkeeper, life's getting unbearable... All the rats in the
 noble_stage4_line2,"I really don't want to be a girl anymore—I want my old life back... Shopkeeper, what should I do?"
 noble_stage6_trade_accept,"Thanks, shopkeeper! This meat is top quality!"
 noble_stage6_trade_done,I'll leave this batch right here—let me know anytime you need more.
-npc_relic_excavator_greet_sign,Saw the relic neon sign in your showcase—just pried a few sealed blocks out of the ruin strata.
+npc_relic_excavator_greet_sign,Saw the relic neon sign in your showcase—just pried some sealed blocks out of the ruin strata.
 npc_relic_excavator_sold,"Thanks, boss! Hope you cut something good!"
 npc_relic_excavator_done,That's all for now. Heading back to the mine strata—I'll bring more when I find 'em.
 buyer_normal_greet_2,"I'm no expert, just curious—bring 'em out and let me take a gander."
@@ -921,7 +932,7 @@ guide_relic_p1_t3,"This manual records the complete workflow of old-world relics
 guide_relic_p2_t1,Sealed Block Sources
 guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
 guide_relic_p2_t3,Three Supply Channels
-guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost early starts (rarely brings top-grade blocks).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde to get your first Cutter and ""Sealed Block Neon Sign""; placing it in your showcase attracts him daily with sealed blocks. Placing the ""Relic Buy Sign"" attracts regular relic dealers (low-tier parts & mid/low relics)—pair with the ""Relic Spectrum Appraiser"" to verify authenticity.\n\n3. Expedition Crew: Once unlocked via Wilde, dial 8842 to dispatch a standard squad for 3-5 blocks in 2 days. Separately unlock Heavy Haul Crew (6-8 blocks, guaranteed 1 Grade 3+) and Abyss Task Force (3-5 blocks, no Grade 1, guaranteed 2 Grade 4) via Wilde; the two branches do not require each other."
+guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 3-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 6-8 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 3-5 blocks | G1-4: 0/8/32/60%\nLast two unlock independently via Wilde."
 guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
 guide_relic_p3_t1,Cutting & Quality System
 guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
@@ -1226,26 +1237,28 @@ enc_relic_battery_packer_machine_desc,"Use: Unlocked via Elena's follow-up quest
 enc_relic_leyline_infuser_machine_title,Ancient Leyline Reforger  [Special Device]
 enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 same-tier reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 same-tier full-charge genuine relics to forge 1 higher-tier genuine relic (median quality of the 3 inputs; 3 Legendary yields a different Legendary with 10 aging nights). A Perfect core has a 35% chance to spare dew.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."
 guide_relic_btn_copy_diag,Copy Diagnostics
+guide_relic_p7_t1,Diagnostics & Feedback
+guide_relic_p7_t2,"If you encounter display glitches, broken machines, or progression issues, click the button below to copy diagnostic info (mod version, enabled mods, key progress, and recent related error logs) to your clipboard.\n\nPaste it in your Workshop comment or bug report to help us locate and fix the issue quickly."
 msg_diagnostics_copied,Diagnostics copied to clipboard. You can paste it directly for feedback!
-network_starter_pack_title,Relic Starter Pack (Cutter + Block Sign)
-network_starter_pack_desc,"Purchase your first Relic Cutter and Sealed Block Neon Sign to kick off relic excavation and block sourcing; once unlocked, replacements can also be bought from the Doctor."
+network_starter_pack_title,Relic Starter Pack
+network_starter_pack_desc,"Purchase your first Relic Cutter, Sealed Block Neon Sign, and Old-World Relic Guide to kick off relic excavation and block sourcing; once unlocked, replacements can also be bought from the Doctor."
 network_starter_pack_already,Relic Starter Pack already purchased.
 network_miner_unlock_already,Expedition crew contact already established.
-network_miner_upgrade_1_title,Expedition Expansion: Heavy Haul Crew
-network_miner_upgrade_1_desc,"Expand the 8842 crew with heavy haulers and cargo crates. Heavy Haul Crews deliver 6-8 blocks per run, with at least 1 Grade 3+ block guaranteed, focused on volume and material coverage."
+network_miner_upgrade_1_title,Heavy Haul Crew
+network_miner_upgrade_1_desc,"Expand the 8842 crew with heavy haulers and cargo crates. Heavy Haul Crews deliver 7-9 blocks per run with 60% Grade 3-4 odds, focused on volume and material coverage."
 network_miner_upgrade_1_already,Heavy Haul Crew already unlocked.
-network_miner_upgrade_2_title,Expedition Spec: Abyss Task Force
-network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 3-5 blocks per run (no Grade 1 blocks, boosted Grade 4 odds, guaranteed at least 2 Grade 4 blocks)."
+network_miner_upgrade_2_title,Abyss Task Force
+network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 4-6 blocks per run (no Grade 1 blocks, 65% Grade 4 odds)."
 network_miner_upgrade_2_already,Abyss Task Force already unlocked.
 phone_miner_ask_abyss,"Good to hear from a regular. Standard squad, heavy haul crew, or should we deploy the Abyss Task Force?"
 phone_miner_ask_abyss_only,"Good to hear from a regular. Standard squad, or should we deploy the Abyss Task Force?"
-phone_miner_choice_hire_abyss,"Deploy the Abyss Task Force for {0} credits (3-5 elite high-grade blocks, 2 Grade 4 guaranteed, 2-day delivery)."
+phone_miner_choice_hire_abyss,"Deploy the Abyss squad for 4-6 high-grade blocks ({0} credits, 2-day delivery)."
 phone_miner_hired_abyss_ok,"Understood! The Abyss Task Force is heading straight for the core zone—high-grade blocks delivered in two days."
 tt_machine_upgrade_level,"Upgrade Level: Lv.{0}/{1} "
 tt_machine_upgrade_max,Max Level
 tt_cutter_effect_damage,Damage Rate: {0}%
-tt_cutter_effect_empty_lv3,Empty Rate: 7%/5%/2%/0% (Halved)
-tt_cutter_effect_empty_base,Empty Rate: 15%/10%/5%/0% (Halved at Lv.3)
+tt_cutter_effect_empty_lv3,Empty Rate: 7%/5%/2%/0% (Grade 1-4)
+tt_cutter_effect_empty_base,Empty Rate: 15%/10%/5%/0% (Grade 1-4)
 tt_cutter_mat_low,Upgrade Material: Drag Wire/Elec. Component (+1) or Genuine Ancient Elec. Component (+3)
 tt_cutter_mat_lv2,Upgrade Material: Genuine Ancient Elec. Component or Compacted Pack only (+3)
 tt_aging_effect,Current Effect: Bay {0}×{1} | +{2}%/night (min +{3})

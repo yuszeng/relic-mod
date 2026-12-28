@@ -377,10 +377,20 @@ namespace RelicArchive.Items
                 {
                     RelicQuality expectedQ = (RelicQuality)item.ReadTagInt("TAG_CONSIGN_RELIC");
                     string expectedLabel = RelicStateHelper.GetQualityDisplay(expectedQ);
-                    builder.AddLine(
-                        LocUtil.Format("tt_relic_consign_mark", "【代切委托件】约定交付（预期: {0}）", expectedLabel),
-                        ignoreEmpty: true,
-                        RenderHandler.ColorPalette.Yellow);
+                    if (realQuality == RelicQuality.Damaged)
+                    {
+                        builder.AddLine(
+                            LocUtil.Format("tt_relic_consign_damaged_mark", "【代切委托件·已切坏】预期: {0}（请勿丢弃，交还残件按 50% 赔偿）", expectedLabel),
+                            ignoreEmpty: true,
+                            RenderHandler.ColorPalette.LightRed);
+                    }
+                    else
+                    {
+                        builder.AddLine(
+                            LocUtil.Format("tt_relic_consign_mark", "【代切委托件】约定交付（预期: {0}）", expectedLabel),
+                            ignoreEmpty: true,
+                            RenderHandler.ColorPalette.Yellow);
+                    }
                 }
 
                 if (showRealQualityInTooltip)
@@ -431,7 +441,7 @@ namespace RelicArchive.Items
                 else if (relic.Id == RelicItemIds.IceEnergyCell)
                 {
                     AppendRepairProgressTooltip(builder, item);
-                    builder.AddLine(LocUtil.Get("tt_relic_repair_battery", "直接拖入真品古代电子组件与古代金属零件（各 5 个）：\n可修复为 300 kJ「古代能量电池」\n（输出 20 kW，每晚自充能 +3 kJ）。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                    builder.AddLine(LocUtil.Get("tt_relic_repair_battery", "直接拖入真品古代电子组件与古代金属零件（各 5 个）：\n可修复为「古代能量电池」（输出 20 kW）\n残缺/仿制 240kJ(+4/晚)｜普通 300kJ(+6/晚)｜完美 360kJ(+8/晚)。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceNeuralLink)
                 {
@@ -576,14 +586,14 @@ namespace RelicArchive.Items
                 if (level >= 3)
                 {
                     builder.AddLine(
-                        LocUtil.Get("tt_cutter_effect_empty_lv3", "空块率: 7%/5%/2%/0%（空块率减半）"),
+                        LocUtil.Get("tt_cutter_effect_empty_lv3", "空块率: 7%/5%/2%/0%（1-4 阶）"),
                         ignoreEmpty: true,
                         RenderHandler.ColorPalette.LightGreen);
                 }
                 else
                 {
                     builder.AddLine(
-                        LocUtil.Get("tt_cutter_effect_empty_base", "空块率: 15%/10%/5%/0%（Lv.3 减半）"),
+                        LocUtil.Get("tt_cutter_effect_empty_base", "空块率: 15%/10%/5%/0%（1-4 阶）"),
                         ignoreEmpty: true,
                         RenderHandler.ColorPalette.LightCyan);
                     string matHint = level >= 2
@@ -673,7 +683,7 @@ namespace RelicArchive.Items
 
         private static void AppendUpgradeProgressBar(RichTextBuilder builder, int level, int maxLevel, int cur, int req)
         {
-            builder.Add(LocUtil.Format("tt_machine_upgrade_level", "升级等级: Lv.{0}/{1} ", level, maxLevel), RenderHandler.ColorPalette.LightCyan);
+            builder.Add(LocUtil.Format("tt_machine_upgrade_level", "升级等级: Lv.{0}/{1}", level, maxLevel).TrimEnd() + " ", RenderHandler.ColorPalette.LightCyan);
             if (level >= maxLevel)
             {
                 builder.AddProgressBar(1f, 8, RenderHandler.ColorPalette.LightGreen, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
@@ -699,11 +709,11 @@ namespace RelicArchive.Items
         private static void AppendRepairProgressTooltip(RichTextBuilder builder, GameItem item)
         {
             (int comps, int parts) = RelicRepairHelper.GetRepairProgress(item);
-            builder.Add(LocUtil.Get("tt_relic_repair_comp_label", "电子组件: "), RenderHandler.ColorPalette.LightCyan);
+            builder.Add(LocUtil.Get("tt_relic_repair_comp_label", "电子组件:").TrimEnd() + " ", RenderHandler.ColorPalette.LightCyan);
             builder.AddProgressBar(comps / 5f, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
             builder.AddLine($"({comps}/5)", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
 
-            builder.Add(LocUtil.Get("tt_relic_repair_part_label", "金属零件: "), RenderHandler.ColorPalette.LightCyan);
+            builder.Add(LocUtil.Get("tt_relic_repair_part_label", "金属零件:").TrimEnd() + " ", RenderHandler.ColorPalette.LightCyan);
             builder.AddProgressBar(parts / 5f, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
             builder.AddLine($"({parts}/5)", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
         }

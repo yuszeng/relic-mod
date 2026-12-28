@@ -525,6 +525,7 @@ namespace RelicArchive.Story
                     StockDiscountedMeat);
             }
 
+            client.buyPriceModifier = -20;
             client.AddBasicDialog();
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
@@ -600,7 +601,6 @@ namespace RelicArchive.Story
                 GameItem meat = ItemSpawner.Spawn("raw_meat");
                 if (meat != null)
                 {
-                    meat.unitValue = Math.Max(1L, meat.unitValue * 80L / 100L);
                     PlayerStore.Instance.AddDirectSellingItemToTable(meat, isOwend: false);
                 }
             }

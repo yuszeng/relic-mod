@@ -23,7 +23,7 @@ namespace RelicArchive.Machines
             GameSlotInventory coreSlot = new GameSlotInventory();
             GameGridInventory batteryGrid = new GameGridInventory(GridW, GridH);
             GameSlotInventory noteSlot = new GameSlotInventory();
-            MachineryText statusText = new MachineryText(null, 6, TMPro.HorizontalAlignmentOptions.Left, false).SetFillWidth(false);
+            MachineryText statusText = new MachineryText();
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.Panel(LocUtil.Get("mech_label_charger_core", "能量核心"), coreSlot, "core"),

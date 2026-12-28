@@ -141,16 +141,18 @@ namespace RelicArchive.Story
                         name,
                         LocUtil.Get("researcher_stage0_action", "（她推了推鼻梁上的黑框眼镜，有些拘谨地打量着柜台。）"),
                         LocUtil.Get("researcher_stage0_intro", "你好，我是附近研究所的，平时都在找寒星遗迹封存的旧时代科技零件。"),
-                        LocUtil.Format("researcher_stage0_ask", "最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，给你时间慢慢收集，下周我再来取。既然来了，我也顺便看看你柜台上有没其他寒星遗迹零件。", targetName));
+                        LocUtil.Format("researcher_stage0_ask", "最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，就先帮我留着吧。", targetName),
+                        LocUtil.Get("researcher_stage0_ask_2", "不急着今天交，下周我再来取。既然来了，我也顺便看看你柜台上的其他寒星遗迹零件。"));
                 }
                 else if (stage == 1)
                 {
                     assignTail = RelicDialogueHelper.ChainLines(
                         client.mainDialogue,
                         name,
-                        LocUtil.Get("researcher_stage1_action", "（她今天似乎没那么拘谨了，摘下厚重的护目镜收进随身包里，眉眼柔和了许多。）"),
+                        LocUtil.Get("researcher_stage1_action", "（她今天似乎没那么拘谨了，合上随身的实验记录本收进包里，眉眼柔和了许多。）"),
                         LocUtil.Get("researcher_stage1_intro", "你好呀，店主。上次从你这儿带回去的样本数据特别干净，让我少熬了好几个通宵。"),
-                        LocUtil.Format("researcher_stage1_ask", "接下来我需要一件货真价实的「{0}」做深入对照，不急着今天交，下周我再过来取，先看看你店里别的寒星遗迹科技件。", targetName));
+                        LocUtil.Format("researcher_stage1_ask", "接下来我需要一件货真价实的「{0}」做深入对照。", targetName),
+                        LocUtil.Get("researcher_stage1_ask_2", "不急着今天交，下周我再来取，现在先看看你店里别的寒星遗迹科技件。"));
                 }
                 else
                 {
@@ -159,7 +161,8 @@ namespace RelicArchive.Story
                         name,
                         LocUtil.Get("researcher_stage2_action", "（她轻笑着走进店里，早已没了初见时那种生人勿近的架子，神态舒展又自然。）"),
                         LocUtil.Get("researcher_stage2_intro", "忙完实验就顺路过来歇口气——说实话，实验室的咖啡喝起来都没你店里的空气顺口。"),
-                        LocUtil.Format("researcher_stage2_ask", "手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。你先帮忙留意着，下周我再来取，现在先看看你柜台上别的寒星遗物吧。", targetName));
+                        LocUtil.Format("researcher_stage2_ask", "手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。", targetName),
+                        LocUtil.Get("researcher_stage2_ask_2", "你先帮忙留意着，下周我再来取。现在先看看你柜台上别的寒星遗物吧。"));
                 }
 
                 int assignSamStage = RelicSaveData.GetInt(SamGaoStory.SamStoryStageKey, 0);
@@ -203,7 +206,7 @@ namespace RelicArchive.Story
                 tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("researcher_revisit_1_action", "（她摘下护目镜，朝你露出一抹轻松的微笑。）"),
+                    LocUtil.Get("researcher_revisit_1_action", "（她收起随身的实验记录本，朝你露出一抹轻松的微笑。）"),
                     LocUtil.Format("researcher_revisit_1_ask", "又见面啦，店主。上次说的那件「{0}」，这周实验室能拿到原装样品吗？", targetName));
             }
             else
@@ -221,13 +224,8 @@ namespace RelicArchive.Story
                 tail = tail.NextDialogue()
                     .SetText(name, LocUtil.Get("researcher_sam_concern", "对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？"));
             }
-            if (hasAppraiser)
-            {
-                tail = tail.NextDialogue().SetText(name, LocUtil.Get("researcher_appraiser_note", "另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。"));
-            }
             tail = AppendEncyclopediaGiftIfFirstVisit(tail, name);
             tail = AppendSimpleFoldingBoxGiftIfReady(tail, name);
-            tail = AppendSamInheritanceIfBetrayed(tail, name);
 
             RelicDialogueHelper.AddBranch(
                 tail,
@@ -239,10 +237,9 @@ namespace RelicArchive.Story
                     GameItem relic = RelicQuestState.FindAuthenticOwnedRelic(targetId);
                     if (relic == null)
                     {
-                        RelicDialogueHelper.EndWithShop(
-                            submitNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherMissing, "唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。", targetName)),
-                            client,
-                            stockElenaSamGoods);
+                        Dialogue missingTail = submitNode.NextDialogue().SetText(name, LocUtil.Format(RelicTextKeys.ResearcherMissing, "唔……我在店里没找到原装的「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。", targetName));
+                        missingTail = AppendAppraiserAndSamAfterChoice(missingTail, name, hasAppraiser);
+                        RelicDialogueHelper.EndWithShop(missingTail, client, stockElenaSamGoods);
                         return;
                     }
 
@@ -263,6 +260,7 @@ namespace RelicArchive.Story
                             LocUtil.Get("researcher_complete_2_b", "对了，整理寒星档案时，我发现了一套「古代电池封装机」的残缺资料。"),
                             LocUtil.Get("researcher_complete_2_c", "以后你若开出真品「古代电池原型图」和「古代冷核注能液」，直接卖给我就行。"),
                             LocUtil.Get("researcher_complete_2_d", "凑齐这两样，我就能在研究所把机器复原出来。今天先看看柜台上的寒星遗物吧。"));
+                        finalDoneTail = AppendAppraiserAndSamAfterChoice(finalDoneTail, name, hasAppraiser);
                         RelicDialogueHelper.EndWithShop(finalDoneTail, client, stockElenaSamGoods);
                         return;
                     }
@@ -278,13 +276,16 @@ namespace RelicArchive.Story
                             submitNode.NextDialogue(),
                             name,
                             LocUtil.Format("researcher_complete_0_a", "数据核验完全吻合！这是 {0} 信用点研究拨款。", reward),
-                            LocUtil.Format("researcher_complete_0_b", "接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取，先看看柜台上的其他寒星遗物。", nextName))
+                            LocUtil.Format("researcher_complete_0_b", "接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取。", nextName),
+                            LocUtil.Get("researcher_complete_0_c", "今天先看看柜台上的其他寒星遗物吧。"))
                         : RelicDialogueHelper.ChainLines(
                             submitNode.NextDialogue(),
                             name,
                             LocUtil.Format("researcher_complete_1_a", "太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。", reward),
-                            LocUtil.Format("researcher_complete_1_b", "最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取，先逛逛店里。", nextName));
+                            LocUtil.Format("researcher_complete_1_b", "最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取。", nextName),
+                            LocUtil.Get("researcher_complete_1_c", "我先在店里逛逛，看看有没有别的寒星遗物。"));
 
+                    completeTail = AppendAppraiserAndSamAfterChoice(completeTail, name, hasAppraiser);
                     RelicDialogueHelper.EndWithShop(completeTail, client, stockElenaSamGoods);
                 });
 
@@ -296,6 +297,7 @@ namespace RelicArchive.Story
                     name,
                     LocUtil.Get("researcher_decline_1", "没关系，这种旧时代零件本来就不好找。"),
                     LocUtil.Get("researcher_decline_2", "我先看看你柜台上还有没有别的寒星遗迹科技件吧。"));
+                declineTail = AppendAppraiserAndSamAfterChoice(declineTail, name, hasAppraiser);
                 RelicDialogueHelper.EndWithShop(declineTail, client, stockElenaSamGoods);
             });
 
@@ -408,18 +410,36 @@ namespace RelicArchive.Story
             return Math.Max(200, (int)Math.Round(RelicBalance.ResearcherBudget * ratio, MidpointRounding.AwayFromZero));
         }
 
+        private static Dialogue AppendAppraiserAndSamAfterChoice(Dialogue tail, string name, bool hasAppraiser)
+        {
+            if (hasAppraiser)
+            {
+                tail = tail.NextDialogue().SetText(name, LocUtil.Get("researcher_appraiser_note", "另外，我今天随身带了便携鉴定仪，方便直接核验遗物真伪。"));
+            }
+            return AppendSamInheritanceIfBetrayed(tail, name);
+        }
+
         private static Dialogue AppendSamInheritanceIfBetrayed(Dialogue tail, string name)
         {
-            if (SamRouteState.GetStatus() != SamRouteStatus.Betrayed || RelicQuestState.HasResearcherSoldTopChipsOnce())
+            if (SamRouteState.GetStatus() != SamRouteStatus.Betrayed)
             {
                 return tail;
+            }
+
+            if (RelicQuestState.HasResearcherSoldTopChipsOnce())
+            {
+                return tail.NextDialogue().SetText(
+                    name,
+                    LocUtil.Get("researcher_sam_stock_again", "对了，我把补齐的遗物制作机和芯片也摆到柜台上了，需要的话自己挑。"));
             }
 
             return RelicDialogueHelper.ChainLines(
                 tail.NextDialogue(),
                 name,
-                LocUtil.Get("researcher_sam_will_pre", "……我听说山姆·高在拾荒场被带走了。不管他以前在研究所多混账，那些研究资料不该就这么断掉。"),
-                LocUtil.Get("researcher_sam_will_direct", "我会继承山姆·高的意志——我把遗物制作机和全套芯片都摆到你柜台上了，顺便也看看你店里还有什么寒星遗迹遗物。"));
+                LocUtil.Get("researcher_sam_will_pre", "……我听说山姆·高在拾荒场被带走了。"),
+                LocUtil.Get("researcher_sam_will_pre_2", "不管他以前在研究所多混账，那些研究资料不该就这么断掉。"),
+                LocUtil.Get("researcher_sam_will_direct", "我会继承山姆·高的意志——遗物制作机和全套芯片都摆到你柜台上了。"),
+                LocUtil.Get("researcher_sam_will_direct_2", "顺便也看看你店里还有什么寒星遗迹遗物吧。"));
         }
 
         private static void StockElenaSamGoods()
@@ -491,7 +511,8 @@ namespace RelicArchive.Story
                 firstLine,
                 name,
                 LocUtil.Get("elena_folding_box_gift_1", "对了！前几天那位脾气很冲的上层区贵族，居然把你归还的「古代空间折叠匣」无偿借给我研究了！"),
-                LocUtil.Get("elena_folding_box_gift_2", "我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 6×6 保鲜空间，食物放进去不会变质哦。"));
+                LocUtil.Get("elena_folding_box_gift_2", "我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！"),
+                LocUtil.Get("elena_folding_box_gift_3", "无需密码就能直接打开，自带 6×6 保鲜空间，食物放进去不会变质哦。"));
         }
     }
 }

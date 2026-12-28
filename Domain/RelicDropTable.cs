@@ -245,9 +245,10 @@ namespace RelicArchive.Domain
 
                 if (questPool.Count > 0 && normalPool.Count > 0)
                 {
-                    double boostedShare = (questWeightSum * 1.8) / (questWeightSum * 1.8 + normalWeightSum);
+                    GetQuestBoostParams(questPool, out double boostMult, out double capShare);
+                    double boostedShare = (questWeightSum * boostMult) / (questWeightSum * boostMult + normalWeightSum);
                     double nativeShare = questWeightSum / (questWeightSum + normalWeightSum);
-                    double finalQuestShare = Math.Min(Math.Max(0.30, nativeShare), boostedShare);
+                    double finalQuestShare = Math.Min(Math.Max(capShare, nativeShare), boostedShare);
                     return Rng.NextDouble() < finalQuestShare
                         ? PickWeighted(questPool)
                         : PickWeighted(normalPool);
@@ -255,6 +256,67 @@ namespace RelicArchive.Domain
             }
 
             return PickWeighted(pool);
+        }
+
+        private static void GetQuestBoostParams(List<RelicDefinition> questPool, out double boostMult, out double capShare)
+        {
+            int maxWaitDays = GetMaxActiveQuestWaitDays(questPool);
+            if (maxWaitDays >= 14)
+            {
+                boostMult = 5.0;
+                capShare = 0.65;
+            }
+            else if (maxWaitDays >= 7)
+            {
+                boostMult = 3.0;
+                capShare = 0.50;
+            }
+            else
+            {
+                boostMult = 1.8;
+                capShare = 0.30;
+            }
+        }
+
+        private static int GetMaxActiveQuestWaitDays(List<RelicDefinition> questPool)
+        {
+            if (questPool == null || questPool.Count == 0 || StoreStation.Instance == null)
+            {
+                return 0;
+            }
+
+            int day = StoreStation.Instance.dayCounter;
+            int maxWait = 0;
+
+            int rDay = RelicQuestState.GetResearcherAssignedDay();
+            if (rDay >= 0 && RelicQuestState.GetResearcherStage() < 3)
+            {
+                string rId = RelicQuestState.GetOrRollResearcherTarget();
+                for (int i = 0; i < questPool.Count; i++)
+                {
+                    if (questPool[i].Id == rId)
+                    {
+                        maxWait = Math.Max(maxWait, Math.Max(0, day - rDay));
+                        break;
+                    }
+                }
+            }
+
+            int cDay = RelicQuestState.GetCollectorAssignedDay();
+            if (cDay >= 0 && RelicQuestState.GetCollectorStage() < 3)
+            {
+                string cId = RelicQuestState.GetOrRollCollectorTarget();
+                for (int i = 0; i < questPool.Count; i++)
+                {
+                    if (questPool[i].Id == cId)
+                    {
+                        maxWait = Math.Max(maxWait, Math.Max(0, day - cDay));
+                        break;
+                    }
+                }
+            }
+
+            return maxWait;
         }
 
         private static RelicDefinition PickWeighted(List<RelicDefinition> candidates)

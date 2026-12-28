@@ -18,7 +18,7 @@ namespace RelicArchive.Machines
     {
         public const int Price = 500;
         public const int BaseSpeed = 24;
-        private const int MaterialGridW = 9;
+        private const int MaterialGridW = 11;
         private const int MaterialGridH = 8;
         private const int OutputGridW = 6;
         private const int OutputGridH = 6;
@@ -367,7 +367,7 @@ namespace RelicArchive.Machines
                 int queued = chip != null ? CountCraftableBatches(chip) : 0;
                 statusText.SetText(LocUtil.Format(
                     RelicTextKeys.MachineFabRunning,
-                    "制造中（仿制）: {0}\n进度: {1}/{2} ({3}%) | 速度: {4}/晚 | 耗电: {5}kJ\n材料可续造队列: {6} 件",
+                    "制造中（仿制）: {0}\n进度: {1}/{2} ({3}%)\n速度: {4}/晚 | 耗电: {5}kJ\n材料可续造队列: {6} 件",
                     targetName, cur, target, pct, speed, power, queued).Replace("\\n", "\n"));
                 return;
             }
@@ -378,13 +378,13 @@ namespace RelicArchive.Machines
                 {
                     statusText.SetText(LocUtil.Format(
                         "mech_fab_prog_chip_blank",
-                        "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n集成芯片尚未激活配方，请点击芯片选择配方。",
+                        "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n集成芯片尚未激活配方，\n请点击芯片选择配方。",
                         speed, power).Replace("\\n", "\n"));
                     return;
                 }
                 statusText.SetText(LocUtil.Format(
                     RelicTextKeys.MachineFabIdle,
-                    "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n请放入遗物制作芯片与对应材料（芯片不消耗）。",
+                    "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n请放入遗物制作芯片与对应材料\n（芯片不消耗）。",
                     speed, power).Replace("\\n", "\n"));
                 return;
             }
@@ -403,7 +403,7 @@ namespace RelicArchive.Machines
             {
                 statusText.SetText(LocUtil.Format(
                     RelicTextKeys.MachineFabNoPower,
-                    "目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n电力不足，请接入电源或充电电池。",
+                    "目标: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ\n电力不足，请接入电源或充电电池。",
                     relicName, speed, power).Replace("\\n", "\n"));
                 return;
             }
@@ -413,14 +413,14 @@ namespace RelicArchive.Machines
             {
                 statusText.SetText(LocUtil.Format(
                     RelicTextKeys.MachineFabMissingMat,
-                    "目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n材料不足，请参考芯片说明放入材料。",
+                    "目标: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ\n材料不足，请参考芯片说明放入材料。",
                     relicName, speed, power).Replace("\\n", "\n"));
                 return;
             }
 
             statusText.SetText(LocUtil.Format(
                 RelicTextKeys.MachineFabReady,
-                "就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ | 可连续制造: {3} 件",
+                "就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ\n可连续制造: {3} 件",
                 relicName, speed, power, batches).Replace("\\n", "\n"));
         }
 

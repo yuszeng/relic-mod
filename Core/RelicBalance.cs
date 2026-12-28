@@ -76,7 +76,7 @@ namespace RelicArchive.Core
         public static int CutterWorkGrade4 => 24;
         public static int RefurbishWork => 12;
         public static int PrinterPowerPer24Work => 8;
-        public static int RestorationUnlockCost => 1300;
+        public static int RestorationUnlockCost => 1200;
         public static int FabricatorUnlockCost => 500;
         public static int CommissionRewardPercent => 125;
         public static int NormalBuyerBudget => 300;

@@ -43,6 +43,7 @@ namespace RelicArchive
             RelicAuraManager.Install();
             ModHook.OnModItemDirectoryInit += OnItemDirectoryInit;
             ModHook.OnGameLoadedNormal += OnGameLoadedNormal;
+            ModHook.OnGameLoadedLate += OnGameLoadedLate;
             ModHook.OnNewGameStarted += OnNewGameStarted;
 
             foreach (IRelicModule module in modules)
@@ -60,6 +61,7 @@ namespace RelicArchive
             RelicAuraManager.Uninstall();
             ModHook.OnModItemDirectoryInit -= OnItemDirectoryInit;
             ModHook.OnGameLoadedNormal -= OnGameLoadedNormal;
+            ModHook.OnGameLoadedLate -= OnGameLoadedLate;
             ModHook.OnNewGameStarted -= OnNewGameStarted;
 
             for (int i = modules.Count - 1; i >= 0; i--)
@@ -82,6 +84,12 @@ namespace RelicArchive
         private void OnGameLoadedNormal()
         {
             NotifyGameReady();
+        }
+
+        private void OnGameLoadedLate()
+        {
+            // 物品栏在 OnGameLoadedNormal 之后才反序列化完成，此处再补记旧存档王尔德起步套组解锁状态。
+            Supply.WildeMinerService.BackfillLegacyNetworkUnlocks();
         }
 
         private void OnNewGameStarted(string scenarioId)

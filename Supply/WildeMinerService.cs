@@ -26,6 +26,7 @@ namespace RelicArchive.Supply
         public const string MinerCourierId = "relic_miner_courier";
         public const long MinerPhoneNumber = 8842L;
 
+        public const string SetupCardSubtitle = "RelicSetup";
         private const string StarterUnlockedKey = "relic_starter_unlocked";
         private const string CardSubtitle = "RelicMining";
         private const string MinerDialogKey = "relic_miner_crew_dialog";
@@ -108,7 +109,7 @@ namespace RelicArchive.Supply
             return RelicSaveData.GetBool(StarterUnlockedKey, false)
                 || ModHelper.IsNetworkUpgradeUnlocked(StarterPackUpgradeId)
                 || ModHelper.IsNetworkUpgradeUnlocked(MinerUnlockUpgradeId)
-                || (PlayerStore.Instance != null && PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine));
+                || (PlayerStore.Instance != null && (PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine) || PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicSign)));
         }
 
         /// <summary>
@@ -156,15 +157,15 @@ namespace RelicArchive.Supply
                         modId,
                         StarterPackUpgradeId,
                         starterCost,
-                        CardSubtitle,
-                        () => LocUtil.Get("network_starter_pack_title", "遗物起步套组（切开机 + 封块灯牌）"),
-                        () => LocUtil.Get("network_starter_pack_desc", "购置第一台「遗物切开机」与「封块霓虹灯牌」，正式开启遗物发掘与封存块收购渠道；解锁后亦可在博士处复购补买。"),
+                        SetupCardSubtitle,
+                        () => LocUtil.Get("network_starter_pack_title", "遗物起步套组"),
+                        () => LocUtil.Get("network_starter_pack_desc", "购置第一台「遗物切开机」、「封块霓虹灯牌」与《旧时代遗物指南》，正式开启遗物发掘与封存块收购渠道；解锁后亦可在博士处复购补买。"),
                         onUnlock: OnStarterPackUnlocked,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_starter"),
                         prerequisites: null,
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_setup_group_title", "遗物整备"),
                         alreadyBought: () => LocUtil.Get("network_starter_pack_already", "已购入遗物起步套组。"),
                         recommended: true);
 
@@ -173,14 +174,14 @@ namespace RelicArchive.Supply
                         MinerUnlockUpgradeId,
                         RelicBalance.MinerUnlockCost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_miner_unlock_title", "雇佣勘探队渠道（电话 8842）"),
+                        () => LocUtil.Get("network_miner_unlock_title", "雇佣勘探队渠道"),
                         () => LocUtil.Get("network_miner_unlock_desc", "向王尔德打通旧时代遗迹勘探队联络线。解锁后立即配发勘探队名片，拨打 8842 即可雇队前往寒星与地脉遗迹打捞封存块；后续可在王尔德处继续升级高阶编队。"),
                         onUnlock: OnMinerNetworkUnlocked,
                         tab: null,
                         iconKey: modId + ":relic_network_miner",
                         prerequisites: new[] { StarterPackUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
                         alreadyBought: () => LocUtil.Get("network_miner_unlock_already", "已打通遗物勘探队联络线。"),
                         recommended: true);
 
@@ -189,14 +190,14 @@ namespace RelicArchive.Supply
                         MinerUpgrade1Id,
                         RelicBalance.MinerUpgrade1Cost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_miner_upgrade_1_title", "探险队扩编：重装运载编队"),
-                        () => LocUtil.Get("network_miner_upgrade_1_desc", "为 8842 勘探队扩编重装运载人手与货箱。派遣重装运载编队单趟带回 6-8 块，保底至少 1 块 3 阶及以上，主打走量与材料补全。"),
+                        () => LocUtil.Get("network_miner_upgrade_1_title", "重装运载编队"),
+                        () => LocUtil.Get("network_miner_upgrade_1_desc", "为 8842 勘探队扩编重装运载人手与货箱。派遣重装运载编队单趟带回 7-9 块，3-4 阶占比更高（60%），主打走量与材料补全。"),
                         onUnlock: null,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_miner_upgrade_1"),
                         prerequisites: new[] { MinerUnlockUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
                         alreadyBought: () => LocUtil.Get("network_miner_upgrade_1_already", "已解锁重装运载编队。"),
                         recommended: false);
 
@@ -205,14 +206,14 @@ namespace RelicArchive.Supply
                         MinerUpgrade2Id,
                         RelicBalance.MinerUpgrade2Cost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_miner_upgrade_2_title", "探险队特化：深渊特遣编队"),
-                        () => LocUtil.Get("network_miner_upgrade_2_desc", "组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 3-5 块（剔除 1 阶浅层块，大幅提升 4 阶权重，保底至少 2 块 4 阶封存块）。"),
+                        () => LocUtil.Get("network_miner_upgrade_2_title", "深渊特遣编队"),
+                        () => LocUtil.Get("network_miner_upgrade_2_desc", "组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 4-6 块（剔除 1 阶浅层块，4 阶概率提升至 65%）。"),
                         onUnlock: null,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_miner_upgrade_2"),
                         prerequisites: new[] { MinerUnlockUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
                         alreadyBought: () => LocUtil.Get("network_miner_upgrade_2_already", "已解锁深渊特遣编队。"),
                         recommended: false);
 
@@ -238,7 +239,7 @@ namespace RelicArchive.Supply
         /// 将旧存档已满足的起步套组 / 重装编队条件静默写入人脉解锁列表，不触发发物品回调。
         /// 「累计消费 >= 500 解锁重装编队」仅作为一次性旧档迁移，完成后写入标记，新存档不会再被雇佣消费触发。
         /// </summary>
-        private static void BackfillLegacyNetworkUnlocks()
+        public static void BackfillLegacyNetworkUnlocks()
         {
             try
             {
@@ -288,6 +289,12 @@ namespace RelicArchive.Supply
                 {
                     GameItem sign = DirectoryMaster.Item(RelicItemIds.RelicSign);
                     GrantToBackTableOrEmporium(sign);
+                }
+
+                if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicGuide))
+                {
+                    GameItem guide = DirectoryMaster.Item(RelicItemIds.RelicGuide);
+                    GrantToBackTableOrEmporium(guide);
                 }
             }
             catch (Exception ex)
@@ -559,7 +566,7 @@ namespace RelicArchive.Supply
             if (hasAbyss)
             {
                 int abyssCost = RelicBalance.MinerAbyssHireCost;
-                string abyssText = LocUtil.Get("phone_miner_choice_hire_abyss", "出动深渊特遣编队，{0} 信用点（3~5 块高阶精锐货，保底 2 块 4 阶，2 天后送达）。").Replace("{0}", abyssCost.ToString());
+                string abyssText = LocUtil.Get("phone_miner_choice_hire_abyss", "出动深渊特遣编队，{0} 信用点（3~5 块高阶精锐货，4 阶 60% 概率，2 天后送达）。").Replace("{0}", abyssCost.ToString());
                 Dialogue abyssNode = new Dialogue();
                 abyssNode.SetText("PLAYER", abyssText);
                 askNode.AddChoice(DirectoryMaster.Item("$"), "", "", abyssNode, () =>
@@ -677,31 +684,7 @@ namespace RelicArchive.Supply
                 ? SupplyChannel.WildeMinerAbyss
                 : (tier == 1 ? SupplyChannel.WildeMinerHeavy : SupplyChannel.WildeMiner);
 
-            int spawned = 0;
-
-            // 先写入保底的高阶封存块，再按对应渠道随机补齐剩余数量
-            if (tier >= 2)
-            {
-                int guaranteedGrade4 = Math.Min(2, yieldCount);
-                for (int i = 0; i < guaranteedGrade4; i++)
-                {
-                    SpawnAndStockBlock(Domain.SealedGrade.Grade4);
-                    spawned++;
-                }
-            }
-            else if (tier == 1 && yieldCount > 0)
-            {
-                Domain.SealedGrade picked = RelicLootPicker.PickGrade(channel);
-                if (picked < Domain.SealedGrade.Grade3)
-                {
-                    // 重装档 3/4 阶权重为 35%/20%，保底时按 20/(35+20)≈36% 判 4 阶。
-                    picked = RelicLootPicker.RollPercent(36) ? Domain.SealedGrade.Grade4 : Domain.SealedGrade.Grade3;
-                }
-                SpawnAndStockBlock(picked);
-                spawned++;
-            }
-
-            for (int i = spawned; i < yieldCount; i++)
+            for (int i = 0; i < yieldCount; i++)
             {
                 var grade = RelicLootPicker.PickGrade(channel);
                 SpawnAndStockBlock(grade);

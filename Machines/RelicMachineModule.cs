@@ -84,15 +84,15 @@ namespace RelicArchive.Machines
                     modId,
                     RelicQuestState.RestorationUnlockUpgradeId,
                     RelicBalance.RestorationUnlockCost,
-                    CardSubtitle,
+                    WildeMinerService.SetupCardSubtitle,
                     () => LocUtil.Get("network_restoration_unlock_title", "遗物修复与做旧渠道"),
-                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发切开机、修复机、做旧机与《旧时代遗物指南》；若后续丢失，可在博士处重新购回。"),
+                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发修复机与做旧机；若后续丢失，可在博士处重新购回。"),
                     onUnlock: GrantRestorationMachinesIfMissing,
                     tab: null,
                     iconKey: modId + ":relic_network_restoration",
                     prerequisites: null,
                     cooldownDays: 0,
-                    subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                    subtitleLabel: () => LocUtil.Get("network_relic_setup_group_title", "遗物整备"),
                     alreadyBought: null,
                     recommended: true);
                 networkRegistered = true;
@@ -115,7 +115,6 @@ namespace RelicArchive.Machines
                 {
                     RelicItemIds.RefurbishMachine,
                     RelicItemIds.AgingMachine,
-                    RelicItemIds.RelicGuide,
                 };
                 foreach (string machineId in grantIds)
                 {
@@ -136,9 +135,9 @@ namespace RelicArchive.Machines
                         {
                             GraphUtils.EmporiumTryAdd(item);
                         }
+                        ModContext.Log?.Log($"Granted {machineId} on Wilde restoration unlock -> {item.parentInventory?.identifier ?? "UNPLACED"}");
                     }
                 }
-                ModContext.Log?.Log("Granted CutterMachine, RefurbishMachine & AgingMachine on Wilde restoration unlock.");
             }
             catch (Exception ex)
             {
@@ -193,7 +192,7 @@ namespace RelicArchive.Machines
         {
             try
             {
-                if (PlayerStore.Instance == null || !RelicQuestState.IsRestorationUnlocked())
+                if (PlayerStore.Instance == null || !WildeMinerService.IsStarterUnlocked())
                 {
                     return;
                 }

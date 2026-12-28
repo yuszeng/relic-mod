@@ -29,14 +29,18 @@ namespace RelicArchive.Supply
 
         public static StoreClient CreateClient()
         {
-            return CreateClient(UnityEngine.Random.Range(1, 3));
+            int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
+            int stockCount = day >= 50
+                ? UnityEngine.Random.Range(3, 6)
+                : (day >= 20 ? UnityEngine.Random.Range(2, 4) : UnityEngine.Random.Range(1, 3));
+            return CreateClient(stockCount);
         }
 
         private static StoreClient CreateClient(int stockCount)
         {
             string displayName = LocUtil.Get("npc_relic_excavator_name", "遗物挖掘师");
-            string greeting = LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，我正好刚从遗迹层撬出来几块封存货。");
-            string offer = LocUtil.Get("npc_relic_excavator_offer", "不用全包，看上哪块拿哪块，价格都公道。");
+            string greeting = LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，我正好刚从遗迹层撬出来点封存货。");
+            string offer = LocUtil.Get("npc_relic_excavator_offer", "这东西封着不知道多少年了，切开兴许发财，兴许就一堆废料，你掂量着来。");
 
             StoreClient client = new StoreClient();
             client.identifier = ClientId;

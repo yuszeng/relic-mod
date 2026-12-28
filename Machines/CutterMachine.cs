@@ -547,10 +547,20 @@ namespace RelicArchive.Machines
                 return string.Empty;
             }
 
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < chainParts.Count; i++)
+            {
+                if (i > 0)
+                {
+                    sb.Append(i % 2 == 0 ? "\n→ " : " → ");
+                }
+                sb.Append(chainParts[i]);
+            }
+
             return LocUtil.Format(
                 "machine_cutter_chain_cut",
-                "今晚连切: {0}",
-                string.Join(" → ", chainParts));
+                "今晚连切:\n{0}",
+                sb.ToString());
         }
 
         private static int GetBlockWorkload(GameItem block)

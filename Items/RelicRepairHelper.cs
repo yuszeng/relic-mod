@@ -16,6 +16,44 @@ namespace RelicArchive.Items
         public const int RepairedBatteryEnergy = 300;
         public const int RepairedBatteryBandwidth = 20;
         public const int RepairedBatterySelfChargePerNight = 6;
+        private const string TagBatterySelfCharge = "RELIC_BATTERY_SELF_CHARGE";
+
+        public static void ApplyBatteryQualityStats(GameItem repaired, RelicQuality sourceQuality)
+        {
+            if (repaired == null || repaired.identifier != RelicItemIds.RepairedEnergyCell)
+            {
+                return;
+            }
+
+            int maxEnergy;
+            int selfCharge;
+            long value;
+            switch (sourceQuality)
+            {
+                case RelicQuality.Perfect:
+                    maxEnergy = 360;
+                    selfCharge = 8;
+                    value = 450;
+                    break;
+                case RelicQuality.Damaged:
+                case RelicQuality.Counterfeit:
+                    maxEnergy = 240;
+                    selfCharge = 4;
+                    value = 280;
+                    break;
+                default:
+                    maxEnergy = RepairedBatteryEnergy;
+                    selfCharge = RepairedBatterySelfChargePerNight;
+                    value = 350;
+                    break;
+            }
+
+            repaired.unitValue = value;
+            repaired.ModifyTag("power_source_item_max_energy", s => s.Enable().SetInt(maxEnergy), skipValidate: true);
+            repaired.ModifyTag("power_source_item_energy", s => s.Enable().SetInt(maxEnergy), skipValidate: true);
+            repaired.ModifyTag(TagBatterySelfCharge, s => s.Enable().SetInt(selfCharge), skipValidate: true);
+            repaired.SyncModifiedState();
+        }
         public const int RepairedModuleBonusPct = 50;
         public const int RequiredRepairCount = 5;
         private const string TagRepairComps = "relic_repair_comp_count";
@@ -89,7 +127,10 @@ namespace RelicArchive.Items
                 int max = curItem.ReadTagInt("power_source_item_max_energy");
                 if (cur < max)
                 {
-                    PowerHelper.ChargeBattery(curItem, RepairedBatterySelfChargePerNight, ignoreBlackout: true);
+                    int charge = curItem.IsTag(TagBatterySelfCharge)
+                        ? Math.Max(1, curItem.ReadTagInt(TagBatterySelfCharge))
+                        : RepairedBatterySelfChargePerNight;
+                    PowerHelper.ChargeBattery(curItem, charge, ignoreBlackout: true);
                 }
             };
             return item;
@@ -275,10 +316,15 @@ namespace RelicArchive.Items
                 }
 
                 GameInventory targetInv = relicTarget.parentInventory;
+                RelicQuality sourceQuality = RelicStateHelper.GetQuality(relicTarget);
                 GameItem repaired = DirectoryMaster.Item(outputId);
                 if (repaired == null)
                 {
                     return false;
+                }
+                if (outputId == RelicItemIds.RepairedEnergyCell)
+                {
+                    ApplyBatteryQualityStats(repaired, sourceQuality);
                 }
 
                 relicTarget.Destroy();

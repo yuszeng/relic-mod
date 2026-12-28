@@ -33,7 +33,7 @@ namespace RelicArchive.Machines
             GameGridInventory juiceGrid = new GameGridInventory(JuiceGridW, JuiceGridH);
             GameGridInventory outputGrid = new GameGridInventory(GridW, GridH);
             GameSlotInventory noteSlot = new GameSlotInventory();
-            MachineryText statusText = new MachineryText(null, 6, TMPro.HorizontalAlignmentOptions.Left, false).SetFillWidth(false);
+            MachineryText statusText = new MachineryText();
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.PowerPanel(batterySlot),
@@ -216,6 +216,7 @@ namespace RelicArchive.Machines
         private void CompleteBatch()
         {
             GameItem activeCell = FindProcessingCell() ?? FindFirstInputCell();
+            RelicQuality sourceQuality = activeCell != null ? RelicStateHelper.GetQuality(activeCell) : RelicQuality.Normal;
             if (activeCell != null)
             {
                 GeneralHelper.UnlockItem(activeCell);
@@ -226,6 +227,7 @@ namespace RelicArchive.Machines
             GameItem repaired = ItemSpawner.Spawn(RelicItemIds.RepairedEnergyCell);
             if (repaired != null)
             {
+                RelicRepairHelper.ApplyBatteryQualityStats(repaired, sourceQuality);
                 GeneralHelper.SetItemOwned(repaired, true);
                 RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, repaired);
             }

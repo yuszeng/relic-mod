@@ -148,12 +148,12 @@ namespace RelicArchive.Showcase
             }
             if (typeConst == RelicItemIds.TagIceCategory)
             {
-                __result = LocUtil.Get("type_relic_ice_display", "寒星遗迹藏品");
+                __result = LocUtil.Get("type_relic_ice_display", "寒星藏品");
                 return false;
             }
             if (typeConst == RelicItemIds.TagEarthCategory)
             {
-                __result = LocUtil.Get("type_relic_earth_display", "地脉遗迹藏品");
+                __result = LocUtil.Get("type_relic_earth_display", "地脉藏品");
                 return false;
             }
             return true;

@@ -28,7 +28,7 @@ namespace RelicArchive.Machines
             GameGridInventory inputGrid = new GameGridInventory(8, 5);
             GameGridInventory outputGrid = new GameGridInventory(6, 4);
             GameSlotInventory noteSlot = new GameSlotInventory();
-            MachineryText statusText = new MachineryText(null, 6, TMPro.HorizontalAlignmentOptions.Left, false).SetFillWidth(false);
+            MachineryText statusText = new MachineryText();
             MachineryButton reforgeButton = new MachineryButton(LocUtil.Get("mech_btn_infuse", "地脉重铸"));
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,

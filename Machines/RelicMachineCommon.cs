@@ -71,8 +71,12 @@ namespace RelicArchive.Machines
                 SplitGuideNoteText(rawBody, out string shortDesc, out string flavor);
                 if (string.IsNullOrEmpty(flavor))
                 {
-                    // 正文与模组影响已拆成独立键时，直接读取 flavor，避免依赖某一种语言的分隔标记。
-                    flavor = NormalizeGuideNoteText(LocUtil.Get(GetGuideNoteFlavorKey(bodyKey), string.Empty));
+                    // 仅对已拆分为 *_body / *_flavor 的说明读取独立键，避免其他机器触发缺失键日志。
+                    string flavorKey = GetGuideNoteFlavorKey(bodyKey);
+                    if (!string.IsNullOrEmpty(flavorKey))
+                    {
+                        flavor = NormalizeGuideNoteText(LocUtil.Get(flavorKey, string.Empty));
+                    }
                 }
 
                 GameItem existing = noteSlot.childItem;
@@ -130,12 +134,15 @@ namespace RelicArchive.Machines
 
         private static string GetGuideNoteFlavorKey(string bodyKey)
         {
-            if (string.IsNullOrEmpty(bodyKey) || !bodyKey.EndsWith("_body", StringComparison.Ordinal))
+            if (bodyKey == "mech_note_cutter_body")
             {
-                return string.Empty;
+                return "mech_note_cutter_flavor";
             }
-
-            return bodyKey.Substring(0, bodyKey.Length - "_body".Length) + "_flavor";
+            if (bodyKey == "mech_note_fabricator_body")
+            {
+                return "mech_note_fabricator_flavor";
+            }
+            return string.Empty;
         }
 
         private static void SplitGuideNoteText(string rawBody, out string shortDesc, out string flavor)

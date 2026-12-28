@@ -164,7 +164,7 @@ if ($choice -in @('1', '3')) {
         [System.IO.File]::WriteAllText($snapshotFile, $snapshotJson, $utf8NoBom)
         Write-Host "已记录当前 $($currentMods.Count) 个 Mod 到读档记录。" -ForegroundColor Cyan
     }
-    if ($isFull -and $currentMods.Count -gt $keepMods.Count -and -not ($currentMods | Where-Object { $_ -match '\s' })) {
+    if ($isFull -and $currentMods.Count -gt $keepMods.Count -and $currentMods.Count -ge $backupCount -and -not ($currentMods | Where-Object { $_ -match '\s' })) {
         $backupJson = ConvertTo-Json -InputObject $currentMods -Compress
         [System.IO.File]::WriteAllText($backupFile, $backupJson, $utf8NoBom)
         Write-Host "已更新完整备份（$($currentMods.Count) 个 Mod）。" -ForegroundColor Cyan

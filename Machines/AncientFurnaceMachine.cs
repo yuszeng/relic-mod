@@ -25,7 +25,7 @@ namespace RelicArchive.Machines
             GameGridInventory inputGrid = new GameGridInventory(GridW, GridH);
             GameGridInventory outputGrid = new GameGridInventory(GridW, GridH);
             GameSlotInventory noteSlot = new GameSlotInventory();
-            MachineryText statusText = new MachineryText(null, 6, TMPro.HorizontalAlignmentOptions.Left, false).SetFillWidth(false);
+            MachineryText statusText = new MachineryText();
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.Panel(LocUtil.Get("mech_label_furnace_core", "地脉火核"), coreSlot, "core"),
