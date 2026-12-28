@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Items;
+using RelicArchive.Supply;
 
 namespace RelicArchive.Showcase
 {
@@ -74,6 +75,10 @@ namespace RelicArchive.Showcase
 
                 foreach (string id in ShopItemIds)
                 {
+                    if (id == RelicItemIds.RelicSign && !WildeMinerService.IsStarterUnlocked())
+                    {
+                        continue;
+                    }
                     if (ownedIds.Contains(id) || PlayerStore.Instance.IsPlayerOwnThisItem(id))
                     {
                         continue;

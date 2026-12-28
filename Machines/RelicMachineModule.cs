@@ -5,6 +5,7 @@ using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
 using RelicArchive.Story;
+using RelicArchive.Supply;
 
 namespace RelicArchive.Machines
 {
@@ -156,9 +157,12 @@ namespace RelicArchive.Machines
 
                 HashSet<string> ownedIds = CollectOwnedIds(playerOwnedItems);
 
-                foreach (string machineId in AlwaysShopIds)
+                if (WildeMinerService.IsStarterUnlocked())
                 {
-                    TryStockMachine(ownedIds, machineId);
+                    foreach (string machineId in AlwaysShopIds)
+                    {
+                        TryStockMachine(ownedIds, machineId);
+                    }
                 }
 
                 if (RelicQuestState.IsRestorationUnlocked())

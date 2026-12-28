@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Domain;
+using RelicArchive.Machines;
 
 namespace RelicArchive.Items
 {
@@ -299,6 +300,11 @@ namespace RelicArchive.Items
                 return;
             }
 
+            if (TryAppendMachineUpgradeTooltip(builder, item))
+            {
+                return;
+            }
+
             if (item.identifier == RelicItemIds.AncientSoulDice
                 && Story.SwapDiceStory.GetStage() == 5
                 && Story.SwapDiceStory.IsDiceReturned())
@@ -549,6 +555,135 @@ namespace RelicArchive.Items
                         builder.AddLine(LocUtil.Get("tt_chip_sam_blocked", "当前剧情路线禁止制造传世遗物"), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
                     }
                 }
+            }
+        }
+
+        private static bool TryAppendMachineUpgradeTooltip(RichTextBuilder builder, GameItem item)
+        {
+            if (item.identifier == RelicItemIds.CutterMachine)
+            {
+                int level = CutterUpgrade.GetLevel(item);
+                int cur = CutterUpgrade.GetPoints(item);
+                int req = CutterUpgrade.GetNextLevelRequirement(level);
+                AppendUpgradeProgressBar(builder, level, CutterUpgrade.MaxLevel, cur, req);
+
+                int damagePct = RelicDropTable.GetDamageChancePercent(level);
+                builder.AddLine(
+                    LocUtil.Format("tt_cutter_effect_damage", "当前损坏率: {0}%", damagePct),
+                    ignoreEmpty: true,
+                    RenderHandler.ColorPalette.LightCyan);
+
+                if (level >= 3)
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_cutter_effect_empty_lv3", "空块率: 7%/5%/2%/0%（空块率减半）"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.LightGreen);
+                }
+                else
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_cutter_effect_empty_base", "空块率: 15%/10%/5%/0%（Lv.3 减半）"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.LightCyan);
+                    string matHint = level >= 2
+                        ? LocUtil.Get("tt_cutter_mat_lv2", "升级材料: 仅接受真品古代电子组件或其整理盒(+3)")
+                        : LocUtil.Get("tt_cutter_mat_low", "升级材料: 拖入线缆/电子元件(+1) 或真品古代电子组件(+3)");
+                    builder.AddLine(matHint, ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+                }
+                return true;
+            }
+
+            if (item.identifier == RelicItemIds.AgingMachine)
+            {
+                int level = AgingUpgrade.GetLevel(item);
+                int cur = AgingUpgrade.GetPoints(item);
+                int req = AgingUpgrade.GetNextLevelRequirement(level);
+                AppendUpgradeProgressBar(builder, level, AgingUpgrade.MaxLevel, cur, req);
+
+                (int gridW, int gridH) = AgingUpgrade.GetGridSize(item);
+                int ratePct = AgingUpgrade.GetRatePercent(item);
+                long minPerNight = AgingUpgrade.GetMinPerNight(item);
+                builder.AddLine(
+                    LocUtil.Format("tt_aging_effect", "当前效果: 仓容 {0}×{1} | 每晚增值 +{2}% (保底 +{3})", gridW, gridH, ratePct, minPerNight),
+                    ignoreEmpty: true,
+                    RenderHandler.ColorPalette.LightCyan);
+
+                if (level < AgingUpgrade.MaxLevel)
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_aging_mat", "升级材料: 拖入真品地脉凡品遗物(+1)"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.Yellow);
+                }
+                return true;
+            }
+
+            if (item.identifier == RelicItemIds.ChargerMachine)
+            {
+                int level = ChargerUpgrade.GetLevel(item);
+                int cur = ChargerUpgrade.GetPoints(item);
+                int req = ChargerUpgrade.GetNextLevelRequirement(level);
+                AppendUpgradeProgressBar(builder, level, ChargerUpgrade.MaxLevel, cur, req);
+
+                int gridW = ChargerUpgrade.BaseGridWidth;
+                int gridH = ChargerUpgrade.GetGridHeight(item);
+                int chargePerNight = ChargerUpgrade.GetChargePerNight(item);
+                builder.AddLine(
+                    LocUtil.Format("tt_charger_effect", "当前效果: 仓容 {0}×{1} | 每晚充能 +{2} kJ", gridW, gridH, chargePerNight),
+                    ignoreEmpty: true,
+                    RenderHandler.ColorPalette.LightCyan);
+
+                if (level < ChargerUpgrade.MaxLevel)
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_alloy_upgrade_mat", "升级材料: 拖入真品古代合金锭(+1)"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.Yellow);
+                }
+                return true;
+            }
+
+            if (item.identifier == RelicItemIds.FurnaceMachine)
+            {
+                int level = FurnaceUpgrade.GetLevel(item);
+                int cur = FurnaceUpgrade.GetPoints(item);
+                int req = FurnaceUpgrade.GetNextLevelRequirement(level);
+                AppendUpgradeProgressBar(builder, level, FurnaceUpgrade.MaxLevel, cur, req);
+
+                int gridW = FurnaceUpgrade.BaseGridWidth;
+                int gridH = FurnaceUpgrade.GetGridHeight(item);
+                builder.AddLine(
+                    LocUtil.Format("tt_furnace_effect", "当前效果: 输入/输出仓容各 {0}×{1}", gridW, gridH),
+                    ignoreEmpty: true,
+                    RenderHandler.ColorPalette.LightCyan);
+
+                if (level < FurnaceUpgrade.MaxLevel)
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_alloy_upgrade_mat", "升级材料: 拖入真品古代合金锭(+1)"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.Yellow);
+                }
+                return true;
+            }
+
+            return false;
+        }
+
+        private static void AppendUpgradeProgressBar(RichTextBuilder builder, int level, int maxLevel, int cur, int req)
+        {
+            builder.Add(LocUtil.Format("tt_machine_upgrade_level", "升级等级: Lv.{0}/{1} ", level, maxLevel), RenderHandler.ColorPalette.LightCyan);
+            if (level >= maxLevel)
+            {
+                builder.AddProgressBar(1f, 8, RenderHandler.ColorPalette.LightGreen, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+                builder.AddLine(LocUtil.Get("tt_machine_upgrade_max", "已满级"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+            }
+            else
+            {
+                float ratio = req > 0 ? Math.Clamp((float)cur / req, 0f, 1f) : 0f;
+                builder.AddProgressBar(ratio, 8, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+                builder.AddLine($"({cur}/{req})", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
         }
 

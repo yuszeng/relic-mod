@@ -4,6 +4,7 @@ using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
+using RelicArchive.Supply;
 using RelicArchive.Trade;
 
 namespace RelicArchive.Story
@@ -112,8 +113,8 @@ namespace RelicArchive.Story
                     return;
                 }
 
-                // 尚未拥有切开机时，不触发遗物剧情 NPC（导师除外，导师在 OnGenerateEarlyVisitors 单独触发）
-                if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine))
+                // 尚未解锁遗物起步套组时，不触发遗物剧情 NPC（导师除外，导师在 OnGenerateEarlyVisitors 单独触发）
+                if (!WildeMinerService.IsStarterUnlocked())
                 {
                     return;
                 }

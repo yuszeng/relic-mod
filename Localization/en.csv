@@ -155,7 +155,7 @@ npc_relic_excavator_greet,Just pried a few sealed blocks out of the old-world st
 npc_relic_excavator_offer,No need to buy the whole lot—pick whichever blocks you like.
 network_relic_group_title,Relic Expedition
 network_miner_unlock_title,Expedition Crew Contact (Call 8842)
-network_miner_unlock_desc,Establish contact with Wilde's old-world relic expedition crew. Unlocks Cutter and Calling Card; dial 8842 to dispatch teams to Froststar & Leyline ruins. Spend 500 total to unlock Heavy Squads.
+network_miner_unlock_desc,Establish contact with Wilde's old-world relic expedition crew. Grants the Calling Card; dial 8842 to dispatch teams to Froststar & Leyline ruins. Upgrade to higher-tier squads via Wilde's network.
 npc_relic_miner_crew_name,Relic Expedition Crew
 phone_miner_cooldown,The crew just got back from the ruins and is still resupplying. Call back in {0} day(s).
 phone_miner_pending,Your haul is already on the way to your shop.
@@ -564,7 +564,7 @@ npc_relic_informant_name,Info Broker
 informant_news_1,"Big news is spreading fast in the underground—thought I'd swing by and tip you off!"
 informant_news_2,Prospectors just uncovered two massive old-world sites deep underground: Froststar Ruins, packed with cryo-sealed tech, and Leyline Ruins, hiding relics of an ancient dynasty.
 informant_news_3,Word is out, so scavengers and relic excavators will be hauling in plenty of sealed ice and earth blocks from now on.
-informant_news_4,If you want to extract what's inside intact, ask around—or check in with the Doctor—to get your hands on a Relic Cutter. Feed it ice or earth blocks and you'll slice the relics right out!
+informant_news_4,"If you want to extract what's inside intact, head to Wilde's Network panel and unlock the Relic Starter Pack to get your first Relic Cutter and Sealed Block Neon Sign!"
 event_relic_auction_news,Upper-District Relic Auction
 event_relic_auction_display,Relic Auction Boom
 event_relic_auction_desc,Private collectors in the Upper District are hosting an annual auction, driving up prices across all old-world relics.
@@ -915,7 +915,7 @@ guide_relic_p1_t3,"This manual records the complete workflow of old-world relics
 guide_relic_p2_t1,Sealed Block Sources
 guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
 guide_relic_p2_t3,Three Supply Channels
-guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost early starts (rarely brings top-grade blocks).\n\n2. Relic Excavator (Block Sign): Placing the ""Sealed Block Neon Sign"" in your showcase attracts him daily with sealed blocks; placing the ""Relic Buy Sign"" attracts regular relic dealers (low-tier parts & mid/low relics)—pair with the ""Relic Spectrum Appraiser"" to verify authenticity.\n\n3. Expedition Crew: Dial 8842 to dispatch a crew to Froststar & Leyline ruins, delivering 3-5 blocks in 2 days; spending 500 Credits total unlocks Heavy Squads (5-7 blocks, higher odds for Deep & Grade 4)."
+guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost early starts (rarely brings top-grade blocks).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde to get your first Cutter and ""Sealed Block Neon Sign""; placing it in your showcase attracts him daily with sealed blocks. Placing the ""Relic Buy Sign"" attracts regular relic dealers (low-tier parts & mid/low relics)—pair with the ""Relic Spectrum Appraiser"" to verify authenticity.\n\n3. Expedition Crew: Once unlocked via Wilde, dial 8842 to dispatch a crew for 3-5 blocks in 2 days. Unlock ""Lv.1 Heavy Expedition Gear"" and ""Lv.2 Abyss Task Force"" via Wilde to remove Grade 1 blocks, deliver 5-7 blocks, and guarantee high-grade drops."
 guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
 guide_relic_p3_t1,Cutting & Quality System
 guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
@@ -1221,3 +1221,24 @@ enc_relic_leyline_infuser_machine_title,Ancient Leyline Reforger  [Special Devic
 enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 same-tier reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 same-tier full-charge genuine relics to forge 1 higher-tier genuine relic (median quality of the 3 inputs; 3 Legendary yields a different Legendary with 10 aging nights). A Perfect core has a 35% chance to spare dew.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."
 guide_relic_btn_copy_diag,Copy Diagnostics
 msg_diagnostics_copied,Diagnostics copied to clipboard. You can paste it directly for feedback!
+network_starter_pack_title,Relic Starter Pack (Cutter + Block Sign)
+network_starter_pack_desc,"Purchase your first Relic Cutter and Sealed Block Neon Sign to kick off relic excavation and block sourcing; once unlocked, replacements can also be bought from the Doctor."
+network_miner_upgrade_1_title,Expedition Upgrade Lv.1: Heavy Gear
+network_miner_upgrade_1_desc,"Equip the 8842 crew with heavy icebreakers and deep-core drills. Heavy squads deliver 5-7 blocks per run (no Grade 1 blocks, guaranteed at least 1 Grade 3+ block)."
+network_miner_upgrade_2_title,Expedition Upgrade Lv.2: Abyss Task Force
+network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 5-7 blocks per run (no Grade 1 blocks, boosted Grade 4 odds, guaranteed at least 2 Grade 4 blocks)."
+phone_miner_ask_abyss,"Good to hear from a regular. Standard squad, heavy crew, or should we deploy the Abyss Task Force?"
+phone_miner_choice_hire_abyss,"Deploy the Abyss Task Force for {0} credits (5-7 high-grade blocks, 2 Grade 4 guaranteed, 2-day delivery)."
+phone_miner_hired_abyss_ok,"Understood! The Abyss Task Force is heading straight for the core zone—high-grade blocks delivered in two days."
+tt_machine_upgrade_level,"Upgrade Level: Lv.{0}/{1} "
+tt_machine_upgrade_max,Max Level
+tt_cutter_effect_damage,Damage Rate: {0}%
+tt_cutter_effect_empty_lv3,Empty Rate: 7%/5%/2%/0% (Halved)
+tt_cutter_effect_empty_base,Empty Rate: 15%/10%/5%/0% (Halved at Lv.3)
+tt_cutter_mat_low,Upgrade Material: Drag Wire/Elec. Component (+1) or Genuine Ancient Elec. Component (+3)
+tt_cutter_mat_lv2,Upgrade Material: Genuine Ancient Elec. Component or Compacted Pack only (+3)
+tt_aging_effect,Current Effect: Bay {0}×{1} | +{2}%/night (min +{3})
+tt_aging_mat,Upgrade Material: Drag Genuine Earth Common Relic (+1)
+tt_charger_effect,Current Effect: Bay {0}×{1} | +{2} kJ/night
+tt_furnace_effect,Current Effect: Input/Output Bay {0}×{1}
+tt_alloy_upgrade_mat,Upgrade Material: Drag Genuine Ancient Alloy Ingot (+1)

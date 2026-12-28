@@ -10,6 +10,7 @@ namespace RelicArchive.Supply
         Excavator = 1,
         WildeMiner = 2,
         WildeMinerHeavy = 3,
+        WildeMinerAbyss = 4,
     }
 
     /// <summary>
@@ -30,11 +31,16 @@ namespace RelicArchive.Supply
             int roll = Rng.Next(100);
             switch (channel)
             {
+                case SupplyChannel.WildeMinerAbyss:
+                    // Lv.2 深渊特遣编队：0% / 10% / 35% / 55%
+                    if (roll < 10) return SealedGrade.Grade2;
+                    if (roll < 45) return SealedGrade.Grade3;
+                    return SealedGrade.Grade4;
+
                 case SupplyChannel.WildeMinerHeavy:
-                    // 重装勘探编队（累计消费达标解锁）：5% / 20% / 40% / 35%
-                    if (roll < 5) return SealedGrade.Grade1;
-                    if (roll < 25) return SealedGrade.Grade2;
-                    if (roll < 65) return SealedGrade.Grade3;
+                    // Lv.1 重装勘探编队：0% / 15% / 45% / 40%
+                    if (roll < 15) return SealedGrade.Grade2;
+                    if (roll < 60) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
 
                 case SupplyChannel.WildeMiner:

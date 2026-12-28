@@ -105,7 +105,7 @@ namespace RelicArchive.Supply
         {
             try
             {
-                if (PlayerStore.Instance == null || !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine))
+                if (PlayerStore.Instance == null || !WildeMinerService.IsStarterUnlocked())
                 {
                     return;
                 }

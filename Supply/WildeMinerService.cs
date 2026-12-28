@@ -2,6 +2,8 @@ using System;
 using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Items;
+using RelicArchive.Machines;
+using RelicArchive.Showcase;
 using RelicArchive.Story;
 using TMPro;
 using UnityEngine;
@@ -10,26 +12,30 @@ using UnityEngine.UI;
 namespace RelicArchive.Supply
 {
     /// <summary>
-    /// 王尔德人脉「雇人挖矿」：
-    /// 1. 在王尔德人脉面板购买「雇佣矿工渠道」（500）解锁矿工队电话号码 8842；
-    /// 2. 拨打 8842 支付 100 雇佣矿工外出挖掘（冷却 2 天）；
-    /// 3. 2 天后矿工配送员到店柜台出售 0~3 件随机封存冰块/土块（参考原版 GP 采矿部配送机制）。
+    /// 王尔德人脉「遗物起步套组」与「8842 遗物勘探队」服务：
+    /// 1. 起步套组（切开机 + 封块霓虹灯牌）与旧存档兼容门控；
+    /// 2. 8842 勘探队解锁与 Lv.1 / Lv.2 探险队升级；
+    /// 3. 拨打 8842 雇佣对应编队，2 天后由矿工配送员到店交付封存块。
     /// </summary>
     internal static class WildeMinerService
     {
+        public const string StarterPackUpgradeId = "relic_starter_pack";
         public const string MinerUnlockUpgradeId = "relic_unlock_miner";
+        public const string MinerUpgrade1Id = "relic_miner_upgrade_1";
+        public const string MinerUpgrade2Id = "relic_miner_upgrade_2";
         public const string MinerCourierId = "relic_miner_courier";
         public const long MinerPhoneNumber = 8842L;
 
+        private const string StarterUnlockedKey = "relic_starter_unlocked";
         private const string CardSubtitle = "RelicMining";
         private const string MinerDialogKey = "relic_miner_crew_dialog";
         private const string MinerLocId = "relic_miner_crew_name";
         private const string MinerPendingKey = "miner_pending";
         private const string MinerHeavyTierKey = "relic_miner_heavy_tier";
+        private const string MinerExpeditionTierKey = "relic_miner_expedition_tier";
         private const int DeliveryDelayDays = 2;
         private const int PhoneCooldownDays = 4;
         private const int MinerHeavyUnlockSpent = 500;
-        private const int MinerHeavyHireCost = 350;
 
         private const string MinerCardOpenSpriteKey = "relic_card_miner_open";
         private static bool networkRegistered;
@@ -93,6 +99,64 @@ namespace RelicArchive.Supply
         }
 
         /// <summary>
+        /// 是否已解锁遗物起步套组（兼容旧存档：已买切开机或已解锁 8842 勘探队均视为已解锁）。
+        /// </summary>
+        public static bool IsStarterUnlocked()
+        {
+            return RelicSaveData.GetBool(StarterUnlockedKey, false)
+                || ModHelper.IsNetworkUpgradeUnlocked(StarterPackUpgradeId)
+                || ModHelper.IsNetworkUpgradeUnlocked(MinerUnlockUpgradeId)
+                || (PlayerStore.Instance != null && PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.CutterMachine));
+        }
+
+        /// <summary>
+        /// 是否已解锁探险队 Lv.1（兼容旧存档累计消费 >= 500）。
+        /// </summary>
+        public static bool HasMinerUpgrade1()
+        {
+            if (ModHelper.IsNetworkUpgradeUnlocked(MinerUpgrade1Id))
+            {
+                return true;
+            }
+            if (PlayerStore.Instance?.PhoneClientDict != null
+                && PlayerStore.Instance.PhoneClientDict.TryGetValue(MinerPhoneNumber, out StorePhoneClient client)
+                && client != null
+                && client.amountSpent >= MinerHeavyUnlockSpent)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 是否已解锁探险队 Lv.2。
+        /// </summary>
+        public static bool HasMinerUpgrade2()
+        {
+            return ModHelper.IsNetworkUpgradeUnlocked(MinerUpgrade2Id);
+        }
+
+        private static int GetUnlockedMinerTier()
+        {
+            if (HasMinerUpgrade2())
+            {
+                return 2;
+            }
+            if (HasMinerUpgrade1())
+            {
+                return 1;
+            }
+            return 0;
+        }
+
+        private static string ResolveNetworkIconKey(string modId, string preferredKey)
+        {
+            return ModContext.TryGetModSprite(preferredKey, out _)
+                ? modId + ":" + preferredKey
+                : modId + ":relic_network_miner";
+        }
+
+        /// <summary>
         /// 仅在存档加载后或新游戏开始后调用（切勿在 Init/OnEnable 中调用）。
         /// </summary>
         public static void RegisterNetworkUpgrades()
@@ -109,13 +173,30 @@ namespace RelicArchive.Supply
             {
                 try
                 {
+                    int starterCost = CutterMachine.Price + RelicShowcaseItem.SignPrice;
+                    ModHelper.AddNetworkUpgrade(
+                        modId,
+                        StarterPackUpgradeId,
+                        starterCost,
+                        CardSubtitle,
+                        () => LocUtil.Get("network_starter_pack_title", "遗物起步套组（切开机 + 封块灯牌）"),
+                        () => LocUtil.Get("network_starter_pack_desc", "购置第一台「遗物切开机」与「封块霓虹灯牌」，正式开启遗物发掘与封存块收购渠道；解锁后亦可在博士处复购补买。"),
+                        onUnlock: OnStarterPackUnlocked,
+                        tab: null,
+                        iconKey: ResolveNetworkIconKey(modId, "relic_network_starter"),
+                        prerequisites: null,
+                        cooldownDays: 0,
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                        alreadyBought: null,
+                        recommended: true);
+
                     ModHelper.AddNetworkUpgrade(
                         modId,
                         MinerUnlockUpgradeId,
                         RelicBalance.MinerUnlockCost,
                         CardSubtitle,
                         () => LocUtil.Get("network_miner_unlock_title", "雇佣勘探队渠道（电话 8842）"),
-                        () => LocUtil.Get("network_miner_unlock_desc", "向王尔德打通旧时代遗迹勘探队联络线。解锁后立即配发切开机与名片，拨打 8842 即可雇队前往寒星与地脉遗迹打捞封存块；累计雇佣满 500 后可升级重装编队。"),
+                        () => LocUtil.Get("network_miner_unlock_desc", "向王尔德打通旧时代遗迹勘探队联络线。解锁后立即配发勘探队名片，拨打 8842 即可雇队前往寒星与地脉遗迹打捞封存块；后续可在王尔德处继续升级高阶编队。"),
                         onUnlock: OnMinerNetworkUnlocked,
                         tab: null,
                         iconKey: modId + ":relic_network_miner",
@@ -124,6 +205,38 @@ namespace RelicArchive.Supply
                         subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
                         alreadyBought: null,
                         recommended: true);
+
+                    ModHelper.AddNetworkUpgrade(
+                        modId,
+                        MinerUpgrade1Id,
+                        RelicBalance.MinerUpgrade1Cost,
+                        CardSubtitle,
+                        () => LocUtil.Get("network_miner_upgrade_1_title", "探险队升级 Lv.1：重装勘探装备"),
+                        () => LocUtil.Get("network_miner_upgrade_1_desc", "为 8842 勘探队配发重型破冰与深层钻探装备。派遣重装编队单趟带回 5-7 块（剔除 1 阶浅层块，保底至少 1 块 3 阶及以上）。"),
+                        onUnlock: null,
+                        tab: null,
+                        iconKey: ResolveNetworkIconKey(modId, "relic_network_miner_upgrade_1"),
+                        prerequisites: new[] { MinerUnlockUpgradeId },
+                        cooldownDays: 0,
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                        alreadyBought: null,
+                        recommended: false);
+
+                    ModHelper.AddNetworkUpgrade(
+                        modId,
+                        MinerUpgrade2Id,
+                        RelicBalance.MinerUpgrade2Cost,
+                        CardSubtitle,
+                        () => LocUtil.Get("network_miner_upgrade_2_title", "探险队升级 Lv.2：深渊特遣编队"),
+                        () => LocUtil.Get("network_miner_upgrade_2_desc", "组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 5-7 块（剔除 1 阶浅层块，大幅提升 4 阶权重，保底至少 2 块 4 阶封存块）。"),
+                        onUnlock: null,
+                        tab: null,
+                        iconKey: ResolveNetworkIconKey(modId, "relic_network_miner_upgrade_2"),
+                        prerequisites: new[] { MinerUpgrade1Id },
+                        cooldownDays: 0,
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物开采"),
+                        alreadyBought: null,
+                        recommended: false);
 
                     networkRegistered = true;
                 }
@@ -139,9 +252,9 @@ namespace RelicArchive.Supply
             }
         }
 
-        private static void OnMinerNetworkUnlocked()
+        private static void OnStarterPackUnlocked()
         {
-            EnsurePhoneClientRegistered();
+            RelicSaveData.SetBool(StarterUnlockedKey, true);
             try
             {
                 if (PlayerStore.Instance == null)
@@ -155,6 +268,28 @@ namespace RelicArchive.Supply
                     GrantToBackTableOrEmporium(cutter);
                 }
 
+                if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicSign))
+                {
+                    GameItem sign = DirectoryMaster.Item(RelicItemIds.RelicSign);
+                    GrantToBackTableOrEmporium(sign);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("OnStarterPackUnlocked grant starter items failed: " + ex);
+            }
+        }
+
+        private static void OnMinerNetworkUnlocked()
+        {
+            EnsurePhoneClientRegistered();
+            try
+            {
+                if (PlayerStore.Instance == null)
+                {
+                    return;
+                }
+
                 if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.MinerCard))
                 {
                     GameItem card = DirectoryMaster.Item(RelicItemIds.MinerCard);
@@ -163,7 +298,7 @@ namespace RelicArchive.Supply
             }
             catch (Exception ex)
             {
-                ModContext.Log?.Error("OnMinerNetworkUnlocked grant cutter failed: " + ex);
+                ModContext.Log?.Error("OnMinerNetworkUnlocked grant card failed: " + ex);
             }
         }
 
@@ -362,28 +497,41 @@ namespace RelicArchive.Supply
             }
 
             int cost = RelicBalance.MinerHireCost;
-            bool heavyUnlocked = client != null && client.amountSpent >= MinerHeavyUnlockSpent;
+            int unlockedTier = GetUnlockedMinerTier();
             bool isIntro = client == null || !client.dialedBefore || client.phoneState == StorePhoneClient.PhoneState.Introduction;
 
             Dialogue askNode = new Dialogue();
-            string askText = heavyUnlocked
-                ? LocUtil.Get("phone_miner_ask_heavy", "老主顾了，这趟按普通小队走，还是直接上重装编队？")
-                : LocUtil.Get("phone_miner_ask", "说说吧，这趟要派队去一趟吗？");
+            string askText = unlockedTier >= 2
+                ? LocUtil.Get("phone_miner_ask_abyss", "老主顾了，这趟派普通小队、重装编队，还是直接出动深渊特遣编队？")
+                : (unlockedTier == 1
+                    ? LocUtil.Get("phone_miner_ask_heavy", "老主顾了，这趟按普通小队走，还是直接上重装编队？")
+                    : LocUtil.Get("phone_miner_ask", "说说吧，这趟要派队去一趟吗？"));
             askNode.SetText(name, askText);
 
             string hireText = LocUtil.Get("phone_miner_choice_hire", "派一支普通勘探队，{0} 信用点（3~5 块，2 天后送达）。").Replace("{0}", cost.ToString());
             Dialogue hireNode = new Dialogue();
             hireNode.SetText("PLAYER", hireText);
             askNode.AddChoice(DirectoryMaster.Item("$"), "", "", hireNode, () =>
-                TryHireExpedition(client, hireNode, name, cost, heavy: false));
+                TryHireExpedition(client, hireNode, name, cost, tier: 0));
 
-            if (heavyUnlocked)
+            if (unlockedTier >= 1)
             {
-                string heavyText = LocUtil.Get("phone_miner_choice_hire_heavy", "上重装勘探编队，{0} 信用点（5~7 块高档货，2 天后送达）。").Replace("{0}", MinerHeavyHireCost.ToString());
+                int heavyCost = RelicBalance.MinerHeavyHireCost;
+                string heavyText = LocUtil.Get("phone_miner_choice_hire_heavy", "上重装勘探编队，{0} 信用点（5~7 块高档货，2 天后送达）。").Replace("{0}", heavyCost.ToString());
                 Dialogue heavyNode = new Dialogue();
                 heavyNode.SetText("PLAYER", heavyText);
                 askNode.AddChoice(DirectoryMaster.Item("$"), "", "", heavyNode, () =>
-                    TryHireExpedition(client, heavyNode, name, MinerHeavyHireCost, heavy: true));
+                    TryHireExpedition(client, heavyNode, name, heavyCost, tier: 1));
+            }
+
+            if (unlockedTier >= 2)
+            {
+                int abyssCost = RelicBalance.MinerAbyssHireCost;
+                string abyssText = LocUtil.Get("phone_miner_choice_hire_abyss", "出动深渊特遣编队，{0} 信用点（5~7 块深层高阶货，保底 2 块 4 阶，2 天后送达）。").Replace("{0}", abyssCost.ToString());
+                Dialogue abyssNode = new Dialogue();
+                abyssNode.SetText("PLAYER", abyssText);
+                askNode.AddChoice(DirectoryMaster.Item("$"), "", "", abyssNode, () =>
+                    TryHireExpedition(client, abyssNode, name, abyssCost, tier: 2));
             }
 
             string hangText = LocUtil.Get("phone_miner_choice_hangup", "没事了，先挂了。");
@@ -417,7 +565,7 @@ namespace RelicArchive.Supply
             return dialogue;
         }
 
-        private static void TryHireExpedition(StorePhoneClient client, Dialogue choiceNode, string name, int cost, bool heavy)
+        private static void TryHireExpedition(StorePhoneClient client, Dialogue choiceNode, string name, int cost, int tier)
         {
             if (PlayerStore.Instance == null || PlayerStore.Instance.GetCash() < cost)
             {
@@ -431,16 +579,19 @@ namespace RelicArchive.Supply
             if (client != null)
             {
                 client.amountSpent += cost;
-                client.stockType = client.amountSpent >= MinerHeavyUnlockSpent ? 1 : 0;
+                client.stockType = Math.Max(tier, client.amountSpent >= MinerHeavyUnlockSpent ? 1 : 0);
             }
             RelicSaveData.SetBool(MinerPendingKey, true);
-            RelicSaveData.SetBool(MinerHeavyTierKey, heavy);
+            RelicSaveData.SetBool(MinerHeavyTierKey, tier >= 1);
+            RelicSaveData.SetInt(MinerExpeditionTierKey, tier);
             StartingPerkContent.QueueSupplierDelivery(MinerCourierId, DeliveryDelayDays);
-            ModContext.Log?.Log($"Expedition hired via phone (heavy={heavy}, cost={cost}, totalSpent={client?.amountSpent ?? 0}); queued courier delivery.");
+            ModContext.Log?.Log($"Expedition hired via phone (tier={tier}, cost={cost}, totalSpent={client?.amountSpent ?? 0}); queued courier delivery.");
 
-            string okText = heavy
-                ? LocUtil.Get("phone_miner_hired_heavy_ok", "行，重装编队这就直插遗迹核心区，两天后准时送货上门。")
-                : LocUtil.Get("phone_miner_hired_ok", "收到，人手这就动身，两天后把货给你送店里。");
+            string okText = tier >= 2
+                ? LocUtil.Get("phone_miner_hired_abyss_ok", "明白！深渊特遣编队立刻下井直取核心区，两天后把高阶封存块准时送店里。")
+                : (tier == 1
+                    ? LocUtil.Get("phone_miner_hired_heavy_ok", "行，重装编队这就直插遗迹核心区，两天后准时送货上门。")
+                    : LocUtil.Get("phone_miner_hired_ok", "收到，人手这就动身，两天后把货给你送店里。"));
             choiceNode.NextDialogue()
                 .SetText(name, okText)
                 .SetEndAction((Action)(() => FinishCall(client, hired: true)));
@@ -449,10 +600,13 @@ namespace RelicArchive.Supply
         private static StoreClient CreateMinerCourierClient()
         {
             string displayName = LocUtil.Get("npc_relic_miner_crew_name", "遗物勘探队");
-            bool heavy = RelicSaveData.GetBool(MinerHeavyTierKey, false);
-            int yieldCount = RelicLootPicker.PickMinerYieldCount(heavy);
+            int tier = RelicSaveData.GetInt(
+                MinerExpeditionTierKey,
+                RelicSaveData.GetBool(MinerHeavyTierKey, false) ? 1 : 0);
+            int yieldCount = RelicLootPicker.PickMinerYieldCount(tier >= 1);
             RelicSaveData.SetBool(MinerPendingKey, false);
             RelicSaveData.SetBool(MinerHeavyTierKey, false);
+            RelicSaveData.SetInt(MinerExpeditionTierKey, 0);
 
             StoreClient client = new StoreClient();
             client.identifier = MinerCourierId;
@@ -470,7 +624,7 @@ namespace RelicArchive.Supply
                 .SetText(displayName, LocUtil.Get("courier_miner_deliver", "老板，勘探队这趟从寒星和地脉遗迹抢运回来 {0} 件封存货，全摆柜台上了，你挑着收吧！").Replace("{0}", yieldCount.ToString()))
                 .SetEndAction(delegate
                 {
-                    AddCourierStock(yieldCount, heavy);
+                    AddCourierStock(yieldCount, tier);
                     client.OnIntroduced();
                 });
 
@@ -479,26 +633,57 @@ namespace RelicArchive.Supply
             return client;
         }
 
-        private static void AddCourierStock(int yieldCount, bool heavy)
+        private static void AddCourierStock(int yieldCount, int tier)
         {
             if (PlayerStore.Instance == null)
             {
                 return;
             }
 
-            SupplyChannel channel = heavy ? SupplyChannel.WildeMinerHeavy : SupplyChannel.WildeMiner;
-            for (int i = 0; i < yieldCount; i++)
+            SupplyChannel channel = tier >= 2
+                ? SupplyChannel.WildeMinerAbyss
+                : (tier == 1 ? SupplyChannel.WildeMinerHeavy : SupplyChannel.WildeMiner);
+
+            int spawned = 0;
+
+            // 先写入保底的高阶封存块，再按对应渠道随机补齐剩余数量
+            if (tier >= 2)
             {
-                var grade = RelicLootPicker.PickGrade(channel);
-                var category = RelicLootPicker.PickCategory();
-                int price = RelicBalance.GetScavengerPrice(grade);
-                GameItem item = RelicLootPicker.SpawnSealedBlock(category, grade, price);
-                if (item != null)
+                int guaranteedGrade4 = Math.Min(2, yieldCount);
+                for (int i = 0; i < guaranteedGrade4; i++)
                 {
-                    PlayerStore.Instance.AddDirectSellingItemToTable(item);
+                    SpawnAndStockBlock(Domain.SealedGrade.Grade4);
+                    spawned++;
                 }
             }
-            ModContext.Log?.Log($"Expedition courier arrived (heavy={heavy}) with {yieldCount} sealed block(s) for sale.");
+            else if (tier == 1 && yieldCount > 0)
+            {
+                Domain.SealedGrade picked = RelicLootPicker.PickGrade(channel);
+                if (picked < Domain.SealedGrade.Grade3)
+                {
+                    picked = RelicLootPicker.RollPercent(47) ? Domain.SealedGrade.Grade4 : Domain.SealedGrade.Grade3;
+                }
+                SpawnAndStockBlock(picked);
+                spawned++;
+            }
+
+            for (int i = spawned; i < yieldCount; i++)
+            {
+                var grade = RelicLootPicker.PickGrade(channel);
+                SpawnAndStockBlock(grade);
+            }
+            ModContext.Log?.Log($"Expedition courier arrived (tier={tier}) with {yieldCount} sealed block(s) for sale.");
+        }
+
+        private static void SpawnAndStockBlock(Domain.SealedGrade grade)
+        {
+            var category = RelicLootPicker.PickCategory();
+            int price = RelicBalance.GetScavengerPrice(grade);
+            GameItem item = RelicLootPicker.SpawnSealedBlock(category, grade, price);
+            if (item != null)
+            {
+                PlayerStore.Instance.AddDirectSellingItemToTable(item);
+            }
         }
 
         private static void FinishCall(StorePhoneClient client, bool hired)

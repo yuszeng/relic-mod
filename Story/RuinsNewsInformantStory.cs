@@ -52,7 +52,7 @@ namespace RelicArchive.Story
                 LocUtil.Get("informant_news_1", "刚收到一条地下黑市都在传的大新闻，顺路过来给你透个底！"),
                 LocUtil.Get("informant_news_2", "勘探队最近在地下深处同时发现了两处大型旧时代遗迹——封存着高科技造物的「寒星遗迹」，还有埋藏着古老王朝秘宝的「地脉遗迹」。"),
                 LocUtil.Get("informant_news_3", "消息已经传开了，往后拾荒客和遗物挖掘师都会频繁带回大量封存冰块和封存土块，店里少不了这门生意。"),
-                LocUtil.Get("informant_news_4", "要是想把里面的遗物完好开出来，回头找熟门熟路的门路——或者去博士那边打听打听，弄一台「遗物切开机」，把冰块或土块放进去就能完整取出来了。"));
+                LocUtil.Get("informant_news_4", "要是想把里面的遗物完好开出来，记得去王尔德的人脉面板解锁「遗物起步套组」，拿到第一台「遗物切开机」和「封块霓虹灯牌」就能正式开张了。"));
 
             RelicDialogueHelper.EndWithLeave(tail);
             client.AddBasicDialog();
