@@ -303,9 +303,9 @@ namespace RelicArchive.Story
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { "这组结构数据很完整，正好能拿回去当参考。" },
-                new[] { "今天就先收这些吧，谢谢你，店主。" },
-                "抱歉，我对地脉遗迹出土的古董不太懂，平时只研究寒星遗迹封存的科技造物。");
+                new[] { LocUtil.Get("researcher_trade_accept", "这组结构数据很完整，正好能拿回去当参考。") },
+                new[] { LocUtil.Get("researcher_trade_done", "今天就先收这些吧，谢谢你，店主。") },
+                wrongText);
             client.CompleteClientCreation(false);
             return client;
         }

@@ -67,12 +67,13 @@ namespace RelicArchive.Machines
             void SyncNote()
             {
                 string title = LocUtil.Get(titleKey, string.Empty);
-                string rawBody = LocUtil.Get(bodyKey, string.Empty)
-                    .Replace("\\\\n", "\n")
-                    .Replace("\\n", "\n")
-                    .Replace("<i>", string.Empty)
-                    .Replace("</i>", string.Empty);
+                string rawBody = NormalizeGuideNoteText(LocUtil.Get(bodyKey, string.Empty));
                 SplitGuideNoteText(rawBody, out string shortDesc, out string flavor);
+                if (string.IsNullOrEmpty(flavor))
+                {
+                    // 正文与模组影响已拆成独立键时，直接读取 flavor，避免依赖某一种语言的分隔标记。
+                    flavor = NormalizeGuideNoteText(LocUtil.Get(GetGuideNoteFlavorKey(bodyKey), string.Empty));
+                }
 
                 GameItem existing = noteSlot.childItem;
                 if (existing == null)
@@ -113,6 +114,30 @@ namespace RelicArchive.Machines
             };
         }
 
+        private static string NormalizeGuideNoteText(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                return string.Empty;
+            }
+
+            return text
+                .Replace("\\\\n", "\n")
+                .Replace("\\n", "\n")
+                .Replace("<i>", string.Empty)
+                .Replace("</i>", string.Empty);
+        }
+
+        private static string GetGuideNoteFlavorKey(string bodyKey)
+        {
+            if (string.IsNullOrEmpty(bodyKey) || !bodyKey.EndsWith("_body", StringComparison.Ordinal))
+            {
+                return string.Empty;
+            }
+
+            return bodyKey.Substring(0, bodyKey.Length - "_body".Length) + "_flavor";
+        }
+
         private static void SplitGuideNoteText(string rawBody, out string shortDesc, out string flavor)
         {
             if (string.IsNullOrEmpty(rawBody))
@@ -122,10 +147,16 @@ namespace RelicArchive.Machines
                 return;
             }
 
-            int idx = rawBody.IndexOf("[模组影响]:", StringComparison.Ordinal);
+            // 优先使用当前语言的分隔标记，兼容仍把模组影响写在同一段正文里的旧翻译。
+            string localizedMarker = LocUtil.Get("mech_note_module_impact_header", "[Module Impact]:");
+            int idx = IndexOfGuideNoteMarker(rawBody, localizedMarker);
             if (idx < 0)
             {
-                idx = rawBody.IndexOf("[Module Impact]:", StringComparison.Ordinal);
+                idx = IndexOfGuideNoteMarker(rawBody, "[模组影响]:");
+            }
+            if (idx < 0)
+            {
+                idx = IndexOfGuideNoteMarker(rawBody, "[Module Impact]:");
             }
 
             if (idx >= 0)
@@ -137,6 +168,16 @@ namespace RelicArchive.Machines
 
             shortDesc = rawBody.Trim();
             flavor = string.Empty;
+        }
+
+        private static int IndexOfGuideNoteMarker(string rawBody, string marker)
+        {
+            if (string.IsNullOrEmpty(rawBody) || string.IsNullOrEmpty(marker))
+            {
+                return -1;
+            }
+
+            return rawBody.IndexOf(marker, StringComparison.Ordinal);
         }
 
         public static void RefuseTurboBoosters(GameGridInventory grid)

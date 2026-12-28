@@ -179,7 +179,8 @@ namespace RelicArchive.Items
             int earthStart = iceEnd + 1;
             int earthEnd = earthStart + Math.Max(1, earthPageCount) - 1;
             int specialPageNum = earthEnd + 1;
-            bool isZh = LocUtil.Get("cat_tech_ice", "寒星遗迹") == "寒星遗迹";
+            string iceCatName = LocUtil.Get("cat_tech_ice", "寒星遗迹");
+            string earthCatName = LocUtil.Get("cat_history_earth", "地脉遗迹");
 
             for (int i = 0; i < coverPage.elements.Count; i++)
             {
@@ -187,17 +188,39 @@ namespace RelicArchive.Items
                 if (el != null && el.id == "encyclopedia_progress")
                 {
                     el.loc = null;
-                    el.text = isZh
-                        ? $"已收录遗物：{unlockedCount} / {total}　|　特殊装置：{specialUnlocked} / {specialTotal}\n\n"
-                          + $"第 {iceStart}～{iceEnd} 页　寒星遗迹（{iceCount} 件科技遗物）\n"
-                          + $"第 {earthStart}～{earthEnd} 页　地脉遗迹（{earthCount} 件历史收藏）\n"
-                          + $"第 {specialPageNum} 页　特殊古代装置（充能炉 / 熔炉 / 封装机 / 注能仪）\n\n"
-                          + "未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。"
-                        : $"Collected Relics: {unlockedCount} / {total}  |  Devices: {specialUnlocked} / {specialTotal}\n\n"
-                          + $"Pages {iceStart}-{iceEnd}  Froststar Ruins ({iceCount} Tech Relics)\n"
-                          + $"Pages {earthStart}-{earthEnd}  Leyline Ruins ({earthCount} History Relics)\n"
-                          + $"Page {specialPageNum}  Special Ancient Devices\n\n"
-                          + "Uncollected entries appear as silhouettes until extracted with the Relic Cutter.";
+                    // 封面进度与页码随收录状态动态变化，必须走 CSV，避免韩语等第三方语言被中英硬编码覆盖。
+                    el.text = LocUtil.Format(
+                            "encyclopedia_cover_progress",
+                            "已收录遗物：{0} / {1}　|　特殊装置：{2} / {3}",
+                            unlockedCount,
+                            total,
+                            specialUnlocked,
+                            specialTotal)
+                        + "\n\n"
+                        + LocUtil.Format(
+                            "encyclopedia_cover_ice_pages",
+                            "第 {0}～{1} 页　{2}（{3} 件科技遗物）",
+                            iceStart,
+                            iceEnd,
+                            iceCatName,
+                            iceCount)
+                        + "\n"
+                        + LocUtil.Format(
+                            "encyclopedia_cover_earth_pages",
+                            "第 {0}～{1} 页　{2}（{3} 件历史收藏）",
+                            earthStart,
+                            earthEnd,
+                            earthCatName,
+                            earthCount)
+                        + "\n"
+                        + LocUtil.Format(
+                            "encyclopedia_cover_special_page",
+                            "第 {0} 页　特殊古代装置（充能炉 / 熔炉 / 封装机 / 注能仪）",
+                            specialPageNum)
+                        + "\n\n"
+                        + LocUtil.Get(
+                            "encyclopedia_cover_hint",
+                            "未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。");
                     break;
                 }
             }
