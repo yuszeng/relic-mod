@@ -32,15 +32,16 @@ namespace RelicArchive.Supply
             switch (channel)
             {
                 case SupplyChannel.WildeMinerAbyss:
-                    // Lv.2 深渊特遣编队：0% / 10% / 35% / 55%
+                    // 深渊特遣编队：0% / 10% / 35% / 55%
                     if (roll < 10) return SealedGrade.Grade2;
                     if (roll < 45) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
 
                 case SupplyChannel.WildeMinerHeavy:
-                    // Lv.1 重装勘探编队：0% / 15% / 45% / 40%
-                    if (roll < 15) return SealedGrade.Grade2;
-                    if (roll < 60) return SealedGrade.Grade3;
+                    // 重装运载编队：10% / 35% / 35% / 20%（保留 1 阶便于刷低中阶材料与补图鉴）
+                    if (roll < 10) return SealedGrade.Grade1;
+                    if (roll < 45) return SealedGrade.Grade2;
+                    if (roll < 80) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
 
                 case SupplyChannel.WildeMiner:
@@ -66,14 +67,17 @@ namespace RelicArchive.Supply
             }
         }
 
-        public static int PickMinerYieldCount(bool heavy = false)
+        /// <summary>
+        /// 按勘探队档位抽取单趟产量：普通/深渊 3~5 块，重装运载 6~8 块。
+        /// </summary>
+        public static int PickMinerYieldCount(int tier)
         {
             int roll = Rng.Next(100);
-            if (heavy)
+            if (tier == 1)
             {
-                if (roll < 35) return 5;
-                if (roll < 80) return 6;
-                return 7;
+                if (roll < 35) return 6;
+                if (roll < 80) return 7;
+                return 8;
             }
             if (roll < 35) return 3;
             if (roll < 80) return 4;

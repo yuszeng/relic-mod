@@ -54,10 +54,10 @@ namespace RelicArchive.Core
 
         public static int MinerUnlockCost => 450;
         public static int MinerHireCost => 180;
-        public static int MinerUpgrade1Cost => 600;
+        public static int MinerUpgrade1Cost => 500;
         public static int MinerUpgrade2Cost => 1500;
-        public static int MinerHeavyHireCost => 350;
-        public static int MinerAbyssHireCost => 550;
+        public static int MinerHeavyHireCost => 320;
+        public static int MinerAbyssHireCost => 480;
 
         public static int GetQualityMultiplierPercent(RelicQuality quality)
         {
