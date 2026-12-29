@@ -259,7 +259,9 @@ namespace RelicArchive.Story
             string name = LocUtil.Get("npc_stubborn_girl_name", "罗兰？");
             StoreClient client = CreateBaseClient(
                 name,
-                RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandGirl, SpriteDict.GetRandomUpperMaleSpriteName()),
+                RelicPortraitRegistry.Resolve(
+                    RelicPortraitRegistry.RolandGirlV2,
+                    RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandGirl, SpriteDict.GetRandomUpperMaleSpriteName())),
                 "FACTION_UPPER_LEVEL",
                 isUpper: true,
                 StoreClient.ClientIntent.BUY,
@@ -336,7 +338,9 @@ namespace RelicArchive.Story
             string name = LocUtil.Get("npc_stubborn_scav_name", "罗兰");
             StoreClient client = CreateBaseClient(
                 name,
-                RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandScav, SpriteDict.GetRandomScavFemaleSpriteName()),
+                RelicPortraitRegistry.Resolve(
+                    RelicPortraitRegistry.RolandScavV2,
+                    RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandScav, SpriteDict.GetRandomScavFemaleSpriteName())),
                 "FACTION_LOWER_LEVEL",
                 isUpper: false,
                 StoreClient.ClientIntent.SELL,
@@ -367,7 +371,9 @@ namespace RelicArchive.Story
             string name = LocUtil.Get("npc_stubborn_scav_name", "罗兰");
             StoreClient client = CreateBaseClient(
                 name,
-                RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandScav, SpriteDict.GetRandomScavFemaleSpriteName()),
+                RelicPortraitRegistry.Resolve(
+                    RelicPortraitRegistry.RolandScavV2,
+                    RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandScav, SpriteDict.GetRandomScavFemaleSpriteName())),
                 "FACTION_LOWER_LEVEL",
                 isUpper: false,
                 StoreClient.ClientIntent.BUY,
@@ -410,7 +416,9 @@ namespace RelicArchive.Story
 
             StoreClient client = CreateBaseClient(
                 name,
-                RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandCourtesan, SpriteDict.GetRandomUpperFemaleSpriteName()),
+                RelicPortraitRegistry.Resolve(
+                    RelicPortraitRegistry.RolandCourtesanV2,
+                    RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandCourtesan, SpriteDict.GetRandomUpperFemaleSpriteName())),
                 "FACTION_UPPER_LEVEL",
                 isUpper: true,
                 StoreClient.ClientIntent.BUY,
@@ -491,7 +499,9 @@ namespace RelicArchive.Story
             string name = LocUtil.Get("npc_stubborn_tycoon_name", "罗兰");
             StoreClient client = CreateBaseClient(
                 name,
-                RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandTycoon, SpriteDict.GetRandomLowerLevelSpriteName()),
+                RelicPortraitRegistry.Resolve(
+                    RelicPortraitRegistry.RolandTycoonV2,
+                    RelicPortraitRegistry.Resolve(RelicPortraitRegistry.RolandTycoon, SpriteDict.GetRandomLowerLevelSpriteName())),
                 "FACTION_LOWER_LEVEL",
                 isUpper: false,
                 StoreClient.ClientIntent.SELL,

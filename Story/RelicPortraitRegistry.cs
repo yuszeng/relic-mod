@@ -19,10 +19,14 @@ namespace RelicArchive.Story
         public const string SamGao = "relic_npc_sam";
         public const string RolandMale = "relic_npc_roland_m";
         public const string RolandGirl = "relic_npc_roland_girl";
+        public const string RolandGirlV2 = "relic_npc_roland_girl_v2";
         public const string RolandScav = "relic_npc_roland_scav";
+        public const string RolandScavV2 = "relic_npc_roland_scav_v2";
         public const string RolandCourtesan = "relic_npc_roland_courtesan";
+        public const string RolandCourtesanV2 = "relic_npc_roland_courtesan_v2";
         public const string RolandCourtesanEcstasy = "relic_npc_roland_courtesan_ecstasy";
         public const string RolandTycoon = "relic_npc_roland_tycoon";
+        public const string RolandTycoonV2 = "relic_npc_roland_tycoon_v2";
         public const string SylvieNormal = "relic_npc_sylvie";
         public const string SylvieRubySoul = "relic_npc_sylvie_ruby";
         public const string RubyNormal = "relic_npc_ruby";
@@ -38,10 +42,14 @@ namespace RelicArchive.Story
             SamGao,
             RolandMale,
             RolandGirl,
+            RolandGirlV2,
             RolandScav,
+            RolandScavV2,
             RolandCourtesan,
+            RolandCourtesanV2,
             RolandCourtesanEcstasy,
             RolandTycoon,
+            RolandTycoonV2,
             SylvieNormal,
             SylvieRubySoul,
             RubyNormal,
