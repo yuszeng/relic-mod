@@ -265,7 +265,7 @@ tt_relic_repair_module,消耗 5 个真品电子组件与 5 个真品金属零件
 net_story_group,遗物人脉与委托
 net_collector_title,上层区收藏家（电话 8843）
 net_collector_desc,承接三阶段收藏委托（仅收真实遗物，1.25 倍报酬，可随时刷新）。
-net_researcher_title,旧时代研究家（电话 8844）
+net_researcher_title,旧时代研究家（电话 9808）
 net_researcher_desc,三阶段科技遗物研究，完成后解锁集水器限制解除与海德拉净水器 3D 打印芯片。
 net_sam_title,山姆·高（电话 8845）
 net_sam_desc,旧时代地下技术线人。保护或出卖山姆·高将决定顶级仿制芯片的获取权限。
@@ -564,7 +564,8 @@ encyclopedia_cover_progress,已收录遗物：{0} / {1}　|　特殊装置：{2}
 encyclopedia_cover_ice_pages,第 {0}～{1} 页　{2}（{3} 件科技遗物）
 encyclopedia_cover_earth_pages,第 {0}～{1} 页　{2}（{3} 件历史收藏）
 encyclopedia_cover_special_page,第 {0} 页　特殊古代装置（充能炉 / 熔炉 / 封装机 / 注能仪）
-encyclopedia_cover_hint,未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。
+encyclopedia_cover_broker_page,第 {0} 页　地下赌石秘藏（{1} 件暗标孤品）
+encyclopedia_cover_hint,未收录的条目仅显示轮廓，通过遗物切开机或地下切石掮客获得后自动解锁。
 encyclopedia_locked_title,???　[未收录]
 encyclopedia_locked_desc,尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。
 researcher_encyclopedia_gift,对了，初次见面，这本研究所整理的「遗物收藏图鉴」送给你——以后你用切开机开出新遗物时，里面会自动点亮对应记录。
@@ -936,8 +937,8 @@ guide_relic_p1_t2,从冰土封存到传世藏品的考古作坊手册
 guide_relic_p1_t3,这本手册记录了旧时代遗物从挖掘、切开、修复、做旧到仿制的完整流程。\n\n第 2 页　封存块获取渠道\n第 3 页　切开与品质体系\n第 4 页　修复、做旧与仿制\n第 5 页　遗物买家与预算\n第 6 页　特殊古代装置与功能遗物\n\n※ 全遗物收录进度请在「遗物收藏图鉴」中查看（研究家首次来访赠送）。
 guide_relic_p2_t1,封存块获取渠道
 guide_relic_p2_t2,旧时代遗物分别封存在「冰块（寒星遗迹·科技文明）」与「土块（地脉遗迹·古代王朝）」中，各有「浅层」「致密」「深层」「极寒晶核 / 鎏金浮雕」四个等级，等级越高越容易开出珍稀与传世遗物。
-guide_relic_p2_t3,三条进货渠道
-guide_relic_p2_t4,1. 拾荒客：日常有概率随身带回封存块，适合前期低成本起步（极少出产顶级封存块）。\n\n2. 遗物挖掘师（封块灯牌）：王尔德处解锁「遗物起步套组」即获切开机、封块霓虹灯牌与本指南；灯牌放橱窗后每日吸引其售块（数量与阶数随天数成长）。放入「遗物收购灯牌」则吸引常规遗物贩子，建议搭配光谱鉴定仪验真。\n\n3. 雇佣勘探队（8842，2天后送达）：\n· 普通小队：雇180｜4-5块｜1-4阶 15%/30%/33%/22%\n· 重装运载：雇320｜7-9块｜1-4阶 10%/30%/38%/22%\n· 深渊特遣：雇480｜4-6块｜1-4阶 0%/5%/30%/65%\n后两档于王尔德处分别独立解锁，互不前置。
+guide_relic_p2_t3,四条进货渠道
+guide_relic_p2_t4,1. 拾荒客：日常有概率随身带回封存块，适合前期低成本起步（极少出产顶级封存块）。\n\n2. 遗物挖掘师（封块灯牌）：王尔德处解锁「遗物起步套组」即获切开机、封块霓虹灯牌与本指南；灯牌放橱窗后每日吸引其售块（数量与阶数随天数成长）。放入「遗物收购灯牌」则吸引常规遗物贩子，建议搭配光谱鉴定仪验真。\n\n3. 雇佣勘探队（8842，2天后送达）：\n· 普通小队：雇180｜4-5块｜1-4阶 15%/30%/33%/22%\n· 重装运载：雇320｜7-9块｜1-4阶 10%/30%/38%/22%\n· 深渊特遣：雇480｜4-6块｜1-4阶 0%/5%/30%/65%\n后两档于王尔德处分别独立解锁，互不前置。\n\n4. 地下切石掮客（9808，冷却14天，次日白天到店）：王尔德处两阶段解锁（600/2000），单双轮换寒星冰块与地脉土块。三选一封块后凭皮壳暗语落锤，「一刀开窗报价、二刀全开定输赢」。
 guide_relic_p2_t5,提示：切开封存块也有概率遇到空块，空块不触发切开损坏。
 guide_relic_p3_t1,切开与品质体系
 guide_relic_p3_t2,遗物切开机：放入封存块并通电，按从上到下、从左到右顺序自动切开。\n· 普通块工作量 12，极寒晶核/鎏金浮雕 24；基础速度 12/天，可插模组提速。\n· 损坏率 (Lv.0→Lv.3)：15% / 8% / 3% / 0%（代切委托满级保留 5% 意外率）。\n· 升级需 3/6/9 点：前两级可用线缆/电子元件(+1)或真品古代电子组件(+3)；Lv.2→3 仅认真品古代电子组件或其整理盒(+3)。Lv.3 使空块率减半。
@@ -1271,3 +1272,167 @@ tt_aging_mat,升级材料: 拖入真品地脉凡品遗物(+1)
 tt_charger_effect,当前效果: 仓容 {0}×{1} | 每晚充能 +{2} kJ
 tt_furnace_effect,当前效果: 输入/输出仓容各 {0}×{1}
 tt_alloy_upgrade_mat,升级材料: 拖入真品古代合金锭(+1)
+npc_relic_stone_broker_name,地下切石掮客
+network_stone_broker_unlock_title,地下切石渠道
+network_stone_broker_unlock_desc,"向王尔德打通地下切石掮客联络线。解锁后发放名片（9808），每 14 天可预约一次次日白天赌石局；寒星冰块与地脉土块专场单双轮换。"
+network_stone_broker_unlock_already,已打通地下切石渠道。
+network_stone_broker_vip_title,高阶暗标席位
+network_stone_broker_vip_desc,"获得地下切石掮客的高阶暗标入场资格。拨打 9808 预约时新增高阶暗标场（750 / 1200 / 1800），同时保留普通场选项。"
+network_stone_broker_vip_already,已解锁高阶暗标席位。
+item_relic_card_stone_broker_name,地下切石掮客名片
+item_relic_card_stone_broker_desc,"联络号码：9808。点击查看下次轮换专场（寒星/地脉单双轮换）、冷却进度与两刀博弈规则。"
+item_relic_card_stone_broker_flavor,"“一刀看相，二刀定音。买定离手，神仙难救。”"
+ui_broker_card_title,切石掮客名片 · 9808
+ui_broker_card_next,下次专场：第 {0} 场 · {1}
+ui_broker_card_pending,状态：已预约，将于次日白天营业时段到店。
+ui_broker_card_cooldown,状态：冷却中，剩余 {0} 天。
+ui_broker_card_ready,状态：可拨打 9808 预约。
+ui_broker_card_rules,"· 轮换规则：奇数次为寒星冰块专场，偶数次为地脉土块专场。\n· 三选一封块：普通场 250 / 450 / 700；高阶暗标 750 / 1200 / 1800。\n· 看皮听音：每块大封块附带皮壳与手感描述（含真假暗语）。\n· 第一刀（开窗）：判定垮相/平相/涨相并报出回购价。\n· 第二刀（全开）：一刀穷一刀富——小石也能爆重器，王石照样会切垮。"
+broker_faction_ice,寒星冰块专场
+broker_faction_earth,地脉土块专场
+broker_field_normal,普通切石场
+broker_field_vip,高阶暗标场
+phone_broker_pending,"急什么，明天白天营业我就带着「{0}」登门。"
+phone_broker_cooldown,"这批大封块刚切完，下场好料还在攒着。再等 {0} 天吧，下次轮到「{1}」。"
+phone_broker_intro1,"喂？王尔德递的话吧？规矩简单：双周开局，白天进店，不走夜场。"
+phone_broker_intro2,"我摆三块特制大封块，你挑一块买断。第一刀开窗报价，第二刀全开定输赢。"
+phone_broker_regular1,"喂？手又痒了？"
+phone_broker_ask,"下一局轮到「{0}」。要我明天白天带三块大封块登门吗？"
+phone_broker_ask_vip,"下一局轮到「{0}」。要约普通切石场，还是高阶暗标场？"
+phone_broker_choice_normal,"预约普通切石场（250 / 450 / 700，次日白天到店）。"
+phone_broker_choice_vip,"预约高阶暗标场（750 / 1200 / 1800，次日白天到店）。"
+phone_broker_choice_hangup,"改天再约，先挂了。"
+phone_broker_bye,"行，下场还是「{0}」，想赌手气随时打来。"
+phone_broker_booked_ok,"成交！明天白天营业我带着「{0} · {1}」上门。备足现金，选块时付钱。哦对了，这局之后下次就轮到「{2}」。"
+broker_visit_intro1,"哟，老板，第 {0} 场开盘了！今天是「{1} · {2}」。"
+broker_visit_intro2,"规矩照旧：三块特制大封块摆在这儿，只能挑一块买断。先看皮壳，心里有数再落锤。"
+broker_tiers_normal,三档封块（普通场）：
+broker_tiers_vip,三档封块（高阶暗标）：
+broker_pick_label,买断 [{0}] {1}
+broker_pick_speech,"就要 {0} 档这块，{1} 信用点拿去，开窗！"
+broker_cancel_label,放弃本局
+broker_cancel_speech,今天先放弃，不切了。
+broker_cancel_bye,"看你兜里连最便宜一块都凑不齐，这次不算开局，冷却给你退了。凑够钱随时打 9808，还是「{0}」。"
+broker_cancel_bye_nocd,"货都摆上桌了你不落锤，那这趟场子就算过了。14 天后再约吧，下场轮到「{0}」。"
+broker_no_cash,"老板，你手头现金不够 {0} 啊。要不换个便宜点的档位，或者先放弃本局？"
+broker_window_surge,"第一刀开窗——好家伙，涨相！里头透出刺眼金光和高能脉冲！我现场出价 {0} 信用点回购，落袋直接暴赚！还是你要继续第二刀全开？"
+broker_window_surge_high,"第一刀开窗——好家伙，满眼金光！！我咬牙加价到 {0} 信用点现钱收回来！你真敢赌第二刀？切裂了可别怪我不提醒！"
+broker_window_surge_low,"第一刀开窗——嘿，涨相！看着有点光，不过深浅还难说。我出 {0} 信用点收了，见好就收？还是你要硬切第二刀？"
+broker_window_flat,"第一刀开窗——平相。纹路还算规整，有点微弱共鸣。我出 {0} 信用点回购，基本不亏；或者拒绝回购，第二刀全开赌逆袭？"
+broker_window_flat_high,"第一刀开窗——平相，纹路挺顺眼。看在熟客份上，我多贴点凑个 {0} 信用点收回来；不卖就第二刀全开？"
+broker_window_flat_low,"第一刀开窗——平相，平平无奇。顶多 {0} 信用点回收，嫌少就自己第二刀全开赌逆袭。"
+broker_window_bust,"第一刀开窗——嘶，垮相……切口发空还有暗裂。我最多给你 {0} 信用点止损回购。你是拿这笔钱止血，还是硬赌一把第二刀翻盘？"
+broker_window_bust_high,"第一刀开窗——嘶，垮相，切口发空……念在老主顾，我多添点给 {0} 信用点帮你止血。拿近半本钱收手，还是硬赌第二刀翻盘？"
+broker_take_buyback_label,收手拿现金 ({0})
+broker_take_buyback_speech,"见好就收，{0} 信用点给我，这局不切了。"
+broker_buyback_done,"爽快！现金点收。下一局轮到「{0}」，两周后再会！"
+broker_second_cut_label,"拒绝回购，第二刀全开"
+broker_second_cut_speech,"不卖！给我彻底切开！"
+broker_leave_next,"这局就到这儿。下次开盘轮到「{0}」，14 天后再约！"
+broker_cut_empty_total_bust,"咔嚓……彻底切开了——纯空块，里面连渣都不剩。赌石嘛，十赌九空，下次再看手气吧。"
+broker_cut_empty_bust,"嘶……切裂了，里头是空的。刚才真该收手拿回购价的……"
+broker_cut_exclusive_one,"天哪……居然一刀切出了暗标孤品【{0}】！！这玩意儿十年难见一块，柜台放不下就进库房了！"
+broker_cut_exclusive_multi,"天哪……居然切出了暗标孤品【{0}】！！连带其他重器一共 {1} 件，这玩意儿十年难见一块，柜台放不下就进库房了！"
+broker_cut_jackpot_top_one,"天糊暴富！！竟然硬生生切出了传世重宝【{0}】！！这一刀直接逆天改命，已放上柜台！"
+broker_cut_jackpot_top_multi,"天糊暴富！！竟然切出了传世重宝【{0}】等 {1} 件大货！！这一刀直接起飞，柜台放不下就进库房了！"
+broker_cut_jackpot_one,"天糊暴富！！一刀切出极品【{0}】！这一刀直接起飞，已放上柜台！"
+broker_cut_jackpot,"天糊暴富！！切出【{0}】等整整 {1} 件重器！这一刀直接起飞，柜台放不下就进库房了！"
+broker_cut_miracle_top_one,"绝地翻盘！！烂皮底下居然藏着传世重宝【{0}】！！老板这心脏真大！"
+broker_cut_miracle_top_multi,"绝地翻盘！！烂皮底下居然切出传世重宝【{0}】等 {1} 件好货！！老板这心脏真大！"
+broker_cut_miracle_one,"绝地翻盘！！皮烂芯好，硬是切出了【{0}】！老板这心脏真大！"
+broker_cut_miracle,"绝地翻盘！！皮烂芯好，硬是切出【{0}】等 {1} 件好货！老板这心脏真大！"
+broker_cut_upgrade_one,"切涨逆袭！里头藏着一件超值的【{0}】，稳稳博大了！"
+broker_cut_upgrade,"切涨逆袭！里头藏着【{0}】等 {1} 件超值好货，稳稳博大了！"
+broker_cut_solid_one,"稳妥落地，切出一件实实在在的【{0}】，已放上柜台。"
+broker_cut_solid,"稳妥落地，切出【{0}】等 {1} 件实实在在的真货，已放上柜台。"
+broker_cut_surge_bust,"反杀切垮！表面金光闪闪，切开居然是个高仿【{0}】……这刀太疼了。"
+broker_cut_surge_bust_generic,"反杀切垮！表面贴金，切开只剩个残次【{0}】……这刀太疼了。"
+broker_cut_bust,"可惜，切垮了，只剩个残次/仿制的【{0}】，勉强留个纪念吧。"
+broker_cut_total_bust,"彻底血亏……切开只剩个废料残件【{0}】，已给你放桌上了。"
+broker_chatter_prefix,"掮客压低声音：「{0}」"
+broker_chatter_hype_1,"顺嘴提一句，[{0}] 档这块我本来打算留着自己切的……今天算你走运。"
+broker_chatter_hype_2,"我经手过上百块老料，[{0}] 档这成色最合我眼缘，不信你上手掂掂。"
+broker_chatter_hype_3,"真要我押宝？我会选 [{0}] 档——当然，切垮了别赖我。"
+broker_chatter_warn_1,"提醒你一句，[{0}] 档那块皮壳看着有点悬，真不建议碰。"
+broker_chatter_warn_2,"[{0}] 档是上家急着脱手塞过来的，我心里也没底，你看着办。"
+broker_chatter_warn_3,"要我说啊，[{0}] 档今天邪门得很，换另外两块稳妥些。"
+broker_clue_ice_surge_1,"表层冰壳透出幽蓝冷光，敲击回声清脆。"
+broker_clue_ice_surge_2,"深层封冻极厚，隐约有金属反光。"
+broker_clue_ice_surge_3,"贴近能听见极细的低温嗡鸣，分量沉得压手。"
+broker_clue_ice_surge_4,"冰面凝着一层霜花，内里透着深海似的蓝影。"
+broker_clue_ice_flat_1,"霜纹分布均匀，重量中规中矩。"
+broker_clue_ice_flat_2,"冰芯略显浑浊，但没有明显断层。"
+broker_clue_ice_flat_3,"手感扎实，敲起来闷实不发脆，看不透深浅。"
+broker_clue_ice_flat_4,"冻层平整规矩，像是寻常深渊老料。"
+broker_clue_ice_bust_1,"冰面有细密裂纹，手感偏轻。"
+broker_clue_ice_bust_2,"边缘似有二次回冻痕迹，叩击声发空。"
+broker_clue_ice_bust_3,"表面冰霜发白发酥，指节一敲带点空洞回响。"
+broker_clue_ice_bust_4,"边角隐约有修补冰胶的糊痕，拎着有点飘。"
+broker_clue_earth_surge_1,"土壳沉得异常，边角渗出细碎金粉。"
+broker_clue_earth_surge_2,"封土致密如石，隐约散发温热地脉气息。"
+broker_clue_earth_surge_3,"压层紧得像铁坨，敲击竟带点金石余音。"
+broker_clue_earth_surge_4,"泥壳缝里夹着几点暗金微光，坠手得很。"
+broker_clue_earth_flat_1,"陶土包浆规整，分量还算扎实。"
+broker_clue_earth_flat_2,"表层干燥板结，看不出大起大落。"
+broker_clue_earth_flat_3,"老坑夯土摸着厚实，既无破绽也不见异象。"
+broker_clue_earth_flat_4,"岩土纹路平顺，敲起来沉闷无杂音。"
+broker_clue_earth_bust_1,"外壳有修补过的胶痕，叩击声发闷。"
+broker_clue_earth_bust_2,"泥壳酥松发粉，侧边似乎有些发轻。"
+broker_clue_earth_bust_3,"表土颜色深浅不一，像是后期掺泥回封的。"
+broker_clue_earth_bust_4,"指尖一捻就掉渣，敲上去隐约有点中空。"
+ui_broker_showcase_title,{0} · {1}
+item_relic_ice_seed_capsule_name,古代温室种子胶囊
+item_relic_ice_seed_capsule_desc,封装着失活耐冻作物种子的极寒农业密封管，当年曾成箱分发给每座穹顶温室。
+item_relic_ice_seed_capsule_flavor,管内的种子早已在千年深冻中彻底失活，只留下防伪编号还清晰如新。
+item_relic_ice_dream_recorder_name,古代梦境录播仪
+item_relic_ice_dream_recorder_desc,接入脑机接口后可将整晚梦境录制成光碟反复回放的旧时代家用娱乐终端。
+item_relic_ice_dream_recorder_flavor,在室外常年暴雪的年代，人们宁可反复回看虚拟夏日的旧梦，也不愿推开窗。
+item_relic_ice_upload_circlet_name,古代意识上传头环
+item_relic_ice_upload_circlet_desc,寒星文明后期用于将完整意识接入云端的医疗级银白神经冠环，电极丝仍泛着冷蓝微光。
+item_relic_ice_upload_circlet_flavor,内环残留着轻微的过载焦痕，仿佛最后一位佩戴者是在仓促中强行启动了上传。
+item_relic_ice_cyber_skull_name,旧时代纯铂赛博机械颅骨
+item_relic_ice_cyber_skull_desc,半透明强化晶壳下密布纯金神经总线与冷蓝光纤的顶配全机械义颅，当年寒星义体博览会的镇馆孤品。
+item_relic_ice_cyber_skull_flavor,早已彻底离线失去功能，但极致精密的机械美学令它在整个太空站收藏界价值连城。
+item_relic_earth_miner_goggles_name,古代矿工魔晶护目镜
+item_relic_earth_miner_goggles_desc,镶嵌淡琥珀色耐热魔晶片的皮框护目镜，用来抵挡深层矿道翻涌的地火热浪。
+item_relic_earth_miner_goggles_flavor,镜片蒙着一层洗不掉的硫磺灰，是当年下层矿道最抢手的保命家当。
+item_relic_earth_crystal_goblet_name,古代魔晶高脚杯
+item_relic_earth_crystal_goblet_desc,以整块赤红高纯魔晶雕琢、包镶鎏金底座的旧王朝王室宴会高脚杯。
+item_relic_earth_crystal_goblet_flavor,深井矿工每天在滚烫的岩壁下流血，而都城宴会上贵族们正用魔晶杯碰出清脆的响声。
+item_relic_earth_mining_horn_name,失落王朝黄金征矿号角
+item_relic_earth_mining_horn_desc,通体纯金铸造、缠绕秘银古纹的王城礼仪巨号，每当发现超级新矿脉便由塔楼吹响。
+item_relic_earth_mining_horn_flavor,吹响最后一次后，狂暴的地火彻底反噬了整个帝国；如今号角虽已沉寂，却依然是重矿王朝鼎盛时期的珍贵证物。
+item_relic_earth_rune_rings_name,失落王朝地脉十环
+item_relic_earth_rune_rings_desc,以纯金双檐包裹秘银中槽铸成的旧王朝魔导臂环残叠，槽内赤红符文仍如余烬般明灭不定。
+item_relic_earth_rune_rings_flavor,相传重矿王朝最后一任王廷统领曾以全套十环震裂地壳，企图镇压反噬的狂暴地火；战败后其余六环不知所踪，仅余这叠沉寂的残环，符文虽仍泛着微红，却再也无人能催动分毫。
+item_relic_broker_ice_star_diamond_name,极寒星渊蓝钻母核
+item_relic_broker_ice_star_diamond_desc,寒星主反应堆骤冻瞬间在高压冰芯中自然凝结的巨型蓝钻晶簇，内部封存着永远定格的星云电弧纹路。
+item_relic_broker_ice_star_diamond_flavor,它早已失去供能价值，但在上层区私人拍卖行里，它比一整台完好的旧时代反应堆还要贵重得多。
+item_relic_broker_earth_magma_crystal_name,地心熔金魔石母晶
+item_relic_broker_earth_magma_crystal_desc,末代王朝倾尽国力挖穿地壳也没能摸到的传说级地脉原核，通体透出如熔岩流动般的赤金光华。
+item_relic_broker_earth_magma_crystal_flavor,要是当年末代国王挖到的是这块母晶而不是地火裂口，那个王朝或许真能延续千年。
+tt_relic_broker_exclusive,地下赌石暗标孤品（不可仿制）：\n无特殊功能，仅于切石掮客高阶暗标局现世，专供高价典藏与行情套现。
+tt_relic_top_collectible_only,传世稀珍孤品（不可仿制）：\n无特殊功能，专供高价典藏、做旧增值与行情套现。
+enc_broker_header,地下赌石秘藏
+enc_broker_subtitle,仅于地下切石掮客（9808）高阶暗标局现世的稀世孤品（不可仿制）
+enc_broker_locked_desc,尚未在地下切石掮客（9808）高阶暗标局开出此孤品。\n预约高阶暗标场并在第二刀开出天糊即可解锁此条目。
+enc_relic_ice_seed_capsule_title,古代温室种子胶囊　[凡品]
+enc_relic_ice_seed_capsule_desc,功能：纯收藏遗物，无特殊加成。\n介绍：封装着失活耐冻作物种子的极寒农业密封管。
+enc_relic_ice_dream_recorder_title,古代梦境录播仪　[精良]
+enc_relic_ice_dream_recorder_desc,功能：纯收藏遗物，无特殊加成。\n介绍：接入脑机可将整晚梦境录成光碟回放的旧时代家用终端。
+enc_relic_ice_upload_circlet_title,古代意识上传头环　[珍稀]
+enc_relic_ice_upload_circlet_desc,功能：纯收藏遗物，无特殊加成。\n介绍：寒星后期用于将完整意识接入云端的银白神经冠环。
+enc_relic_ice_cyber_skull_title,旧时代纯铂赛博机械颅骨　[传世]
+enc_relic_ice_cyber_skull_desc,功能：高价传世孤品（不可仿制），无特殊光环，专供高价典藏与套现。\n介绍：密布纯金神经总线与冷蓝光纤的顶配全机械义颅。
+enc_relic_earth_miner_goggles_title,古代矿工魔晶护目镜　[凡品]
+enc_relic_earth_miner_goggles_desc,功能：可拖入遗物做旧机用于升级。\n介绍：镶嵌耐热琥珀魔晶片的旧王朝深井矿工护目镜。
+enc_relic_earth_crystal_goblet_title,古代魔晶高脚杯　[精良]
+enc_relic_earth_crystal_goblet_desc,功能：纯收藏遗物，无特殊加成。\n介绍：赤红高纯魔晶雕琢、鎏金底座的王室宴会高脚杯。
+enc_relic_earth_mining_horn_title,失落王朝黄金征矿号角　[珍稀]
+enc_relic_earth_mining_horn_desc,功能：纯收藏遗物，无特殊加成。\n介绍：通体纯金铸造、缠绕秘银古纹的王城礼仪巨号，见证了重矿王朝的巅峰与覆灭。
+enc_relic_earth_rune_rings_title,失落王朝地脉十环　[传世]
+enc_relic_earth_rune_rings_desc,功能：高价传世孤品（不可仿制），无特殊光环，专供高价典藏与套现。\n介绍：重矿王朝统领镇压地火所用的十环魔导臂环残叠。秘银中槽内的赤红符文如余烬般微亮，却早已失去响应。
+enc_relic_broker_ice_star_diamond_title,极寒星渊蓝钻母核　[暗标孤品]
+enc_relic_broker_ice_star_diamond_desc,出处：仅于切石掮客（9808）寒星高阶暗标天糊产出（不可仿制）。\n介绍：主反应堆骤冻瞬间凝结的巨型蓝钻晶簇，封存着星云电弧纹路，专供高价典藏与行情套现。
+enc_relic_broker_earth_magma_crystal_title,地心熔金魔石母晶　[暗标孤品]
+enc_relic_broker_earth_magma_crystal_desc,出处：仅于切石掮客（9808）地脉高阶暗标天糊产出（不可仿制）。\n介绍：末代王朝挖穿地壳也未能触及的赤金地脉原核，地脉赌石界传说中的“帝王晶”，专供高价典藏与行情套现。

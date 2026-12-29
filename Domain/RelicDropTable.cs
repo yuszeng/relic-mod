@@ -198,7 +198,7 @@ namespace RelicArchive.Domain
             List<RelicDefinition> pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.Category != category || def.Tier != tier)
+                if (def.BrokerExclusive || def.Category != category || def.Tier != tier)
                 {
                     continue;
                 }

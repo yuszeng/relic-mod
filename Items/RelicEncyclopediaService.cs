@@ -70,6 +70,7 @@ namespace RelicArchive.Items
 
             var iceRelics = new List<RelicDefinition>();
             var earthRelics = new List<RelicDefinition>();
+            var brokerRelics = new List<RelicDefinition>();
             for (int i = 0; i < RelicCatalog.Relics.Count; i++)
             {
                 RelicDefinition def = RelicCatalog.Relics[i];
@@ -77,7 +78,11 @@ namespace RelicArchive.Items
                 {
                     continue;
                 }
-                if (def.Category == RelicCategory.TechIce)
+                if (def.BrokerExclusive)
+                {
+                    brokerRelics.Add(def);
+                }
+                else if (def.Category == RelicCategory.TechIce)
                 {
                     iceRelics.Add(def);
                 }
@@ -89,6 +94,7 @@ namespace RelicArchive.Items
 
             List<PaperPageData> icePages = BuildCategoryPages(iceRelics, RelicCategory.TechIce);
             List<PaperPageData> earthPages = BuildCategoryPages(earthRelics, RelicCategory.HistoryEarth);
+            PaperPageData brokerPage = BuildBrokerExclusivePage(brokerRelics);
 
             int total = RelicCatalog.Relics.Count;
             int unlockedCount = RelicCollectionTracker.CountUnlocked(RelicCatalog.Relics);
@@ -101,12 +107,16 @@ namespace RelicArchive.Items
             data.pages.Clear();
             if (coverPage != null)
             {
-                UpdateCoverPage(coverPage, unlockedCount, total, specialUnlocked, specialTotal, iceRelics.Count, icePages.Count, earthRelics.Count, earthPages.Count);
+                UpdateCoverPage(coverPage, unlockedCount, total, specialUnlocked, specialTotal, iceRelics.Count, icePages.Count, earthRelics.Count, earthPages.Count, brokerRelics.Count);
                 data.pages.Add(coverPage);
             }
 
             data.pages.AddRange(icePages);
             data.pages.AddRange(earthPages);
+            if (brokerPage != null)
+            {
+                data.pages.Add(brokerPage);
+            }
 
             if (specialPage != null)
             {
@@ -167,7 +177,8 @@ namespace RelicArchive.Items
             int iceCount,
             int icePageCount,
             int earthCount,
-            int earthPageCount)
+            int earthPageCount,
+            int brokerCount)
         {
             if (coverPage?.elements == null)
             {
@@ -178,7 +189,8 @@ namespace RelicArchive.Items
             int iceEnd = iceStart + Math.Max(1, icePageCount) - 1;
             int earthStart = iceEnd + 1;
             int earthEnd = earthStart + Math.Max(1, earthPageCount) - 1;
-            int specialPageNum = earthEnd + 1;
+            int brokerPageNum = brokerCount > 0 ? earthEnd + 1 : earthEnd;
+            int specialPageNum = brokerPageNum + 1;
             string iceCatName = LocUtil.Get("cat_tech_ice", "寒星遗迹");
             string earthCatName = LocUtil.Get("cat_history_earth", "地脉遗迹");
 
@@ -188,6 +200,13 @@ namespace RelicArchive.Items
                 if (el != null && el.id == "encyclopedia_progress")
                 {
                     el.loc = null;
+                    string brokerLine = brokerCount > 0
+                        ? "\n" + LocUtil.Format(
+                            "encyclopedia_cover_broker_page",
+                            "第 {0} 页　地下赌石秘藏（{1} 件暗标孤品）",
+                            brokerPageNum,
+                            brokerCount)
+                        : string.Empty;
                     // 封面进度与页码随收录状态动态变化，必须走 CSV，避免韩语等第三方语言被中英硬编码覆盖。
                     el.text = LocUtil.Format(
                             "encyclopedia_cover_progress",
@@ -212,6 +231,7 @@ namespace RelicArchive.Items
                             earthEnd,
                             earthCatName,
                             earthCount)
+                        + brokerLine
                         + "\n"
                         + LocUtil.Format(
                             "encyclopedia_cover_special_page",
@@ -220,10 +240,107 @@ namespace RelicArchive.Items
                         + "\n\n"
                         + LocUtil.Get(
                             "encyclopedia_cover_hint",
-                            "未收录的条目仅显示轮廓，通过遗物切开机获得后自动解锁。");
+                            "未收录的条目仅显示轮廓，通过遗物切开机或地下切石掮客获得后自动解锁。");
                     break;
                 }
             }
+        }
+
+        private static PaperPageData BuildBrokerExclusivePage(List<RelicDefinition> brokerRelics)
+        {
+            if (brokerRelics == null || brokerRelics.Count == 0)
+            {
+                return null;
+            }
+
+            string headerText = LocUtil.Get("enc_broker_header", "地下赌石秘藏");
+            string subtitleText = LocUtil.Get("enc_broker_subtitle", "仅于地下切石掮客（9808）高阶暗标局现世的稀世孤品（不可仿制）");
+            var page = new PaperPageData
+            {
+                name = headerText,
+                elements = new List<PaperElementData>()
+            };
+
+            page.elements.Add(new PaperElementData
+            {
+                x = 23f,
+                y = 30f,
+                w = 268f,
+                h = 22f,
+                autoHeight = false,
+                fontSize = 15f,
+                align = "left",
+                style = "header",
+                text = headerText
+            });
+
+            page.elements.Add(new PaperElementData
+            {
+                x = 23f,
+                y = 54f,
+                w = 268f,
+                h = 18f,
+                autoHeight = false,
+                fontSize = 8.4f,
+                align = "left",
+                style = "caption",
+                text = subtitleText
+            });
+
+            for (int i = 0; i < brokerRelics.Count; i++)
+            {
+                RelicDefinition def = brokerRelics[i];
+                bool unlocked = RelicCollectionTracker.IsUnlocked(def.Id);
+                float yBase = 84f + i * 136f;
+
+                page.elements.Add(new PaperElementData
+                {
+                    type = "image",
+                    x = 23f,
+                    y = yBase + 6f,
+                    w = 54f,
+                    h = 54f,
+                    sprite = SpritePrefix + def.Id,
+                    fit = "fit",
+                    silhouette = !unlocked
+                });
+
+                string titleText = unlocked
+                    ? ResolveRelicTitle(def)
+                    : LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
+                string descText = unlocked
+                    ? ResolveRelicDesc(def)
+                    : LocUtil.Get(
+                        "enc_broker_locked_desc",
+                        "尚未在地下切石掮客（9808）高阶暗标局开出此孤品。\n预约高阶暗标场并在第二刀开出天糊即可解锁此条目。");
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 84f,
+                    y = yBase,
+                    w = 207f,
+                    h = 18f,
+                    autoHeight = false,
+                    fontSize = 11f,
+                    align = "left",
+                    style = "subheader",
+                    text = titleText
+                });
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 84f,
+                    y = yBase + 22f,
+                    w = 207f,
+                    h = 98f,
+                    autoHeight = false,
+                    fontSize = 8.6f,
+                    align = "left",
+                    text = descText
+                });
+            }
+
+            return page;
         }
 
         private static List<PaperPageData> BuildCategoryPages(List<RelicDefinition> relics, RelicCategory category)

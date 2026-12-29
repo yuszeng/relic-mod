@@ -304,7 +304,7 @@ namespace RelicArchive.Supply
             for (int i = 0; i < RelicCatalog.Relics.Count; i++)
             {
                 RelicDefinition def = RelicCatalog.Relics[i];
-                if (def != null && def.Role == RelicRole.CoreMaterial && def.Tier != RelicTier.Top)
+                if (def != null && !def.BrokerExclusive && def.Role == RelicRole.CoreMaterial && def.Tier != RelicTier.Top)
                 {
                     pool.Add(def);
                 }
@@ -319,6 +319,7 @@ namespace RelicArchive.Supply
             {
                 RelicDefinition def = RelicCatalog.Relics[i];
                 if (def != null
+                    && !def.BrokerExclusive
                     && def.Tier == tier
                     && def.Tier != RelicTier.Top
                     && def.Role != RelicRole.Consumable
@@ -335,6 +336,7 @@ namespace RelicArchive.Supply
                 {
                     RelicDefinition def = RelicCatalog.Relics[i];
                     if (def != null
+                        && !def.BrokerExclusive
                         && def.Tier != RelicTier.Top
                         && def.Role != RelicRole.Consumable
                         && (allowCoreMaterial || def.Role != RelicRole.CoreMaterial)

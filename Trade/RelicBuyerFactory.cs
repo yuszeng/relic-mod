@@ -113,7 +113,7 @@ namespace RelicArchive.Trade
                 ? LocUtil.Get("npc_relic_buyer_wealthy_greet_appraiser", "我带了随身鉴定仪，只要货真价实，预算不是问题。")
                 : LocUtil.Get("npc_relic_buyer_wealthy_greet_plain", "今天没带鉴定仪，全凭眼力和你的口碑，拿真东西出来吧。");
 
-            int budget = ComputeDynamicBudget(maxSingleValue, minBase: 1800, multiplier: 1.6, maxCap: 5500);
+            int budget = ComputeDynamicBudget(maxSingleValue, minBase: 1800, multiplier: 1.6, maxCap: 6000);
             StoreClient client = BuildSimpleRelicBuyer(
                 WealthyBuyerId,
                 name,

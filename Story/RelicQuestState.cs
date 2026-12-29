@@ -92,6 +92,7 @@ namespace RelicArchive.Story
             string current = RelicSaveData.GetString(CollectorTargetKey, string.Empty);
             if (!string.IsNullOrEmpty(current) &&
                 RelicCatalog.TryGetRelic(current, out RelicDefinition def) &&
+                !def.BrokerExclusive &&
                 def.Category != RelicCategory.TechIce)
             {
                 return current;
@@ -105,7 +106,7 @@ namespace RelicArchive.Story
             var pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.Category == RelicCategory.TechIce)
+                if (def.BrokerExclusive || def.Category == RelicCategory.TechIce)
                 {
                     continue;
                 }
@@ -135,6 +136,7 @@ namespace RelicArchive.Story
             string current = RelicSaveData.GetString(ResearcherTargetKey, string.Empty);
             if (!string.IsNullOrEmpty(current) &&
                 RelicCatalog.TryGetRelic(current, out RelicDefinition def) &&
+                !def.BrokerExclusive &&
                 def.Category == RelicCategory.TechIce)
             {
                 return current;
@@ -148,7 +150,7 @@ namespace RelicArchive.Story
             var pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.Category != RelicCategory.TechIce)
+                if (def.BrokerExclusive || def.Category != RelicCategory.TechIce)
                 {
                     continue;
                 }

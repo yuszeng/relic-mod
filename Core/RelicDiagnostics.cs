@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using RelicArchive.Items;
 using RelicArchive.Story;
+using RelicArchive.Supply;
 using UnityEngine;
 
 namespace RelicArchive.Core
@@ -154,7 +155,10 @@ namespace RelicArchive.Core
                 + $"restoration={RelicQuestState.IsRestorationUnlocked()}, "
                 + $"packer={RelicQuestState.IsBatteryPackerUnlocked()}, "
                 + $"infuser={RelicQuestState.IsLeylineInfuserUnlocked()}, "
-                + $"swapStage={SwapDiceStory.GetStage()}");
+                + $"swapStage={SwapDiceStory.GetStage()}, "
+                + $"stoneBroker={RelicStoneBrokerService.HasUnlock()}/{RelicStoneBrokerService.HasVipUpgrade()}, "
+                + $"brokerVisits={RelicSaveData.GetInt("stone_broker_visit_count", 0)}, "
+                + $"brokerPending={RelicSaveData.GetBool("stone_broker_pending", false)}");
 
             if (ModLoader.Mods != null)
             {

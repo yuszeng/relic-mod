@@ -171,7 +171,7 @@ namespace RelicArchive.Machines
             {
                 return false;
             }
-            if (!TryGetChipTarget(chip, out RelicDefinition relicDef) || !SamRouteState.CanFabricate(relicDef.Tier))
+            if (!TryGetChipTarget(chip, out RelicDefinition relicDef) || !relicDef.AllowFabrication || !SamRouteState.CanFabricate(relicDef.Tier))
             {
                 return false;
             }
@@ -246,7 +246,7 @@ namespace RelicArchive.Machines
                 return;
             }
 
-            if (!SamRouteState.CanFabricate(relicDef.Tier))
+            if (!relicDef.AllowFabrication || !SamRouteState.CanFabricate(relicDef.Tier))
             {
                 return;
             }
@@ -390,7 +390,7 @@ namespace RelicArchive.Machines
             }
 
             string relicName = LocUtil.Get($"item_{def.Id}_name", def.Id);
-            if (!SamRouteState.CanFabricate(def.Tier))
+            if (!def.AllowFabrication || !SamRouteState.CanFabricate(def.Tier))
             {
                 statusText.SetText(LocUtil.Format(
                     RelicTextKeys.MachineFabTopBlocked,

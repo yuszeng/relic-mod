@@ -460,6 +460,10 @@ namespace RelicArchive.Story
             }
             foreach (RelicDefinition relic in RelicCatalog.Relics)
             {
+                if (!relic.AllowFabrication || relic.BrokerExclusive)
+                {
+                    continue;
+                }
                 if (!RelicProgrammableChipHelper.HasOwnedOrMemorizedChip(relic.ChipId))
                 {
                     PlayerStore.Instance.AddDirectSellingItemToTable(relic.ChipId);

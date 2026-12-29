@@ -20,10 +20,12 @@ namespace RelicArchive.Supply
             RelicExcavatorNpc.Init();
             RelicDealerNpc.Init();
             WildeMinerService.Init(harmony);
+            RelicStoneBrokerService.Init(harmony);
         }
 
         public void OnDisable()
         {
+            RelicStoneBrokerService.Shutdown();
             WildeMinerService.Shutdown();
             RelicDealerNpc.Shutdown();
             RelicExcavatorNpc.Shutdown();
@@ -34,6 +36,7 @@ namespace RelicArchive.Supply
         public void RegisterItems(ModItemDirectory directory)
         {
             directory.Add(RelicItemIds.MinerCard, WildeMinerService.CreateMinerCard);
+            directory.Add(RelicItemIds.StoneBrokerCard, RelicStoneBrokerService.CreateStoneBrokerCard);
         }
 
         public void OnGameReady()
@@ -42,6 +45,7 @@ namespace RelicArchive.Supply
             RelicDealerNpc.ResetDailyCache();
             RelicDealerNpc.Init();
             WildeMinerService.RegisterNetworkUpgrades();
+            RelicStoneBrokerService.RegisterNetworkUpgrades();
         }
     }
 }

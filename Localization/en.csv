@@ -260,7 +260,7 @@ item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. I
 net_story_group,Relic Contacts & Quests
 net_collector_title,Upper-Level Collector (Tel 8843)
 net_collector_desc,3-stage collection commissions (authentic relics only, 1.25x payout, refreshable anytime).
-net_researcher_title,Old-World Researcher (Tel 8844)
+net_researcher_title,Old-World Researcher (Tel 9808)
 net_researcher_desc,3-stage tech relic research quest. Completing Stage 3 unlocks Moisture Farm limit removal and Hydroreed Filter 3D Printer Chip.
 net_sam_title,Sam Gao (Tel 8845)
 net_sam_desc,Underground relic tech broker. Protecting or betraying Sam Gao determines access to Top-tier fabrication chips.
@@ -592,7 +592,8 @@ encyclopedia_cover_progress,Collected Relics: {0} / {1}  |  Devices: {2} / {3}
 encyclopedia_cover_ice_pages,Pages {0}-{1}  {2} ({3} Tech Relics)
 encyclopedia_cover_earth_pages,Pages {0}-{1}  {2} ({3} History Relics)
 encyclopedia_cover_special_page,Page {0}  Special Ancient Devices
-encyclopedia_cover_hint,Uncollected entries appear as silhouettes until extracted with the Relic Cutter.
+encyclopedia_cover_broker_page,Page {0}  Underground Broker Vault ({1} Blind-Bid Exclusives)
+encyclopedia_cover_hint,Uncollected entries appear as silhouettes until extracted via the Relic Cutter or Stone Broker.
 encyclopedia_locked_title,???  [Locked]
 encyclopedia_locked_desc,Not yet extracted from a sealed block.\nUse the Relic Cutter on matching ruins blocks to unlock this entry.
 researcher_encyclopedia_gift,Oh, and since this is our first time working together, please take this Relic Encyclopedia—whenever you extract a new relic with the Cutter, its entry will unlock automatically.
@@ -931,8 +932,8 @@ guide_relic_p1_t2,An Archaeological Workshop Manual from Ice & Earth to Heirloom
 guide_relic_p1_t3,"This manual records the complete workflow of old-world relics: excavation, cutting, restoration, aging, and fabrication.\n\nPage 2  Sealed Block Sources\nPage 3  Cutting & Quality System\nPage 4  Restoration, Aging & Fabrication\nPage 5  Relic Buyers & Budgets\nPage 6  Special Ancient Devices & Utility Relics\n\n* View full relic collection progress in the ""Relic Encyclopedia"" (gifted on the Researcher's first visit)."
 guide_relic_p2_t1,Sealed Block Sources
 guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
-guide_relic_p2_t3,Three Supply Channels
-guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 3-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 6-8 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 3-5 blocks | G1-4: 0/8/32/60%\nLast two unlock independently via Wilde."
+guide_relic_p2_t3,Four Supply Channels
+guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 3-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 6-8 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 3-5 blocks | G1-4: 0/8/32/60%\nLast two unlock independently via Wilde.\n\n4. Stone Broker (9808, 14-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open)."
 guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
 guide_relic_p3_t1,Cutting & Quality System
 guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
@@ -1266,3 +1267,167 @@ tt_aging_mat,Upgrade Material: Drag Genuine Earth Common Relic (+1)
 tt_charger_effect,Current Effect: Bay {0}×{1} | +{2} kJ/night
 tt_furnace_effect,Current Effect: Input/Output Bay {0}×{1}
 tt_alloy_upgrade_mat,Upgrade Material: Drag Genuine Ancient Alloy Ingot (+1)
+npc_relic_stone_broker_name,Underground Stone Broker
+network_stone_broker_unlock_title,Underground Stone Broker Contact
+network_stone_broker_unlock_desc,"Connect with Wilde's underground stone broker. Grants a Calling Card (9808) to book a next-day daytime stone-cutting session every 14 days, alternating between Froststar Ice and Leyline Earth."
+network_stone_broker_unlock_already,Underground stone broker contact already established.
+network_stone_broker_vip_title,High-Roller Blind Bid Seat
+network_stone_broker_vip_desc,"Unlock the stone broker's high-stakes blind bid tier. Dialing 9808 adds the High-Roller session (750 / 1200 / 1800) alongside the Standard session."
+network_stone_broker_vip_already,High-Roller Blind Bid seat already unlocked.
+item_relic_card_stone_broker_name,Stone Broker Card
+item_relic_card_stone_broker_desc,"Number: 9808. Click to check the next faction rotation (Ice/Earth alternating), cooldown, and two-cut rules."
+item_relic_card_stone_broker_flavor,"""One cut to read the stone, two cuts to seal your fate."""
+ui_broker_card_title,Stone Broker Card · 9808
+ui_broker_card_next,Next Session: #{0} · {1}
+ui_broker_card_pending,Status: Booked for tomorrow's daytime hours.
+ui_broker_card_cooldown,Status: Cooldown ({0} day(s) remaining).
+ui_broker_card_ready,Status: Ready — dial 9808 to book.
+ui_broker_card_rules,"· Rotation: Odd visits = Froststar Ice, even visits = Leyline Earth.\n· 3-choose-1 stones: Standard 250 / 450 / 700; VIP 750 / 1200 / 1800.\n· Read the crust: Each stone comes with surface & weight clues (not always trustworthy).\n· First cut (window): Bust / Flat / Surge with instant cash buyback offer.\n· Second cut (full open): Feast or famine—cheap stones can hit big, king stones can bust empty."
+broker_faction_ice,Froststar Ice Session
+broker_faction_earth,Leyline Earth Session
+broker_field_normal,Standard Session
+broker_field_vip,High-Roller Session
+phone_broker_pending,"Relax—I'll be at your shop tomorrow during business hours with the {0}."
+phone_broker_cooldown,"Still putting together the next batch of rough stones. Give me {0} more day(s); next up is {1}."
+phone_broker_intro1,"Yeah? Wilde passed you my number? Simple rules: biweekly sessions, daytime visits only."
+phone_broker_intro2,"I lay out three oversized sealed stones. Pick one to buy out—first cut quotes a buyback, second cut decides it all."
+phone_broker_regular1,"Yeah? Itching for another cut?"
+phone_broker_ask,"Next up is the {0}. Want me to bring three sealed stones tomorrow?"
+phone_broker_ask_vip,"Next up is the {0}. Standard session or High-Roller blind bid?"
+phone_broker_choice_normal,"Book Standard Session (250 / 450 / 700, tomorrow daytime)."
+phone_broker_choice_vip,"Book High-Roller Session (750 / 1200 / 1800, tomorrow daytime)."
+phone_broker_choice_hangup,"Maybe another time. Hanging up."
+phone_broker_bye,"Sure thing. Next up stays {0}—call whenever you're feeling lucky."
+phone_broker_booked_ok,"Deal! I'll swing by tomorrow during business hours with the {0} ({1}). Bring cash—you pay when you pick. Oh, and after that, next time flips to {2}."
+broker_visit_intro1,"Hey boss, session #{0} is open! Today it's the {1} — {2}."
+broker_visit_intro2,"Same rules: three oversized sealed stones, pick one to buy out. Read the crust carefully before we cut."
+broker_tiers_normal,Three stones (Standard):
+broker_tiers_vip,Three stones (High-Roller):
+broker_pick_label,Buy [{0}] {1}
+broker_pick_speech,"I'll take stone {0} for {1} credits. Open the window!"
+broker_cancel_label,Cancel Session
+broker_cancel_speech,I'll pass on cutting today.
+broker_cancel_bye,"You can't even cover the cheapest stone—no cut, no cooldown used. Call 9808 once you have the cash; it'll still be {0}."
+broker_cancel_bye_nocd,"Stones are already on the table and you're walking away, so that counts as this session. Ring me in 14 days—next up is {0}."
+broker_no_cash,"You don't have {0} credits on hand. Pick a cheaper stone or cancel for now?"
+broker_window_surge,"First cut—whoa, a Surge! Blinding glow and high-energy pulses! I'll buy it back right now for {0} credits, or dare you go all-in on the second cut?"
+broker_window_surge_high,"First cut—WHOA, blinding gold!! I'll push my cash offer all the way to {0} credits right now! You really want to risk a second cut? Don't cry to me if it cracks!"
+broker_window_surge_low,"First cut—hey, a Surge! Some glow showing, though it's hard to tell how deep it runs. I can offer {0} credits cash—walk away or push your luck?"
+broker_window_flat,"First cut—Flat. Clean grain, faint resonance. I'll buy it back for {0} credits to keep things steady, or take the second cut?"
+broker_window_flat_high,"First cut—Flat, decent grain. Since you're a regular, I'll bump the buyback to {0} credits—or do you still want to crack it wide open?"
+broker_window_flat_low,"First cut—Flat, nothing special. Best I can do is {0} credits cash; if that's too low, take your chances on the second cut."
+broker_window_bust,"First cut—ouch, a Bust... hollow feel and dark cracks. Best I can offer is {0} credits to stop the bleeding, or gamble on a miracle?"
+broker_window_bust_high,"First cut—ouch, a Bust and a hollow seam... For an old client I'll stretch to {0} credits so you recover nearly half. Take the safety net or pray for a miracle?"
+broker_take_buyback_label,Take Cash ({0})
+broker_take_buyback_speech,"Quit while I'm ahead. Give me the {0} credits."
+broker_buyback_done,"Smart call! Cash settled. Next session is {0}—see you in two weeks!"
+broker_second_cut_label,Decline & Full Cut
+broker_second_cut_speech,"No deal! Cut it wide open!"
+broker_leave_next,"That's a wrap. Next session flips to {0}—ring me in 14 days!"
+broker_cut_empty_total_bust,"Crack... wide open—completely hollow, not even dust inside. That's stone gambling for you."
+broker_cut_empty_bust,"Ugh... it split empty. Should've taken the buyback while it was on the table."
+broker_cut_exclusive_one,"Good grief... you cut straight into a Blind-Bid Exclusive: [{0}]!! You don't see one of those in ten years—anything that doesn't fit on the counter is in storage!"
+broker_cut_exclusive_multi,"Good grief... a Blind-Bid Exclusive [{0}] plus {1} total prized pieces!! You don't see a cut like this in ten years—overflow is in storage!"
+broker_cut_jackpot_top_one,"JACKPOT!! You actually pulled a legendary heirloom: [{0}]!! Talk about defying the odds—placed on the counter!"
+broker_cut_jackpot_top_multi,"JACKPOT!! A legendary heirloom [{0}] and {1} total heavy hitters!! Overflow has been sent to storage!"
+broker_cut_jackpot_one,"JACKPOT!! A pristine [{0}] just rolled out! Placed right on the counter!"
+broker_cut_jackpot,"JACKPOT!! [{0}] and {1} total prized pieces just rolled out! Overflow has been sent to storage!"
+broker_cut_miracle_top_one,"MIRACLE REVERSAL!! Hiding under that rotten crust was a legendary [{0}]!! You've got nerves of steel!"
+broker_cut_miracle_top_multi,"MIRACLE REVERSAL!! Under that rotten crust sat a legendary [{0}] ({1} pieces total)!! Nerves of absolute steel!"
+broker_cut_miracle_one,"MIRACLE REVERSAL!! Ugly crust, golden core—you pulled a [{0}]! Nerves of steel!"
+broker_cut_miracle,"MIRACLE REVERSAL!! Ugly crust, golden core—[{0}] and {1} great pieces recovered! Nerves of steel!"
+broker_cut_upgrade_one,"UPGRADE! Hidden inside was a prized [{0}]. Nice gamble!"
+broker_cut_upgrade,"UPGRADE! Hidden inside: [{0}] and {1} high-value pieces. Nice gamble!"
+broker_cut_solid_one,"Solid landing—a genuine [{0}], cut clean and placed on the counter."
+broker_cut_solid,"Solid landing—[{0}] and {1} genuine pieces total, placed on the counter."
+broker_cut_surge_bust,"Brutal reversal! Gold on the outside, and inside it's a counterfeit [{0}]... that cut hurts."
+broker_cut_surge_bust_generic,"Brutal reversal! Flashy surface, yet inside is just a flawed [{0}]... that cut hurts."
+broker_cut_bust,"Too bad—it busted into a damaged or fake [{0}]. Better luck next time."
+broker_cut_total_bust,"Total bust... nothing left but a beat-up [{0}] on the table."
+broker_chatter_prefix,"The broker lowers his voice: ""{0}"""
+broker_chatter_hype_1,"Just between us, I was going to keep stone [{0}] for myself... lucky day for you."
+broker_chatter_hype_2,"Handled hundreds of roughs, and stone [{0}] feels right to me—just sayin'."
+broker_chatter_hype_3,"If it were my credits? I'd bet on [{0}]—though don't blame me if it cracks empty."
+broker_chatter_warn_1,"Fair warning: stone [{0}] looks sketchy to me. I'd steer clear if I were you."
+broker_chatter_warn_2,"Stone [{0}] came from a seller in a hurry—no guarantees on that one."
+broker_chatter_warn_3,"Call it a hunch, but stone [{0}] feels cursed today. I'd look at the other two."
+broker_clue_ice_surge_1,"Faint blue glow beneath the ice crust; rings crisp when tapped."
+broker_clue_ice_surge_2,"Thick deep frost with a hint of metallic sheen."
+broker_clue_ice_surge_3,"A faint cryo hum up close; feels unusually heavy in the hand."
+broker_clue_ice_surge_4,"Crisp frost bloom over a deep oceanic blue shadow inside."
+broker_clue_ice_flat_1,"Even frost grain and average heft."
+broker_clue_ice_flat_2,"Cloudy ice core, no obvious fracture lines."
+broker_clue_ice_flat_3,"Solid heft with a muted tap—hard to tell what lies beneath."
+broker_clue_ice_flat_4,"Clean, regular frozen strata like standard abyss stock."
+broker_clue_ice_bust_1,"Fine web cracks across the surface; feels light."
+broker_clue_ice_bust_2,"Signs of refreezing at the edge; sounds hollow."
+broker_clue_ice_bust_3,"Chalky white frost crust; gives a slightly hollow echo when knocked."
+broker_clue_ice_bust_4,"Smudged ice-glue seams near the rim; feels suspiciously light."
+broker_clue_earth_surge_1,"Unusually heavy clay crust dusted with fine gold flecks."
+broker_clue_earth_surge_2,"Dense packed earth radiating faint leyline warmth."
+broker_clue_earth_surge_3,"Packed hard as iron; rings with a faint metallic resonance."
+broker_clue_earth_surge_4,"Tiny antique-gold glints peeking from the tight clay seams."
+broker_clue_earth_flat_1,"Neat terracotta patina with solid weight."
+broker_clue_earth_flat_2,"Dry compacted crust; hard to read either way."
+broker_clue_earth_flat_3,"Dense old-pit clay with neither flaws nor standout gleams."
+broker_clue_earth_flat_4,"Even stone grain; gives a dull, steady thud when tapped."
+broker_clue_earth_bust_1,"Patched glue seams along the shell; dull thud."
+broker_clue_earth_bust_2,"Crumbly dry clay that feels light on one side."
+broker_clue_earth_bust_3,"Uneven soil coloration—looks like it was resealed with fresh mud."
+broker_clue_earth_bust_4,"Flakes apart at a touch; sounds faintly hollow inside."
+ui_broker_showcase_title,{0} · {1}
+item_relic_ice_seed_capsule_name,Ancient Greenhouse Seed Capsule
+item_relic_ice_seed_capsule_desc,"A cryo-agriculture tube sealing dormant cold-hardy seeds, once issued by the crate to every domed farm."
+item_relic_ice_seed_capsule_flavor,"The seeds died out centuries ago in the deep freeze, leaving only the crisp anti-counterfeit serial intact."
+item_relic_ice_dream_recorder_name,Ancient Dream Recorder
+item_relic_ice_dream_recorder_desc,"An old-era home terminal that linked to neural implants to record entire dreams onto optical discs for playback."
+item_relic_ice_dream_recorder_flavor,"During the endless blizzards, people would rather replay synthetic summer dreams than open the shutters."
+item_relic_ice_upload_circlet_name,Ancient Mind-Upload Circlet
+item_relic_ice_upload_circlet_desc,"A clinical silver-white neural crown used in late Froststar to transfer consciousness to the cloud, its electrodes still faintly glowing."
+item_relic_ice_upload_circlet_flavor,"Faint overload scorch marks line the inner band, as if its last wearer forced an upload in sheer panic."
+item_relic_ice_cyber_skull_name,Old-Era Platinum Cyber Skull
+item_relic_ice_cyber_skull_desc,"A flagship full-mechanical cranial prosthesis lined with gold neural buses and cryo-blue optics beneath translucent crystal—once the centerpiece of the Froststar Cyber Expo."
+item_relic_ice_cyber_skull_flavor,"Long offline and purely decorative, yet its breathtaking mechanical artistry commands a fortune across the station."
+item_relic_earth_miner_goggles_name,Ancient Miner Crystal Goggles
+item_relic_earth_miner_goggles_desc,"Leather-framed goggles fitted with heat-resistant amber mana-crystal lenses to shield deep-shaft miners from subterranean fire."
+item_relic_earth_miner_goggles_flavor,"Coated in stubborn sulfur soot—once the most prized piece of survival gear in the lower shafts."
+item_relic_earth_crystal_goblet_name,Ancient Mana-Crystal Goblet
+item_relic_earth_crystal_goblet_desc,"A royal banquet chalice carved from a single crimson mana crystal and mounted on a gilded filigree base."
+item_relic_earth_crystal_goblet_flavor,"While miners bled against scalding rock below, nobles clinked crystal goblets in the capital above."
+item_relic_earth_mining_horn_name,Lost Dynasty Golden Mine Horn
+item_relic_earth_mining_horn_desc,"A massive solid-gold ceremonial horn wrapped in mithril runes, sounded from the citadel tower whenever a great new vein was struck."
+item_relic_earth_mining_horn_flavor,"After its final blast, the earthfire consumed the empire. Silent now, it remains a prized relic of the dynasty's golden age."
+item_relic_earth_rune_rings_name,Lost Dynasty Leyline Ten Rings
+item_relic_earth_rune_rings_desc,"A stacked bundle of surviving royal arm rings forged with raised gold rims and recessed mithril channels, their crimson runes still pulsing faintly like dying embers."
+item_relic_earth_rune_rings_flavor,"Legend says the last royal warden wielded all ten rings to split the crust against the erupting earthfire. Six were lost to the ash; these remaining rings still glow red, yet answer no hand."
+item_relic_broker_ice_star_diamond_name,Abyssal Froststar Diamond Core
+item_relic_broker_ice_star_diamond_desc,"A colossal blue-diamond crystal cluster formed under extreme pressure when Froststar's main reactor flash-froze, trapping frozen nebula-like arcs inside."
+item_relic_broker_ice_star_diamond_flavor,"Useless as a power source, yet Upper-Level auction houses pay ten times more for it than for a working reactor."
+item_relic_broker_earth_magma_crystal_name,Core-Gold Leyline Mother Crystal
+item_relic_broker_earth_magma_crystal_desc,"A legendary primordial leyline nucleus the dying dynasty never reached, glowing from within like liquid molten gold."
+item_relic_broker_earth_magma_crystal_flavor,"Had the last king struck this mother crystal instead of the earthfire rift, his dynasty might have lasted a millennium."
+tt_relic_broker_exclusive,"Blind-Bid Exclusive (Non-Fabricable):\nNo passive effect. Found only in High-Roller Stone Broker jackpots; prized for luxury trade."
+tt_relic_top_collectible_only,"Heirloom Collectible (Non-Fabricable):\nNo passive aura. Prized purely for high-value collection, aging, and market booms."
+enc_broker_header,Underground Broker Vault
+enc_broker_subtitle,Rare exclusives found only in Stone Broker (9808) High-Roller blind bids (Non-Fabricable)
+enc_broker_locked_desc,"Not yet won from the Stone Broker (9808) High-Roller session.\nBook a High-Roller blind bid and hit a second-cut jackpot to unlock."
+enc_relic_ice_seed_capsule_title,Ancient Greenhouse Seed Capsule  [Common]
+enc_relic_ice_seed_capsule_desc,"Role: Collectible relic with no special effect.\nNote: Sealed cryo-agriculture tube containing dormant cold-hardy seeds."
+enc_relic_ice_dream_recorder_title,Ancient Dream Recorder  [Fine]
+enc_relic_ice_dream_recorder_desc,"Role: Collectible relic with no special effect.\nNote: Old-era home device that recorded neural dreams onto optical discs."
+enc_relic_ice_upload_circlet_title,Ancient Mind-Upload Circlet  [Rare]
+enc_relic_ice_upload_circlet_desc,"Role: Collectible relic with no special effect.\nNote: Clinical silver-white neural crown used to upload minds to the cloud."
+enc_relic_ice_cyber_skull_title,Old-Era Platinum Cyber Skull  [Heirloom]
+enc_relic_ice_cyber_skull_desc,"Role: High-value heirloom (non-fabricable), no passive aura.\nNote: Flagship full-mechanical platinum skull inlaid with gold neural buses."
+enc_relic_earth_miner_goggles_title,Ancient Miner Crystal Goggles  [Common]
+enc_relic_earth_miner_goggles_desc,"Role: Can be dragged into the Relic Aging Machine for upgrades.\nNote: Deep-shaft miner goggles fitted with heat-resistant amber crystal lenses."
+enc_relic_earth_crystal_goblet_title,Ancient Mana-Crystal Goblet  [Fine]
+enc_relic_earth_crystal_goblet_desc,"Role: Collectible relic with no special effect.\nNote: Royal banquet chalice carved from crimson mana crystal with a gilded base."
+enc_relic_earth_mining_horn_title,Lost Dynasty Golden Mine Horn  [Rare]
+enc_relic_earth_mining_horn_desc,"Role: Collectible relic with no special effect.\nNote: Solid-gold citadel horn wrapped in mithril runes, witness to the dynasty's rise and fall."
+enc_relic_earth_rune_rings_title,Lost Dynasty Leyline Ten Rings  [Heirloom]
+enc_relic_earth_rune_rings_desc,"Role: High-value heirloom (non-fabricable), no passive aura.\nNote: Surviving arm rings of the ten-ring royal weapon used against the earthfire. Their mithril runes glow faintly red, forever dormant."
+enc_relic_broker_ice_star_diamond_title,Abyssal Froststar Diamond Core  [Blind-Bid]
+enc_relic_broker_ice_star_diamond_desc,"Source: Stone Broker (9808) Froststar High-Roller jackpot only (non-fabricable).\nNote: Colossal blue-diamond core trapping frozen nebula arcs; prized for high-end trade."
+enc_relic_broker_earth_magma_crystal_title,Core-Gold Leyline Mother Crystal  [Blind-Bid]
+enc_relic_broker_earth_magma_crystal_desc,"Source: Stone Broker (9808) Leyline High-Roller jackpot only (non-fabricable).\nNote: Primordial molten-gold leyline nucleus; the ultimate legend of underground stone gambling."

@@ -137,7 +137,8 @@ namespace RelicArchive.Machines
                 || item.IsGameItemType("MACHINE")
                 || !RelicStateHelper.IsRelic(item)
                 || !RelicStateHelper.IsAuthentic(item)
-                || !RelicCatalog.TryGetRelic(item.identifier, out _))
+                || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition inputDef)
+                || inputDef.BrokerExclusive)
             {
                 return false;
             }
@@ -276,7 +277,7 @@ namespace RelicArchive.Machines
 
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def == null || def.Tier != targetTier)
+                if (def == null || def.BrokerExclusive || def.Tier != targetTier)
                 {
                     continue;
                 }
@@ -327,7 +328,7 @@ namespace RelicArchive.Machines
             var lastResort = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def != null && def.Tier == targetTier)
+                if (def != null && !def.BrokerExclusive && def.Tier == targetTier)
                 {
                     lastResort.Add(def);
                 }

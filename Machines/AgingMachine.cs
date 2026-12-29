@@ -106,10 +106,10 @@ namespace RelicArchive.Machines
             {
                 return false;
             }
-            return item.identifier == RelicItemIds.EarthCoin
-                || item.identifier == RelicItemIds.EarthOreLantern
-                || item.identifier == RelicItemIds.EarthSupplyVoucher
-                || item.identifier == RelicItemIds.EarthHistDoc;
+            return RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def)
+                && !def.BrokerExclusive
+                && def.Category == RelicCategory.HistoryEarth
+                && def.Tier == RelicTier.Low;
         }
 
         private static bool IsAgingMachine(GameItem item)

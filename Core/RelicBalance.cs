@@ -59,6 +59,37 @@ namespace RelicArchive.Core
         public static int MinerHeavyHireCost => 320;
         public static int MinerAbyssHireCost => 480;
 
+        // ---- 地下切石掮客（双周白天赌石局） ----
+        public static int StoneBrokerUnlockCost => 600;
+        public static int StoneBrokerVipUnlockCost => 2000;
+        public static int StoneBrokerCooldownDays => 14;
+
+        public static int[] StoneBrokerNormalPrices => new[] { 250, 450, 700 };
+        public static int[] StoneBrokerVipPrices => new[] { 750, 1200, 1800 };
+
+        // 第一刀（开窗）概率（%）与现金回购倍率（纯盲吃回购期望 0.92x，杜绝无脑印钞；配合 ±10% 现场浮动报价放大两刀博弈）
+        public static int StoneBrokerWindowBustChance => 35;
+        public static int StoneBrokerWindowFlatChance => 42;
+        public static int StoneBrokerWindowSurgeChance => 23;
+        public static double StoneBrokerBuybackBustMult => 0.42;
+        public static double StoneBrokerBuybackFlatMult => 1.00;
+        public static double StoneBrokerBuybackSurgeMult => 1.55;
+        public static int StoneBrokerBuybackJitterPct => 10;
+
+        // 第二刀（全开）高波动分支概率（%）：强化「一刀穷、一刀富」与垮相止损/翻盘两难博弈
+        public static int StoneBrokerSurgeJackpotChance => 42;
+        public static int StoneBrokerSurgeSolidChance => 18;
+        public static int StoneBrokerFlatUpgradeChance => 22;
+        public static int StoneBrokerFlatSolidChance => 40;
+        public static int StoneBrokerBustMiracleChance => 16;
+
+        // 皮壳线索准确率（%）：60% 准确倾向 + 40% 烟雾弹
+        public static int StoneBrokerClueAccuracyPercent => 60;
+
+        // 切垮/彻底血亏时的空块概率（%）：贵石切垮同样无保底，一刀穷到底
+        public static int StoneBrokerNormalBustEmptyChance => 55;
+        public static int StoneBrokerVipBustEmptyChance => 60;
+
         public static int GetQualityMultiplierPercent(RelicQuality quality)
         {
             switch (quality)

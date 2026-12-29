@@ -391,7 +391,7 @@ namespace RelicArchive.Story
             }
             foreach (RelicDefinition relic in RelicCatalog.Relics)
             {
-                if (!SamRouteState.CanPurchaseChip(relic.Tier))
+                if (!relic.AllowFabrication || relic.BrokerExclusive || !SamRouteState.CanPurchaseChip(relic.Tier))
                 {
                     continue;
                 }

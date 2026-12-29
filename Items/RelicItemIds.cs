@@ -72,6 +72,7 @@ namespace RelicArchive.Items
         public const string RelicEncyclopedia = "relic_encyclopedia";
         public const string StoryPager = "relic_story_pager";
         public const string MinerCard = "relic_card_miner";
+        public const string StoneBrokerCard = "relic_card_stone_broker";
 
         // ---- 研究解锁配方芯片与集成芯片 ----
         public const string HydroreedFilterChip = "relic_chip_hydroreed_filter";
@@ -89,11 +90,12 @@ namespace RelicArchive.Items
         public const string AncientScapegoatDoll = "relic_ancient_scapegoat_doll";
         public const string MutantMeat = "relic_mutant_meat";
 
-        // ---- 20 种冰块科技遗物（4 低 / 7 精 / 7 珍 / 2 顶） ----
+        // ---- 24 种冰块科技遗物（5 凡 / 8 精 / 8 珍 / 3 传） ----
         public const string IceElecComp = "relic_ice_elec_comp";
         public const string IceEnergyCell = "relic_ice_energy_cell";
         public const string IceMetalPart = "relic_ice_metal_part";
         public const string IceAlloyIngot = "relic_ice_alloy_ingot";
+        public const string IceSeedCapsule = "relic_ice_seed_capsule";
         public const string IceMechHand = "relic_ice_mech_hand";
         public const string IceBionicEye = "relic_ice_bionic_eye";
         public const string IceMemoryChip = "relic_ice_memory_chip";
@@ -101,6 +103,7 @@ namespace RelicArchive.Items
         public const string IceGrowthSyringe = "relic_ice_growth_syringe";
         public const string IceBatteryJuice = "relic_ice_battery_juice";
         public const string IceStarProjector = "relic_ice_star_projector";
+        public const string IceDreamRecorder = "relic_ice_dream_recorder";
         public const string IceFrozenFruit = "relic_ice_frozen_fruit";
         public const string IceNeuralLink = "relic_ice_neural_link";
         public const string IceNeuralOverclockPowder = "relic_ice_neural_overclock_powder";
@@ -108,14 +111,17 @@ namespace RelicArchive.Items
         public const string IceCryoCatalyst = "relic_ice_cryo_catalyst";
         public const string IceBatteryBlueprint = "relic_ice_battery_blueprint";
         public const string IceWeatherBlackbox = "relic_ice_weather_blackbox";
+        public const string IceUploadCirclet = "relic_ice_upload_circlet";
         public const string IceZeroGenePlant = "relic_ice_zero_gene_plant";
         public const string IceQuantumDataCore = "relic_ice_quantum_data_core";
+        public const string IceCyberSkull = "relic_ice_cyber_skull";
 
-        // ---- 20 种土块历史收藏品（4 低 / 7 精 / 7 珍 / 2 顶） ----
+        // ---- 24 种土块历史收藏品（5 凡 / 8 精 / 8 珍 / 3 传） ----
         public const string EarthCoin = "relic_earth_coin";
         public const string EarthSupplyVoucher = "relic_earth_supply_voucher";
         public const string EarthHistDoc = "relic_earth_hist_doc";
         public const string EarthOreLantern = "relic_earth_ore_lantern";
+        public const string EarthMinerGoggles = "relic_earth_miner_goggles";
         public const string EarthPocketWatch = "relic_earth_pocket_watch";
         public const string EarthAstroCrystal = "relic_earth_astro_crystal";
         public const string EarthMinePact = "relic_earth_mine_pact";
@@ -123,6 +129,7 @@ namespace RelicArchive.Items
         public const string EarthLeylineCenser = "relic_earth_leyline_censer";
         public const string EarthAgingSand = "relic_earth_aging_sand";
         public const string EarthSpiritDew = "relic_earth_spirit_dew";
+        public const string EarthCrystalGoblet = "relic_earth_crystal_goblet";
         public const string EarthLeylineCompass = "relic_earth_leyline_compass";
         public const string EarthRoyalGoldCoin = "relic_earth_royal_gold_coin";
         public const string EarthBronzeVessel = "relic_earth_bronze_vessel";
@@ -133,5 +140,11 @@ namespace RelicArchive.Items
         // 沿用原 ID 以保证老存档与芯片兼容，物品已调整为「古代秘银天平」
         public const string EarthImperialSeal = "relic_earth_imperial_seal";
         public const string EarthLostCrown = "relic_earth_lost_crown";
+        public const string EarthMiningHorn = "relic_earth_mining_horn";
+        public const string EarthRuneRings = "relic_earth_rune_rings";
+
+        // ---- 2 种地下赌石局专属暗标孤品（仅切石掮客 VIP 暗标场产出，不可仿制） ----
+        public const string BrokerIceStarDiamond = "relic_broker_ice_star_diamond";
+        public const string BrokerEarthMagmaCrystal = "relic_broker_earth_magma_crystal";
     }
 }

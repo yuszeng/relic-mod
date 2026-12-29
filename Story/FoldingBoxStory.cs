@@ -264,7 +264,7 @@ namespace RelicArchive.Story
             RelicDefinition target = null;
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.Tier == RelicTier.High)
+                if (!def.BrokerExclusive && def.AllowFabrication && def.Tier == RelicTier.High)
                 {
                     target = def;
                     break;
