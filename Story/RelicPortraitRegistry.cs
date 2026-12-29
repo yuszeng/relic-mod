@@ -12,6 +12,8 @@ namespace RelicArchive.Story
     internal static class RelicPortraitRegistry
     {
         public const string Collector = "relic_npc_collector";
+        public const string CollectorNormal = "relic_npc_collector_normal";
+        public const string CollectorTsundere = "relic_npc_collector_tsundere";
         public const string ResearcherGlasses = "relic_npc_researcher_a";
         public const string ResearcherRelaxed = "relic_npc_researcher_b";
         public const string SamGao = "relic_npc_sam";
@@ -29,6 +31,8 @@ namespace RelicArchive.Story
         private static readonly string[] AllKeys =
         {
             Collector,
+            CollectorNormal,
+            CollectorTsundere,
             ResearcherGlasses,
             ResearcherRelaxed,
             SamGao,
