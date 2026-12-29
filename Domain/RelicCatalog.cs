@@ -127,7 +127,7 @@ namespace RelicArchive.Domain
             new RelicDefinition(RelicItemIds.IceCryoCatalyst, RelicCategory.TechIce, RelicTier.High, 430, 1, 2, "Items/items_amenities", "perfume1", RelicRole.Consumable),
             new RelicDefinition(RelicItemIds.IceBatteryBlueprint, RelicCategory.TechIce, RelicTier.High, 420, 2, 2, "Items/itematlas", "codebook"),
             new RelicDefinition(RelicItemIds.IceWeatherBlackbox, RelicCategory.TechIce, RelicTier.High, 515, 2, 2, "Items/items_tool", "desequencer"),
-            new RelicDefinition(RelicItemIds.IceUploadCirclet, RelicCategory.TechIce, RelicTier.High, 565, 2, 2, "Items/items_tool", "desequencer"),
+            new RelicDefinition(RelicItemIds.IceUploadCirclet, RelicCategory.TechIce, RelicTier.High, 565, 3, 2, "Items/items_tool", "desequencer"),
             new RelicDefinition(RelicItemIds.IceZeroGenePlant, RelicCategory.TechIce, RelicTier.Top, 960, 2, 2, "Items/items_amenities", "plant1"),
             new RelicDefinition(RelicItemIds.IceQuantumDataCore, RelicCategory.TechIce, RelicTier.Top, 1105, 3, 2, "Items/items_tool", "desequencer"),
             new RelicDefinition(RelicItemIds.IceCyberSkull, RelicCategory.TechIce, RelicTier.Top, 1380, 2, 2, "Items/items_tool", "desequencer", RelicRole.Collectible, 100, allowFabrication: false),
@@ -137,7 +137,7 @@ namespace RelicArchive.Domain
             new RelicDefinition(RelicItemIds.EarthOreLantern, RelicCategory.HistoryEarth, RelicTier.Low, 65, 2, 3, "Items/items_tool2", "flashlight"),
             new RelicDefinition(RelicItemIds.EarthSupplyVoucher, RelicCategory.HistoryEarth, RelicTier.Low, 75, 2, 2, "Items/itematlas", "newspaper"),
             new RelicDefinition(RelicItemIds.EarthHistDoc, RelicCategory.HistoryEarth, RelicTier.Low, 85, 2, 3, "Items/itematlas", "codebook"),
-            new RelicDefinition(RelicItemIds.EarthMinerGoggles, RelicCategory.HistoryEarth, RelicTier.Low, 65, 2, 1, "Items/items_tool2", "flashlight"),
+            new RelicDefinition(RelicItemIds.EarthMinerGoggles, RelicCategory.HistoryEarth, RelicTier.Low, 65, 3, 2, "Items/items_tool2", "flashlight"),
             new RelicDefinition(RelicItemIds.EarthPocketWatch, RelicCategory.HistoryEarth, RelicTier.Mid, 180, 2, 2, "Items/itematlas", "coin"),
             new RelicDefinition(RelicItemIds.EarthAstroCrystal, RelicCategory.HistoryEarth, RelicTier.Mid, 210, 2, 2, "Items/items_amenities", "perfume1"),
             new RelicDefinition(RelicItemIds.EarthMinePact, RelicCategory.HistoryEarth, RelicTier.Mid, 240, 2, 3, "Items/itematlas", "codebook"),
@@ -156,7 +156,7 @@ namespace RelicArchive.Domain
             new RelicDefinition(RelicItemIds.EarthMiningHorn, RelicCategory.HistoryEarth, RelicTier.High, 580, 3, 2, "Items/itematlas", "scav_medal"),
             new RelicDefinition(RelicItemIds.EarthImperialSeal, RelicCategory.HistoryEarth, RelicTier.Top, 1010, 3, 2, "Items/itematlas", "scav_medal"),
             new RelicDefinition(RelicItemIds.EarthLostCrown, RelicCategory.HistoryEarth, RelicTier.Top, 1140, 3, 2, "Items/itematlas", "scav_medal"),
-            new RelicDefinition(RelicItemIds.EarthRuneRings, RelicCategory.HistoryEarth, RelicTier.Top, 1500, 3, 2, "Items/itematlas", "scav_medal", RelicRole.Collectible, 100, allowFabrication: false),
+            new RelicDefinition(RelicItemIds.EarthRuneRings, RelicCategory.HistoryEarth, RelicTier.Top, 1500, 2, 2, "Items/itematlas", "scav_medal", RelicRole.Collectible, 100, allowFabrication: false),
 
             // ---- 地下赌石暗标专属孤品（仅切石掮客 VIP 暗标场天糊产出，不进常规切开/重铸/贩子/仿制池） ----
             new RelicDefinition(RelicItemIds.BrokerIceStarDiamond, RelicCategory.TechIce, RelicTier.Top, 1860, 2, 2, "Items/items_amenities", "perfume1", RelicRole.Collectible, 100, allowFabrication: false, brokerExclusive: true),

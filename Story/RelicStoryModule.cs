@@ -40,6 +40,7 @@ namespace RelicArchive.Story
             harmony = new Harmony("com.relicarchive.story");
             MoistureLimitPatch.InstallPatches(harmony);
             SwapDiceStory.InstallPatches(harmony);
+            FoldingBoxItem.InstallPatches(harmony);
             RegisterAllClients();
             ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItemsEarly;
             ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItemsLate;
@@ -97,6 +98,14 @@ namespace RelicArchive.Story
 
                 // 首次安装模组：每个存档来访一次的导师，在拾荒者/供应商生成之前先来播报遗迹新闻
                 RuinsNewsInformantStory.TrySpawnVisitor(manager);
+
+                // 古代替罪泥偶与古代空间折叠匣剧情线：提到最前面，避免橱窗原件先被普通/橱窗顾客买走
+                if (WildeMinerService.IsStarterUnlocked())
+                {
+                    int earlyDay = StoreStation.Instance.dayCounter;
+                    ScapegoatDollStory.TrySpawnVisitors(manager, earlyDay);
+                    FoldingBoxStory.TrySpawnVisitors(manager, earlyDay);
+                }
             }
             catch (Exception ex)
             {
@@ -141,12 +150,6 @@ namespace RelicArchive.Story
 
                 // 上城区顽固男子奇遇线
                 StubbornNobleQuest.TrySpawnVisitor(manager);
-
-                // 古代替罪泥偶剧情线（米露 · 非酋变锦鲤）
-                ScapegoatDollStory.TrySpawnVisitors(manager, day);
-
-                // 古代空间折叠匣剧情线（双人反差线）
-                FoldingBoxStory.TrySpawnVisitors(manager, day);
 
                 // 开窗赌石 / 代切掉包委托线
                 RelicConsignStory.TrySpawnVisitor(manager, day);

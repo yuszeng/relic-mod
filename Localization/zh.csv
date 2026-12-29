@@ -298,8 +298,8 @@ item_relic_ancient_folding_box_name,古代空间折叠匣
 item_relic_ancient_folding_box_desc,通体由银灰折叠合金铸成的旧时代高维储物匣，表面铭刻着上层区某古老家族的族徽。当前处于声纹与密码双重锁定状态，无法开启。
 item_relic_ancient_folding_box_flavor,匣盖缝隙间隐约透出冷冽的微光，似乎只有真正的失主才能念出开启密语。
 item_relic_simple_folding_box_name,简易空间折叠匣
-item_relic_simple_folding_box_desc,艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 6×6 内部储物空间，且自带低温保鲜力场。
-item_relic_simple_folding_box_flavor,无需密码与声纹即可直接开启，食物放进去再久也不会变质。
+item_relic_simple_folding_box_desc,艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 6×6 内部折叠储物空间，且放入其中的物品可躲避警官盘查。
+item_relic_simple_folding_box_flavor,无需密码与声纹即可直接开启，哪怕是违禁品也能藏得严严实实。
 item_relic_ancient_scapegoat_doll_name,古代替罪泥偶
 item_relic_ancient_scapegoat_doll_desc,表面涂着粗糙陶泥、底座却刻有旧时代上层区秘纹咒印的古怪泥偶，仿佛专门用来替人承接灾厄与罪责。
 item_relic_ancient_scapegoat_doll_flavor,底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。
@@ -611,8 +611,8 @@ tt_relic_zero_gene_aura,传世特性（真品持有生效）：\n每日结算 25
 tt_relic_crown_aura,传世特性（真品持有生效）：\n常驻提升店铺吸引力 +{0}。
 tt_relic_mithril_scale_aura,传世特性（真品持有生效）：\n过夜结算随机消除 0~500 信用点违禁品涉案记录。
 tt_ancient_folding_box_locked,锁定状态：需要原主人的密码或声纹才能开启。
-tt_simple_folding_box_desc,折叠保鲜空间 (6×6)：内部食物不会变质。
-simple_folding_box_panel,折叠保鲜空间 (6×6)
+tt_simple_folding_box_desc,折叠隐蔽空间 (6×6)：内部物品不会被警官盘查到。
+simple_folding_box_panel,折叠隐蔽空间 (6×6)
 item_feature_illusion_coating,幻光镀层
 msg_folding_box_locked,古代空间折叠匣处于加密锁定状态，需要原主人的密码或声纹才能打开。
 msg_overclock_powder_limit,神经超频粉每晚仅限生效 1 次，今晚已使用过，请勿过量吸食。
@@ -693,7 +693,7 @@ researcher_sam_stock_again,对了，我把补齐的遗物制作机和芯片也�
 researcher_sam_will_intro_bundle,我会继承山姆·高的意志——既然研究所和上层区那帮傲慢的收藏家容不下他，不如干脆用这批以假乱真的伪造品去彻底掏空他们！我把遗物制作机和这 4 张「传世加密芯片」打包带过来了，一共 {0} 信用点，你要接手吗？
 researcher_buy_top_bundle_btn,打包收下制作机与 4 张传世芯片，{0} 信用点
 researcher_buy_top_bundle_reply,遗物制作机和 4 张传世加密芯片已经送到你这里了。替我和山姆把这批以假乱真的伪造品卖给上层区那些傲慢的收藏家吧。
-elena_folding_box_gift_2,我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 4×4 保鲜空间，食物放进去不会变质哦。
+elena_folding_box_gift_2,我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 6×6 折叠隐蔽空间，放进去的东西还能避开警官盘查哦。
 fraud_refuse_reply,好啊，还敢赖账！你等着，不出明天全街都会知道你这儿拿假标签坑人！
 fraud_refuse_reply_no_ban,好啊，还敢赖账！你等着，我这就去街面上好好宣传宣传你这黑店！
 fraud_confront_1,黑心老板，你还敢开门做生意？！
@@ -770,6 +770,14 @@ tt_relic_scanned_mismatch,光谱实测: {0}（标签不符，可对质！）
 tt_relic_owned_label_mismatch,当前标签: {0}
 pager_btn_dealer_honest,呼叫：遗物贩子
 pager_btn_dealer_shady,呼叫：黑市遗物贩子
+pager_btn_folding_youth,呼叫：折叠匣少女
+pager_btn_folding_noble,呼叫：折叠匣大小姐
+pager_btn_folding_officer,呼叫：折叠匣巡逻警官
+pager_btn_milu,呼叫：米露（泥偶线）
+pager_btn_curio_buyer,呼叫：神秘买家（泥偶线）
+pager_btn_broker_normal,呼叫：原石掮客（常规毛料）
+pager_btn_broker_vip,呼叫：原石掮客（高阶暗标料）
+pager_btn_inspection,呼叫：盘查警官（违禁品搜查）
 msg_mutant_rat_starved_dead,变异实验鼠因当晚食量不足，已直接饥饿死亡！
 cat_hist_earth,地脉遗迹
 machine_aging_maxed,待机: 仓内遗物均已达到做旧上限
@@ -796,15 +804,17 @@ collector_trade_done_2,今天就先挑到这儿吧，回头再来看看你有没
 collector_trade_wrong_2,我对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品。
 folding_youth_1,呜……您好，店主先生！听说您店里收到了我们家弄丢的「古代空间折叠匣」，求您行行好还给我吧……
 folding_youth_2,我都把密码抄下来带来啦，匣盖上那圈亮晶晶的花边就是我们家的印记……里头大概就是个装旧衣服的小暗格吧？您可千万别卖给别人呀……
-folding_youth_choice_wait,我再听听另一边的说法
+folding_youth_choice_wait,我再考虑下
 folding_youth_intro_wait,我知道啦，店主先生肯定要先确认清楚……等您想好了，我晚点再来求您哦。
 folding_youth_revisit,店主先生，您都考虑好了吗？那只「古代空间折叠匣」……求您快点还给我吧，我真的好怕被别人抢走……
 folding_youth_choice_give,将折叠匣交给这位柔弱的女孩
 folding_missing_box,咦，折叠匣已经不在您手上了吗？那真是太遗憾了……
 folding_youth_reveal_1,太好了，谢谢店主先生！我试试看……咔哒，真的打开了！
-folding_youth_reveal_2,呼，外婆教我的密码果然没记错，真是太谢谢您帮我保管了。
-folding_youth_reveal_3,对了，这是给您的谢礼，这可是我家传下来的传家宝，您一定要收好呀！天色不早了，我先告辞啦～
+folding_youth_reveal_2,呵，果然好骗……啊不是，我是说外婆教我的密码果然没记错，真谢谢您这么好心帮我保管。
+folding_youth_reveal_3,喏，这件贴着「完美」标签的“传家宝”赏给你当谢礼啦——我有急事，先走一步咯～
 folding_choice_keep,我再留着确认一下
+folding_choice_sold,已经卖掉了
+folding_choice_given_away,已经出掉了
 folding_youth_keep_reply,唔……谨慎一点也是应该的嘛……那我晚点再来拜访您。
 folding_officer_1,打扰了，店主。最近下层区出了个棘手的角色——我们要找一名看起来楚楚可怜的下层区少女，你见过吗？
 folding_officer_2,别被她的长相骗了，她现在是下层区最大的走私犯！听说她不知从哪儿弄到了一件能藏违禁品、避开安检的折叠匣，短短几天就把整条黑市走私线吃下来了。
@@ -817,9 +827,10 @@ folding_youth_bad_1,哟，老店主，近来发财啊？托你那只空间折叠
 folding_youth_bad_2,顺带告诉你个乐子：上面怀疑某个上层区家族跟我串通，直接把那大小姐发配到了下层区，前几天已经被我的人挤兑得没了活路，咽气咯。
 folding_youth_bad_3,对了，我留给你的“传家宝”还好用吧？哈哈哈，我就顺路来看看你有多蠢，懒得在你这破店买东西，拜拜咯～
 folding_youth_bad_choice,……（目送她离开）
+folding_youth_bad_leave,哈哈哈，拜拜咯～
 folding_noble_1,少废话！把我家族的「古代空间折叠匣」交出来！
 folding_noble_2,那匣子内层左角第三道暗锁上有我祖父当年磕出的划痕，夹层底还压着半枚黑色火漆印——除了我，没人能说得出来！
-folding_noble_choice_wait,我先记下了
+folding_noble_choice_wait,我再考虑下
 folding_noble_intro_wait,哼，谨慎点也好，省得你被什么阿猫阿狗的鬼话骗了。等你查清楚，我再来取。
 folding_noble_revisit,考虑得怎么样了？我家族的「古代空间折叠匣」，今天到底交不交？
 folding_noble_choice_give,将折叠匣归还给这位大小姐
@@ -892,11 +903,13 @@ hawk_trade_accept,嘿嘿，看着破破烂烂的，但摸起来暖暖的，肯�
 hawk_trade_done,那我背回去啦，店长也要天天走好运哦！
 hawk_trade_wrong,唔……这东西太崭新太正常啦，我只收残缺品、低阶废料或者仿制品哦。
 hawk_act3_greet,店长！我今天又是顺顺当当走过来的，一次都没摔跤哦！店里有没有沾了霉运的残次品、废料或者假货呀？
+hawk_act3_greet_2,店长早呀！今天路上捡到一枚亮闪闪的硬币，心情超好！店里有卖不出去的残缺遗物、废料或者仿制品吗？
+hawk_act3_greet_3,店长，小锦鲤来巡店啦！有没有压箱底的残次品或者假货呀？拿出来让我帮店长转转运吧！
 milu_lucky_bonus_feature,锦鲤转运溢价
-milu_egg_earth_rings,哇——店主你店里那套「地脉十环」居然在发金光耶！我太爷爷的旧笔记里提过它，说是地脉神殿最顶级的镇矿圣物，隔着柜台都能感觉到满满的好运！
-milu_egg_mining_horn,咦，那是「黄金征矿号角」吗？以前听老矿工们吹牛说听见号角声就能挖到富矿，没想到真的能在店主这里见到实物，太厉害啦！
-milu_broker_hint_ice,对了店主，我今天右眼皮轻轻跳了一下，感觉冷飕飕又亮晶晶的——要是你打算拨 9808 约寒星切石局，最近手气说不定很旺哦！
-milu_broker_hint_earth,对了店主，我刚才路过巷口闻到一股暖烘烘的泥土香——要是你打算拨 9808 约地脉切石局，感觉最近挺适合去试试手气的！
+milu_egg_earth_rings,哇——店长你店里那套「地脉十环」居然在发金光耶！我太爷爷的旧笔记里提过它，说是地脉神殿最顶级的镇矿圣物，隔着柜台都能感觉到满满的好运！
+milu_egg_mining_horn,咦，那是「黄金征矿号角」吗？以前听老矿工们吹牛说听见号角声就能挖到富矿，没想到真的能在店长这里见到实物，太厉害啦！
+milu_broker_hint_ice,对了店长，我今天右眼皮轻轻跳了一下，感觉冷飕飕又亮晶晶的——要是你打算拨 9808 约寒星原冰上门开料，最近手气说不定很旺哦！
+milu_broker_hint_earth,对了店长，我刚才路过巷口闻到一股暖烘烘的泥土香——要是你打算拨 9808 约地脉原石上门开料，感觉最近挺适合去试试手气的！
 curio_act1_1,啧啧，听说你橱窗里供着一尊带旧时代咒印的「古代替罪泥偶」？
 curio_act1_2,我专好这种带晦气传说的奇珍异玩。开个实在价——{0} 信用点，我直接抱走。
 curio_choice_sell,成交，{0} 信用点归你了
@@ -952,7 +965,7 @@ guide_relic_p1_t3,这本手册记录了旧时代遗物从挖掘、切开、修�
 guide_relic_p2_t1,封存块获取渠道
 guide_relic_p2_t2,旧时代遗物分别封存在「冰块（寒星遗迹·科技文明）」与「土块（地脉遗迹·古代王朝）」中，各有「浅层」「致密」「深层」「极寒晶核 / 鎏金浮雕」四个等级，等级越高越容易开出珍稀与传世遗物。
 guide_relic_p2_t3,四条进货渠道
-guide_relic_p2_t4,1. 拾荒客：日常有概率随身带回封存块，适合前期低成本起步（极少出产顶级封存块）。\n\n2. 遗物挖掘师（封块灯牌）：王尔德处解锁「遗物起步套组」即获切开机、封块霓虹灯牌与本指南；灯牌放橱窗后每日吸引其售块（数量与阶数随天数成长）。放入「遗物收购灯牌」则吸引常规遗物贩子，建议搭配光谱鉴定仪验真。\n\n3. 雇佣勘探队（8842，2天后送达）：\n· 普通小队：雇180｜4-5块｜1-4阶 15%/30%/33%/22%\n· 重装运载：雇320｜7-9块｜1-4阶 10%/30%/38%/22%\n· 深渊特遣：雇480｜4-6块｜1-4阶 0%/5%/30%/65%\n后两档于王尔德处分别独立解锁，互不前置。\n\n4. 地下切石掮客（9808，冷却14天，次日白天到店）：王尔德处两阶段解锁（600/2000），单双轮换寒星冰块与地脉土块。三选一封块后凭皮壳暗语落锤，「一刀开窗报价、二刀全开定输赢」。
+guide_relic_p2_t4,1. 拾荒客：日常有概率随身带回封存块，适合前期低成本起步（极少出产顶级封存块）。\n\n2. 遗物挖掘师（封块灯牌）：王尔德处解锁「遗物起步套组」即获切开机、封块霓虹灯牌与本指南；灯牌放橱窗后每日吸引其售块（数量与阶数随天数成长）。放入「遗物收购灯牌」则吸引常规遗物贩子，建议搭配光谱鉴定仪验真。\n\n3. 雇佣勘探队（8842，2天后送达）：\n· 普通小队：雇180｜4-5块｜1-4阶 15%/30%/33%/22%\n· 重装运载：雇320｜7-9块｜1-4阶 10%/30%/38%/22%\n· 深渊特遣：雇480｜4-6块｜1-4阶 0%/5%/30%/65%\n后两档于王尔德处分别独立解锁，互不前置。\n\n4. 黑市原石掮客（9808，冷却14天，次日白天上门）：王尔德处两阶段解锁（600/2000），单双轮换寒星原冰与地脉原石。三选一毛料后凭皮壳线索落锤，「一刀开窗报价、二刀全开定输赢」。
 guide_relic_p2_t5,提示：切开封存块也有概率遇到空块，空块不触发切开损坏。
 guide_relic_p3_t1,切开与品质体系
 guide_relic_p3_t2,遗物切开机：放入封存块并通电，按从上到下、从左到右顺序自动切开。\n· 普通块工作量 12，极寒晶核/鎏金浮雕 24；基础速度 12/天，可插模组提速。\n· 损坏率 (Lv.0→Lv.3)：15% / 8% / 3% / 0%（代切委托满级保留 5% 意外率）。\n· 质量模组：+25%/+50%/+100% 分别激活 1-3 档，在损坏判定前依次进行残→普/普→完判定（20%/15%、40%/25%、65%/45%，允许连跳），不提升稀有度，不影响传世遗物与委托代切。\n· 升级需 3/6/9 点：前两级可用线缆/电子元件(+1)或真品古代电子组件(+3)；Lv.2→3 仅认真品古代电子组件或其整理盒(+3)。Lv.3 使空块率减半。
@@ -1290,44 +1303,50 @@ tt_aging_mat,升级材料: 拖入真品地脉凡品遗物(+1)
 tt_charger_effect,当前效果: 仓容 {0}×{1} | 每晚充能 +{2} kJ
 tt_furnace_effect,当前效果: 输入/输出仓容各 {0}×{1}
 tt_alloy_upgrade_mat,升级材料: 拖入真品古代合金锭(+1)
-npc_relic_stone_broker_name,地下切石掮客
-network_stone_broker_unlock_title,地下切石渠道
-network_stone_broker_unlock_desc,"向王尔德打通地下切石掮客联络线。解锁后发放名片（9808），每 14 天可预约一次次日白天赌石局；寒星冰块与地脉土块专场单双轮换。"
-network_stone_broker_unlock_already,已打通地下切石渠道。
-network_stone_broker_vip_title,高阶暗标席位
-network_stone_broker_vip_desc,"获得地下切石掮客的高阶暗标入场资格。拨打 9808 预约时新增高阶暗标场（750 / 1200 / 1800），同时保留普通场选项。"
-network_stone_broker_vip_already,已解锁高阶暗标席位。
-item_relic_card_stone_broker_name,地下切石掮客名片
-item_relic_card_stone_broker_desc,"联络号码：9808。点击查看下次轮换专场（寒星/地脉单双轮换）、冷却进度与两刀博弈规则。"
+npc_relic_stone_broker_name,黑市原石掮客
+network_stone_broker_unlock_title,地下赌石人脉
+network_stone_broker_unlock_desc,"向王尔德打通黑市原石掮客联络线。解锁后发放名片（9808），每 14 天可约掮客次日白天带料上门现切；寒星原冰与地脉原石单双轮换。"
+network_stone_broker_unlock_already,已打通地下赌石人脉。
+network_stone_broker_vip_title,高阶暗标资格
+network_stone_broker_vip_desc,"获得黑市原石掮客的高阶暗标拿货资格。拨打 9808 预约时新增高阶暗标料（750 / 1200 / 1800），同时保留常规毛料选项。"
+network_stone_broker_vip_already,已解锁高阶暗标资格。
+item_relic_card_stone_broker_name,原石掮客名片
+item_relic_card_stone_broker_desc,"联络号码：9808。点击查看下批轮换毛料（寒星原冰/地脉原石单双轮换）、冷却进度与两刀博弈规则。"
 item_relic_card_stone_broker_flavor,"“一刀看相，二刀定音。买定离手，神仙难救。”"
-ui_broker_card_title,切石掮客名片 · 9808
-ui_broker_card_next,下次专场：第 {0} 场 · {1}
-ui_broker_card_pending,状态：已预约，将于次日白天营业时段到店。
+ui_broker_card_title,原石掮客名片 · 9808
+ui_broker_card_next,下批轮换：{0}
+ui_broker_card_pending,状态：已预约，将于次日白天营业时段带料上门。
 ui_broker_card_cooldown,状态：冷却中，剩余 {0} 天。
 ui_broker_card_ready,状态：可拨打 9808 预约。
-ui_broker_card_rules,"· 轮换规则：奇数次为寒星冰块专场，偶数次为地脉土块专场。\n· 三选一封块：普通场 250 / 450 / 700；高阶暗标 750 / 1200 / 1800。\n· 看皮听音：每块大封块附带皮壳与手感描述（含真假暗语）。\n· 第一刀（开窗）：判定垮相/平相/涨相并报出回购价。\n· 第二刀（全开）：一刀穷一刀富——小石也能爆重器，王石照样会切垮。"
-broker_faction_ice,寒星冰块专场
-broker_faction_earth,地脉土块专场
-broker_field_normal,普通切石场
-broker_field_vip,高阶暗标场
+ui_broker_card_rules,"· 轮换规则：奇数次为寒星原冰，偶数次为地脉原石。\n· 三选一毛料：常规毛料 250 / 450 / 700；高阶暗标料 750 / 1200 / 1800。\n· 看皮听音：掮客会将小料、中料、王料三块毛料摆上前柜台，并逐块介绍皮壳与手感线索（含真假暗语）。\n· 第一刀（开窗）：选定后收起毛料，判定垮相/平相/涨相并报出现场回购价。\n· 第二刀（全开）：一刀穷一刀富——小料也能爆重器，王料照样会切垮。"
+broker_faction_ice,寒星原冰
+broker_faction_earth,地脉原石
+broker_field_normal,常规毛料
+broker_field_vip,高阶暗标料
 phone_broker_pending,"急什么，明天白天营业我就带着「{0}」登门。"
-phone_broker_cooldown,"这批大封块刚切完，下场好料还在攒着。再等 {0} 天吧，下次轮到「{1}」。"
-phone_broker_intro1,"喂？王尔德递的话吧？规矩简单：双周开局，白天进店，不走夜场。"
-phone_broker_intro2,"我摆三块特制大封块，你挑一块买断。第一刀开窗报价，第二刀全开定输赢。"
+phone_broker_cooldown,"这批原石刚切完，下批好料还在攒着。再等 {0} 天吧，下次轮到「{1}」。"
+phone_broker_intro1,"喂？王尔德递的话吧？规矩简单：双周带料上门，白天进店，不走夜场。"
+phone_broker_intro2,"我把三块大毛料摆你柜台上，你挑一块买断。第一刀开窗报价，第二刀全开定输赢。"
 phone_broker_regular1,"喂？手又痒了？"
-phone_broker_ask,"下一局轮到「{0}」。要我明天白天带三块大封块登门吗？"
-phone_broker_ask_vip,"下一局轮到「{0}」。要约普通切石场，还是高阶暗标场？"
-phone_broker_choice_normal,"预约普通切石场（250 / 450 / 700，次日白天到店）。"
-phone_broker_choice_vip,"预约高阶暗标场（750 / 1200 / 1800，次日白天到店）。"
+phone_broker_ask,"下一批轮到「{0}」。要我明天白天带三块大毛料登门吗？"
+phone_broker_ask_vip,"下一批轮到「{0}」。要我明天带常规毛料，还是高阶暗标料上门？"
+phone_broker_choice_normal,"预约常规毛料（250 / 450 / 700，次日白天带料上门）。"
+phone_broker_choice_vip,"预约高阶暗标料（750 / 1200 / 1800，次日白天带料上门）。"
 phone_broker_choice_hangup,"改天再约，先挂了。"
-phone_broker_bye,"行，下场还是「{0}」，想赌手气随时打来。"
-phone_broker_booked_ok,"成交！明天白天营业我带着「{0} · {1}」上门。备足现金，选块时付钱。哦对了，这局之后下次就轮到「{2}」。"
-broker_visit_intro1,"哟，老板，第 {0} 场开盘了！今天是「{1} · {2}」。"
-broker_visit_intro2,"规矩照旧：三块特制大封块摆在这儿，只能挑一块买断。先看皮壳，心里有数再落锤。"
-broker_tiers_normal,三档封块（普通场）：
-broker_tiers_vip,三档封块（高阶暗标）：
-broker_pick_label,买断 [{0}] {1}
-broker_pick_speech,"就要 {0} 档这块，{1} 信用点拿去，开窗！"
+phone_broker_bye,"行，下批还是「{0}」，想赌手气随时打来。"
+phone_broker_booked_ok,"成交！明天白天营业我带着「{0} · {1}」登门。备足现金，挑块时付钱。对了，这批之后下次轮到「{2}」。"
+broker_visit_intro1,"哟，老板！今天给你带来的是「{0} · {1}」。"
+broker_visit_intro2,"规矩照旧：三块大毛料我都摆到你前柜台上了，听我给你逐块说说皮壳和手感，心里有数再落锤。"
+broker_tier_small,小料
+broker_tier_mid,中料
+broker_tier_king,王料
+broker_stone_describe_line,"【{0}】{1} 信用点——{2}"
+broker_stone_item_name,{0} · {1}（{2} 信用点）
+broker_stone_item_flavor,买断价：{0} 信用点
+broker_tiers_normal,三块常规毛料都介绍完了，老板想买断哪块？
+broker_tiers_vip,三块高阶暗标料都介绍完了，老板想买断哪块？
+broker_pick_label,买断「{0}」({1})
+broker_pick_speech,"就要「{0}」这块，{1} 信用点拿去，开窗！"
 broker_cancel_label,放弃本局
 broker_cancel_speech,今天先放弃，不切了。
 broker_cancel_bye,"看你兜里连最便宜一块都凑不齐，这次不算开局，冷却给你退了。凑够钱随时打 9808，还是「{0}」。"
@@ -1368,12 +1387,12 @@ broker_cut_surge_bust_generic,"反杀切垮！表面贴金，切开只剩个残�
 broker_cut_bust,"可惜，切垮了，只剩个残次/仿制的【{0}】，勉强留个纪念吧。"
 broker_cut_total_bust,"彻底血亏……切开只剩个废料残件【{0}】，已给你放桌上了。"
 broker_chatter_prefix,"掮客压低声音：「{0}」"
-broker_chatter_hype_1,"顺嘴提一句，[{0}] 档这块我本来打算留着自己切的……今天算你走运。"
-broker_chatter_hype_2,"我经手过上百块老料，[{0}] 档这成色最合我眼缘，不信你上手掂掂。"
-broker_chatter_hype_3,"真要我押宝？我会选 [{0}] 档——当然，切垮了别赖我。"
-broker_chatter_warn_1,"提醒你一句，[{0}] 档那块皮壳看着有点悬，真不建议碰。"
-broker_chatter_warn_2,"[{0}] 档是上家急着脱手塞过来的，我心里也没底，你看着办。"
-broker_chatter_warn_3,"要我说啊，[{0}] 档今天邪门得很，换另外两块稳妥些。"
+broker_chatter_hype_1,"顺嘴提一句，「{0}」这块我本来打算留着自己切的……今天算你走运。"
+broker_chatter_hype_2,"我经手过上百块老料，「{0}」这成色最合我眼缘，不信你瞧瞧。"
+broker_chatter_hype_3,"真要我押宝？我会选「{0}」——当然，切垮了别赖我。"
+broker_chatter_warn_1,"提醒你一句，「{0}」那块皮壳看着有点悬，真不建议碰。"
+broker_chatter_warn_2,"「{0}」是上家急着脱手塞过来的，我心里也没底，你看着办。"
+broker_chatter_warn_3,"要我说啊，「{0}」今天邪门得很，换另外两块稳妥些。"
 broker_clue_ice_surge_1,"表层冰壳透出幽蓝冷光，敲击回声清脆。"
 broker_clue_ice_surge_2,"深层封冻极厚，隐约有金属反光。"
 broker_clue_ice_surge_3,"贴近能听见极细的低温嗡鸣，分量沉得压手。"

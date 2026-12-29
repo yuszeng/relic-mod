@@ -293,8 +293,8 @@ item_relic_ancient_folding_box_name,Ancient Spatial Folding Box
 item_relic_ancient_folding_box_desc,An old-world dimensional storage box forged from silver-gray folding alloy, bearing an upper-district family crest. Locked by dual voiceprint and password.
 item_relic_ancient_folding_box_flavor,A cold glint leaks from the seam—only the true owner knows the pass-phrase.
 item_relic_simple_folding_box_name,Simple Spatial Folding Box
-item_relic_simple_folding_box_desc,A low-spec civilian replica reverse-engineered by Elena: takes 3x2 slots while offering 6x6 internal storage with built-in preservation.
-item_relic_simple_folding_box_flavor,Opens without a password, and food stored inside never spoils.
+item_relic_simple_folding_box_desc,"A low-spec civilian replica reverse-engineered by Elena: takes 3x2 slots while offering 6x6 concealed folding storage shielded from security inspections."
+item_relic_simple_folding_box_flavor,"Opens without a password, keeping even contraband safely hidden from inspectors."
 item_relic_ancient_scapegoat_doll_name,Ancient Scapegoat Doll
 item_relic_ancient_scapegoat_doll_desc,A crude clay doll whose base bears an old-world upper-district curse seal, seemingly crafted to shift blame and misfortune.
 item_relic_ancient_scapegoat_doll_flavor,The base carving matches a miner family's heirloom badge—displaying it in the showcase may draw someone who knows its story.
@@ -549,8 +549,8 @@ tt_relic_zero_gene_aura,Heirloom Trait (Genuine owned):\n25% chance each morning
 tt_relic_crown_aura,Heirloom Trait (Genuine owned):\nPermanently increases store attractiveness by +{0}.
 tt_relic_mithril_scale_aura,Heirloom Trait (Genuine owned):\nOvernight settlement clears 0~500 credits of contraband crime record.
 tt_ancient_folding_box_locked,Locked: Requires the original owner's password or voiceprint to open.
-tt_simple_folding_box_desc,Folding Preservation Space (6x6): Food inside will not spoil.
-simple_folding_box_panel,Folding Preservation Space (6x6)
+tt_simple_folding_box_desc,Concealed Folding Space (6x6): Contents are shielded from security inspections.
+simple_folding_box_panel,Concealed Folding Space (6x6)
 item_feature_illusion_coating,Illusion Coating
 msg_folding_box_locked,The Ancient Spatial Folding Box is locked by voiceprint and password.
 msg_overclock_powder_limit,Neural Overclock Powder can only take effect once per night.
@@ -688,7 +688,7 @@ researcher_sam_stock_again,"Oh, and I've laid out the Relic Fabricator and any m
 researcher_sam_will_intro_bundle,I will inherit Sam Gao's will—if the Institute and those arrogant Upper District collectors couldn't stand him, let's bleed them dry with these lifelike counterfeits! I brought his Relic Fabricator along with the 4 Legacy encrypted chips for {0} credits total. Will you take them?
 researcher_buy_top_bundle_btn,Buy Fabricator + 4 Legacy Chips ({0} credits)
 researcher_buy_top_bundle_reply,The Relic Fabricator and 4 Legacy encrypted chips are yours. Help Sam and me flood those arrogant Upper District collectors with lifelike counterfeits!
-elena_folding_box_gift_2,"I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you! No password needed, with a 4x4 preservation grid that keeps food fresh."
+elena_folding_box_gift_2,"I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you! No password needed, with a 6x6 concealed folding space that even hides items from security inspections."
 fraud_refuse_reply,Refusing to pay?! Just you wait—by tomorrow the whole street will know you peddle fake labels!
 fraud_refuse_reply_no_ban,Refusing to pay?! Just you wait—I'm going to tell the whole street what a crooked shop you run!
 fraud_confront_1,You crooked shopkeeper—you still have the nerve to open for business?!
@@ -765,6 +765,14 @@ tt_relic_scanned_mismatch,"Spectral Result: {0} (Label mismatch—can confront!)
 tt_relic_owned_label_mismatch,Current Label: {0}
 pager_btn_dealer_honest,Call: Relic Dealer
 pager_btn_dealer_shady,Call: Black Market Relic Dealer
+pager_btn_folding_youth,Call: Folding Box Girl
+pager_btn_folding_noble,Call: Folding Box Lady
+pager_btn_folding_officer,Call: Folding Box Patrol Officer
+pager_btn_milu,Call: Milu (Scapegoat Doll)
+pager_btn_curio_buyer,Call: Mysterious Buyer (Scapegoat Doll)
+pager_btn_broker_normal,Call: Stone Broker (Standard Roughs)
+pager_btn_broker_vip,Call: Stone Broker (High-Roller Roughs)
+pager_btn_inspection,Call: Inspection Officer (Contraband Search)
 msg_mutant_rat_starved_dead,A mutant lab rat starved to death tonight due to insufficient food!
 cat_hist_earth,Leyline Ruins
 machine_aging_maxed,Idle: All relics in chamber have reached the aging limit
@@ -791,15 +799,17 @@ collector_trade_done_2,That's enough for today. I'll drop by again to see what n
 collector_trade_wrong_2,I have no interest in cold hunks of metal—I only buy old-world collectibles from Leyline Ruins.
 folding_youth_1,"Sniff... hello, shopkeeper! I heard your shop received our family's lost ""Ancient Spatial Folding Box""—please, have mercy and give it back to me..."
 folding_youth_2,"I even copied down the passcode and brought it with me—that sparkly trim around the lid is our family mark... Inside is probably just a little compartment for old clothes, right? Please don't sell it to anyone else..."
-folding_youth_choice_wait,Let me hear the other side first
+folding_youth_choice_wait,Let me think it over
 folding_youth_intro_wait,"I understand, shopkeeper, of course you need to be sure... Once you've thought it over, I'll come beg you again later."
 folding_youth_revisit,"Shopkeeper, have you made up your mind? That ""Ancient Spatial Folding Box""... please give it back to me soon, I'm so scared someone else will snatch it away..."
 folding_youth_choice_give,Hand the Folding Box over to this fragile girl
 folding_missing_box,"Huh, you don't have the Folding Box anymore? That's a real shame..."
 folding_youth_reveal_1,"Wonderful, thank you, shopkeeper! Let me try... click, it really opened!"
-folding_youth_reveal_2,"Phew, I didn't misremember the passcode Grandma taught me—thank you so much for keeping it safe for me."
-folding_youth_reveal_3,"Oh, here's a thank-you gift for you—it's a treasured heirloom passed down in my family, so please take good care of it! It's getting late, so I'll be heading off now~"
+folding_youth_reveal_2,"Heh, what an easy mark... oh, I mean Grandma's passcode really worked! Thank you so much for being so kind and keeping it safe for me."
+folding_youth_reveal_3,"Here, take this ""heirloom"" with a ""Perfect"" label as your thank-you gift—I've got urgent business, gotta run~"
 folding_choice_keep,Let me hold onto it a bit longer to verify
+folding_choice_sold,Already sold it
+folding_choice_given_away,Already gave it away
 folding_youth_keep_reply,"Mmm... being cautious is only right... I'll come visit you again a bit later."
 folding_officer_1,"Excuse me, shopkeeper. We've got a tricky character in the Lower District lately—we're looking for a frail, pitiful-looking Lower District girl. Have you seen her?"
 folding_officer_2,"Don't let her face fool you—she's now the biggest smuggler in the Lower District! Word is she got her hands on a folding box that hides contraband right past checkpoints, and took over the whole black-market route in just a few days."
@@ -812,9 +822,10 @@ folding_youth_bad_1,"Yo, old shopkeeper, making a killing lately? Thanks to your
 folding_youth_bad_2,"Here's a fun tidbit for you: the higher-ups suspected some Upper District family of colluding with me and exiled that haughty lady straight to the Lower District. My crew squeezed her out of every last option a few days ago—she's already croaked."
 folding_youth_bad_3,"By the way, how's that ""heirloom"" I left you working out? Hahaha, I just dropped by to see how gullible you are—can't be bothered buying anything from this dump. Bye-bye~"
 folding_youth_bad_choice,...(Watch her leave in silence)
+folding_youth_bad_leave,"Hahaha, bye-bye~"
 folding_noble_1,"Cut the chatter! Hand over my family's ""Ancient Spatial Folding Box""!"
 folding_noble_2,"On the third hidden latch at the inner left corner there's a scratch my grandfather chipped years ago, and a half black wax seal pressed under the lining—nobody but me could possibly know that!"
-folding_noble_choice_wait,I've made a note of that
+folding_noble_choice_wait,Let me think it over
 folding_noble_intro_wait,"Hmph, being cautious isn't a bad thing—saves you from falling for some stray's tall tales. Once you've checked it out, I'll be back to claim it."
 folding_noble_revisit,"Well, have you made up your mind? My family's ""Ancient Spatial Folding Box""—are you handing it over today or not?"
 folding_noble_choice_give,Return the Folding Box to this lady
@@ -887,11 +898,13 @@ hawk_trade_accept,"Hehe, it looks all beat up, but it feels warm to the touch—
 hawk_trade_done,"I'll carry these back now—hope good luck stays with you every day too, boss!"
 hawk_trade_wrong,"Mmm... this is way too shiny and normal! I only buy damaged pieces, low-tier scrap, or counterfeits."
 hawk_act3_greet,"Boss! I walked all the way here without tripping once today! Got any unlucky damaged pieces, scrap, or counterfeits in the shop?"
+hawk_act3_greet_2,"Morning, boss! I found a shiny coin on the way here and I'm in such a great mood! Got any unsellable damaged relics, scrap, or counterfeits?"
+hawk_act3_greet_3,"Boss, your Lucky Koi is here on her rounds! Got any dusty damaged pieces or counterfeits? Bring 'em out and let me turn your luck around!"
 milu_lucky_bonus_feature,Lucky Koi Premium
 milu_egg_earth_rings,"Whoa—your ""Ten Leyline Rings"" are practically glowing gold! My great-grandpa's old journal mentioned them as the Leyline Temple's supreme mining relic—I can feel the good luck radiating right across the counter!"
 milu_egg_mining_horn,"Ooh, is that the ""Golden Mining Horn""?! Old miners used to brag that hearing its blast led straight to rich veins—I never thought I'd see the real thing in your shop, that's amazing!"
-milu_broker_hint_ice,"By the way, shopkeeper, my right eyelid gave a crisp, sparkly little twitch today—if you're thinking of dialing 9808 for the Froststar cutting session, your luck might be pretty hot!"
-milu_broker_hint_earth,"By the way, shopkeeper, I caught the warmest earthy scent walking past the alley—if you're thinking of dialing 9808 for the Leyline cutting session, it feels like a great time to try your luck!"
+milu_broker_hint_ice,"By the way, boss, my right eyelid gave a crisp, sparkly little twitch today—if you're thinking of dialing 9808 for Froststar rough ice delivery, your luck might be pretty hot!"
+milu_broker_hint_earth,"By the way, boss, I caught the warmest earthy scent walking past the alley—if you're thinking of dialing 9808 for Leyline rough stone delivery, it feels like a great time to try your luck!"
 curio_act1_1,"Tsk tsk, word is you've got an ""Ancient Scapegoat Doll"" with an old-world curse seal displayed in your showcase?"
 curio_act1_2,"I have a taste for curios with ominous legends. Honest offer—{0} Credits, and I'll take it straight off your hands."
 curio_choice_sell,"Deal, {0} Credits and it's yours"
@@ -1285,44 +1298,50 @@ tt_aging_mat,Upgrade Material: Drag Genuine Earth Common Relic (+1)
 tt_charger_effect,Current Effect: Bay {0}×{1} | +{2} kJ/night
 tt_furnace_effect,Current Effect: Input/Output Bay {0}×{1}
 tt_alloy_upgrade_mat,Upgrade Material: Drag Genuine Ancient Alloy Ingot (+1)
-npc_relic_stone_broker_name,Underground Stone Broker
+npc_relic_stone_broker_name,Black-Market Stone Broker
 network_stone_broker_unlock_title,Underground Stone Broker Contact
-network_stone_broker_unlock_desc,"Connect with Wilde's underground stone broker. Grants a Calling Card (9808) to book a next-day daytime stone-cutting session every 14 days, alternating between Froststar Ice and Leyline Earth."
+network_stone_broker_unlock_desc,"Connect with Wilde's black-market stone broker. Grants a Calling Card (9808) to have him bring rough stones to your shop every 14 days during daytime hours, alternating Froststar Rough Ice and Leyline Rough Stone."
 network_stone_broker_unlock_already,Underground stone broker contact already established.
-network_stone_broker_vip_title,High-Roller Blind Bid Seat
-network_stone_broker_vip_desc,"Unlock the stone broker's high-stakes blind bid tier. Dialing 9808 adds the High-Roller session (750 / 1200 / 1800) alongside the Standard session."
-network_stone_broker_vip_already,High-Roller Blind Bid seat already unlocked.
+network_stone_broker_vip_title,High-Roller Blind-Bid Access
+network_stone_broker_vip_desc,"Unlock the broker's high-stakes blind-bid stock. Dialing 9808 adds High-Roller Roughs (750 / 1200 / 1800) alongside Standard Roughs."
+network_stone_broker_vip_already,High-Roller Blind-Bid access already unlocked.
 item_relic_card_stone_broker_name,Stone Broker Card
-item_relic_card_stone_broker_desc,"Number: 9808. Click to check the next faction rotation (Ice/Earth alternating), cooldown, and two-cut rules."
+item_relic_card_stone_broker_desc,"Number: 9808. Click to check the next batch rotation (Froststar Rough Ice / Leyline Rough Stone), cooldown, and two-cut rules."
 item_relic_card_stone_broker_flavor,"""One cut to read the stone, two cuts to seal your fate."""
 ui_broker_card_title,Stone Broker Card · 9808
-ui_broker_card_next,Next Session: #{0} · {1}
-ui_broker_card_pending,Status: Booked for tomorrow's daytime hours.
+ui_broker_card_next,Next Batch: {0}
+ui_broker_card_pending,Status: Booked — arriving tomorrow during daytime hours with rough stones.
 ui_broker_card_cooldown,Status: Cooldown ({0} day(s) remaining).
 ui_broker_card_ready,Status: Ready — dial 9808 to book.
-ui_broker_card_rules,"· Rotation: Odd visits = Froststar Ice, even visits = Leyline Earth.\n· 3-choose-1 stones: Standard 250 / 450 / 700; VIP 750 / 1200 / 1800.\n· Read the crust: Each stone comes with surface & weight clues (not always trustworthy).\n· First cut (window): Bust / Flat / Surge with instant cash buyback offer.\n· Second cut (full open): Feast or famine—cheap stones can hit big, king stones can bust empty."
-broker_faction_ice,Froststar Ice Session
-broker_faction_earth,Leyline Earth Session
-broker_field_normal,Standard Session
-broker_field_vip,High-Roller Session
+ui_broker_card_rules,"· Rotation: Odd visits = Froststar Rough Ice, even visits = Leyline Rough Stone.\n· 3-choose-1 roughs: Standard 250 / 450 / 700; High-Roller 750 / 1200 / 1800.\n· Inspect & read: The broker lays out Small, Medium, and King roughs on your counter and describes each crust one by one.\n· First cut (window): Stones are cleared and you get a Bust / Flat / Surge read with an instant cash buyback offer.\n· Second cut (full open): Feast or famine—cheap roughs can hit big, top roughs can split empty."
+broker_faction_ice,Froststar Rough Ice
+broker_faction_earth,Leyline Rough Stone
+broker_field_normal,Standard Roughs
+broker_field_vip,High-Roller Roughs
 phone_broker_pending,"Relax—I'll be at your shop tomorrow during business hours with the {0}."
 phone_broker_cooldown,"Still putting together the next batch of rough stones. Give me {0} more day(s); next up is {1}."
-phone_broker_intro1,"Yeah? Wilde passed you my number? Simple rules: biweekly sessions, daytime visits only."
-phone_broker_intro2,"I lay out three oversized sealed stones. Pick one to buy out—first cut quotes a buyback, second cut decides it all."
+phone_broker_intro1,"Yeah? Wilde passed you my number? Simple rules: biweekly deliveries, daytime visits only."
+phone_broker_intro2,"I lay out three oversized rough stones right on your counter. Pick one to buy out—first cut quotes a buyback, second cut decides it all."
 phone_broker_regular1,"Yeah? Itching for another cut?"
-phone_broker_ask,"Next up is the {0}. Want me to bring three sealed stones tomorrow?"
-phone_broker_ask_vip,"Next up is the {0}. Standard session or High-Roller blind bid?"
-phone_broker_choice_normal,"Book Standard Session (250 / 450 / 700, tomorrow daytime)."
-phone_broker_choice_vip,"Book High-Roller Session (750 / 1200 / 1800, tomorrow daytime)."
+phone_broker_ask,"Next batch is {0}. Want me to bring three roughs to your shop tomorrow?"
+phone_broker_ask_vip,"Next batch is {0}. Should I bring Standard Roughs or High-Roller Roughs tomorrow?"
+phone_broker_choice_normal,"Book Standard Roughs (250 / 450 / 700, delivered tomorrow daytime)."
+phone_broker_choice_vip,"Book High-Roller Roughs (750 / 1200 / 1800, delivered tomorrow daytime)."
 phone_broker_choice_hangup,"Maybe another time. Hanging up."
-phone_broker_bye,"Sure thing. Next up stays {0}—call whenever you're feeling lucky."
-phone_broker_booked_ok,"Deal! I'll swing by tomorrow during business hours with the {0} ({1}). Bring cash—you pay when you pick. Oh, and after that, next time flips to {2}."
-broker_visit_intro1,"Hey boss, session #{0} is open! Today it's the {1} — {2}."
-broker_visit_intro2,"Same rules: three oversized sealed stones, pick one to buy out. Read the crust carefully before we cut."
-broker_tiers_normal,Three stones (Standard):
-broker_tiers_vip,Three stones (High-Roller):
-broker_pick_label,Buy [{0}] {1}
-broker_pick_speech,"I'll take stone {0} for {1} credits. Open the window!"
+phone_broker_bye,"Sure thing. Next batch stays {0}—call whenever you're feeling lucky."
+phone_broker_booked_ok,"Deal! I'll swing by tomorrow during business hours with {0} ({1}). Bring cash—you pay when you pick. Oh, and after that, next batch flips to {2}."
+broker_visit_intro1,"Hey boss! Today I brought {0} — {1}."
+broker_visit_intro2,"Same rules: I've laid all three oversized roughs right on your front counter. Let me walk you through each one's crust and heft before you pick."
+broker_tier_small,Small Rough
+broker_tier_mid,Medium Rough
+broker_tier_king,King Rough
+broker_stone_describe_line,"[{0}] {1} Credits — {2}"
+broker_stone_item_name,{0} · {1} ({2} Credits)
+broker_stone_item_flavor,Buyout: {0} Credits
+broker_tiers_normal,That's all three Standard Roughs. Which one are you buying?
+broker_tiers_vip,That's all three High-Roller Roughs. Which one are you buying?
+broker_pick_label,Buy "{0}" ({1})
+broker_pick_speech,"I'll take the {0} for {1} credits. Open the window!"
 broker_cancel_label,Cancel Session
 broker_cancel_speech,I'll pass on cutting today.
 broker_cancel_bye,"You can't even cover the cheapest stone—no cut, no cooldown used. Call 9808 once you have the cash; it'll still be {0}."
@@ -1363,12 +1382,12 @@ broker_cut_surge_bust_generic,"Brutal reversal! Flashy surface, yet inside is ju
 broker_cut_bust,"Too bad—it busted into a damaged or fake [{0}]. Better luck next time."
 broker_cut_total_bust,"Total bust... nothing left but a beat-up [{0}] on the table."
 broker_chatter_prefix,"The broker lowers his voice: ""{0}"""
-broker_chatter_hype_1,"Just between us, I was going to keep stone [{0}] for myself... lucky day for you."
-broker_chatter_hype_2,"Handled hundreds of roughs, and stone [{0}] feels right to me—just sayin'."
-broker_chatter_hype_3,"If it were my credits? I'd bet on [{0}]—though don't blame me if it cracks empty."
-broker_chatter_warn_1,"Fair warning: stone [{0}] looks sketchy to me. I'd steer clear if I were you."
-broker_chatter_warn_2,"Stone [{0}] came from a seller in a hurry—no guarantees on that one."
-broker_chatter_warn_3,"Call it a hunch, but stone [{0}] feels cursed today. I'd look at the other two."
+broker_chatter_hype_1,"Just between us, I was going to keep the {0} for myself... lucky day for you."
+broker_chatter_hype_2,"Handled hundreds of roughs, and the {0} feels right to me—just sayin'."
+broker_chatter_hype_3,"If it were my credits? I'd bet on the {0}—though don't blame me if it cracks empty."
+broker_chatter_warn_1,"Fair warning: the {0} looks sketchy to me. I'd steer clear if I were you."
+broker_chatter_warn_2,"The {0} came from a seller in a hurry—no guarantees on that one."
+broker_chatter_warn_3,"Call it a hunch, but the {0} feels cursed today. I'd look at the other two."
 broker_clue_ice_surge_1,"Faint blue glow beneath the ice crust; rings crisp when tapped."
 broker_clue_ice_surge_2,"Thick deep frost with a hint of metallic sheen."
 broker_clue_ice_surge_3,"A faint cryo hum up close; feels unusually heavy in the hand."

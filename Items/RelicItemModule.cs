@@ -526,14 +526,6 @@ namespace RelicArchive.Items
                 {
                     builder.AddLine(LocUtil.Get("tt_relic_charger_core", "完美真品似乎蕴含足以驱动\n特殊充能装置的能量。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
-                else if (relic.BrokerExclusive)
-                {
-                    builder.AddLine(LocUtil.Get("tt_relic_broker_exclusive", "地下赌石暗标孤品（不可仿制）：\n无特殊功能，仅于切石掮客高阶暗标局现世，专供高价典藏与行情套现。"), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
-                }
-                else if (relic.Tier == RelicTier.Top && !relic.AllowFabrication)
-                {
-                    builder.AddLine(LocUtil.Get("tt_relic_top_collectible_only", "传世稀珍孤品（不可仿制）：\n无特殊功能，专供高价典藏、做旧增值与行情套现。"), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
-                }
                 return;
             }
 
@@ -545,7 +537,7 @@ namespace RelicArchive.Items
 
             if (item.identifier == RelicItemIds.SimpleFoldingBox)
             {
-                builder.AddLine(LocUtil.Get("tt_simple_folding_box_desc", "折叠保鲜空间 (6×6)：内部食物不会变质。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                builder.AddLine(LocUtil.Get("tt_simple_folding_box_desc", "折叠隐蔽空间 (6×6)：内部物品不会被警官盘查到。"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 return;
             }
 

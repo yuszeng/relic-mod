@@ -65,7 +65,7 @@ namespace RelicArchive.Story
 
             CustomUIBuilder builder = CustomUIManager.Instance
                 .CreateWindow(WindowId, LocUtil.Get("pager_ui_title", "剧情与事件调试器"), "overlay")
-                .SetSize(340f, 600f)
+                .SetSize(340f, 820f)
                 .SetDraggable(true);
 
             SamRouteStatus samStatus = SamRouteState.GetStatus();
@@ -100,6 +100,22 @@ namespace RelicArchive.Story
                 () => SwapDiceStory.CreateSylvieClient());
             AddCallButton(builder, LocUtil.Get("pager_btn_swap_ruby", "呼叫：露比（互换支线）"),
                 () => SwapDiceStory.CreateRubyClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_folding_youth", "呼叫：折叠匣少女"),
+                () => FoldingBoxStory.CreateYouthClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_folding_noble", "呼叫：折叠匣大小姐"),
+                () => FoldingBoxStory.CreateNobleClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_folding_officer", "呼叫：折叠匣巡逻警官"),
+                () => FoldingBoxStory.CreateOfficerClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_milu", "呼叫：米露（泥偶线）"),
+                () => ScapegoatDollStory.CreateHawkClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_curio_buyer", "呼叫：神秘买家（泥偶线）"),
+                () => ScapegoatDollStory.CreateMysteryBuyerClient());
+            AddCallButton(builder, LocUtil.Get("pager_btn_broker_normal", "呼叫：原石掮客（常规毛料）"),
+                () => RelicStoneBrokerService.CreateDebugBrokerClient(false));
+            AddCallButton(builder, LocUtil.Get("pager_btn_broker_vip", "呼叫：原石掮客（高阶暗标料）"),
+                () => RelicStoneBrokerService.CreateDebugBrokerClient(true));
+            AddCallButton(builder, LocUtil.Get("pager_btn_inspection", "呼叫：盘查警官（违禁品搜查）"),
+                () => StoreClientList.CreateInspectionClient());
             AddCallButton(builder, LocUtil.Get("pager_btn_dealer_honest", "呼叫：遗物贩子"),
                 () => RelicDealerNpc.CreateHonestDealer());
             AddCallButton(builder, LocUtil.Get("pager_btn_dealer_shady", "呼叫：黑市遗物贩子"),

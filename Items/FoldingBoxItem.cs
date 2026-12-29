@@ -1,11 +1,12 @@
 using System;
+using HarmonyLib;
 using RelicArchive.Core;
 using UnityEngine;
 
 namespace RelicArchive.Items
 {
     /// <summary>
-    /// 古代空间折叠匣（锁定原件）与简易空间折叠匣（好结局奖励，小占格 + 4×4 容量 + 内部保鲜）。
+    /// 古代空间折叠匣（锁定原件）与简易空间折叠匣（好结局奖励，小占格 + 保鲜 + 躲避警官盘查）。
     /// </summary>
     internal static class FoldingBoxItem
     {
@@ -13,6 +14,34 @@ namespace RelicArchive.Items
         public const int SimpleBasePrice = 750;
         private const int SimpleInnerW = 6;
         private const int SimpleInnerH = 6;
+
+        public static void InstallPatches(Harmony harmony)
+        {
+            if (harmony == null)
+            {
+                return;
+            }
+            try
+            {
+                var method = AccessTools.Method(typeof(ContrabandHelper), nameof(ContrabandHelper.IsBlockSearchContainer), new[] { typeof(GameItem) });
+                if (method != null)
+                {
+                    harmony.Patch(method, postfix: new HarmonyMethod(typeof(FoldingBoxItem), nameof(IsBlockSearchContainerPostfix)));
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("FoldingBoxItem InstallPatches failed: " + ex);
+            }
+        }
+
+        private static void IsBlockSearchContainerPostfix(GameItem gameItem, ref bool __result)
+        {
+            if (!__result && gameItem != null && gameItem.identifier == RelicItemIds.SimpleFoldingBox)
+            {
+                __result = true;
+            }
+        }
 
         public static GameItem CreateAncientFoldingBox()
         {
@@ -50,7 +79,7 @@ namespace RelicArchive.Items
         {
             GameGridInventory innerGrid = new GameGridInventory(SimpleInnerW, SimpleInnerH);
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
-                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel", "折叠保鲜空间 (6×6)"), innerGrid, "folding_box"));
+                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel", "折叠隐蔽空间 (6×6)"), innerGrid, "folding_box"));
 
             GameItem box = ItemDirectory.CreateEmptyItem()
                 .SetName(LocUtil.Get($"item_{RelicItemIds.SimpleFoldingBox}_name", "简易空间折叠匣"));
@@ -59,10 +88,10 @@ namespace RelicArchive.Items
             box.SetShape(new GridShapeBuilder(3, 2).SetDataFill(3, 2, 1));
             box.shortDescription = LocUtil.Get(
                 $"item_{RelicItemIds.SimpleFoldingBox}_desc",
-                "艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 6×6 内部储物空间，且自带低温保鲜力场。");
+                "艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 6×6 内部折叠储物空间，且放入其中的物品可躲避警官盘查。");
             box.flavorText = LocUtil.Get(
                 $"item_{RelicItemIds.SimpleFoldingBox}_flavor",
-                "无需密码与声纹即可直接开启，食物放进去再久也不会变质。");
+                "无需密码与声纹即可直接开启，哪怕是违禁品也能藏得严严实实。");
             box.unitValue = SimpleBasePrice;
             box.SetGameItemType("MACHINE");
             box.SetContentWindow(window);
@@ -70,42 +99,8 @@ namespace RelicArchive.Items
             ContainerHelper.InitContainerItem(innerGrid, box);
             box.DisableTag("CONTAINER_TAG");
 
-            box.onCycleEndSlotItemFunc = (curItem, _, __) => PreserveContents(innerGrid, curItem);
             box.SyncModifiedState();
             return box;
-        }
-
-        private static void PreserveContents(GameGridInventory innerGrid, GameItem box)
-        {
-            if (innerGrid?.childItems == null)
-            {
-                return;
-            }
-
-            foreach (GameItem child in innerGrid.childItems)
-            {
-                if (child == null)
-                {
-                    continue;
-                }
-
-                if (MachineFridge.IsChillable(child) || child.IsGameItemType("FOOD"))
-                {
-                    MachineFridge.ChillItem(child);
-                }
-                if (MachineFridge.IsFreezable(child))
-                {
-                    MachineFridge.FreezeItem(child);
-                }
-                if (child.IsTag(FoodItemHelper.FRESHNESS_TAG))
-                {
-                    int cur = child.ReadTagInt(FoodItemHelper.FRESHNESS_TAG);
-                    if (cur < 10)
-                    {
-                        child.ModifyTag(FoodItemHelper.FRESHNESS_TAG, t => t.Enable().SetInt(10), skipValidate: true);
-                    }
-                }
-            }
         }
 
         public static bool IsLocked(GameItem item)

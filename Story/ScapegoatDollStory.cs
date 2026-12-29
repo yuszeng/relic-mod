@@ -98,8 +98,8 @@ namespace RelicArchive.Story
                 return;
             }
 
-            // 第 3 幕：锦鲤小福星常驻，每 3 天来访一次
-            if (stage >= 3 && day % 3 == 1)
+            // 第 3 幕：锦鲤小福星常驻，每周来访一次（周一，避开周三研究家/周五山姆/周六收藏家）
+            if (stage >= 3 && day % 7 == 1)
             {
                 RelicSaveData.SetInt(LastVisitDayKey, day);
                 manager.TryAddClient(CreateHawkClient(), noDuplicate: true);
@@ -234,10 +234,24 @@ namespace RelicArchive.Story
             string name = LocUtil.Get("npc_hawk_name", "米露");
             StoreClient client = CreateMiluBuyerShell(name);
 
+            string[] greetKeys =
+            {
+                "hawk_act3_greet",
+                "hawk_act3_greet_2",
+                "hawk_act3_greet_3"
+            };
+            string[] greetFallbacks =
+            {
+                "店长！我今天又是顺顺当当走过来的，一次都没摔跤哦！店里有没有沾了霉运的残次品、废料或者假货呀？",
+                "店长早呀！今天路上捡到一枚亮闪闪的硬币，心情超好！店里有卖不出去的残缺遗物、废料或者仿制品吗？",
+                "店长，小锦鲤来巡店啦！有没有压箱底的残次品或者假货呀？拿出来让我帮店长转转运吧！"
+            };
+            int greetIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % greetKeys.Length);
+
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("hawk_act3_greet", "店长！我今天又是顺顺当当走过来的，一次都没摔跤哦！店里有没有沾了霉运的残次品、废料或者假货呀？"));
+                LocUtil.Get(greetKeys[greetIdx], greetFallbacks[greetIdx]));
 
             // 彩蛋 1：拥有地脉十环或黄金征矿号角时触发一次性专属感叹
             if (PlayerStore.Instance != null)
@@ -248,7 +262,7 @@ namespace RelicArchive.Story
                     RelicSaveData.SetBool(EarthRingsEggSeenKey, true);
                     tail = tail.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("milu_egg_earth_rings", "哇——店主你店里那套「地脉十环」居然在发金光耶！我太爷爷的旧笔记里提过它，说是地脉神殿最顶级的镇矿圣物，隔着柜台都能感觉到满满的好运！"));
+                        LocUtil.Get("milu_egg_earth_rings", "哇——店长你店里那套「地脉十环」居然在发金光耶！我太爷爷的旧笔记里提过它，说是地脉神殿最顶级的镇矿圣物，隔着柜台都能感觉到满满的好运！"));
                 }
                 else if (PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.EarthMiningHorn) &&
                     !RelicSaveData.GetBool(MiningHornEggSeenKey, false))
@@ -256,7 +270,7 @@ namespace RelicArchive.Story
                     RelicSaveData.SetBool(MiningHornEggSeenKey, true);
                     tail = tail.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("milu_egg_mining_horn", "咦，那是「黄金征矿号角」吗？以前听老矿工们吹牛说听见号角声就能挖到富矿，没想到真的能在店主这里见到实物，太厉害啦！"));
+                        LocUtil.Get("milu_egg_mining_horn", "咦，那是「黄金征矿号角」吗？以前听老矿工们吹牛说听见号角声就能挖到富矿，没想到真的能在店长这里见到实物，太厉害啦！"));
                 }
             }
 
@@ -264,8 +278,8 @@ namespace RelicArchive.Story
             if (RelicStoneBrokerService.IsBookableNow(out bool nextIsIce) && UnityEngine.Random.Range(0, 100) < 60)
             {
                 string hintText = nextIsIce
-                    ? LocUtil.Get("milu_broker_hint_ice", "对了店主，我今天右眼皮轻轻跳了一下，感觉冷飕飕又亮晶晶的——要是你打算拨 9808 约寒星切石局，最近手气说不定很旺哦！")
-                    : LocUtil.Get("milu_broker_hint_earth", "对了店主，我刚才路过巷口闻到一股暖烘烘的泥土香——要是你打算拨 9808 约地脉切石局，感觉最近挺适合去试试手气的！");
+                    ? LocUtil.Get("milu_broker_hint_ice", "对了店长，我今天右眼皮轻轻跳了一下，感觉冷飕飕又亮晶晶的——要是你打算拨 9808 约寒星原冰上门开料，最近手气说不定很旺哦！")
+                    : LocUtil.Get("milu_broker_hint_earth", "对了店长，我刚才路过巷口闻到一股暖烘烘的泥土香——要是你打算拨 9808 约地脉原石上门开料，感觉最近挺适合去试试手气的！");
                 tail = tail.NextDialogue().SetText(name, hintText);
             }
 
