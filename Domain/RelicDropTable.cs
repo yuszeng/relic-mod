@@ -139,7 +139,7 @@ namespace RelicArchive.Domain
                 case SealedGrade.Grade3:
                     lowPct = 15; midPct = 55; highPct = 26; topPct = 4; return;
                 default:
-                    midPct = 20; highPct = 72; topPct = 8; return;
+                    midPct = 10; highPct = 80; topPct = 10; return;
             }
         }
 
@@ -188,8 +188,8 @@ namespace RelicArchive.Domain
                     return RelicTier.Top;
 
                 default:
-                    if (roll < 200) return RelicTier.Mid;
-                    if (roll < 920) return RelicTier.High;
+                    if (roll < 100) return RelicTier.Mid;
+                    if (roll < 900) return RelicTier.High;
                     return RelicTier.Top;
             }
         }

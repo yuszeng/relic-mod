@@ -502,7 +502,7 @@ item_relic_story_pager_flavor,All channels open—press a button to summon anyon
 item_relic_card_miner_name,Relic Expedition Card
 item_relic_card_miner_desc,Phone: 8842. Click to view details. Dial to dispatch expedition squads to Froststar and Leyline ruins.
 item_relic_card_miner_flavor,"In the cryo-abyss and deep strata, only regulars get priority."
-card_miner_paper_body,"Old-World Relic Expedition Crew\n\nPhone: 8842\n\nExpedition Zones:\n- Froststar Ruins Cryo-Rifts (Sealed Ice Blocks)\n- Leyline Ruins Ancient Tombs (Sealed Earth Blocks)\n\nTiers:\n- Standard Squad: 180 Credits (3-5 blocks)\n- Heavy Haul Crew: 320 Credits (6-8 blocks, 60% Grade 3-4, unlock at Wilde)\n- Abyss Task Force: 480 Credits (3-5 blocks, no Grade 1, 60% Grade 4, unlock at Wilde)\n\nDelivery: 2 days later"
+card_miner_paper_body,"Old-World Relic Expedition Crew\n\nPhone: 8842\n\nExpedition Zones:\n- Froststar Ruins Cryo-Rifts (Sealed Ice Blocks)\n- Leyline Ruins Ancient Tombs (Sealed Earth Blocks)\n\nTiers:\n- Standard Squad: 180 Credits (4-5 blocks)\n- Heavy Haul Crew: 320 Credits (7-9 blocks, 60% Grade 3-4, unlock at Wilde)\n- Abyss Task Force: 480 Credits (6-8 blocks, no Grade 1, 65% Grade 4, unlock at Wilde)\n\nDelivery: 2 days later"
 pager_ui_title,Story & Event Debugger
 pager_ui_status,Sam:{0} | Researcher:{1} | Collector:{2} | Noble:{3}
 pager_ui_hint,Click to insert the NPC at the front of the customer queue:
@@ -1249,11 +1249,11 @@ network_miner_upgrade_1_title,Heavy Haul Crew
 network_miner_upgrade_1_desc,"Expand the 8842 crew with heavy haulers and cargo crates. Heavy Haul Crews deliver 6-8 blocks per run with 60% Grade 3-4 odds, focused on volume and material coverage."
 network_miner_upgrade_1_already,Heavy Haul Crew already unlocked.
 network_miner_upgrade_2_title,Abyss Task Force
-network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 3-5 blocks per run (no Grade 1 blocks, 60% Grade 4 odds)."
+network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 6-8 blocks per run (no Grade 1 blocks, 65% Grade 4 odds)."
 network_miner_upgrade_2_already,Abyss Task Force already unlocked.
 phone_miner_ask_abyss,"Good to hear from a regular. Standard squad, heavy haul crew, or should we deploy the Abyss Task Force?"
 phone_miner_ask_abyss_only,"Good to hear from a regular. Standard squad, or should we deploy the Abyss Task Force?"
-phone_miner_choice_hire_abyss,"Deploy the Abyss squad for 4-6 high-grade blocks ({0} credits, 2-day delivery)."
+phone_miner_choice_hire_abyss,"Deploy the Abyss squad for 6-8 high-grade blocks ({0} credits, 2-day delivery)."
 phone_miner_hired_abyss_ok,"Understood! The Abyss Task Force is heading straight for the core zone—high-grade blocks delivered in two days."
 tt_machine_upgrade_level,"Upgrade Level: Lv.{0}/{1} "
 tt_machine_upgrade_max,Max Level

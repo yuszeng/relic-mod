@@ -325,7 +325,8 @@ namespace RelicArchive.Story
                 ratio = 1.00;
             }
 
-            return Math.Max(200, (int)Math.Round(RelicBalance.CollectorBudget * ratio, MidpointRounding.AwayFromZero));
+            int day = StoreStation.Instance != null ? Math.Max(0, StoreStation.Instance.dayCounter) : 0;
+            return Math.Max(200, (int)Math.Round(RelicBalance.CollectorBudget * ratio, MidpointRounding.AwayFromZero) + day * 3);
         }
     }
 }

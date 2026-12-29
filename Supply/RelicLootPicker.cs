@@ -88,7 +88,7 @@ namespace RelicArchive.Supply
         }
 
         /// <summary>
-        /// 按勘探队档位抽取单趟产量：普通 4~5 块，重装运载 7~9 块，深渊特遣 4~6 块。
+        /// 按勘探队档位抽取单趟产量：普通 4~5 块，重装运载 7~9 块，深渊特遣 6~8 块。
         /// </summary>
         public static int PickMinerYieldCount(int tier)
         {
@@ -101,9 +101,9 @@ namespace RelicArchive.Supply
             }
             if (tier == 2)
             {
-                if (roll < 35) return 4;
-                if (roll < 80) return 5;
-                return 6;
+                if (roll < 25) return 6;
+                if (roll < 75) return 7;
+                return 8;
             }
             return roll < 60 ? 4 : 5;
         }

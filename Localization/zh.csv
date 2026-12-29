@@ -507,7 +507,7 @@ item_relic_story_pager_flavor,“频道已全部打通，想见谁按一下就�
 item_relic_card_miner_name,遗物勘探队名片
 item_relic_card_miner_desc,联络号码：8842。点击查看名片详情，拨打后可派遣勘探队前往寒星与地脉遗迹打捞封存块。
 item_relic_card_miner_flavor,“冰渊与地脉深处，只认老主顾的委托。”
-card_miner_paper_body,旧时代遗物勘探队\n\n联络电话：8842\n\n勘探区域：\n· 寒星遗迹冰封裂谷（封存冰块）\n· 地脉遗迹地下古墓（封存土块）\n\n服务档位：\n· 普通小队：180 信用点（4-5 块）\n· 重装运载编队：320 信用点（7-9 块，3-4 阶占比 60%，王尔德处解锁）\n· 深渊特遣编队：480 信用点（4-6 块，剔除 1 阶，4 阶占比 65%，王尔德处解锁）\n\n送达周期：2 天后
+card_miner_paper_body,旧时代遗物勘探队\n\n联络电话：8842\n\n勘探区域：\n· 寒星遗迹冰封裂谷（封存冰块）\n· 地脉遗迹地下古墓（封存土块）\n\n服务档位：\n· 普通小队：180 信用点（4-5 块）\n· 重装运载编队：320 信用点（7-9 块，3-4 阶占比 60%，王尔德处解锁）\n· 深渊特遣编队：480 信用点（6-8 块，剔除 1 阶，4 阶占比 65%，王尔德处解锁）\n\n送达周期：2 天后
 pager_ui_title,剧情与事件调试器
 pager_ui_status,山姆:{0} | 研究家:{1} | 收藏家:{2} | 贵族:{3}
 pager_ui_hint,点击后会将对应 NPC 插入下一位顾客队列：
@@ -1254,11 +1254,11 @@ network_miner_upgrade_1_title,重装运载编队
 network_miner_upgrade_1_desc,为 8842 勘探队扩编重装运载人手与货箱。派遣重装运载编队单趟带回 7-9 块，3-4 阶占比更高（60%），主打走量与材料补全。
 network_miner_upgrade_1_already,已解锁重装运载编队。
 network_miner_upgrade_2_title,深渊特遣编队
-network_miner_upgrade_2_desc,组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 4-6 块（剔除 1 阶浅层块，4 阶概率提升至 65%）。
+network_miner_upgrade_2_desc,组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 6-8 块（剔除 1 阶浅层块，4 阶概率提升至 65%）。
 network_miner_upgrade_2_already,已解锁深渊特遣编队。
 phone_miner_ask_abyss,老主顾了，这趟派普通小队、重装运载编队，还是直接出动深渊特遣编队？
 phone_miner_ask_abyss_only,老主顾了，这趟派普通小队，还是直接出动深渊特遣编队？
-phone_miner_choice_hire_abyss,派深渊特遣队，4-6 块高阶货（{0} 信用点，2 天后送到）。
+phone_miner_choice_hire_abyss,派深渊特遣队，6-8 块高阶货（{0} 信用点，2 天后送到）。
 phone_miner_hired_abyss_ok,明白！深渊特遣编队立刻下井直取核心区，两天后把高阶封存块准时送店里。
 tt_machine_upgrade_level,升级等级: Lv.{0}/{1} 
 tt_machine_upgrade_max,已满级

@@ -207,7 +207,7 @@ namespace RelicArchive.Supply
                         RelicBalance.MinerUpgrade2Cost,
                         CardSubtitle,
                         () => LocUtil.Get("network_miner_upgrade_2_title", "深渊特遣编队"),
-                        () => LocUtil.Get("network_miner_upgrade_2_desc", "组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 4-6 块（剔除 1 阶浅层块，4 阶概率提升至 65%）。"),
+                        () => LocUtil.Get("network_miner_upgrade_2_desc", "组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 6-8 块（剔除 1 阶浅层块，4 阶概率提升至 65%）。"),
                         onUnlock: null,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_miner_upgrade_2"),

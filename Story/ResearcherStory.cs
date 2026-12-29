@@ -407,7 +407,8 @@ namespace RelicArchive.Story
                 ratio = 1.00;
             }
 
-            return Math.Max(200, (int)Math.Round(RelicBalance.ResearcherBudget * ratio, MidpointRounding.AwayFromZero));
+            int day = StoreStation.Instance != null ? Math.Max(0, StoreStation.Instance.dayCounter) : 0;
+            return Math.Max(200, (int)Math.Round(RelicBalance.ResearcherBudget * ratio, MidpointRounding.AwayFromZero) + day * 2);
         }
 
         private static Dialogue AppendAppraiserAndSamAfterChoice(Dialogue tail, string name, bool hasAppraiser)

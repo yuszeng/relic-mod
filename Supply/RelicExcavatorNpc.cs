@@ -30,9 +30,11 @@ namespace RelicArchive.Supply
         public static StoreClient CreateClient()
         {
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-            int stockCount = day >= 50
-                ? UnityEngine.Random.Range(3, 6)
-                : (day >= 20 ? UnityEngine.Random.Range(2, 4) : UnityEngine.Random.Range(1, 3));
+            int stockCount = day >= 80
+                ? UnityEngine.Random.Range(5, 9)
+                : (day >= 50
+                    ? UnityEngine.Random.Range(4, 7)
+                    : (day >= 20 ? UnityEngine.Random.Range(2, 4) : UnityEngine.Random.Range(1, 3)));
             return CreateClient(stockCount);
         }
 
