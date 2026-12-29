@@ -257,6 +257,8 @@ namespace RelicArchive.Machines
                 blockItem.Destroy();
 
                 int level = CutterUpgrade.GetLevel(machine);
+                int qualityBonus = GetQualityBonus(machine);
+                int qualityTier = RelicBalance.GetCutterQualityTier(qualityBonus);
                 bool quantumScan = RelicAuraManager.HasQuantumScanAura();
                 if (TrySpawnConsignedRelic(blockItem, level))
                 {
@@ -264,7 +266,7 @@ namespace RelicArchive.Machines
                 else if (TrySpawnUniqueSpecialRelic(blockDef))
                 {
                 }
-                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan))
+                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan, qualityTier))
                 {
                     GameItem relic = ItemSpawner.Spawn(relicDef.Id);
                     if (relic != null)
@@ -429,6 +431,8 @@ namespace RelicArchive.Machines
             }
 
             int level = CutterUpgrade.GetLevel(machine);
+            int qualityBonus = GetQualityBonus(machine);
+            int qualityTier = RelicBalance.GetCutterQualityTier(qualityBonus);
             int damagePct = RelicDropTable.GetDamageChancePercent(level);
             string levelLine = LocUtil.Format(RelicTextKeys.MachineCutterLevel, "Lv.{0}/{1} (损坏率 {2}%)", level, CutterUpgrade.MaxLevel, damagePct);
             if (level < CutterUpgrade.MaxLevel)
@@ -442,6 +446,12 @@ namespace RelicArchive.Machines
             }
 
             string speedLine = LocUtil.Format(RelicTextKeys.MachineCutterSpeed, "工作速度: {0}/天 (普通块12 / 极寒·古雕24)", speed);
+            string bonusStr = qualityBonus >= 0 ? $"+{qualityBonus}" : qualityBonus.ToString();
+            string qualityLine = LocUtil.Format(
+                qualityTier > 0 ? "machine_cutter_quality_active" : "machine_cutter_quality_idle",
+                "质量加成: {0}% ({1}档)",
+                bonusStr,
+                qualityTier);
             string state = MachineProgressHelper.GetMachineState(machine);
             bool working = state == StateWorking;
             GameItem targetBlock = working
@@ -459,7 +469,7 @@ namespace RelicArchive.Machines
                 workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
                     ? LocUtil.Format(RelicTextKeys.MachineCutterCutting, "今晚切开: {0} ({1}/{2})", blockName, cur, target)
                     : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerProg, "缺少电力: {0} ({1}/{2})", blockName, cur, target);
-                probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct);
+                probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct, qualityTier);
             }
             else if (targetBlock != null)
             {
@@ -470,14 +480,14 @@ namespace RelicArchive.Machines
                 workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
                     ? LocUtil.Format(RelicTextKeys.MachineCutterReady, "今晚预计: {0} (需工作量 {1})", blockName, reqWork)
                     : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerWork, "缺少电力: {0} (需工作量 {1})", blockName, reqWork);
-                probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct);
+                probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct, qualityTier);
             }
             else
             {
                 workLine = LocUtil.Get(RelicTextKeys.MachineCutterIdle, "待机: 请放入封存冰块或土块");
             }
 
-            string text = levelLine + "\n" + speedLine + "\n" + workLine;
+            string text = levelLine + "\n" + speedLine + "\n" + qualityLine + "\n" + workLine;
             string chainLine = BuildChainCutPreview(speed, working, targetBlock);
             if (!string.IsNullOrEmpty(chainLine))
             {
@@ -604,7 +614,14 @@ namespace RelicArchive.Machines
             return result;
         }
 
-        private static string BuildCutProbabilitySummary(GameItem targetBlock, int level, int damagePct)
+        private static int GetQualityBonus(GameItem targetMachine)
+        {
+            return targetMachine != null
+                ? targetMachine.GetTagReadonly("TOTAL_PERCENTAGE_QUALITY_BONUS_INT").GetInt()
+                : 0;
+        }
+
+        private static string BuildCutProbabilitySummary(GameItem targetBlock, int level, int damagePct, int qualityTier)
         {
             if (targetBlock == null)
             {
@@ -629,7 +646,7 @@ namespace RelicArchive.Machines
             bool quantumScan = RelicAuraManager.HasQuantumScanAura();
             int emptyPct = RelicDropTable.GetEmptyChancePercent(def.Grade, level, leylineResonant, quantumScan);
             RelicDropTable.GetTierProbabilities(def.Grade, leylineResonant, out int lowPct, out int midPct, out int highPct, out int topPct);
-            RelicDropTable.GetQualityProbabilities(quantumScan, out _, out int baseNormalPct, out int basePerfectPct);
+            RelicDropTable.GetQualityProbabilities(quantumScan, out _, out int baseNormalPct, out int basePerfectPct, qualityTier);
 
             int effNormalPct = baseNormalPct * (100 - damagePct) / 100;
             int effPerfectPct = basePerfectPct * (100 - damagePct) / 100;

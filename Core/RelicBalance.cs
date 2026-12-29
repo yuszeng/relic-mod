@@ -105,6 +105,28 @@ namespace RelicArchive.Core
         public static int AgingValuePerNight => 10;
         public static int CutterWorkNormal => 12;
         public static int CutterWorkGrade4 => 24;
+        public static int CutterQualityTier1Threshold => 25;
+        public static int CutterQualityTier2Threshold => 50;
+        public static int CutterQualityTier3Threshold => 100;
+
+        public static int GetCutterQualityTier(int qualityBonus)
+        {
+            if (qualityBonus >= CutterQualityTier3Threshold) return 3;
+            if (qualityBonus >= CutterQualityTier2Threshold) return 2;
+            if (qualityBonus >= CutterQualityTier1Threshold) return 1;
+            return 0;
+        }
+
+        public static void GetCutterQualityBoost(int tier, out int rescuePct, out int upgradePct)
+        {
+            switch (tier)
+            {
+                case 1: rescuePct = 20; upgradePct = 15; return;
+                case 2: rescuePct = 40; upgradePct = 25; return;
+                case 3: rescuePct = 65; upgradePct = 45; return;
+                default: rescuePct = 0; upgradePct = 0; return;
+            }
+        }
         public static int RefurbishWork => 12;
         public static int PrinterPowerPer24Work => 8;
         public static int RestorationUnlockCost => 1200;

@@ -594,6 +594,18 @@ namespace RelicArchive.Items
                     ignoreEmpty: true,
                     RenderHandler.ColorPalette.LightCyan);
 
+                int qualityBonus = item.GetTagReadonly("TOTAL_PERCENTAGE_QUALITY_BONUS_INT").GetInt();
+                int qualityTier = RelicBalance.GetCutterQualityTier(qualityBonus);
+                string bonusStr = qualityBonus >= 0 ? $"+{qualityBonus}" : qualityBonus.ToString();
+                builder.AddLine(
+                    LocUtil.Format(
+                        qualityTier > 0 ? "tt_cutter_effect_quality" : "tt_cutter_effect_quality_idle",
+                        "质量模组: {0}% ({1}档)",
+                        bonusStr,
+                        qualityTier),
+                    ignoreEmpty: true,
+                    qualityTier > 0 ? RenderHandler.ColorPalette.LightGreen : RenderHandler.ColorPalette.LightCyan);
+
                 if (level >= 3)
                 {
                     builder.AddLine(

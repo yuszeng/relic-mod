@@ -180,8 +180,8 @@ mech_label_material,Input
 mech_label_output,Output
 mech_label_status,Status
 mech_note_cutter_name,Relic Cutter Manual
-mech_note_cutter_body,Works overnight when powered, cutting sealed blocks top-to-bottom, left-to-right (12 work normal, 24 Cryo Core/Gilded Relief). Upgrades take 3/6/9 pts: Lv.0-2 accept wire/electronics (+1) or genuine Ancient Electronic Components (+3); Lv.2-3 requires genuine Ancient Electronic Components or their tray (+3). Lv.3 drops damage to 0% (5% on consigned cuts) and halves empty odds.
-mech_note_cutter_flavor,[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Work per Night (carries over)\n  Quality: No Effect
+mech_note_cutter_body,"Works overnight when powered, cutting sealed blocks top-to-bottom, left-to-right (12 work normal, 24 Cryo Core/Gilded Relief). Upgrades take 3/6/9 pts: Lv.0-2 accept wire/electronics (+1) or genuine Ancient Electronic Components (+3); Lv.2-3 requires genuine Ancient Electronic Components or their tray (+3). Lv.3 drops damage to 0% (5% on consigned cuts) and halves empty odds. Quality modules unlock Tiers 1-3 at +25%/+50%/+100%, giving D→N / N→P upgrade checks (20%/15%, 40%/25%, 65%/45%, chain-jump allowed) without affecting rarity tier, Heirloom relics, or consigned cuts."
+mech_note_cutter_flavor,[Module Impact]:\n  Efficiency: Power Consumption\n  Performance: Work per Night (carries over)\n  Quality: Tiered cut quality boost (no rarity change)
 mech_note_module_impact_header,[Module Impact]:
 courier_miner_empty,Sorry boss, the tunnel collapsed this run—not a single decent sealed block came out!
 courier_miner_deliver,Boss, our expedition salvaged {0} sealed block(s) from the Froststar and Leyline ruins. Pick what you want from the counter!
@@ -260,7 +260,7 @@ item_relic_chip_hydroreed_filter_desc,Ancient hydroponic filtration schematic. I
 net_story_group,Relic Contacts & Quests
 net_collector_title,Upper-Level Collector (Tel 8843)
 net_collector_desc,3-stage collection commissions (authentic relics only, 1.25x payout, refreshable anytime).
-net_researcher_title,Old-World Researcher (Tel 9808)
+net_researcher_title,Old-World Researcher (Tel 8844)
 net_researcher_desc,3-stage tech relic research quest. Completing Stage 3 unlocks Moisture Farm limit removal and Hydroreed Filter 3D Printer Chip.
 net_sam_title,Sam Gao (Tel 8845)
 net_sam_desc,Underground relic tech broker. Protecting or betraying Sam Gao determines access to Top-tier fabrication chips.
@@ -936,7 +936,7 @@ guide_relic_p2_t3,Four Supply Channels
 guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 3-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 6-8 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 3-5 blocks | G1-4: 0/8/32/60%\nLast two unlock independently via Wilde.\n\n4. Stone Broker (9808, 14-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open)."
 guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
 guide_relic_p3_t1,Cutting & Quality System
-guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
+guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Quality Modules: +25%/+50%/+100% activate Tiers 1-3, rolling D→N then N→P before cutting damage (20%/15%, 40%/25%, 65%/45%; chain-jump allowed). Does not affect rarity tier, Heirloom relics, or consigned cuts.\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
 guide_relic_p3_t3,Empty Rates & Tier Drop Odds
 guide_relic_p3_t4,"· Empty Rate: Shallow 15% / Dense 10% / Deep 5% / Grade 4 0% (Lv.3 halves to 7% / 5% / 2% / 0%; Leyline Resonance or Quantum Data Core reduces to 0%)\n· Shallow: 85% Common / 15% Fine | Dense: 58% Common / 37% Fine / 5% Rare\n· Deep: 15% Common / 55% Fine / 26% Rare / 4% Heirloom\n· Cryo Core / Gilded Relief: 20% Fine / 72% Rare / 8% Heirloom (Leyline Resonance boosts Heirloom to 35% and never drops Damaged)\n· Undamaged Quality: 30% Damaged / 50% Normal / 20% Perfect (Quantum Core raises Perfect to 30%)"
 guide_relic_p3_t5,Four Qualities & Labeling
@@ -1246,10 +1246,10 @@ network_starter_pack_desc,"Purchase your first Relic Cutter, Sealed Block Neon S
 network_starter_pack_already,Relic Starter Pack already purchased.
 network_miner_unlock_already,Expedition crew contact already established.
 network_miner_upgrade_1_title,Heavy Haul Crew
-network_miner_upgrade_1_desc,"Expand the 8842 crew with heavy haulers and cargo crates. Heavy Haul Crews deliver 7-9 blocks per run with 60% Grade 3-4 odds, focused on volume and material coverage."
+network_miner_upgrade_1_desc,"Expand the 8842 crew with heavy haulers and cargo crates. Heavy Haul Crews deliver 6-8 blocks per run with 60% Grade 3-4 odds, focused on volume and material coverage."
 network_miner_upgrade_1_already,Heavy Haul Crew already unlocked.
 network_miner_upgrade_2_title,Abyss Task Force
-network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 4-6 blocks per run (no Grade 1 blocks, 65% Grade 4 odds)."
+network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 3-5 blocks per run (no Grade 1 blocks, 60% Grade 4 odds)."
 network_miner_upgrade_2_already,Abyss Task Force already unlocked.
 phone_miner_ask_abyss,"Good to hear from a regular. Standard squad, heavy haul crew, or should we deploy the Abyss Task Force?"
 phone_miner_ask_abyss_only,"Good to hear from a regular. Standard squad, or should we deploy the Abyss Task Force?"
@@ -1258,6 +1258,10 @@ phone_miner_hired_abyss_ok,"Understood! The Abyss Task Force is heading straight
 tt_machine_upgrade_level,"Upgrade Level: Lv.{0}/{1} "
 tt_machine_upgrade_max,Max Level
 tt_cutter_effect_damage,Damage Rate: {0}%
+tt_cutter_effect_quality,Quality Mod: {0}% (Tier {1})
+tt_cutter_effect_quality_idle,Quality Mod: {0}% (Tier {1})
+machine_cutter_quality_active,Quality: {0}% (Tier {1})
+machine_cutter_quality_idle,Quality: {0}% (Tier {1})
 tt_cutter_effect_empty_lv3,Empty Rate: 7%/5%/2%/0% (Grade 1-4)
 tt_cutter_effect_empty_base,Empty Rate: 15%/10%/5%/0% (Grade 1-4)
 tt_cutter_mat_low,Upgrade Material: Drag Wire/Elec. Component (+1) or Genuine Ancient Elec. Component (+3)

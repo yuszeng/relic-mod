@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RelicArchive.Core;
 using RelicArchive.Items;
 using RelicArchive.Story;
 
@@ -346,11 +347,33 @@ namespace RelicArchive.Domain
             return candidates[candidates.Count - 1];
         }
 
-        public static void GetQualityProbabilities(bool quantumScan, out int damagedPct, out int normalPct, out int perfectPct)
+        public static void GetQualityProbabilities(bool quantumScan, out int damagedPct, out int normalPct, out int perfectPct, int qualityTier = 0)
         {
             damagedPct = quantumScan ? 20 : 30;
             normalPct = 50;
             perfectPct = quantumScan ? 30 : 20;
+
+            if (qualityTier <= 0)
+            {
+                return;
+            }
+
+            RelicBalance.GetCutterQualityBoost(qualityTier, out int rescuePct, out int upgradePct);
+            double d = damagedPct;
+            double n = normalPct;
+            double p = perfectPct;
+
+            double rescued = d * rescuePct / 100.0;
+            d -= rescued;
+            n += rescued;
+
+            double upgraded = n * upgradePct / 100.0;
+            n -= upgraded;
+            p += upgraded;
+
+            damagedPct = (int)Math.Round(d, MidpointRounding.AwayFromZero);
+            perfectPct = (int)Math.Round(p, MidpointRounding.AwayFromZero);
+            normalPct = Math.Max(0, 100 - damagedPct - perfectPct);
         }
 
         public static RelicQuality RollNormalQuality(bool quantumScan = false)
@@ -369,7 +392,8 @@ namespace RelicArchive.Domain
             out RelicQuality finalQuality,
             out bool wasDamaged,
             bool leylineResonant = false,
-            bool quantumScan = false)
+            bool quantumScan = false,
+            int qualityTier = 0)
         {
             relicDef = null;
             finalQuality = RelicQuality.Normal;
@@ -396,14 +420,31 @@ namespace RelicArchive.Domain
             }
 
             finalQuality = RollNormalQuality(quantumScan);
+            RelicBalance.GetCutterQualityBoost(qualityTier, out int rescuePct, out int upgradePct);
             if (leylineResonant)
             {
                 if (finalQuality == RelicQuality.Damaged)
                 {
                     finalQuality = RelicQuality.Normal;
                 }
+                if (finalQuality == RelicQuality.Normal && upgradePct > 0 && Rng.Next(100) < upgradePct)
+                {
+                    finalQuality = RelicQuality.Perfect;
+                }
                 wasDamaged = false;
                 return true;
+            }
+
+            if (qualityTier > 0)
+            {
+                if (finalQuality == RelicQuality.Damaged && rescuePct > 0 && Rng.Next(100) < rescuePct)
+                {
+                    finalQuality = RelicQuality.Normal;
+                }
+                if (finalQuality == RelicQuality.Normal && upgradePct > 0 && Rng.Next(100) < upgradePct)
+                {
+                    finalQuality = RelicQuality.Perfect;
+                }
             }
 
             int damagePct = GetDamageChancePercent(machineLevel);
