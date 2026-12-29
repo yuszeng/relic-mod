@@ -515,9 +515,8 @@ namespace RelicArchive.Story
             return RelicDialogueHelper.ChainLines(
                 firstLine,
                 name,
-                LocUtil.Get("elena_folding_box_gift_1", "对了！前几天那位脾气很冲的上层区贵族，居然把你归还的「古代空间折叠匣」无偿借给我研究了！"),
-                LocUtil.Get("elena_folding_box_gift_2", "我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！"),
-                LocUtil.Get("elena_folding_box_gift_3", "无需密码就能直接打开，自带 6×6 保鲜空间，食物放进去不会变质哦。"));
+                LocUtil.Get("elena_folding_box_gift_1", "对了！前几天那位脾气超冲的上层区大小姐，居然把你归还的「古代空间折叠匣」无偿借给我研究了！"),
+                LocUtil.Get("elena_folding_box_gift_2", "我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 4×4 保鲜空间，食物放进去不会变质哦。"));
         }
     }
 }

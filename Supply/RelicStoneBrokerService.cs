@@ -211,6 +211,17 @@ namespace RelicArchive.Supply
             return ModHelper.IsNetworkUpgradeUnlocked(BrokerVipUpgradeId);
         }
 
+        public static bool IsBookableNow(out bool nextIsIce)
+        {
+            int nextVisit = RelicSaveData.GetInt(VisitCountKey, 0) + 1;
+            nextIsIce = GetFactionForVisit(nextVisit) == RelicCategory.TechIce;
+            if (!HasUnlock() || RelicSaveData.GetBool(PendingKey, false))
+            {
+                return false;
+            }
+            return GetCooldownDaysRemaining(GetCurrentPhoneClient()) <= 0;
+        }
+
         private static string ResolveNetworkIconKey(string modId, string preferredKey)
         {
             return ModContext.TryGetModSprite(preferredKey, out _)

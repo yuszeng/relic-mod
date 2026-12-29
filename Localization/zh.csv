@@ -626,11 +626,12 @@ msg_frozen_fruit_normal,果肉清甜爽口，但这次似乎没有感受到什�
 msg_relic_repair_need_mats,修复需要 {0} 个真品「古代电子组件」与 {0} 个真品「古代金属零件」（当前：{1}/{0} 组件，{2}/{0} 零件）
 msg_aura_mithril_scale_zero,古代秘银天平的指针今日纹丝不动，未消除任何违禁品涉案记录。
 msg_aura_mithril_scale_reduced,古代秘银天平悄然倾斜，昨夜消除了 {0} 信用点的违禁品涉案记录。
-npc_hawk_name,霍克
-npc_curio_collector_name,上层区猎奇收藏家
-npc_folding_youth_name,温顺青年
-npc_folding_youth_rich_name,发迹的走私青年
-npc_folding_noble_name,凶恶上层区贵族
+npc_hawk_name,米露
+npc_curio_collector_name,神秘买家
+npc_folding_youth_name,楚楚可怜的少女
+npc_folding_youth_rich_name,发迹的走私女孩
+npc_folding_noble_name,冷艳的上层区小姐
+npc_folding_officer_name,巡逻警官
 item_relic_earth_leyline_gunpowder_name,古代地脉火药
 item_relic_earth_leyline_gunpowder_desc,掺有地脉晶尘的古老推进药粉。真品可放入压弹机火药槽压制 4 次子弹，产出高价「地脉装药」弹药。
 item_relic_earth_leyline_gunpowder_flavor,抓起一把就能感受到指尖传来的微弱魔矿震颤，点着时的火光呈幽蓝紫色。
@@ -692,8 +693,7 @@ researcher_sam_stock_again,对了，我把补齐的遗物制作机和芯片也�
 researcher_sam_will_intro_bundle,我会继承山姆·高的意志——既然研究所和上层区那帮傲慢的收藏家容不下他，不如干脆用这批以假乱真的伪造品去彻底掏空他们！我把遗物制作机和这 4 张「传世加密芯片」打包带过来了，一共 {0} 信用点，你要接手吗？
 researcher_buy_top_bundle_btn,打包收下制作机与 4 张传世芯片，{0} 信用点
 researcher_buy_top_bundle_reply,遗物制作机和 4 张传世加密芯片已经送到你这里了。替我和山姆把这批以假乱真的伪造品卖给上层区那些傲慢的收藏家吧。
-elena_folding_box_gift_2,我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！
-elena_folding_box_gift_3,无需密码就能直接打开，自带 6×6 保鲜空间，食物放进去不会变质哦。
+elena_folding_box_gift_2,我照着它的空间折叠原理做了一台低配民用版——这只「简易空间折叠匣」就送给你啦！无需密码就能直接打开，自带 4×4 保鲜空间，食物放进去不会变质哦。
 fraud_refuse_reply,好啊，还敢赖账！你等着，不出明天全街都会知道你这儿拿假标签坑人！
 fraud_refuse_reply_no_ban,好啊，还敢赖账！你等着，我这就去街面上好好宣传宣传你这黑店！
 fraud_confront_1,黑心老板，你还敢开门做生意？！
@@ -794,27 +794,38 @@ collector_missing_2,算了，我先在店里逛逛，看看有没有别的地脉
 collector_trade_accept_2,嗯，这件成色真不错！摆在客厅里肯定很显眼。
 collector_trade_done_2,今天就先挑到这儿吧，回头再来看看你有没有新收的地脉遗迹藏品。
 collector_trade_wrong_2,我对那些冷冰冰的铁疙瘩可没兴趣，只收地脉遗迹出土的旧时代藏品。
-folding_youth_1,您好，店主先生！听说您店里收到了我们家失窃已久的「古代空间折叠匣」，真是太感谢了！
-folding_youth_2,我把开启密语都带来了——你看，匣盖上那圈漂亮的镀金花边就是我们家族的徽记……呃，里头大概就是个普通的单层暗格吧？总之请快些交给我吧！
-folding_youth_choice_give,将折叠匣交给这位和善的青年
+folding_youth_1,呜……您好，店主先生！听说您店里收到了我们家弄丢的「古代空间折叠匣」，求您行行好还给我吧……
+folding_youth_2,我都把密码抄下来带来啦，匣盖上那圈亮晶晶的花边就是我们家的印记……里头大概就是个装旧衣服的小暗格吧？您可千万别卖给别人呀……
+folding_youth_choice_wait,我再听听另一边的说法
+folding_youth_intro_wait,我知道啦，店主先生肯定要先确认清楚……等您想好了，我晚点再来求您哦。
+folding_youth_revisit,店主先生，您都考虑好了吗？那只「古代空间折叠匣」……求您快点还给我吧，我真的好怕被别人抢走……
+folding_youth_choice_give,将折叠匣交给这位柔弱的女孩
 folding_missing_box,咦，折叠匣已经不在您手上了吗？那真是太遗憾了……
-folding_youth_reveal_1,（他接过匣子，照着小抄念出一串密码，咔哒一声弹开了折叠空间——）
-folding_youth_reveal_2,哈哈！果然偷听来的密码就是管用！老头子还真以为只有他知道夹层暗格呢！
-folding_youth_reveal_3,喏，这是给你的“谢礼”，贴着「完美」标签的遗物，拿去玩吧。我还有大买卖要谈，先走一步！
+folding_youth_reveal_1,太好了，谢谢店主先生！我试试看……咔哒，真的打开了！
+folding_youth_reveal_2,呼，外婆教我的密码果然没记错，真是太谢谢您帮我保管了。
+folding_youth_reveal_3,对了，这是给您的谢礼，这可是我家传下来的传家宝，您一定要收好呀！天色不早了，我先告辞啦～
 folding_choice_keep,我再留着确认一下
-folding_youth_keep_reply,啊，谨慎一点也是应该的……那我改天再来拜访您。
-folding_youth_bad_1,哟，老店主，近来发财啊？托你那只空间折叠匣的福，我现在可是上层区最风光的走私大亨！
-folding_youth_bad_2,顺带告诉你个趣闻：因为这折叠匣的走私通道只认那老贵族家族的秘纹，上面怀疑那老头跟我串通，直接把他放逐到了下层区！前几天他在下层区被我的人挤兑得没了活路，已经咽气啦。
-folding_youth_bad_3,今天心情好，把你店里最贵的烟酒和稀罕货都摆出来，爷全包了！
-folding_youth_bad_repeat,老店主，把上好的烟酒和值钱玩意儿拿出来吧，钱不是问题！
-folding_youth_trade_accept,哈哈哈，这玩意儿够派头，买了！
-folding_youth_trade_done,今天就先扫到这儿，下次再来光顾！
+folding_youth_keep_reply,唔……谨慎一点也是应该的嘛……那我晚点再来拜访您。
+folding_officer_1,打扰了，店主。最近下层区出了个棘手的角色——我们要找一名看起来楚楚可怜的下层区少女，你见过吗？
+folding_officer_2,别被她的长相骗了，她现在是下层区最大的走私犯！听说她不知从哪儿弄到了一件能藏违禁品、避开安检的折叠匣，短短几天就把整条黑市走私线吃下来了。
+folding_officer_3,有目击者说，那只折叠匣上清清楚楚印着上层区某个家族的家徽！上面现在怀疑那个家族跟这走私犯串通，正准备发配查办呢。你要是见过人或者收到怪货，记得第一时间上报。
+folding_officer_choice_deny,没见过，我这儿都是正经买卖
+folding_officer_reply_deny,行吧，我就随口一问。那丫头狡猾得很，你自己也留个心眼。
+folding_officer_choice_vague,前几天好像有个类似的女孩路过……
+folding_officer_reply_vague,哦？看来她确实在这一带活动过。谢了店主，有了线索我就先去布控了。
+folding_youth_bad_1,哟，老店主，近来发财啊？托你那只空间折叠匣的福，姐现在可是这片街区最风光的走私大亨啦！
+folding_youth_bad_2,顺带告诉你个乐子：上面怀疑某个上层区家族跟我串通，直接把那大小姐发配到了下层区，前几天已经被我的人挤兑得没了活路，咽气咯。
+folding_youth_bad_3,对了，我留给你的“传家宝”还好用吧？哈哈哈，我就顺路来看看你有多蠢，懒得在你这破店买东西，拜拜咯～
+folding_youth_bad_choice,……（目送她离开）
 folding_noble_1,少废话！把我家族的「古代空间折叠匣」交出来！
-folding_noble_2,别拿外面那个笑眯眯的混账跟我相提并论——那匣子内层左角第三道暗锁上有我祖父当年磕出的划痕，夹层底还压着半枚黑色火漆印，外人根本不可能知道！
-folding_noble_choice_give,将折叠匣归还给这位贵族
+folding_noble_2,那匣子内层左角第三道暗锁上有我祖父当年磕出的划痕，夹层底还压着半枚黑色火漆印——除了我，没人能说得出来！
+folding_noble_choice_wait,我先记下了
+folding_noble_intro_wait,哼，谨慎点也好，省得你被什么阿猫阿狗的鬼话骗了。等你查清楚，我再来取。
+folding_noble_revisit,考虑得怎么样了？我家族的「古代空间折叠匣」，今天到底交不交？
+folding_noble_choice_give,将折叠匣归还给这位大小姐
 folding_noble_missing,……慢了一步？匣子已经被人拿走了？！可恶！
-folding_noble_good_1,（他粗鲁地一把夺过匣子，指尖却极其小心地摩挲着暗锁划痕，长舒了一口气。）
-folding_noble_good_2,……算你还有点眼力。东西我拿走了，不过研究所那位叫艾琳娜的丫头一直在求我借她研究几天空间结构，我索性顺水推舟借她了，回头让她替我谢你！
+folding_noble_good_1,暗锁上的划痕还在……算你保管得不错。
+folding_noble_good_2,东西我拿走了。研究所那个叫艾琳娜的丫头一直在求我借她研究几天空间结构，我索性顺水推舟借她了，回头让她替我谢你。
 folding_noble_keep_reply,哼！这匣子锁死了你也打不开。想通了就等着我再来取！
 consign_invalid_target_leave,算了，那笔代切的事先作罢吧。
 consign_choice_deliver,交付柜台上的「{0}」（收手工费 {1}）
@@ -844,7 +855,7 @@ researcher_decline_1,没关系，这种旧时代零件本来就不好找。
 researcher_decline_2,我先看看你柜台上还有没有别的寒星遗迹科技件吧。
 researcher_top_skip_1,好，这批芯片我会替你先留着。
 researcher_top_skip_2,等你手头宽裕或者有需要的时候再告诉我。
-elena_folding_box_gift_1,对了！前几天那位脾气很冲的上层区贵族，居然把你归还的「古代空间折叠匣」无偿借给我研究了！
+elena_folding_box_gift_1,对了！前几天那位脾气超冲的上层区大小姐，居然把你归还的「古代空间折叠匣」无偿借给我研究了！
 sam_escaped_1,老板！我回来啦！多亏你上次替我挡下那位警官。
 sam_escaped_2,我在拾荒场把那批带老研究所序列号的芯片全拆了熔掉，又托关系把登记记录抹干净。
 sam_escaped_3,现在风头彻底过去了，稽查队已经结案撤人啦！
@@ -865,25 +876,28 @@ sam_unlock_success_2,仿制芯片我也一并给你摆柜台上了，慢慢挑�
 sam_skip_reply_1,行吧，买卖不成仁义在，先不急着上设备也没事。
 officer_greet_1,例行盘查。我们正在追查一批流出的旧时代加密芯片。
 officer_greet_2,有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？
-hawk_act1_1,等等……店主！你橱窗里摆着的那尊古怪泥偶，能让我凑近看看吗？
-hawk_act1_2,（他颤抖着掏出一枚褪色的金属徽章，贴在泥偶底座的刻痕上——纹路竟然严丝合缝。）
-hawk_act1_3,不可能……我太爷爷原本也是上层区的人！当年他撞破矿主违禁走私，就是被这尊「古代替罪泥偶」暗算顶罪，我们一家才被放逐到底层挖矿至今！
-hawk_act1_choice_a,拿去吧，亲手砸碎它破除咒印
-hawk_act1_reply_a1,（霍克接过泥偶，深吸一口气，狠狠将它摔在柜台旁的铁砧上——碎裂声中，底座的暗红刻痕瞬间黯淡。）
-hawk_act1_reply_a2,谢谢你，店主！这份恩情我记下了。等我把矿洞里的旧账清理干净，过几天一定回来报答你！
-hawk_act1_choice_b,既然对你意义重大，{0} 信用点卖给你
-hawk_act1_reply_b1,……行，这是 {0} 信用点，我倾家荡产也认了。
-hawk_act1_reply_b2,拿走它之后，霍克家的旧债也算有个了断。以后两不相欠了。
-hawk_act1_choice_c,非卖品，我想继续摆在橱窗里
-hawk_act1_reply_c,……好吧，东西在你店里，我没资格强求。不过摆在橱窗这么显眼的地方，迟早会引来上层区那帮猎奇的收藏家。
-hawk_act2_1,店主，好久不见！你看我这身新工装——自从砸碎那尊替罪泥偶后，连塌方十年的老矿道都奇迹般地打通了！
-hawk_act2_2,我联合几个老伙计正式成立了「遗物矿工公司」，专门采掘深层封存土块与冰块！
-hawk_act2_3,以后我会定期带一批封存块摆到你柜台上供货，顺便也从你店里高价收购切出来的遗物藏品。今天这批货先给你放下了！
-hawk_trade_accept,成色不错，公司展厅正缺这种遗物！
-hawk_trade_done,今天就先收到这儿，下回我再带新挖的封存块过来！
-hawk_trade_wrong,我们矿工公司只收旧时代遗物，别的东西不收。
-hawk_act3_greet,店主，遗物矿工公司最新一轮采掘的封存块已经给你放柜台上了！顺便让我挑几件店里的遗物带回去。
-curio_act1_1,啧啧，听说你橱窗里挂着一尊带旧时代咒印的「古代替罪泥偶」？
+hawk_act1_1,唔哇……对不起对不起！刚才被门槛绊了一跤，没把店长你的地板砸坏吧？
+hawk_act1_2,咦？我兜里掉出来的破铁片，怎么正好贴在橱窗那个泥偶底座上了……纹路竟然一模一样？
+hawk_act1_3,听爸爸说，太爷爷当年在上层区撞破走私，被这东西暗算顶了罪，我们家就一直倒霉到现在……
+hawk_act1_4,爷爷下井踩空，爸爸煮面把勺子断在锅里，我连走在路上都能撞到门框呢。
+hawk_act1_choice_a,那你拿去吧，狠狠摔碎它破除咒印
+hawk_act1_reply_a1,真、真的可以摔吗？那我就不客气啦——看招！
+hawk_act1_reply_a2,咦，底座的红光暗下去了，头上晃了半天的招牌也不晃了……谢谢店长！过几天我一定回来报答你！
+hawk_act1_choice_c,先不砸，我想继续摆在橱窗里
+hawk_act1_reply_c,唔……这样呀。虽然有点可惜，但东西是店长的嘛……那我先走啦，希望出门别再撞到门了。
+hawk_act2_1,店长早上好呀！你看你看，我脸上的创可贴全撕掉啦！
+hawk_act2_2,砸碎泥偶之后，我出门就捡到了掉落的信用点，天天故障的矿灯也不闪了，大家现在都叫我下层区小锦鲤呢！
+hawk_act2_3,我想好了，以后我隔几天就来逛一圈，专门帮你把卖不出去的残次品、低阶废料还有假货全收走——说不定我拿着拿着，它们自己就变值钱了呢！
+hawk_trade_accept,嘿嘿，看着破破烂烂的，但摸起来暖暖的，肯定能转运！
+hawk_trade_done,那我背回去啦，店长也要天天走好运哦！
+hawk_trade_wrong,唔……这东西太崭新太正常啦，我只收残缺品、低阶废料或者仿制品哦。
+hawk_act3_greet,店长！我今天又是顺顺当当走过来的，一次都没摔跤哦！店里有没有沾了霉运的残次品、废料或者假货呀？
+milu_lucky_bonus_feature,锦鲤转运溢价
+milu_egg_earth_rings,哇——店主你店里那套「地脉十环」居然在发金光耶！我太爷爷的旧笔记里提过它，说是地脉神殿最顶级的镇矿圣物，隔着柜台都能感觉到满满的好运！
+milu_egg_mining_horn,咦，那是「黄金征矿号角」吗？以前听老矿工们吹牛说听见号角声就能挖到富矿，没想到真的能在店主这里见到实物，太厉害啦！
+milu_broker_hint_ice,对了店主，我今天右眼皮轻轻跳了一下，感觉冷飕飕又亮晶晶的——要是你打算拨 9808 约寒星切石局，最近手气说不定很旺哦！
+milu_broker_hint_earth,对了店主，我刚才路过巷口闻到一股暖烘烘的泥土香——要是你打算拨 9808 约地脉切石局，感觉最近挺适合去试试手气的！
+curio_act1_1,啧啧，听说你橱窗里供着一尊带旧时代咒印的「古代替罪泥偶」？
 curio_act1_2,我专好这种带晦气传说的奇珍异玩。开个实在价——{0} 信用点，我直接抱走。
 curio_choice_sell,成交，{0} 信用点归你了
 curio_missing,咦？橱窗里怎么没了？算了，白跑一趟。

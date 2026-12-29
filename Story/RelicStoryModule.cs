@@ -142,9 +142,11 @@ namespace RelicArchive.Story
                 // 上城区顽固男子奇遇线
                 StubbornNobleQuest.TrySpawnVisitor(manager);
 
-                // 古代替罪泥偶（霍克线）与古代空间折叠匣（双人反差线）暂未上线，先不触发
-                // ScapegoatDollStory.TrySpawnVisitors(manager, day);
-                // FoldingBoxStory.TrySpawnVisitors(manager, day);
+                // 古代替罪泥偶剧情线（米露 · 非酋变锦鲤）
+                ScapegoatDollStory.TrySpawnVisitors(manager, day);
+
+                // 古代空间折叠匣剧情线（双人反差线）
+                FoldingBoxStory.TrySpawnVisitors(manager, day);
 
                 // 开窗赌石 / 代切掉包委托线
                 RelicConsignStory.TrySpawnVisitor(manager, day);

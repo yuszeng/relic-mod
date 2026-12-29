@@ -73,7 +73,7 @@ namespace RelicArchive.Trade
                 }
 
                 StoreClient client = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
-                if (client == null || client.isAug)
+                if (client == null || client.isAug || client.identifier == ScapegoatDollStory.HawkClientId)
                 {
                     return;
                 }

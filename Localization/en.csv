@@ -564,11 +564,12 @@ msg_frozen_fruit_normal,Sweet and crisp, though nothing unusual happened this ti
 msg_relic_repair_need_mats,Requires {0} genuine Electronic Components and {0} genuine Metal Parts (currently {1}/{0} components, {2}/{0} parts)
 msg_aura_mithril_scale_zero,The Ancient Mithril Scale's needle didn't budge today—no contraband records cleared.
 msg_aura_mithril_scale_reduced,The Ancient Mithril Scale tilted quietly, clearing {0} credits of contraband records overnight.
-npc_hawk_name,Hawk
-npc_curio_collector_name,Upper-District Curio Collector
-npc_folding_youth_name,Meek Youth
-npc_folding_youth_rich_name,Nouveau-Riche Smuggler
-npc_folding_noble_name,Fierce Upper-District Noble
+npc_hawk_name,Milu
+npc_curio_collector_name,Mysterious Buyer
+npc_folding_youth_name,Pitiful Girl
+npc_folding_youth_rich_name,Nouveau-Riche Smuggler Girl
+npc_folding_noble_name,Aloof Upper-District Lady
+npc_folding_officer_name,Patrol Officer
 npc_relic_informant_name,Info Broker
 informant_news_1,"Big news is spreading fast in the underground—thought I'd swing by and tip you off!"
 informant_news_2,Prospectors just uncovered two massive old-world sites deep underground: Froststar Ruins, packed with cryo-sealed tech, and Leyline Ruins, hiding relics of an ancient dynasty.
@@ -687,8 +688,7 @@ researcher_sam_stock_again,"Oh, and I've laid out the Relic Fabricator and any m
 researcher_sam_will_intro_bundle,I will inherit Sam Gao's will—if the Institute and those arrogant Upper District collectors couldn't stand him, let's bleed them dry with these lifelike counterfeits! I brought his Relic Fabricator along with the 4 Legacy encrypted chips for {0} credits total. Will you take them?
 researcher_buy_top_bundle_btn,Buy Fabricator + 4 Legacy Chips ({0} credits)
 researcher_buy_top_bundle_reply,The Relic Fabricator and 4 Legacy encrypted chips are yours. Help Sam and me flood those arrogant Upper District collectors with lifelike counterfeits!
-elena_folding_box_gift_2,I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you!
-elena_folding_box_gift_3,"No password needed, with a 6x6 preservation grid that keeps food fresh."
+elena_folding_box_gift_2,"I reverse-engineered a civilian version from its spatial folding tech—this Simple Spatial Folding Box is for you! No password needed, with a 4x4 preservation grid that keeps food fresh."
 fraud_refuse_reply,Refusing to pay?! Just you wait—by tomorrow the whole street will know you peddle fake labels!
 fraud_refuse_reply_no_ban,Refusing to pay?! Just you wait—I'm going to tell the whole street what a crooked shop you run!
 fraud_confront_1,You crooked shopkeeper—you still have the nerve to open for business?!
@@ -789,27 +789,38 @@ collector_missing_2,"Never mind, I'll browse the shop first and see if you have 
 collector_trade_accept_2,"Mm, lovely condition! This will look striking in my living room."
 collector_trade_done_2,That's enough for today. I'll drop by again to see what new Leyline Ruins pieces you've acquired.
 collector_trade_wrong_2,I have no interest in cold hunks of metal—I only buy old-world collectibles from Leyline Ruins.
-folding_youth_1,"Hello, shopkeeper! I heard your shop received our family's long-stolen ""Ancient Spatial Folding Box""—thank goodness!"
-folding_youth_2,"I brought the passphrase too—see, that gilded filigree along the lid is our family crest... uh, inside is probably just a simple single compartment, right? Anyway, please hand it over!"
-folding_youth_choice_give,Hand the Folding Box over to this polite young man
+folding_youth_1,"Sniff... hello, shopkeeper! I heard your shop received our family's lost ""Ancient Spatial Folding Box""—please, have mercy and give it back to me..."
+folding_youth_2,"I even copied down the passcode and brought it with me—that sparkly trim around the lid is our family mark... Inside is probably just a little compartment for old clothes, right? Please don't sell it to anyone else..."
+folding_youth_choice_wait,Let me hear the other side first
+folding_youth_intro_wait,"I understand, shopkeeper, of course you need to be sure... Once you've thought it over, I'll come beg you again later."
+folding_youth_revisit,"Shopkeeper, have you made up your mind? That ""Ancient Spatial Folding Box""... please give it back to me soon, I'm so scared someone else will snatch it away..."
+folding_youth_choice_give,Hand the Folding Box over to this fragile girl
 folding_missing_box,"Huh, you don't have the Folding Box anymore? That's a real shame..."
-folding_youth_reveal_1,"(He takes the box, reads a string of passcodes from a cheat sheet, and the folding space clicks open—)"
-folding_youth_reveal_2,Haha! Eavesdropping on that passcode paid off! The old man really thought only he knew about the hidden compartment!
-folding_youth_reveal_3,"Here, a little ""thank-you gift""—a relic slapped with a ""Perfect"" label. Go have fun with it. I've got big business to attend to!"
+folding_youth_reveal_1,"Wonderful, thank you, shopkeeper! Let me try... click, it really opened!"
+folding_youth_reveal_2,"Phew, I didn't misremember the passcode Grandma taught me—thank you so much for keeping it safe for me."
+folding_youth_reveal_3,"Oh, here's a thank-you gift for you—it's a treasured heirloom passed down in my family, so please take good care of it! It's getting late, so I'll be heading off now~"
 folding_choice_keep,Let me hold onto it a bit longer to verify
-folding_youth_keep_reply,"Ah, being cautious is only natural... I'll come visit you again another day."
-folding_youth_bad_1,"Yo, old shopkeeper, making a killing lately? Thanks to that Spatial Folding Box, I'm now the hottest smuggling tycoon in the Upper District!"
-folding_youth_bad_2,"Fun fact for you: since that box's smuggling channel only recognizes the old noble's family seal, the higher-ups suspected him of colluding with me and exiled him to the Lower District! My boys squeezed him dry down there—he's already kicked the bucket."
-folding_youth_bad_3,"I'm in a great mood today. Put out your priciest smokes, booze, and rarities—I'm buying it all!"
-folding_youth_bad_repeat,"Old shopkeeper, bring out the finest smokes, booze, and valuables—money's no object!"
-folding_youth_trade_accept,"Hahaha, now this has style. Sold!"
-folding_youth_trade_done,That's my haul for today. I'll be back to clean you out again!
+folding_youth_keep_reply,"Mmm... being cautious is only right... I'll come visit you again a bit later."
+folding_officer_1,"Excuse me, shopkeeper. We've got a tricky character in the Lower District lately—we're looking for a frail, pitiful-looking Lower District girl. Have you seen her?"
+folding_officer_2,"Don't let her face fool you—she's now the biggest smuggler in the Lower District! Word is she got her hands on a folding box that hides contraband right past checkpoints, and took over the whole black-market route in just a few days."
+folding_officer_3,"Witnesses say that folding box clearly bears the crest of an Upper District family! Higher-ups now suspect that family of colluding with her and are preparing to exile and prosecute them. If you spot her or receive any suspicious goods, report it immediately."
+folding_officer_choice_deny,"Never seen her, I only run an honest shop here"
+folding_officer_reply_deny,"Alright, just asking around. That girl's slick as an eel—keep your guard up."
+folding_officer_choice_vague,A girl like that might have passed by a few days ago...
+folding_officer_reply_vague,"Oh? So she really has been operating around here. Thanks, shopkeeper—I'll head out and set up surveillance with that lead."
+folding_youth_bad_1,"Yo, old shopkeeper, making a killing lately? Thanks to your Spatial Folding Box, I'm now the hottest smuggling queenpin on this whole block!"
+folding_youth_bad_2,"Here's a fun tidbit for you: the higher-ups suspected some Upper District family of colluding with me and exiled that haughty lady straight to the Lower District. My crew squeezed her out of every last option a few days ago—she's already croaked."
+folding_youth_bad_3,"By the way, how's that ""heirloom"" I left you working out? Hahaha, I just dropped by to see how gullible you are—can't be bothered buying anything from this dump. Bye-bye~"
+folding_youth_bad_choice,...(Watch her leave in silence)
 folding_noble_1,"Cut the chatter! Hand over my family's ""Ancient Spatial Folding Box""!"
-folding_noble_2,"Don't lump me in with that smiling crook outside—on the third hidden latch at the inner left corner there's a scratch my grandfather chipped, and a half black wax seal pressed under the lining. No outsider could know that!"
-folding_noble_choice_give,Return the Folding Box to this noble
+folding_noble_2,"On the third hidden latch at the inner left corner there's a scratch my grandfather chipped years ago, and a half black wax seal pressed under the lining—nobody but me could possibly know that!"
+folding_noble_choice_wait,I've made a note of that
+folding_noble_intro_wait,"Hmph, being cautious isn't a bad thing—saves you from falling for some stray's tall tales. Once you've checked it out, I'll be back to claim it."
+folding_noble_revisit,"Well, have you made up your mind? My family's ""Ancient Spatial Folding Box""—are you handing it over today or not?"
+folding_noble_choice_give,Return the Folding Box to this lady
 folding_noble_missing,...A step too late? Someone already took the box?! Damn it!
-folding_noble_good_1,"(He snatches the box roughly, yet his fingertips trace the scratch on the hidden latch with utmost care as he lets out a long sigh of relief.)"
-folding_noble_good_2,...At least you have some sense. I'll take this back—though that Elena girl from the Institute has been begging to study its spatial structure for a few days. I'll lend it to her and have her thank you for me!
+folding_noble_good_1,The scratch on the hidden latch is still intact... I'll admit you kept it in decent shape.
+folding_noble_good_2,"I'll take this back now. That Elena girl from the Institute has been pestering me to borrow it for a few days to study its spatial structure, so I'll lend it to her and have her thank you for me."
 folding_noble_keep_reply,"Hmph! It's locked tight—you can't open it anyway. When you come to your senses, I'll be back for it!"
 consign_invalid_target_leave,"Never mind, let's forget about that commissioned cut for now."
 consign_choice_deliver,"Deliver ""{0}"" on counter (Fee: {1})"
@@ -839,7 +850,7 @@ researcher_decline_1,"No worries, old-world parts like that are hard to come by 
 researcher_decline_2,Let me check if you have any other Froststar Ruins tech pieces on the counter.
 researcher_top_skip_1,"Alright, I'll hold onto these chips for you."
 researcher_top_skip_2,Let me know whenever you have the funds or need them.
-elena_folding_box_gift_1,"Oh! That short-tempered Upper District noble actually lent me the ""Ancient Spatial Folding Box"" you returned to him for free!"
+elena_folding_box_gift_1,"Oh! That super fiery Upper District lady actually lent me the ""Ancient Spatial Folding Box"" you returned to her for free!"
 sam_escaped_1,Boss! I'm back! Thanks a ton for covering for me with that officer last time.
 sam_escaped_2,"I dismantled and melted down all those chips with old Institute serial numbers out in the scrapyard, and pulled some strings to wipe the registry clean."
 sam_escaped_3,The heat's completely off now—the inspection squad closed the case and pulled out!
@@ -860,31 +871,34 @@ sam_unlock_success_2,I've also laid out the counterfeit chips on your counter—
 sam_skip_reply_1,"Fair enough, no hard feelings. No rush on the gear."
 officer_greet_1,Routine inspection. We're tracking down a batch of leaked old-world encrypted chips.
 officer_greet_2,"A suspect named Sam Gao was seen near here recently. Shopkeeper, have you seen him?"
-hawk_act1_1,Wait... shopkeeper! That strange clay doll in your showcase—can I take a closer look?
-hawk_act1_2,"(With trembling hands, he pulls out a faded metal badge and presses it against the carvings on the doll's base—the grooves match perfectly.)"
-hawk_act1_3,"No way... My great-grandfather used to live in the Upper District! When he caught the mine owner smuggling, he was framed using this ""Ancient Scapegoat Doll,"" and our whole family was banished to mine in the depths ever since!"
-hawk_act1_choice_a,Take it and smash it yourself to break the curse
-hawk_act1_reply_a1,"(Hawk takes the doll, draws a deep breath, and hurls it onto the anvil beside the counter—with a sharp crack, the dark-red runes on the base fade instantly.)"
-hawk_act1_reply_a2,"Thank you, shopkeeper! I'll never forget this debt. Once I settle old scores down in the mines, I'll come back to repay you!"
-hawk_act1_choice_b,"Since it means so much to you, {0} Credits and it's yours"
-hawk_act1_reply_b1,"...Deal. Here's {0} Credits—even if it cleans me out, I'll pay it."
-hawk_act1_reply_b2,"With this gone, the Hawk family's old debt is finally settled. We're square now."
-hawk_act1_choice_c,Not for sale—I want to keep displaying it in the showcase
-hawk_act1_reply_c,"...Alright, it's your shop, I can't force you. Though leaving it out in plain sight is bound to attract those curiosity-obsessed Upper District collectors sooner or later."
-hawk_act2_1,"Long time no see, shopkeeper! Check out my new work gear—ever since I smashed that Scapegoat Doll, even the old mine shaft that had been collapsed for ten years miraculously cleared open!"
-hawk_act2_2,"I teamed up with some old buddies to form the ""Relic Mining Co.,"" specializing in excavating deep-layer sealed earth and ice blocks!"
-hawk_act2_3,"From now on I'll regularly drop off sealed blocks on your counter, and buy cut relics from your shop at high prices. Here's today's batch!"
-hawk_trade_accept,Great condition! Our company showroom needs relics just like this!
-hawk_trade_done,That's all I'm buying today. I'll bring freshly dug sealed blocks next time!
-hawk_trade_wrong,Our mining company only buys old-world relics—nothing else.
-hawk_act3_greet,"Shopkeeper, Relic Mining Co.'s latest batch of sealed blocks is on your counter! Let me also pick out a few relics from your shop."
-curio_act1_1,"Tsk-tsk, word is you've got an ""Ancient Scapegoat Doll"" bearing an old-world curse seal in your showcase?"
-curio_act1_2,"I've got a taste for curios with grim legends. Here's a solid offer—{0} Credits, cash on the barrel."
+hawk_act1_1,"Whoa... sorry, sorry! I just tripped over your doorway—I didn't crack your floor, did I, boss?"
+hawk_act1_2,"Huh? Why did this scrap of metal that fell out of my pocket stick right onto the base of that clay doll in your showcase... The grooves match completely?"
+hawk_act1_3,"Dad told me Great-grandpa stumbled onto a smuggling ring in the Upper District and got framed by this thing, so our family's been cursed with bad luck ever since..."
+hawk_act1_4,"Grandpa slipped down a mine shaft, Dad snapped his ladle right in the noodle pot, and I can't even walk down the street without bumping into doorframes."
+hawk_act1_choice_a,Go ahead—take it and smash it hard to break the curse
+hawk_act1_reply_a1,"R-really, I can smash it? Then I won't hold back—take this!"
+hawk_act1_reply_a2,"Huh, the red glow on the base faded, and that sign wobbling overhead stopped shaking too... Thank you, boss! I'll definitely come back in a few days to repay you!"
+hawk_act1_choice_c,Not yet—I want to keep displaying it in the showcase
+hawk_act1_reply_c,"Mmm... I see. It's a bit of a shame, but it belongs to you, boss... I'll head off then—hope I don't walk into the door on my way out."
+hawk_act2_1,"Good morning, boss! Look, look—all the band-aids on my face are gone!"
+hawk_act2_2,"Right after smashing that doll, I found loose credits on the street, my glitchy mining lamp stopped flickering, and everyone calls me the Lower District's Lucky Koi now!"
+hawk_act2_3,"I've made up my mind—I'll drop by every few days to buy up all the unsellable damaged pieces, low-tier scrap, and counterfeits off your hands! Who knows, maybe they'll turn valuable just from me holding onto them!"
+hawk_trade_accept,"Hehe, it looks all beat up, but it feels warm to the touch—it's definitely going to turn lucky!"
+hawk_trade_done,"I'll carry these back now—hope good luck stays with you every day too, boss!"
+hawk_trade_wrong,"Mmm... this is way too shiny and normal! I only buy damaged pieces, low-tier scrap, or counterfeits."
+hawk_act3_greet,"Boss! I walked all the way here without tripping once today! Got any unlucky damaged pieces, scrap, or counterfeits in the shop?"
+milu_lucky_bonus_feature,Lucky Koi Premium
+milu_egg_earth_rings,"Whoa—your ""Ten Leyline Rings"" are practically glowing gold! My great-grandpa's old journal mentioned them as the Leyline Temple's supreme mining relic—I can feel the good luck radiating right across the counter!"
+milu_egg_mining_horn,"Ooh, is that the ""Golden Mining Horn""?! Old miners used to brag that hearing its blast led straight to rich veins—I never thought I'd see the real thing in your shop, that's amazing!"
+milu_broker_hint_ice,"By the way, shopkeeper, my right eyelid gave a crisp, sparkly little twitch today—if you're thinking of dialing 9808 for the Froststar cutting session, your luck might be pretty hot!"
+milu_broker_hint_earth,"By the way, shopkeeper, I caught the warmest earthy scent walking past the alley—if you're thinking of dialing 9808 for the Leyline cutting session, it feels like a great time to try your luck!"
+curio_act1_1,"Tsk tsk, word is you've got an ""Ancient Scapegoat Doll"" with an old-world curse seal displayed in your showcase?"
+curio_act1_2,"I have a taste for curios with ominous legends. Honest offer—{0} Credits, and I'll take it straight off your hands."
 curio_choice_sell,"Deal, {0} Credits and it's yours"
 curio_missing,Huh? It's not in the showcase anymore? Guess I wasted a trip.
-curio_sold_reply,Decisive! This doll will look splendid in my private vault.
+curio_sold_reply,Decisive! This doll will fit right into my private vault display case.
 curio_choice_keep,Let me hold onto it a few more days
-curio_keep_reply,"Heh, suit yourself. As long as it's still in the showcase, I'll check back in a few days."
+curio_keep_reply,"Heh, suit yourself. As long as it's still sitting in your showcase, I'll come ask again in a few days."
 pager_sam_betrayed,Betrayed
 pager_sam_protected,Protected
 pager_sam_none,Undecided

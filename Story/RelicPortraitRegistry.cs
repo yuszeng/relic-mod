@@ -31,6 +31,11 @@ namespace RelicArchive.Story
         public const string SylvieRubySoul = "relic_npc_sylvie_ruby";
         public const string RubyNormal = "relic_npc_ruby";
         public const string RubySylvieSoul = "relic_npc_ruby_sylvie";
+        public const string MiluUnlucky = "relic_npc_milu_unlucky";
+        public const string MiluLucky = "relic_npc_milu_lucky";
+        public const string FoldingGirl = "relic_npc_folding_girl";
+        public const string FoldingGirlRich = "relic_npc_folding_girl_rich";
+        public const string FoldingNoble = "relic_npc_folding_noble";
 
         private static readonly string[] AllKeys =
         {
@@ -54,6 +59,11 @@ namespace RelicArchive.Story
             SylvieRubySoul,
             RubyNormal,
             RubySylvieSoul,
+            MiluUnlucky,
+            MiluLucky,
+            FoldingGirl,
+            FoldingGirlRich,
+            FoldingNoble,
         };
 
         public static void EnsureRegistered()
