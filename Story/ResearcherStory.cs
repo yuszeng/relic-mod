@@ -321,7 +321,8 @@ namespace RelicArchive.Story
                         || RelicQuestState.GetResearcherStage() < 3
                         || RelicQuestState.IsBatteryPackerUnlocked()
                         || RelicQuestState.IsResearcherPackerReady()
-                        || !RelicStateHelper.IsAuthentic(soldItem))
+                        || !RelicStateHelper.IsAuthentic(soldItem)
+                        || !RelicConsumableTargetHelper.IsFullChargesIfConsumable(soldItem))
                     {
                         return;
                     }

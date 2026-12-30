@@ -98,11 +98,17 @@ namespace RelicArchive.Items
 
             int total = RelicCatalog.Relics.Count;
             int unlockedCount = RelicCollectionTracker.CountUnlocked(RelicCatalog.Relics);
-            int specialTotal = 4;
+            int specialTotal = 10;
             int specialUnlocked = (RelicCollectionTracker.IsUnlocked(RelicItemIds.ChargerMachine) ? 1 : 0)
                 + (RelicCollectionTracker.IsUnlocked(RelicItemIds.FurnaceMachine) ? 1 : 0)
                 + (RelicCollectionTracker.IsUnlocked(RelicItemIds.BatteryPackerMachine) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.LeylineInfuserMachine) ? 1 : 0);
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.LeylineInfuserMachine) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.IceCouplerHalf) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.EarthDynastyPedestal) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.HeteroRechargerMachine) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.IceOverloadTeslaTube) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.EarthWeakPhoenixFlame) ? 1 : 0)
+                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.NirvanaThunderCore) ? 1 : 0);
 
             data.pages.Clear();
             if (coverPage != null)
@@ -122,6 +128,12 @@ namespace RelicArchive.Items
             {
                 ApplyPageSilhouetteState(specialPage);
                 data.pages.Add(specialPage);
+            }
+
+            PaperPageData heteroPage = BuildHeteroPage();
+            if (heteroPage != null)
+            {
+                data.pages.Add(heteroPage);
             }
         }
 
@@ -521,6 +533,92 @@ namespace RelicArchive.Items
             }
         }
 
+        private static PaperPageData BuildHeteroPage()
+        {
+            string[] ids =
+            {
+                RelicItemIds.IceCouplerHalf,
+                RelicItemIds.EarthDynastyPedestal,
+                RelicItemIds.HeteroRechargerMachine,
+                RelicItemIds.IceOverloadTeslaTube,
+                RelicItemIds.EarthWeakPhoenixFlame,
+                RelicItemIds.NirvanaThunderCore,
+            };
+
+            string headerText = LocUtil.Get("enc_hetero_header");
+            var page = new PaperPageData
+            {
+                name = headerText,
+                elements = new List<PaperElementData>()
+            };
+
+            page.elements.Add(new PaperElementData
+            {
+                x = 23f,
+                y = 30f,
+                w = 268f,
+                h = 22f,
+                autoHeight = false,
+                fontSize = 15f,
+                align = "left",
+                style = "header",
+                text = headerText
+            });
+
+            for (int i = 0; i < ids.Length; i++)
+            {
+                string id = ids[i];
+                bool unlocked = RelicCollectionTracker.IsUnlocked(id);
+                float yOffset = i * 50f;
+
+                page.elements.Add(new PaperElementData
+                {
+                    type = "image",
+                    x = 23f,
+                    y = 60f + yOffset,
+                    w = 34f,
+                    h = 34f,
+                    sprite = SpritePrefix + id,
+                    fit = "fit",
+                    silhouette = !unlocked
+                });
+
+                string titleText = unlocked
+                    ? LocUtil.Get($"item_{id}_name", id)
+                    : LocUtil.Get("encyclopedia_locked_title");
+                string descText = unlocked
+                    ? LocUtil.Get($"enc_{id}_desc", string.Empty)
+                    : LocUtil.Get("enc_hetero_locked_desc");
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 64f,
+                    y = 58f + yOffset,
+                    w = 227f,
+                    h = 15f,
+                    autoHeight = false,
+                    fontSize = 10f,
+                    align = "left",
+                    style = "subheader",
+                    text = titleText
+                });
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 64f,
+                    y = 73f + yOffset,
+                    w = 227f,
+                    h = 32f,
+                    autoHeight = false,
+                    fontSize = 7.6f,
+                    align = "left",
+                    text = descText
+                });
+            }
+
+            return page;
+        }
+
         private static bool IsCollectibleSprite(string spriteId)
         {
             if (string.IsNullOrEmpty(spriteId))
@@ -528,6 +626,7 @@ namespace RelicArchive.Items
                 return false;
             }
             return RelicCatalog.TryGetRelic(spriteId, out _)
+                || HeteroRelicSystem.IsHeteroItem(spriteId)
                 || spriteId == RelicItemIds.ChargerMachine
                 || spriteId == RelicItemIds.FurnaceMachine
                 || spriteId == RelicItemIds.BatteryPackerMachine

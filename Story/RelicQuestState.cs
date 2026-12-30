@@ -191,7 +191,7 @@ namespace RelicArchive.Story
             {
                 foreach (GameItem item in allItems)
                 {
-                    if (item != null && item.identifier == targetId && RelicStateHelper.IsAuthentic(item))
+                    if (item != null && item.identifier == targetId && RelicStateHelper.IsAuthentic(item) && RelicConsumableTargetHelper.IsFullChargesIfConsumable(item))
                     {
                         return item;
                     }

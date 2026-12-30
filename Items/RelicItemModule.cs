@@ -40,6 +40,7 @@ namespace RelicArchive.Items
             directory.Add(RelicItemIds.CompactedElecComp, RelicCompactorHelper.CreateCompactedElecComp);
             directory.Add(RelicItemIds.CompactedMetalPart, RelicCompactorHelper.CreateCompactedMetalPart);
             directory.Add(RelicItemIds.ProgrammableRelicChip, RelicProgrammableChipHelper.Create);
+            HeteroRelicSystem.RegisterItems(directory);
         }
 
         public void OnEnable()
@@ -55,6 +56,7 @@ namespace RelicArchive.Items
                 RelicAmmoPressHelper.InstallPatches(harmony);
                 RelicHusbandryHelper.InstallPatches(harmony);
                 RelicEncyclopediaService.InstallPatches(harmony);
+                HeteroRelicSystem.InstallPatches(harmony);
                 var mechMethod = AccessTools.Method(typeof(LocHelper), nameof(LocHelper.GetLocalizedMechanic), new[] { typeof(string), typeof(object[]) });
                 if (mechMethod != null)
                 {
@@ -90,6 +92,11 @@ namespace RelicArchive.Items
                     RelicStateHelper.NormalizeSavedRelic(item);
                     RelicHusbandryHelper.SyncLoadedMutantRat(item);
                     RelicCompactorHelper.NormalizeSavedPack(item);
+                    if (HeteroRelicSystem.IsNirvanaCore(item))
+                    {
+                        HeteroRelicSystem.SyncCoreStateAndSprite(item);
+                    }
+                    RelicConsumableTargetHelper.SyncDepletedVisual(item);
                 }
             }
             var parked = HiddenStashHelper.GetParkedItems();
@@ -101,6 +108,11 @@ namespace RelicArchive.Items
                     RelicStateHelper.NormalizeSavedRelic(item);
                     RelicHusbandryHelper.SyncLoadedMutantRat(item);
                     RelicCompactorHelper.NormalizeSavedPack(item);
+                    if (HeteroRelicSystem.IsNirvanaCore(item))
+                    {
+                        HeteroRelicSystem.SyncCoreStateAndSprite(item);
+                    }
+                    RelicConsumableTargetHelper.SyncDepletedVisual(item);
                 }
             }
         }
@@ -109,6 +121,19 @@ namespace RelicArchive.Items
         {
             if (item == null || string.IsNullOrEmpty(item.identifier))
             {
+                return;
+            }
+            if (item.identifier == RelicItemIds.NirvanaThunderCore)
+            {
+                string desiredKey = HeteroRelicSystem.IsCoreDepleted(item)
+                    ? HeteroRelicSystem.CoreSpriteDepleted
+                    : HeteroRelicSystem.CoreSpriteFull;
+                if (item.useSpriteFromMod
+                    && (item.spriteAtlasPath != ModContext.ModId || item.spritePath != desiredKey)
+                    && ModContext.TryGetModSprite(desiredKey, out _))
+                {
+                    item.SetSpriteAndShapeFromMod(ModContext.ModId, desiredKey);
+                }
                 return;
             }
             if (item.useSpriteFromMod
@@ -188,15 +213,21 @@ namespace RelicArchive.Items
 
             if (def.Id == RelicItemIds.IceFrozenFruit)
             {
+                RelicConsumableTargetHelper.InitCharges(item, 1);
                 item.mayActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeFrozenFruit(curItem, curInv);
             }
             else if (def.Id == RelicItemIds.IceNeuralOverclockPowder)
             {
+                RelicConsumableTargetHelper.InitCharges(item, 1);
                 item.mayActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeOverclockPowder(curItem, curInv);
+            }
+            else if (def.Id == RelicItemIds.IceGrowthSyringe)
+            {
+                RelicConsumableTargetHelper.InitCharges(item, 1);
             }
             else if (def.Id == RelicItemIds.EarthLeylineCompass
                 || def.Id == RelicItemIds.EarthIllusionOintment
@@ -224,10 +255,14 @@ namespace RelicArchive.Items
             {
                 return;
             }
+            if (RelicConsumableTargetHelper.GetRemainingCharges(item, 1) <= 0)
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                return;
+            }
 
             bool isAuthentic = RelicStateHelper.IsAuthentic(item);
-            inventory?.Expel(item);
-            item.Destroy();
+            RelicConsumableTargetHelper.ConsumeCharge(item, 1);
 
             if (isAuthentic)
             {
@@ -256,6 +291,11 @@ namespace RelicArchive.Items
             {
                 return;
             }
+            if (RelicConsumableTargetHelper.GetRemainingCharges(item, 1) <= 0)
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                return;
+            }
 
             const string LastDayKey = "overclock_powder_last_day";
             int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
@@ -266,8 +306,7 @@ namespace RelicArchive.Items
             }
 
             bool isAuthentic = RelicStateHelper.IsAuthentic(item);
-            inventory?.Expel(item);
-            item.Destroy();
+            RelicConsumableTargetHelper.ConsumeCharge(item, 1);
 
             if (isAuthentic)
             {
@@ -293,6 +332,21 @@ namespace RelicArchive.Items
 
             if (TryAppendMachineUpgradeTooltip(builder, item))
             {
+                return;
+            }
+
+            if (HeteroRelicSystem.IsNirvanaCore(item))
+            {
+                HeteroRelicSystem.AppendCoreTooltip(builder, item);
+                return;
+            }
+
+            if (item.identifier == RelicItemIds.IceCouplerHalf
+                || item.identifier == RelicItemIds.EarthDynastyPedestal
+                || item.identifier == RelicItemIds.IceOverloadTeslaTube
+                || item.identifier == RelicItemIds.EarthWeakPhoenixFlame)
+            {
+                HeteroRelicSystem.AppendPartTooltip(builder, item);
                 return;
             }
 
@@ -441,10 +495,12 @@ namespace RelicArchive.Items
                 }
                 else if (relic.Id == RelicItemIds.IceFrozenFruit)
                 {
+                    AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_frozen_fruit"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceNeuralOverclockPowder)
                 {
+                    AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_overclock_powder"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthLeylineCompass)
@@ -492,6 +548,7 @@ namespace RelicArchive.Items
                 }
                 else if (relic.Id == RelicItemIds.IceGrowthSyringe)
                 {
+                    AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_growth_syringe"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceQuantumDataCore)
@@ -704,6 +761,14 @@ namespace RelicArchive.Items
         {
             int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(item, RelicStateHelper.GetQuality(item));
             int charges = RelicConsumableTargetHelper.GetRemainingCharges(item, maxCharges);
+            if (charges <= 0)
+            {
+                builder.Add(LocHelper.GetLocalizedMechanic("mech_use_count_use_left"), RenderHandler.ColorPalette.LightRed);
+                builder.AddProgressBar(0f, 10, RenderHandler.ColorPalette.LightRed, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+                builder.AddLine(LocUtil.Format("tt_consumable_depleted", null, maxCharges), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
+                builder.AddLine(LocUtil.Get("tt_consumable_depleted_hint"), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+                return;
+            }
             builder.Add(LocHelper.GetLocalizedMechanic("mech_use_count_use_left"), RenderHandler.ColorPalette.LightCyan);
             builder.AddProgressBar((float)charges / maxCharges, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
             builder.AddLine($"({charges}/{maxCharges})", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);

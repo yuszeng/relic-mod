@@ -152,7 +152,7 @@ namespace RelicArchive.Domain
             {
                 int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(item, effectiveQuality);
                 int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
-                item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
+                item.unitValue = RelicConsumableTargetHelper.ComputeValueForCharges(def, remaining, maxCharges);
             }
             long baseAgingVal = (long)clampedNights * GetAgingValuePerNight(def);
             long savedAgingVal = clampedNights > 0 && item.IsTag(TagAgingValue) ? Math.Max(0L, item.ReadTagInt(TagAgingValue)) : 0L;
@@ -431,12 +431,12 @@ namespace RelicArchive.Domain
             {
                 int maxCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(item, effectiveQuality);
                 int remaining = Math.Max(0, Math.Min(maxCharges, item.ReadTagInt(RelicItemIds.TagUseCharges)));
-                if (effectiveQuality == RelicQuality.Damaged && remaining >= maxCharges)
+                if (effectiveQuality == RelicQuality.Damaged && remaining >= maxCharges && maxCharges > 1)
                 {
                     remaining = Math.Max(1, maxCharges - 1);
                     item.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(remaining), skipValidate: true);
                 }
-                item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)remaining / maxCharges));
+                item.unitValue = RelicConsumableTargetHelper.ComputeValueForCharges(def, remaining, maxCharges);
             }
             int clampedNights = item.IsTag(RelicItemIds.TagUseCharges)
                 ? 0

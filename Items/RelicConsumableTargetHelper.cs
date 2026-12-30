@@ -52,6 +52,11 @@ namespace RelicArchive.Items
                 {
                     harmony.Patch(targetMethod, prefix: new HarmonyMethod(typeof(RelicConsumableTargetHelper), nameof(OnTargetPrefix)));
                 }
+                var validateMethod = AccessTools.Method(typeof(GameItemElement), nameof(GameItemElement.ValidateSelect), new[] { typeof(bool) });
+                if (validateMethod != null)
+                {
+                    harmony.Patch(validateMethod, postfix: new HarmonyMethod(typeof(RelicConsumableTargetHelper), nameof(ValidateSelectPostfix)));
+                }
             }
             catch (Exception ex)
             {
@@ -61,6 +66,12 @@ namespace RelicArchive.Items
 
         public static int GetMaxChargesForQuality(GameItem item, RelicQuality quality)
         {
+            if (item != null && (item.identifier == RelicItemIds.IceFrozenFruit
+                || item.identifier == RelicItemIds.IceNeuralOverclockPowder
+                || item.identifier == RelicItemIds.IceGrowthSyringe))
+            {
+                return 1;
+            }
             if (item != null && item.identifier == RelicItemIds.EarthLeylineGunpowder)
             {
                 switch (quality)
@@ -98,7 +109,77 @@ namespace RelicArchive.Items
 
         public static int GetDefaultCharges(GameItem item)
         {
+            if (item != null && (item.identifier == RelicItemIds.IceFrozenFruit
+                || item.identifier == RelicItemIds.IceNeuralOverclockPowder
+                || item.identifier == RelicItemIds.IceGrowthSyringe))
+            {
+                return 1;
+            }
             return item != null && item.identifier == RelicItemIds.IceBatteryJuice ? 2 : DefaultCharges;
+        }
+
+        public static bool IsRechargeableConsumable(GameItem item)
+        {
+            if (item == null || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
+            {
+                return false;
+            }
+            return def.Role == RelicRole.Consumable || item.IsTag(RelicItemIds.TagUseCharges);
+        }
+
+        public static bool IsFullChargesIfConsumable(GameItem item)
+        {
+            if (item == null || !IsRechargeableConsumable(item))
+            {
+                return true;
+            }
+            int maxCharges = GetMaxChargesForQuality(item, RelicStateHelper.GetQuality(item));
+            int curCharges = GetRemainingCharges(item, maxCharges);
+            return curCharges >= maxCharges;
+        }
+
+        public static long ComputeValueForCharges(RelicDefinition def, int remaining, int maxCharges)
+        {
+            if (def == null)
+            {
+                return 1L;
+            }
+            if (remaining <= 0)
+            {
+                return Math.Max(1L, (long)Math.Round(def.BaseValue * (RelicBalance.ConsumableDepletedValuePct / 100.0), MidpointRounding.AwayFromZero));
+            }
+            if (maxCharges <= 0)
+            {
+                return def.BaseValue;
+            }
+            int clamped = Math.Min(maxCharges, remaining);
+            return Math.Max(1L, (long)Math.Round(def.BaseValue * (double)clamped / maxCharges, MidpointRounding.AwayFromZero));
+        }
+
+        private static readonly Color DepletedTint = new Color(0.52f, 0.52f, 0.55f, 0.86f);
+
+        public static void SyncDepletedVisual(GameItem item)
+        {
+            if (item is GameItemElement element && element.background != null && element.background.image != null)
+            {
+                if (item.IsTag(RelicItemIds.TagUseCharges) && GetRemainingCharges(item) <= 0)
+                {
+                    element.background.image.color = DepletedTint;
+                }
+                else if (element.background.image.color == DepletedTint)
+                {
+                    element.background.image.color = Color.white;
+                }
+            }
+        }
+
+        private static void ValidateSelectPostfix(GameItemElement __instance)
+        {
+            if (__instance == null || !__instance.IsTag(RelicItemIds.TagUseCharges))
+            {
+                return;
+            }
+            SyncDepletedVisual(__instance);
         }
 
         public static int GetRemainingCharges(GameItem item, int defaultCharges = -1)
@@ -210,6 +291,7 @@ namespace RelicArchive.Items
             return IsGrowthSyringe(syringe)
                 && GeneralHelper.IsItemOwned(syringe)
                 && RelicStateHelper.IsAuthentic(syringe)
+                && GetRemainingCharges(syringe, 1) > 0
                 && target != null
                 && GeneralHelper.IsItemOwned(target)
                 && target.IsTag("ANIMAL_ITEM_TAG")
@@ -285,6 +367,11 @@ namespace RelicArchive.Items
         {
             if (IsCompass(__instance) && RelicStateHelper.IsSealedBlock(targetItem))
             {
+                if (GetRemainingCharges(__instance) <= 0)
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                    return false;
+                }
                 if (!CanUseCompassOn(__instance, targetItem))
                 {
                     return false;
@@ -295,6 +382,12 @@ namespace RelicArchive.Items
                 ConsumeCharge(__instance);
                 AudioManager.Instance?.Play3("repair");
                 StoreUIManager.Instance?.Notify(LocUtil.Get("msg_leyline_compass_applied"));
+                return false;
+            }
+
+            if (IsOintment(__instance) && targetItem != null && IsOintment(__instance) && GetRemainingCharges(__instance) <= 0)
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
                 return false;
             }
 
@@ -346,6 +439,11 @@ namespace RelicArchive.Items
 
             if (IsCryoCatalyst(__instance) && targetItem != null && targetItem.IsTag("LIQUID_CONTAINER_TAG"))
             {
+                if (GetRemainingCharges(__instance) <= 0)
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                    return false;
+                }
                 if (!CanUseCryoCatalystOn(__instance, targetItem))
                 {
                     return false;
@@ -366,20 +464,29 @@ namespace RelicArchive.Items
 
             if (IsGrowthSyringe(__instance) && targetItem != null && targetItem.IsTag("ANIMAL_ITEM_TAG"))
             {
+                if (GetRemainingCharges(__instance, 1) <= 0)
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                    return false;
+                }
                 if (!CanUseGrowthSyringeOn(__instance, targetItem))
                 {
                     return false;
                 }
 
                 RelicQuality syringeQuality = RelicStateHelper.GetQuality(__instance);
-                __instance.parentInventory?.Expel(__instance);
-                __instance.Destroy();
+                ConsumeCharge(__instance, 1);
                 RelicHusbandryHelper.InjectGrowthSyringe(targetItem, syringeQuality);
                 return false;
             }
 
             if (IsBatteryJuice(__instance) && targetItem != null && targetItem.identifier == RelicItemIds.RepairedEnergyCell)
             {
+                if (GetRemainingCharges(__instance, 2) <= 0)
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                    return false;
+                }
                 if (!CanUseBatteryJuiceOn(__instance, targetItem))
                 {
                     return false;
@@ -417,6 +524,11 @@ namespace RelicArchive.Items
 
             if (IsAgingSand(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem))
             {
+                if (GetRemainingCharges(__instance) <= 0)
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                    return false;
+                }
                 if (!CanUseAgingSandOn(__instance, targetItem))
                 {
                     return false;
@@ -492,23 +604,19 @@ namespace RelicArchive.Items
         internal static void ConsumeCharge(GameItem item, int defaultCharges = -1)
         {
             int fallback = defaultCharges > 0 ? defaultCharges : GetDefaultCharges(item);
-            int next = GetRemainingCharges(item, fallback) - 1;
-            if (next <= 0)
-            {
-                item.parentInventory?.Expel(item);
-                item.Destroy();
-                return;
-            }
+            int next = Math.Max(0, GetRemainingCharges(item, fallback) - 1);
             item.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(next), skipValidate: true);
             if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {
                 int maxForQuality = GetMaxChargesForQuality(item, RelicStateHelper.GetQuality(item));
-                if (maxForQuality > 0)
-                {
-                    item.unitValue = Math.Max(1L, (long)Math.Round(def.BaseValue * (double)next / maxForQuality));
-                }
+                item.unitValue = ComputeValueForCharges(def, next, maxForQuality);
             }
             item.SyncModifiedState();
+            SyncDepletedVisual(item);
+            if (next <= 0)
+            {
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+            }
         }
     }
 }

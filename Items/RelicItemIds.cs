@@ -40,6 +40,9 @@ namespace RelicArchive.Items
         public const string TagCompactedRelicTargetId = "RELIC_COMPACTED_PACK_TARGET_STRING";
         public const string TagRelicScanned = "RELIC_SCANNED_TAG";
         public const string TagFakeCraftQuality = "RELIC_FAKE_CRAFT_QUALITY";
+        public const string TagNirvanaDepleted = "RELIC_NIRVANA_DEPLETED_TAG";
+        public const string TagNirvanaChargeDays = "RELIC_NIRVANA_CHARGE_DAYS_INT";
+        public const string TagNirvanaTargetDays = "RELIC_NIRVANA_TARGET_DAYS_INT";
 
         // ---- 遗物压缩耗材包 ----
         public const string CompactedElecComp = "relic_compacted_elec_comp";
@@ -64,6 +67,14 @@ namespace RelicArchive.Items
         public const string FurnaceMachine = "relic_furnace_machine";
         public const string BatteryPackerMachine = "relic_battery_packer_machine";
         public const string LeylineInfuserMachine = "relic_leyline_infuser_machine";
+        public const string HeteroRechargerMachine = "relic_hetero_recharger_machine";
+
+        // ---- 双文明拼接部件与核心 ----
+        public const string IceCouplerHalf = "relic_ice_coupler_half";
+        public const string EarthDynastyPedestal = "relic_earth_dynasty_pedestal";
+        public const string IceOverloadTeslaTube = "relic_ice_overload_tesla_tube";
+        public const string EarthWeakPhoenixFlame = "relic_earth_weak_phoenix_flame";
+        public const string NirvanaThunderCore = "relic_nirvana_thunder_core";
 
         // ---- 灯牌、鉴定仪、书籍与剧情道具 ----
         public const string RelicSign = "relic_sign";

@@ -93,7 +93,6 @@ namespace RelicArchive.Machines
 
             RefurbishEngine engine = new RefurbishEngine(machine, batterySlot, relicSlot, materialGrid, outputSlot, statusText);
             relicSlot.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
-            batterySlot.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             BindTargetSelector(machine, targetList, engine);
             restoreButton.SetCallback(engine.TryQueueRestore);
             cancelButton.SetCallback(engine.TryCancelRestore);
@@ -342,11 +341,12 @@ namespace RelicArchive.Machines
                     int bonus = Math.Max(0, nextMax - prevMax);
                     int updated = Math.Min(nextMax, curCharges + bonus);
                     relic.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(updated), skipValidate: true);
-                    if (updated < nextMax && nextMax > 0)
+                    if (updated < nextMax && nextMax > 0 && RelicCatalog.TryGetRelic(relic.identifier, out RelicDefinition refDef))
                     {
-                        relic.unitValue = Math.Max(1L, (long)Math.Round(relic.unitValue * (double)updated / nextMax));
+                        relic.unitValue = RelicConsumableTargetHelper.ComputeValueForCharges(refDef, updated, nextMax);
                     }
                     relic.SyncModifiedState();
+                    RelicConsumableTargetHelper.SyncDepletedVisual(relic);
                 }
                 RelicMachineCommon.PlaceInOutputOrInventory(outputSlot, relic);
                 if (relic.parentInventory == relicSlot)

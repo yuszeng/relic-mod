@@ -141,6 +141,42 @@ namespace RelicArchive.Core
                 default: rescuePct = 0; upgradePct = 0; return;
             }
         }
+        // ---- 消耗品空壳估值折算（%） ----
+        public const int ConsumableDepletedValuePct = 12;
+
+        // ---- 异构复能机与涅槃雷火核（双文明拼接系统） ----
+        public const int HeteroDropChanceGrade2Pct = 3;
+        public const int HeteroDropChanceGrade3Pct = 8;
+        public const int HeteroDropChanceGrade4Pct = 18;
+        public const int HeteroPityThreshold = 15;
+        public const int HeteroGrade4PityWeight = 2;
+
+        public const int HeteroNightPowerDraw = 6;
+        public const int HeteroCooldownLowMidDays = 3;
+        public const int HeteroCooldownHighDays = 4;
+        public const int HeteroCooldownTopDays = 6;
+
+        public static int GetHeteroDropChancePercent(SealedGrade grade)
+        {
+            switch (grade)
+            {
+                case SealedGrade.Grade2: return HeteroDropChanceGrade2Pct;
+                case SealedGrade.Grade3: return HeteroDropChanceGrade3Pct;
+                case SealedGrade.Grade4: return HeteroDropChanceGrade4Pct;
+                default: return 0;
+            }
+        }
+
+        public static int GetHeteroCooldownDays(RelicTier tier)
+        {
+            switch (tier)
+            {
+                case RelicTier.High: return HeteroCooldownHighDays;
+                case RelicTier.Top: return HeteroCooldownTopDays;
+                default: return HeteroCooldownLowMidDays;
+            }
+        }
+
         public static int RefurbishWork => 12;
         public static int PrinterPowerPer24Work => 8;
         public static int RestorationUnlockCost => 1200;

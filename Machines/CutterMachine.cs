@@ -61,7 +61,6 @@ namespace RelicArchive.Machines
 
             CutterEngine engine = new CutterEngine(machine, batterySlot, moduleGrid, materialGrid, outputGrid, statusText);
             materialGrid.mayInventoryRemoveItemFunc = (item, _) => !engine.IsLockedWorkingBlock(item);
-            batterySlot.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             moduleGrid.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, materialGrid, outputGrid);
             ModHook.OnGameLoadedLate += engine.RefreshStatus;
@@ -263,6 +262,9 @@ namespace RelicArchive.Machines
                 if (TrySpawnConsignedRelic(blockItem, level))
                 {
                 }
+                else if (TrySpawnHeteroPart(blockDef))
+                {
+                }
                 else if (TrySpawnUniqueSpecialRelic(blockDef))
                 {
                 }
@@ -339,6 +341,27 @@ namespace RelicArchive.Machines
             RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
             RelicCollectionTracker.MarkUnlocked(targetDef.Id);
             ModContext.Log?.Log($"Cutter opened consigned block -> {targetDef.Id} ({actualQuality}, damaged={damaged}).");
+            return true;
+        }
+
+        private bool TrySpawnHeteroPart(SealedBlockDefinition blockDef)
+        {
+            string partId = HeteroRelicSystem.TryRollHeteroDrop(blockDef);
+            if (string.IsNullOrEmpty(partId))
+            {
+                return false;
+            }
+            GameItem part = ItemSpawner.Spawn(partId);
+            if (part == null)
+            {
+                return false;
+            }
+            GeneralHelper.SetItemOwned(part, true);
+            RelicCollectionTracker.MarkUnlocked(partId);
+            RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, part);
+            string partName = LocUtil.Get($"item_{partId}_name", partId);
+            StoreUIManager.Instance?.Notify(LocUtil.Format("msg_hetero_part_dropped", null, partName));
+            ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {partId} (hetero special).");
             return true;
         }
 
@@ -680,16 +703,9 @@ namespace RelicArchive.Machines
             }
 
             GameItem battery = batterySlot?.childItem;
-            if (battery != null)
+            if (battery != null && GeneralHelper.IsItemLocked(battery))
             {
-                if (working)
-                {
-                    GeneralHelper.LockItem(battery);
-                }
-                else if (GeneralHelper.IsItemLocked(battery))
-                {
-                    GeneralHelper.UnlockItem(battery);
-                }
+                GeneralHelper.UnlockItem(battery);
             }
 
             if (materialGrid?.childItems == null)
