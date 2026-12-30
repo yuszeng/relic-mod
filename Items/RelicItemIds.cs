@@ -34,6 +34,7 @@ namespace RelicArchive.Items
         public const string TagMutantGood = "RELIC_MUTANT_GOOD";
         public const string TagMutantBad = "RELIC_MUTANT_BAD";
         public const string TagMutantGrowth = "RELIC_MUTANT_GROWTH_INT";
+        public const string TagMutantSpoiledDead = "RELIC_MUTANT_SPOILED_DEAD";
         public const string TagCompactedRelicPack = "RELIC_COMPACTED_PACK_TAG";
         public const string TagCompactedRelicCount = "RELIC_COMPACTED_PACK_COUNT_INT";
         public const string TagCompactedRelicTargetId = "RELIC_COMPACTED_PACK_TARGET_STRING";

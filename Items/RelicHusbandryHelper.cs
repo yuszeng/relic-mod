@@ -430,7 +430,8 @@ namespace RelicArchive.Items
                 }
             }
 
-            // 未吃够最低食量也未吞噬同类：当晚直接饿死并翻面
+            // 未吃够最低食量也未吞噬同类：当晚直接饿死并翻面（标记腐败死亡，屠宰不出肉）
+            item.EnableTag(RelicItemIds.TagMutantSpoiledDead, skipValidate: true);
             HusbandryHelper.OnAnimalDead(item);
             TryApplyMutantRatAppearance(item, allowRelocate: false);
             item.SyncModifiedState();
@@ -454,6 +455,7 @@ namespace RelicArchive.Items
                 item.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(nextOverdue), skipValidate: true);
                 if (nextOverdue >= target + MatureOverdueKillNights)
                 {
+                    item.EnableTag(RelicItemIds.TagMutantSpoiledDead, skipValidate: true);
                     HusbandryHelper.OnAnimalDead(item);
                     TryApplyMutantRatAppearance(item, allowRelocate: false);
                     item.SyncModifiedState();
@@ -507,7 +509,8 @@ namespace RelicArchive.Items
                 return true;
             }
 
-            if (IsMutantRat(gameItem) && HusbandryHelper.IsAnimalDead(gameItem))
+            // 仅饿死 / 成熟逾期衰竭死亡的腐败尸体不出肉；玩家用刀先杀后切时 ANIMAL_IS_DEAD_TAG 也会为 true，必须放行
+            if (IsMutantRat(gameItem) && gameItem.IsTag(RelicItemIds.TagMutantSpoiledDead))
             {
                 __result = new List<GameItem>();
                 return false;
@@ -579,7 +582,8 @@ namespace RelicArchive.Items
                 int raw = Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth));
                 int progress = Math.Min(GoodTargetNights, raw);
                 string line;
-                if (HusbandryHelper.IsAnimalDead(item))
+                bool isSpoiledDead = item.IsTag(RelicItemIds.TagMutantSpoiledDead);
+                if (isSpoiledDead)
                 {
                     line = LocUtil.Get("tt_mutant_dead_unusable");
                 }
@@ -592,14 +596,14 @@ namespace RelicArchive.Items
                 {
                     line = LocUtil.Format("tt_mutant_good_growing", null, progress, GoodTargetNights);
                 }
-                builder.AddLine(line, ignoreEmpty: true, HusbandryHelper.IsAnimalDead(item) ? RenderHandler.ColorPalette.LightRed : RenderHandler.ColorPalette.LightGreen);
+                builder.AddLine(line, ignoreEmpty: true, isSpoiledDead ? RenderHandler.ColorPalette.LightRed : RenderHandler.ColorPalette.LightGreen);
             }
             else if (item.IsTag(RelicItemIds.TagMutantBad))
             {
                 int raw = Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth));
                 int progress = Math.Min(BadTargetNights, raw);
                 string line;
-                if (HusbandryHelper.IsAnimalDead(item))
+                if (item.IsTag(RelicItemIds.TagMutantSpoiledDead))
                 {
                     line = LocUtil.Get("tt_mutant_dead_unusable");
                 }
