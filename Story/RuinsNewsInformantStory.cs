@@ -35,7 +35,7 @@ namespace RelicArchive.Story
             string name = LocHelper.GetLocalizedClientName("name_the_mentor");
             if (string.IsNullOrEmpty(name))
             {
-                name = LocUtil.Get("npc_relic_informant_name", "导师");
+                name = LocUtil.Get("npc_relic_informant_name");
             }
             StoreClient client = new StoreClient();
             client.identifier = ClientId;
@@ -49,10 +49,10 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("informant_news_1", "刚收到一条地下黑市都在传的大新闻，顺路过来给你透个底！"),
-                LocUtil.Get("informant_news_2", "勘探队最近在地下深处同时发现了两处大型旧时代遗迹——封存着高科技造物的「寒星遗迹」，还有埋藏着古老王朝秘宝的「地脉遗迹」。"),
-                LocUtil.Get("informant_news_3", "消息已经传开了，往后拾荒客和遗物挖掘师都会频繁带回大量封存冰块和封存土块，店里少不了这门生意。"),
-                LocUtil.Get("informant_news_4", "要是想把里面的遗物完好开出来，记得去王尔德的人脉面板解锁「遗物起步套组」，拿到第一台「遗物切开机」和「封块霓虹灯牌」就能正式开张了。"));
+                LocUtil.Get("informant_news_1"),
+                LocUtil.Get("informant_news_2"),
+                LocUtil.Get("informant_news_3"),
+                LocUtil.Get("informant_news_4"));
 
             RelicDialogueHelper.EndWithLeave(tail);
             client.AddBasicDialog();

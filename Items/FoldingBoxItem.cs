@@ -46,16 +46,12 @@ namespace RelicArchive.Items
         public static GameItem CreateAncientFoldingBox()
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.AncientFoldingBox}_name", "古代空间折叠匣"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.AncientFoldingBox}_name"));
 
             ModContext.ApplySpriteWithFallback(item, RelicItemIds.AncientFoldingBox, "Items/items_tool", "battery", 3, 2);
             item.SetShape(new GridShapeBuilder(3, 2).SetDataFill(3, 2, 1));
-            item.shortDescription = LocUtil.Get(
-                $"item_{RelicItemIds.AncientFoldingBox}_desc",
-                "通体由银灰折叠合金铸成的旧时代高维储物匣，表面铭刻着上层区某古老家族的族徽。当前处于声纹与密码双重锁定状态，无法开启。");
-            item.flavorText = LocUtil.Get(
-                $"item_{RelicItemIds.AncientFoldingBox}_flavor",
-                "匣盖缝隙间隐约透出冷冽的微光，似乎只有真正的失主才能念出开启密语。");
+            item.shortDescription = LocUtil.Get($"item_{RelicItemIds.AncientFoldingBox}_desc");
+            item.flavorText = LocUtil.Get($"item_{RelicItemIds.AncientFoldingBox}_flavor");
             item.unitValue = AncientBasePrice;
             item.SetGameItemType(RelicItemIds.TypeRelic);
             item.EnableTag(RelicItemIds.TagRelic);
@@ -66,9 +62,7 @@ namespace RelicArchive.Items
             item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
             item.onActivateSlotItemFunc = (curItem, _, __) =>
             {
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_folding_box_locked",
-                    "古代空间折叠匣处于加密锁定状态，需要原主人的密码或声纹才能打开。"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_folding_box_locked"));
             };
 
             item.SyncModifiedState();
@@ -79,19 +73,15 @@ namespace RelicArchive.Items
         {
             GameGridInventory innerGrid = new GameGridInventory(SimpleInnerW, SimpleInnerH);
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
-                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel", "折叠隐蔽空间 (6×6)"), innerGrid, "folding_box"));
+                MachineHelper.Panel(LocUtil.Get("simple_folding_box_panel"), innerGrid, "folding_box"));
 
             GameItem box = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.SimpleFoldingBox}_name", "简易空间折叠匣"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.SimpleFoldingBox}_name"));
 
             ModContext.ApplySpriteWithFallback(box, RelicItemIds.SimpleFoldingBox, "Items/items_tool", "battery", 3, 2);
             box.SetShape(new GridShapeBuilder(3, 2).SetDataFill(3, 2, 1));
-            box.shortDescription = LocUtil.Get(
-                $"item_{RelicItemIds.SimpleFoldingBox}_desc",
-                "艾琳娜根据古代空间折叠匣逆向研制的低配版民用复制品：仅占 3×2 格，却拥有 6×6 内部折叠储物空间，且放入其中的物品可躲避警官盘查。");
-            box.flavorText = LocUtil.Get(
-                $"item_{RelicItemIds.SimpleFoldingBox}_flavor",
-                "无需密码与声纹即可直接开启，哪怕是违禁品也能藏得严严实实。");
+            box.shortDescription = LocUtil.Get($"item_{RelicItemIds.SimpleFoldingBox}_desc");
+            box.flavorText = LocUtil.Get($"item_{RelicItemIds.SimpleFoldingBox}_flavor");
             box.unitValue = SimpleBasePrice;
             box.SetGameItemType("MACHINE");
             box.SetContentWindow(window);

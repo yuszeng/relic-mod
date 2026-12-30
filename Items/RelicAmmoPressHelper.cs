@@ -261,7 +261,7 @@ namespace RelicArchive.Items
                 item.AddItemFeature(feature);
             }
 
-            string display = LocUtil.Get("item_feature_leyline_charged_ammo", "地脉装药");
+            string display = LocUtil.Get("item_feature_leyline_charged_ammo");
             feature.isDisabled = false;
             feature.SetPublicDisplay(display);
             feature.SetActualDisplay(display);

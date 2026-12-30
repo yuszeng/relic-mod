@@ -65,9 +65,7 @@ namespace RelicArchive.Items
             return CreateCompactedPack(
                 RelicItemIds.CompactedElecComp,
                 RelicItemIds.IceElecComp,
-                "common_electronic_tray",
-                "古代电子组件整理盒",
-                "经零件整理盒归类的真品古代电子组件（上限 20 件）。可直接拖入损坏的古代能源电池、古代全能模组或切开机消耗 1 件，激活可取出 1 件，也可整盒出售。");
+                "common_electronic_tray");
         }
 
         public static GameItem CreateCompactedMetalPart()
@@ -75,25 +73,21 @@ namespace RelicArchive.Items
             return CreateCompactedPack(
                 RelicItemIds.CompactedMetalPart,
                 RelicItemIds.IceMetalPart,
-                "compacted_scrap_metal",
-                "古代精密金属零件压块",
-                "经废金属压块机压紧的真品古代精密金属零件（上限 20 件）。可直接拖入损坏的古代能源电池或古代全能模组消耗 1 件，激活可取出 1 件，也可整块出售。");
+                "compacted_scrap_metal");
         }
 
         private static GameItem CreateCompactedPack(
             string packId,
             string targetRelicId,
-            string fallbackSprite,
-            string defaultName,
-            string defaultDesc)
+            string fallbackSprite)
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{packId}_name", defaultName));
+                .SetName(LocUtil.Get($"item_{packId}_name"));
 
             ModContext.ApplySpriteWithFallback(item, packId, "Items/items_broken_machine", fallbackSprite, 3, 3);
             item.SetShape(new GridShapeBuilder(3, 3).SetDataFill(3, 3, 1));
-            item.shortDescription = LocUtil.Get($"item_{packId}_desc", defaultDesc);
-            item.flavorText = LocUtil.Get($"item_{packId}_flavor", "整齐封存的真品旧时代工业耗材。");
+            item.shortDescription = LocUtil.Get($"item_{packId}_desc");
+            item.flavorText = LocUtil.Get($"item_{packId}_flavor");
             item.SetGameItemType(RelicItemIds.TypeRelic);
             item.EnableTag(RelicItemIds.TagCompactedRelicPack);
             item.ModifyTag(RelicItemIds.TagCompactedRelicTargetId, t =>

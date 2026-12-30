@@ -51,7 +51,7 @@ namespace RelicArchive.Items
         public static GameItem CreateScanner()
         {
             GameItem scanner = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.RelicScanner}_name", "遗物光谱鉴定仪"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.RelicScanner}_name"));
 
             ModContext.ApplySpriteWithFallback(
                 scanner,
@@ -62,12 +62,8 @@ namespace RelicArchive.Items
                 3);
             scanner.SetShape(new GridShapeBuilder(2, 3).SetDataFill(2, 3, 1));
 
-            scanner.shortDescription = LocUtil.Get(
-                $"item_{RelicItemIds.RelicScanner}_desc",
-                "超科技便携光谱鉴定仪。开启开关后，悬停查看已购遗物时可直接显示真实品质；拖至任意遗物上可打开光谱检测屏，识破假标签并当场对质或校准标签。");
-            scanner.flavorText = LocUtil.Get(
-                $"item_{RelicItemIds.RelicScanner}_flavor",
-                "“肉眼看包浆，光谱看骨头——再高明的仿品也藏不住同位素断层。”");
+            scanner.shortDescription = LocUtil.Get($"item_{RelicItemIds.RelicScanner}_desc");
+            scanner.flavorText = LocUtil.Get($"item_{RelicItemIds.RelicScanner}_flavor");
             scanner.SetGameItemType("TOOL");
             scanner.unitValue = ScannerPrice;
             scanner.EnableTag("IMPORTANT_TAG");
@@ -511,7 +507,7 @@ namespace RelicArchive.Items
                 TextMeshProUGUI cTmp = cObj.GetComponentInChildren<TextMeshProUGUI>(true);
                 if (cTmp != null)
                 {
-                    cTmp.text = LocUtil.Get("ui_relic_scanner_btn_confront", "当场对质");
+                    cTmp.text = LocUtil.Get("ui_relic_scanner_btn_confront");
                 }
                 cObj.SetActive(false);
             }
@@ -534,7 +530,7 @@ namespace RelicArchive.Items
                 TextMeshProUGUI mTmp = mObj.GetComponentInChildren<TextMeshProUGUI>(true);
                 if (mTmp != null)
                 {
-                    mTmp.text = LocUtil.Get("ui_relic_scanner_btn_match", "校准标签");
+                    mTmp.text = LocUtil.Get("ui_relic_scanner_btn_match");
                 }
                 mObj.SetActive(false);
             }
@@ -552,8 +548,8 @@ namespace RelicArchive.Items
             string labeledText = FormatQualityWithMod(displayedQuality, isTopTier && displayedQuality != RelicQuality.Counterfeit);
             string testedText = FormatQualityWithMod(realQuality, isTopTier && realQuality != RelicQuality.Counterfeit);
             string authText = isAuthentic
-                ? LocUtil.Get("tt_relic_auth_genuine", "真品")
-                : LocUtil.Get("tt_relic_auth_counterfeit", "仿制");
+                ? LocUtil.Get("tt_relic_auth_genuine")
+                : LocUtil.Get("tt_relic_auth_counterfeit");
 
             if (titleTMP != null)
             {
@@ -565,8 +561,8 @@ namespace RelicArchive.Items
                 if (def != null)
                 {
                     string catText = def.Category == RelicCategory.TechIce
-                        ? LocUtil.Get("cat_tech_ice", "寒星遗迹")
-                        : LocUtil.Get("cat_hist_earth", "地脉遗迹");
+                        ? LocUtil.Get("cat_tech_ice")
+                        : LocUtil.Get("cat_hist_earth");
                     string tierText = GetTierLabel(def.Tier);
                     row1TMP.text = $"{catText} · {tierText}";
                 }
@@ -578,12 +574,12 @@ namespace RelicArchive.Items
 
             if (row2TMP != null)
             {
-                row2TMP.text = LocUtil.Format("ui_relic_scanner_labeled", "标签: {0}", labeledText);
+                row2TMP.text = LocUtil.Format("ui_relic_scanner_labeled", null, labeledText);
             }
 
             if (row3TMP != null)
             {
-                row3TMP.text = "<color=#66E5FF>" + LocUtil.Format("ui_relic_scanner_tested", "实测: {0} · {1}", testedText, authText) + "</color>";
+                row3TMP.text = "<color=#66E5FF>" + LocUtil.Format("ui_relic_scanner_tested", null, testedText, authText) + "</color>";
             }
 
             if (footerTMP != null)
@@ -593,12 +589,12 @@ namespace RelicArchive.Items
                     int realMod = RelicBalance.GetQualityMultiplierPercent(realQuality);
                     int fakeMod = RelicBalance.GetQualityMultiplierPercent(displayedQuality);
                     footerTMP.text = realMod < fakeMod
-                        ? "<color=#FF6B6B>" + LocUtil.Get("ui_relic_scanner_verdict_scam", "警告：伪造标签（低于标签）") + "</color>"
-                        : "<color=#6BCB77>" + LocUtil.Get("ui_relic_scanner_verdict_higher", "提示：实测高于标签") + "</color>";
+                        ? "<color=#FF6B6B>" + LocUtil.Get("ui_relic_scanner_verdict_scam") + "</color>"
+                        : "<color=#6BCB77>" + LocUtil.Get("ui_relic_scanner_verdict_higher") + "</color>";
                 }
                 else
                 {
-                    footerTMP.text = "<color=#6BCB77>" + LocUtil.Get("ui_relic_scanner_verdict_match", "检测通过：与标签一致") + "</color>";
+                    footerTMP.text = "<color=#6BCB77>" + LocUtil.Get("ui_relic_scanner_verdict_match") + "</color>";
                 }
             }
 
@@ -726,7 +722,7 @@ namespace RelicArchive.Items
             bool wasAlive = existing?.IsAlive ?? false;
             Vector2? prevPos = wasAlive ? new Vector2?(existing.Rect.anchoredPosition) : null;
 
-            string title = LocUtil.Get("ui_relic_scanner_title", "遗物光谱鉴定仪");
+            string title = LocUtil.Get("ui_relic_scanner_title");
             CustomUIBuilder builder = CustomUIManager.Instance.CreateWindow(
                 FallbackWindowId,
                 title,
@@ -750,8 +746,8 @@ namespace RelicArchive.Items
             string labeledText = FormatQualityWithMod(displayedQuality, isTopTier && displayedQuality != RelicQuality.Counterfeit);
             string testedText = FormatQualityWithMod(realQuality, isTopTier && realQuality != RelicQuality.Counterfeit);
             string authText = isAuthentic
-                ? LocUtil.Get("tt_relic_auth_genuine", "真品")
-                : LocUtil.Get("tt_relic_auth_counterfeit", "仿制");
+                ? LocUtil.Get("tt_relic_auth_genuine")
+                : LocUtil.Get("tt_relic_auth_counterfeit");
 
             builder.BeginRow(10f, TextAnchor.MiddleLeft);
             if (ModContext.TryGetModSprite(target.identifier, out Sprite icon) && icon != null)
@@ -765,18 +761,18 @@ namespace RelicArchive.Items
             if (def != null)
             {
                 string catText = def.Category == RelicCategory.TechIce
-                    ? LocUtil.Get("cat_tech_ice", "寒星遗迹")
-                    : LocUtil.Get("cat_hist_earth", "地脉遗迹");
+                    ? LocUtil.Get("cat_tech_ice")
+                    : LocUtil.Get("cat_hist_earth");
                 string tierText = GetTierLabel(def.Tier);
-                builder.AddLabel("<color=#9EE7FF>" + LocUtil.Format("tt_relic_meta", "分类: {0} | 档次: {1}", catText, tierText) + "</color>");
+                builder.AddLabel("<color=#9EE7FF>" + LocUtil.Format("tt_relic_meta", null, catText, tierText) + "</color>");
             }
 
-            builder.AddLabel(LocUtil.Format("ui_relic_scanner_labeled", "标签标称: {0}", labeledText));
-            builder.AddLabel("<color=#66E5FF>" + LocUtil.Format("ui_relic_scanner_tested", "光谱实测: {0}（{1}）", testedText, authText) + "</color>");
+            builder.AddLabel(LocUtil.Format("ui_relic_scanner_labeled", null, labeledText));
+            builder.AddLabel("<color=#66E5FF>" + LocUtil.Format("ui_relic_scanner_tested", null, testedText, authText) + "</color>");
 
             if (agingNights > 0)
             {
-                builder.AddLabel("<color=#B8E994>" + LocUtil.Format("ui_relic_scanner_aging", "做旧层析: {0} 晚", agingNights) + "</color>");
+                builder.AddLabel("<color=#B8E994>" + LocUtil.Format("ui_relic_scanner_aging", null, agingNights) + "</color>");
             }
 
             builder.AddSeparator();
@@ -787,39 +783,33 @@ namespace RelicArchive.Items
                 int fakeMod = RelicBalance.GetQualityMultiplierPercent(displayedQuality);
                 if (realMod < fakeMod)
                 {
-                    builder.AddLabel("<color=#FF6B6B>" + LocUtil.Get(
-                        "ui_relic_scanner_verdict_scam",
-                        "警告：检测到伪造标签！实测品质低于标称。") + "</color>");
+                    builder.AddLabel("<color=#FF6B6B>" + LocUtil.Get("ui_relic_scanner_verdict_scam") + "</color>");
                 }
                 else
                 {
-                    builder.AddLabel("<color=#6BCB77>" + LocUtil.Get(
-                        "ui_relic_scanner_verdict_higher",
-                        "提示：实测品质高于标称标签。") + "</color>");
+                    builder.AddLabel("<color=#6BCB77>" + LocUtil.Get("ui_relic_scanner_verdict_higher") + "</color>");
                 }
             }
             else
             {
-                builder.AddLabel("<color=#6BCB77>" + LocUtil.Get(
-                    "ui_relic_scanner_verdict_match",
-                    "检测通过：实测品质与标称一致。") + "</color>");
+                builder.AddLabel("<color=#6BCB77>" + LocUtil.Get("ui_relic_scanner_verdict_match") + "</color>");
             }
 
             builder.BeginRow(8f, TextAnchor.MiddleLeft);
             if (CanConfront(target))
             {
                 builder.AddButton(
-                    LocUtil.Get("ui_relic_scanner_btn_confront", "当场对质"),
+                    LocUtil.Get("ui_relic_scanner_btn_confront"),
                     () => OnConfrontClicked(target));
             }
             if (CanMatch(target))
             {
                 builder.AddButton(
-                    LocUtil.Get("ui_relic_scanner_btn_match", "校准标签"),
+                    LocUtil.Get("ui_relic_scanner_btn_match"),
                     () => OnMatchClicked(target));
             }
             builder.AddButton(
-                LocUtil.Get("ui_relic_scanner_btn_close", "关闭"),
+                LocUtil.Get("ui_relic_scanner_btn_close"),
                 CloseWindow);
             builder.End();
 
@@ -921,19 +911,19 @@ namespace RelicArchive.Items
                         ExposeRelicFeature(target, feature, isDowngrade: false);
                     });
                 }
-                dialogue.SetText("PLAYER", LocUtil.Get("dlg_relic_confront_higher_player", "我刚用光谱仪扫过了，这件遗物的实际成色比你标的还要好。"))
+                dialogue.SetText("PLAYER", LocUtil.Get("dlg_relic_confront_higher_player"))
                     .NextDialogue()
-                    .SetText("CLIENT", LocUtil.Get("dlg_relic_confront_higher_client", "真的假的？老板你可真够实在的，谢啦！"));
+                    .SetText("CLIENT", LocUtil.Get("dlg_relic_confront_higher_client"));
                 return dialogue;
             }
 
             string playerLine = realQuality == RelicQuality.Counterfeit
-                ? LocUtil.Get("dlg_relic_confront_fake_player", "光谱读数不会说谎——这根本是件仿制品，你却贴着真品标签卖给我？")
-                : LocUtil.Get("dlg_relic_confront_damaged_player", "鉴定仪扫出来了，这件遗物内部早已残缺受损，根本不是你标的成色。");
+                ? LocUtil.Get("dlg_relic_confront_fake_player")
+                : LocUtil.Get("dlg_relic_confront_damaged_player");
 
             string clientLine = realQuality == RelicQuality.Counterfeit
-                ? LocUtil.Get("dlg_relic_confront_fake_client", "呃……行吧行吧，算你眼尖！按实价算，我再给你让点利总行了吧！")
-                : LocUtil.Get("dlg_relic_confront_damaged_client", "啧，你这家伙还带光谱仪……成，按真实品相重新算价。");
+                ? LocUtil.Get("dlg_relic_confront_fake_client")
+                : LocUtil.Get("dlg_relic_confront_damaged_client");
 
             if (applyEffectsInStartAction)
             {
@@ -1001,23 +991,23 @@ namespace RelicArchive.Items
         {
             if (topGenuine)
             {
-                return LocUtil.Get("tt_relic_auth_genuine", "真品");
+                return LocUtil.Get("tt_relic_auth_genuine");
             }
 
             string name;
             switch (quality)
             {
                 case RelicQuality.Damaged:
-                    name = LocUtil.Get("labeler_relic_quality_damaged", "残缺");
+                    name = LocUtil.Get("labeler_relic_quality_damaged");
                     break;
                 case RelicQuality.Counterfeit:
-                    name = LocUtil.Get("labeler_relic_quality_counterfeit", "仿制");
+                    name = LocUtil.Get("labeler_relic_quality_counterfeit");
                     break;
                 case RelicQuality.Perfect:
-                    name = LocUtil.Get("labeler_relic_quality_perfect", "完美");
+                    name = LocUtil.Get("labeler_relic_quality_perfect");
                     break;
                 default:
-                    name = LocUtil.Get("labeler_relic_quality_normal", "普通");
+                    name = LocUtil.Get("labeler_relic_quality_normal");
                     break;
             }
 
@@ -1034,10 +1024,10 @@ namespace RelicArchive.Items
         {
             switch (tier)
             {
-                case RelicTier.Low: return LocUtil.Get("tier_low", "普通");
-                case RelicTier.Mid: return LocUtil.Get("tier_mid", "精良");
-                case RelicTier.High: return LocUtil.Get("tier_high", "珍稀");
-                case RelicTier.Top: return LocUtil.Get("tier_top", "传世");
+                case RelicTier.Low: return LocUtil.Get("tier_low");
+                case RelicTier.Mid: return LocUtil.Get("tier_mid");
+                case RelicTier.High: return LocUtil.Get("tier_high");
+                case RelicTier.Top: return LocUtil.Get("tier_top");
                 default: return tier.ToString();
             }
         }

@@ -29,15 +29,15 @@ namespace RelicArchive.Machines
             GameGridInventory outputGrid = new GameGridInventory(6, 4);
             GameSlotInventory noteSlot = new GameSlotInventory();
             MachineryText statusText = new MachineryText();
-            MachineryButton reforgeButton = new MachineryButton(LocUtil.Get("mech_btn_infuse", "地脉重铸"));
+            MachineryButton reforgeButton = new MachineryButton(LocUtil.Get("mech_btn_infuse"));
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
-                MachineHelper.Panel(LocUtil.Get("mech_label_infuser_core", "重铸台核心"), coreSlot, "core"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_infuser_dew", "聚灵晶露"), dewSlot, "dew"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_reforger_input", "重铸原料"), inputGrid, "input"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_output", "输出"), outputGrid, "output"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"), statusText, "status"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_control", "操作"), reforgeButton, "control"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_infuser_core"), coreSlot, "core"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_infuser_dew"), dewSlot, "dew"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_reforger_input"), inputGrid, "input"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_output"), outputGrid, "output"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status"), statusText, "status"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_control"), reforgeButton, "control"),
                 MachineHelper.NotePanel(noteSlot));
 
             GameItem machine = RelicMachineCommon.CreateShell(
@@ -239,11 +239,11 @@ namespace RelicArchive.Machines
         {
             switch (tier)
             {
-                case RelicTier.Low: return LocUtil.Get("tier_low", "凡品");
-                case RelicTier.Mid: return LocUtil.Get("tier_mid", "精良");
-                case RelicTier.High: return LocUtil.Get("tier_high", "珍稀");
-                case RelicTier.Top: return LocUtil.Get("tier_top", "传世");
-                default: return LocUtil.Get("tier_low", "凡品");
+                case RelicTier.Low: return LocUtil.Get("tier_low");
+                case RelicTier.Mid: return LocUtil.Get("tier_mid");
+                case RelicTier.High: return LocUtil.Get("tier_high");
+                case RelicTier.Top: return LocUtil.Get("tier_top");
+                default: return LocUtil.Get("tier_low");
             }
         }
 
@@ -438,16 +438,12 @@ namespace RelicArchive.Machines
                 string outName = LocUtil.Get($"item_{picked.Id}_name", picked.Id);
                 if (savedDew)
                 {
-                    StoreUIManager.Instance?.Notify(LocUtil.Format(
-                        "msg_leyline_infuser_recharged_saved",
-                        "地脉重铸成功！炼成「{0}」（完美核心共鸣，本次未消耗聚灵晶露）。",
+                    StoreUIManager.Instance?.Notify(LocUtil.Format("msg_leyline_infuser_recharged_saved", null,
                         outName));
                 }
                 else
                 {
-                    StoreUIManager.Instance?.Notify(LocUtil.Format(
-                        "msg_leyline_infuser_recharged",
-                        "地脉重铸成功！消耗 3 件遗物与 1 次晶露，炼成「{0}」！",
+                    StoreUIManager.Instance?.Notify(LocUtil.Format("msg_leyline_infuser_recharged", null,
                         outName));
                 }
                 RefreshStatus();
@@ -473,33 +469,29 @@ namespace RelicArchive.Machines
 
             if (!hasCore)
             {
-                statusText.SetText(LocUtil.Get("machine_leyline_infuser_nocore", "待机: 请放入真品「重铸台核心」"));
+                statusText.SetText(LocUtil.Get("machine_leyline_infuser_nocore"));
                 return;
             }
 
             if (!hasDew)
             {
-                statusText.SetText(LocUtil.Get("machine_leyline_infuser_nodew", "待机: 请放入真品「古代聚灵晶露」"));
+                statusText.SetText(LocUtil.Get("machine_leyline_infuser_nodew"));
                 return;
             }
 
             if (inputs.Count < 3)
             {
-                statusText.SetText(LocUtil.Get(
-                    "machine_leyline_infuser_notarget",
-                    "待机: 请放入 3 件同档次真品遗物"));
+                statusText.SetText(LocUtil.Get("machine_leyline_infuser_notarget"));
                 return;
             }
 
             RelicTier outputTier = GetOutputTierForInput(matchedTier);
             int dewCharges = RelicConsumableTargetHelper.GetRemainingCharges(dew);
             string coreNote = RelicStateHelper.GetQuality(core) == RelicQuality.Perfect
-                ? LocUtil.Get("machine_leyline_infuser_perfect_core", "（完美核心加成中）")
+                ? LocUtil.Get("machine_leyline_infuser_perfect_core")
                 : string.Empty;
 
-            statusText.SetText(LocUtil.Format(
-                "machine_leyline_infuser_ready",
-                "就绪: 3 件[{0}] → 1 件[{1}] | 晶露剩余 {2} 次 {3}",
+            statusText.SetText(LocUtil.Format("machine_leyline_infuser_ready", null,
                 GetTierDisplayName(matchedTier),
                 GetTierDisplayName(outputTier),
                 dewCharges,

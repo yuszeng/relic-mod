@@ -85,14 +85,14 @@ namespace RelicArchive.Machines
                     RelicQuestState.RestorationUnlockUpgradeId,
                     RelicBalance.RestorationUnlockCost,
                     WildeMinerService.SetupCardSubtitle,
-                    () => LocUtil.Get("network_restoration_unlock_title", "遗物修复与做旧渠道"),
-                    () => LocUtil.Get("network_restoration_unlock_desc", "打通古代遗物整备产线。解锁后立即配发修复机与做旧机；若后续丢失，可在博士处重新购回。"),
+                    () => LocUtil.Get("network_restoration_unlock_title"),
+                    () => LocUtil.Get("network_restoration_unlock_desc"),
                     onUnlock: GrantRestorationMachinesIfMissing,
                     tab: null,
                     iconKey: modId + ":relic_network_restoration",
                     prerequisites: null,
                     cooldownDays: 0,
-                    subtitleLabel: () => LocUtil.Get("network_relic_setup_group_title", "遗物整备"),
+                    subtitleLabel: () => LocUtil.Get("network_relic_setup_group_title"),
                     alreadyBought: null,
                     recommended: true);
                 networkRegistered = true;

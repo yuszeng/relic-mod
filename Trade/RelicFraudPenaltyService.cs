@@ -96,7 +96,7 @@ namespace RelicArchive.Trade
                 string itemName = LocUtil.Get($"item_{item.identifier}_name", item.name ?? item.identifier);
                 string clientName = !string.IsNullOrEmpty(client.displayName)
                     ? client.displayName
-                    : LocUtil.Get("npc_relic_fraud_buyer_default", "受骗的古玩买家");
+                    : LocUtil.Get("npc_relic_fraud_buyer_default");
 
                 bool alreadyPending = RelicSaveData.GetBool(PendingKey, false);
                 if (alreadyPending)
@@ -185,10 +185,10 @@ namespace RelicArchive.Trade
 
         public static StoreClient CreateConfrontClient()
         {
-            string name = RelicSaveData.GetString(ClientNameKey, LocUtil.Get("npc_relic_fraud_buyer_default", "受骗的古玩买家"));
+            string name = RelicSaveData.GetString(ClientNameKey, LocUtil.Get("npc_relic_fraud_buyer_default"));
             bool isUpper = RelicSaveData.GetBool(IsUpperKey, false);
             string spriteName = RelicSaveData.GetString(ClientSpriteKey, string.Empty);
-            string itemName = RelicSaveData.GetString(ItemNameKey, LocUtil.Get("relic_fraud_default_item_name", "旧时代遗物"));
+            string itemName = RelicSaveData.GetString(ItemNameKey, LocUtil.Get("relic_fraud_default_item_name"));
             int soldPrice = Math.Max(80, RelicSaveData.GetInt(SoldPriceKey, 200));
             bool isCounterfeit = RelicSaveData.GetBool(IsCounterfeitKey, false);
             int penalty = Math.Max(1, (int)Math.Round(soldPrice * 0.40));
@@ -212,17 +212,17 @@ namespace RelicArchive.Trade
             }
 
             string reason = isCounterfeit
-                ? LocUtil.Format("fraud_confront_reason_fake", "我把从你这儿买的「{0}」拿去给带鉴定仪的行家一照，居然是件仿制品！", itemName)
-                : LocUtil.Format("fraud_confront_reason_label", "我把从你这儿买的「{0}」拿去复检了，品相标签完全是伪造的，成色根本对不上！", itemName);
+                ? LocUtil.Format("fraud_confront_reason_fake", null, itemName)
+                : LocUtil.Format("fraud_confront_reason_label", null, itemName);
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("fraud_confront_1", "黑心老板，你还敢开门做生意？！"),
+                LocUtil.Get("fraud_confront_1"),
                 reason,
-                LocUtil.Format("fraud_confront_2", "今天你必须赔付我 {0} 信用点息事宁人，不然我就把这事捅到街面上！", penalty));
+                LocUtil.Format("fraud_confront_2", null, penalty));
 
-            string payBtn = LocUtil.Format("fraud_choice_pay", "赔付息事宁人（-{0} 信用点）", penalty);
+            string payBtn = LocUtil.Format("fraud_choice_pay", null, penalty);
             RelicDialogueHelper.AddBranch(tail, "$", payBtn, payBtn, node =>
             {
                 Dialogue reply = new Dialogue();
@@ -232,7 +232,7 @@ namespace RelicArchive.Trade
                 {
                     reply.SetText(
                         name,
-                        LocUtil.Format("fraud_pay_no_cash", "你手头连 {0} 信用点都凑不齐？别拿空话糊弄我，没钱就别想息事宁人！", penalty))
+                        LocUtil.Format("fraud_pay_no_cash", null, penalty))
                         .SetNextDialogue(tail);
                     return;
                 }
@@ -242,10 +242,10 @@ namespace RelicArchive.Trade
                 RelicDialogueHelper.EndWithLeave(
                     reply.SetText(
                         name,
-                        LocUtil.Get("fraud_pay_reply", "哼，算你识相！这笔赔偿我收下了，以后少干这种缺德买卖。")));
+                        LocUtil.Get("fraud_pay_reply")));
             });
 
-            string refuseBtn = LocUtil.Get("fraud_choice_refuse", "死不认账，赶他出门（声望 -8，30% 概率引发假货风波）");
+            string refuseBtn = LocUtil.Get("fraud_choice_refuse");
             RelicDialogueHelper.AddBranch(tail, null, refuseBtn, refuseBtn, node =>
             {
                 StoreReputation.ModReputation(client.clientFaction, -8, notify: true);
@@ -257,7 +257,7 @@ namespace RelicArchive.Trade
                 RelicDialogueHelper.EndWithLeave(
                     node.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("fraud_refuse_reply", "好啊，还敢赖账！你等着，不出明天全街都会知道你这儿拿假标签坑人！")));
+                        LocUtil.Get("fraud_refuse_reply")));
             });
 
             client.AddBasicDialog();

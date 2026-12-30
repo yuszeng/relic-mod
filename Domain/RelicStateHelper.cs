@@ -41,7 +41,7 @@ namespace RelicArchive.Domain
                 if (ItemFeatureList.CategoryNames != null)
                 {
                     ItemFeatureList.CategoryNames[QualityFeatureCategory] =
-                        LocUtil.Get("labeler_category_relic_quality", "遗物品质");
+                        LocUtil.Get("labeler_category_relic_quality");
                 }
             }
             catch (Exception ex)
@@ -321,10 +321,10 @@ namespace RelicArchive.Domain
         {
             switch (quality)
             {
-                case RelicQuality.Damaged: return LocUtil.Get("tt_relic_quality_damaged", "品质: 残缺");
-                case RelicQuality.Counterfeit: return LocUtil.Get("tt_relic_quality_counterfeit", "品质: 仿制");
-                case RelicQuality.Normal: return LocUtil.Get("tt_relic_quality_normal", "品质: 普通");
-                default: return LocUtil.Get("tt_relic_quality_perfect", "品质: 完美");
+                case RelicQuality.Damaged: return LocUtil.Get("tt_relic_quality_damaged");
+                case RelicQuality.Counterfeit: return LocUtil.Get("tt_relic_quality_counterfeit");
+                case RelicQuality.Normal: return LocUtil.Get("tt_relic_quality_normal");
+                default: return LocUtil.Get("tt_relic_quality_perfect");
             }
         }
 
@@ -332,10 +332,10 @@ namespace RelicArchive.Domain
         {
             switch (quality)
             {
-                case RelicQuality.Damaged: return LocUtil.Get("labeler_relic_quality_damaged", "残缺");
-                case RelicQuality.Counterfeit: return LocUtil.Get("labeler_relic_quality_counterfeit", "仿制");
-                case RelicQuality.Normal: return LocUtil.Get("labeler_relic_quality_normal", "普通");
-                default: return LocUtil.Get("labeler_relic_quality_perfect", "完美");
+                case RelicQuality.Damaged: return LocUtil.Get("labeler_relic_quality_damaged");
+                case RelicQuality.Counterfeit: return LocUtil.Get("labeler_relic_quality_counterfeit");
+                case RelicQuality.Normal: return LocUtil.Get("labeler_relic_quality_normal");
+                default: return LocUtil.Get("labeler_relic_quality_perfect");
             }
         }
 

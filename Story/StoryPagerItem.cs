@@ -18,7 +18,7 @@ namespace RelicArchive.Story
         public static GameItem Create()
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.StoryPager}_name", "剧情测试呼叫器"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.StoryPager}_name"));
 
             ModContext.ApplySpriteWithFallback(
                 item,
@@ -28,12 +28,8 @@ namespace RelicArchive.Story
                 1,
                 1);
 
-            item.shortDescription = LocUtil.Get(
-                $"item_{RelicItemIds.StoryPager}_desc",
-                "测试用特制呼叫器。右键或激活后可立即呼叫指定剧情 NPC 前来光顾（将排在下一位）。");
-            item.flavorText = LocUtil.Get(
-                $"item_{RelicItemIds.StoryPager}_flavor",
-                "“频道已全部打通，想见谁按一下就行。”");
+            item.shortDescription = LocUtil.Get($"item_{RelicItemIds.StoryPager}_desc");
+            item.flavorText = LocUtil.Get($"item_{RelicItemIds.StoryPager}_flavor");
             item.unitValue = 1;
             item.EnableTag("IMPORTANT_TAG");
 
@@ -64,17 +60,17 @@ namespace RelicArchive.Story
             CustomUIManager.Instance.CloseWindow(WindowId);
 
             CustomUIBuilder builder = CustomUIManager.Instance
-                .CreateWindow(WindowId, LocUtil.Get("pager_ui_title", "剧情与事件调试器"), "overlay")
+                .CreateWindow(WindowId, LocUtil.Get("pager_ui_title"), "overlay")
                 .SetSize(340f, 820f)
                 .SetDraggable(true);
 
             SamRouteStatus samStatus = SamRouteState.GetStatus();
             string samText = samStatus == SamRouteStatus.Betrayed
-                ? LocUtil.Get("pager_sam_betrayed", "出卖")
-                : (samStatus == SamRouteStatus.Protected ? LocUtil.Get("pager_sam_protected", "保护") : LocUtil.Get("pager_sam_none", "未选"));
+                ? LocUtil.Get("pager_sam_betrayed")
+                : (samStatus == SamRouteStatus.Protected ? LocUtil.Get("pager_sam_protected") : LocUtil.Get("pager_sam_none"));
 
             string status = string.Format(
-                LocUtil.Get("pager_ui_status", "山姆:{0} | 研究家:{1} | 收藏家:{2} | 贵族:{3}"),
+                LocUtil.Get("pager_ui_status"),
                 samText,
                 RelicQuestState.GetResearcherStage(),
                 RelicQuestState.GetCollectorStage(),
@@ -82,51 +78,51 @@ namespace RelicArchive.Story
 
             builder.AddLabel(status);
             builder.AddSeparator();
-            builder.AddLabel(LocUtil.Get("pager_ui_hint", "点击后会将对应 NPC 插入下一位顾客队列："));
+            builder.AddLabel(LocUtil.Get("pager_ui_hint"));
 
-            AddCallButton(builder, LocUtil.Get("pager_btn_researcher", "呼叫：旧时代研究家"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_researcher"),
                 () => ResearcherStory.CreateResearcherBuyer());
-            AddCallButton(builder, LocUtil.Get("pager_btn_sam", "呼叫：山姆·高"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_sam"),
                 () => SamGaoStory.CreateSamClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_officer", "呼叫：危机警官（盘查）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_officer"),
                 () => SamGaoStory.CreateOfficerClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_collector", "呼叫：上层区收藏家"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_collector"),
                 () => CollectorStory.CreateCollectorBuyer());
-            AddCallButton(builder, LocUtil.Get("pager_btn_noble", "呼叫：顽固贵族 / 罗兰"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_noble"),
                 () => StubbornNobleQuest.CreateClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_consign", "呼叫：代切委托人"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_consign"),
                 () => RelicConsignStory.CreateDebugClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_swap_sylvie", "呼叫：希尔薇（互换支线）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_swap_sylvie"),
                 () => SwapDiceStory.CreateSylvieClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_swap_ruby", "呼叫：露比（互换支线）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_swap_ruby"),
                 () => SwapDiceStory.CreateRubyClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_folding_youth", "呼叫：折叠匣少女"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_folding_youth"),
                 () => FoldingBoxStory.CreateYouthClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_folding_noble", "呼叫：折叠匣大小姐"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_folding_noble"),
                 () => FoldingBoxStory.CreateNobleClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_folding_officer", "呼叫：折叠匣巡逻警官"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_folding_officer"),
                 () => FoldingBoxStory.CreateOfficerClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_milu", "呼叫：米露（泥偶线）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_milu"),
                 () => ScapegoatDollStory.CreateHawkClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_curio_buyer", "呼叫：神秘买家（泥偶线）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_curio_buyer"),
                 () => ScapegoatDollStory.CreateMysteryBuyerClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_broker_normal", "呼叫：原石掮客（常规毛料）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_broker_normal"),
                 () => RelicStoneBrokerService.CreateDebugBrokerClient(false));
-            AddCallButton(builder, LocUtil.Get("pager_btn_broker_vip", "呼叫：原石掮客（高阶暗标料）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_broker_vip"),
                 () => RelicStoneBrokerService.CreateDebugBrokerClient(true));
-            AddCallButton(builder, LocUtil.Get("pager_btn_inspection", "呼叫：盘查警官（违禁品搜查）"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_inspection"),
                 () => StoreClientList.CreateInspectionClient());
-            AddCallButton(builder, LocUtil.Get("pager_btn_dealer_honest", "呼叫：遗物贩子"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_dealer_honest"),
                 () => RelicDealerNpc.CreateHonestDealer());
-            AddCallButton(builder, LocUtil.Get("pager_btn_dealer_shady", "呼叫：黑市遗物贩子"),
+            AddCallButton(builder, LocUtil.Get("pager_btn_dealer_shady"),
                 () => RelicDealerNpc.CreateShadyDealer());
 
             builder.AddSeparator();
-            builder.AddLabel(LocUtil.Get("pager_ui_event_hint", "第二天触发市场事件："));
-            AddEventButton(builder, LocUtil.Get("pager_btn_event_auction", "次日事件：上层区古董拍卖会"), RelicMarketEvents.EventAuctionId);
-            AddEventButton(builder, LocUtil.Get("pager_btn_event_froststar", "次日事件：寒星遗迹技术解密热"), RelicMarketEvents.EventFroststarBoomId);
-            AddEventButton(builder, LocUtil.Get("pager_btn_event_leyline", "次日事件：地脉遗迹文物巡展"), RelicMarketEvents.EventLeylineExhibitId);
-            AddEventButton(builder, LocUtil.Get("pager_btn_event_scandal", "次日事件：仿制遗物泛滥风波"), RelicMarketEvents.EventCounterfeitScandalId);
+            builder.AddLabel(LocUtil.Get("pager_ui_event_hint"));
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_auction"), RelicMarketEvents.EventAuctionId);
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_froststar"), RelicMarketEvents.EventFroststarBoomId);
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_leyline"), RelicMarketEvents.EventLeylineExhibitId);
+            AddEventButton(builder, LocUtil.Get("pager_btn_event_scandal"), RelicMarketEvents.EventCounterfeitScandalId);
 
             builder.BeginRow();
             builder.AddFlexibleSpace();

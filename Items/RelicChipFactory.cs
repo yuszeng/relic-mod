@@ -13,7 +13,7 @@ namespace RelicArchive.Items
         public static GameItem CreateChip(RelicDefinition def)
         {
             string relicName = LocUtil.Get($"item_{def.Id}_name", def.Id);
-            string nameFormat = LocUtil.Get("item_relic_chip_fmt", "遗物制作芯片 ({0})");
+            string nameFormat = LocUtil.Get("item_relic_chip_fmt");
             string defaultName = string.Format(nameFormat, relicName);
 
             GameItem chip = ItemDirectory.CreateEmptyItem()
@@ -22,9 +22,7 @@ namespace RelicArchive.Items
             string fallbackSprite = GetFallbackChipSprite(def.Tier);
             ModContext.ApplySpriteWithFallback(chip, def.ChipId, "Items/items_tool", fallbackSprite, 1, 1);
 
-            chip.shortDescription = LocUtil.Get(
-                "item_relic_chip_desc",
-                "放入遗物制作机即可制造对应仿制遗物。购买后不会消耗，可重复使用。");
+            chip.shortDescription = LocUtil.Get("item_relic_chip_desc");
             chip.unitValue = RelicFabricationRecipe.GetChipPrice(def.Tier);
             chip.SetGameItemType("TOOL");
 

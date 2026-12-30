@@ -28,10 +28,10 @@ namespace RelicArchive.Machines
             MachineryText statusText = new MachineryText();
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
-                MachineHelper.Panel(LocUtil.Get("mech_label_furnace_core", "地脉火核"), coreSlot, "core"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_furnace_core"), coreSlot, "core"),
                 MachineHelper.Panel(LocHelper.GetLocalizedMechanic("mech_furnace_label_input"), inputGrid, "input"),
                 MachineHelper.Panel(LocHelper.GetLocalizedMechanic("mech_furnace_label_output"), outputGrid, "output"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"), statusText, "status"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status"), statusText, "status"),
                 MachineHelper.NotePanel(noteSlot));
 
             GameItem machine = RelicMachineCommon.CreateShell(
@@ -270,32 +270,26 @@ namespace RelicArchive.Machines
             int level = FurnaceUpgrade.GetLevel(machine);
             int capH = FurnaceUpgrade.GetGridHeight(machine);
             string capText = level < FurnaceUpgrade.MaxLevel
-                ? LocUtil.Format("mech_furnace_cap_progress", "容量 {0}×{1}（古代合金锭升级 {2}/{3}）",
+                ? LocUtil.Format("mech_furnace_cap_progress", null,
                     FurnaceUpgrade.BaseGridWidth, capH, FurnaceUpgrade.GetPoints(machine), FurnaceUpgrade.GetNextLevelRequirement(level))
-                : LocUtil.Format("mech_furnace_cap_max", "容量 {0}×{1}（已满级）",
+                : LocUtil.Format("mech_furnace_cap_max", null,
                     FurnaceUpgrade.BaseGridWidth, capH);
 
             GameItem core = coreSlot.childItem;
             if (!AncientFurnaceMachine.IsValidFurnaceCore(core))
             {
-                statusText.SetText(LocUtil.Get(
-                    "mech_furnace_need_core",
-                    "缺少火核（需完美真品永恒之火）") + "\n" + capText);
+                statusText.SetText(LocUtil.Get("mech_furnace_need_core") + "\n" + capText);
                 return;
             }
 
             List<GameItem> inputs = inputGrid.childItems;
             if (inputs == null || inputs.Count == 0)
             {
-                statusText.SetText(LocUtil.Get(
-                    "mech_furnace_core_ready_empty",
-                    "火核已就绪（额外产出 +1），请放入矿石、废金属或助熔剂") + "\n" + capText);
+                statusText.SetText(LocUtil.Get("mech_furnace_core_ready_empty") + "\n" + capText);
                 return;
             }
 
-            statusText.SetText(LocUtil.Format(
-                "mech_furnace_ready",
-                "待熔炼物料 {0} 件（额外产出 +1）",
+            statusText.SetText(LocUtil.Format("mech_furnace_ready", null,
                 inputs.Count) + "\n" + capText);
         }
     }

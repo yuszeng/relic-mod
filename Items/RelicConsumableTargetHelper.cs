@@ -294,9 +294,7 @@ namespace RelicArchive.Items
                 targetItem.SyncModifiedState();
                 ConsumeCharge(__instance);
                 AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_leyline_compass_applied",
-                    "地脉罗盘指针剧烈震颤，封存块已附加「地脉共鸣」：切开必不出空且高阶掉落大幅提升！"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_leyline_compass_applied"));
                 return false;
             }
 
@@ -329,7 +327,7 @@ namespace RelicArchive.Items
                     targetItem.AddItemFeature(feature);
                 }
 
-                string display = LocUtil.Get("item_feature_illusion_coating", "幻光镀层");
+                string display = LocUtil.Get("item_feature_illusion_coating");
                 feature.isDisabled = false;
                 feature.SetPublicDisplay(display);
                 feature.SetActualDisplay(display);
@@ -340,9 +338,7 @@ namespace RelicArchive.Items
 
                 ConsumeCharge(__instance);
                 AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Format(
-                    "msg_illusion_ointment_applied",
-                    "「{0}」已涂抹幻光镀层，当前估价临时提升 +{1}%！",
+                StoreUIManager.Instance?.Notify(LocUtil.Format("msg_illusion_ointment_applied", null,
                     targetItem.name,
                     bonusPct));
                 return false;
@@ -358,17 +354,13 @@ namespace RelicArchive.Items
                 int totalRemoved = PurifyBlacklistLiquids(targetItem, RelicStateHelper.GetQuality(__instance));
                 if (totalRemoved <= 0)
                 {
-                    StoreUIManager.Instance?.Notify(LocUtil.Get(
-                        "msg_cryo_catalyst_clean",
-                        "瓶内不含重金属、氯或污染物杂质，无需提纯（未消耗次数）。"));
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_cryo_catalyst_clean"));
                     return false;
                 }
 
                 ConsumeCharge(__instance);
                 AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_cryo_catalyst_purified",
-                    "古代低温催化剂析出了瓶中的重金属与污染物杂质，有效成分完整保留！"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_cryo_catalyst_purified"));
                 return false;
             }
 
@@ -415,9 +407,7 @@ namespace RelicArchive.Items
                 targetItem.SyncModifiedState();
                 ConsumeCharge(__instance, 2);
                 AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Format(
-                    "msg_battery_juice_applied",
-                    "古代冷核注能液为「{0}」应急补电 +{1} kJ（当前 {2}/{3} kJ）！",
+                StoreUIManager.Instance?.Notify(LocUtil.Format("msg_battery_juice_applied", null,
                     targetItem.name,
                     added,
                     next,
@@ -439,9 +429,7 @@ namespace RelicArchive.Items
                 int actualAdded = RelicStateHelper.GetAgingNights(targetItem) - before;
                 ConsumeCharge(__instance);
                 AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Format(
-                    "msg_aging_sand_applied",
-                    "古代陈化晶砂附着在「{0}」表面，立刻增加了 {1} 晚做旧！",
+                StoreUIManager.Instance?.Notify(LocUtil.Format("msg_aging_sand_applied", null,
                     targetItem.name,
                     actualAdded));
                 return false;

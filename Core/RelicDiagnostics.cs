@@ -114,9 +114,7 @@ namespace RelicArchive.Core
             {
                 string report = BuildReport();
                 GUIUtility.systemCopyBuffer = report;
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_diagnostics_copied",
-                    "诊断信息已复制到剪贴板，可直接粘贴反馈！"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_diagnostics_copied"));
                 ModContext.Log?.Log("Diagnostics report copied to clipboard.");
             }
             catch (Exception ex)

@@ -37,11 +37,11 @@ namespace RelicArchive.Machines
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.PowerPanel(batterySlot),
-                MachineHelper.Panel(LocUtil.Get("mech_label_module", "模块"), moduleGrid, "module"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_packer_input", "废旧电池"), inputGrid, "input"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_packer_juice", "注能液"), juiceGrid, "juice"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_output", "输出"), outputGrid, "output"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"), statusText, "status"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_module"), moduleGrid, "module"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_packer_input"), inputGrid, "input"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_packer_juice"), juiceGrid, "juice"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_output"), outputGrid, "output"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status"), statusText, "status"),
                 MachineHelper.NotePanel(noteSlot));
 
             GameItem machine = RelicMachineCommon.CreateShell(
@@ -338,9 +338,7 @@ namespace RelicArchive.Machines
             ApplyModuleEffects();
             int speed = machine.ReadTagInt(MachineProgressHelper.CURRENT_PROCESSING_SPEED_TAG);
             int power = machine.ReadTagInt("machinery_power_draw_int");
-            string header = LocUtil.Format(
-                "machine_battery_packer_header",
-                "封装速度: {0}/晚 (单块 {1}) | 耗电: {2} kJ/晚",
+            string header = LocUtil.Format("machine_battery_packer_header", null,
                 speed, BatteryPackerMachine.WorkPerBattery, power);
 
             if (IsWorking())
@@ -348,8 +346,8 @@ namespace RelicArchive.Machines
                 var (progress, total) = MachineProgressHelper.GetProgress(machine);
                 bool powered = RelicMachineCommon.IsPowered(machine, batterySlot);
                 string line = powered
-                    ? LocUtil.Format("machine_battery_packer_working", "封装中: {0}/{1}", progress, total)
-                    : LocUtil.Format("machine_battery_packer_nopower", "缺少电力: 暂停封装 ({0}/{1})", progress, total);
+                    ? LocUtil.Format("machine_battery_packer_working", null, progress, total)
+                    : LocUtil.Format("machine_battery_packer_nopower", null, progress, total);
                 statusText.SetText(header + "\n" + line);
                 return;
             }
@@ -359,19 +357,19 @@ namespace RelicArchive.Machines
             string idleLine;
             if (count <= 0)
             {
-                idleLine = LocUtil.Get("machine_battery_packer_idle", "待机: 请放入「损坏的古代能源电池」");
+                idleLine = LocUtil.Get("machine_battery_packer_idle");
             }
             else if (!hasJuice)
             {
-                idleLine = LocUtil.Get("machine_battery_packer_nojuice", "缺少注能液: 请放入真品「古代冷核注能液」");
+                idleLine = LocUtil.Get("machine_battery_packer_nojuice");
             }
             else if (!RelicMachineCommon.IsPowered(machine, batterySlot))
             {
-                idleLine = LocUtil.Get("machine_battery_packer_nopower_idle", "缺少电力: 请接入电池或电网");
+                idleLine = LocUtil.Get("machine_battery_packer_nopower_idle");
             }
             else
             {
-                idleLine = LocUtil.Format("machine_battery_packer_ready", "就绪: 今晚开始封装废旧电池（待处理 {0} 块）", count);
+                idleLine = LocUtil.Format("machine_battery_packer_ready", null, count);
             }
             statusText.SetText(header + "\n" + idleLine);
         }

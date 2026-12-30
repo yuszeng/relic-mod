@@ -94,13 +94,9 @@ namespace RelicArchive.Supply
 
         public static StoreClient CreateHonestDealer()
         {
-            string displayName = LocUtil.Get("npc_relic_dealer_honest_name", "遗物贩子");
-            string greeting = LocUtil.Get(
-                "npc_relic_dealer_honest_greet",
-                "老板，听说你这儿收旧时代的老物件？我最近跑了几趟外围废墟，攒了些成色还算周正的货。");
-            string offer = LocUtil.Get(
-                "npc_relic_dealer_honest_offer",
-                "都摆在柜台上了，有老零件也有旧玩意儿，你慢慢掌掌眼，合适就开个价。");
+            string displayName = LocUtil.Get("npc_relic_dealer_honest_name");
+            string greeting = LocUtil.Get("npc_relic_dealer_honest_greet");
+            string offer = LocUtil.Get("npc_relic_dealer_honest_offer");
 
             StoreClient client = new StoreClient();
             client.identifier = HonestDealerId;
@@ -128,21 +124,17 @@ namespace RelicArchive.Supply
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 displayName,
-                new[] { LocUtil.Get("npc_relic_dealer_honest_sold", "爽快！下次淘到真东西我还往你这儿送。") },
-                new[] { LocUtil.Get("npc_relic_dealer_honest_done", "行，那我先收摊了，改天再聊。") });
+                new[] { LocUtil.Get("npc_relic_dealer_honest_sold") },
+                new[] { LocUtil.Get("npc_relic_dealer_honest_done") });
             client.CompleteClientCreation();
             return client;
         }
 
         public static StoreClient CreateShadyDealer()
         {
-            string displayName = LocUtil.Get("npc_relic_dealer_shady_name", "黑市遗物贩子");
-            string greeting = LocUtil.Get(
-                "npc_relic_dealer_shady_greet",
-                "嘘，小声点……听说你这铺子胃口不小，敢收旧时代遗物？我刚从上头渠道淘换了一批硬货。");
-            string offer = LocUtil.Get(
-                "npc_relic_dealer_shady_offer",
-                "货都摆柜台上了，看上哪件直接挑，过了这村可没这店。");
+            string displayName = LocUtil.Get("npc_relic_dealer_shady_name");
+            string greeting = LocUtil.Get("npc_relic_dealer_shady_greet");
+            string offer = LocUtil.Get("npc_relic_dealer_shady_offer");
 
             StoreClient client = new StoreClient();
             client.identifier = ShadyDealerId;
@@ -170,8 +162,8 @@ namespace RelicArchive.Supply
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 displayName,
-                new[] { LocUtil.Get("npc_relic_dealer_shady_sold", "嘿嘿，钱货两清，概不退换啊老板。") },
-                new[] { LocUtil.Get("npc_relic_dealer_shady_done", "行，那我先撤了，下回有新货再来找你。") });
+                new[] { LocUtil.Get("npc_relic_dealer_shady_sold") },
+                new[] { LocUtil.Get("npc_relic_dealer_shady_done") });
             client.CompleteClientCreation();
             return client;
         }
@@ -243,7 +235,7 @@ namespace RelicArchive.Supply
             discountFeature.category = "relic_dealer_discount";
             discountFeature.valueStage = ItemFeature.ValueStage.Final;
             discountFeature.isDisabled = false;
-            string discountDisplay = LocUtil.Get("item_feature_dealer_discount", "贩子进货折扣");
+            string discountDisplay = LocUtil.Get("item_feature_dealer_discount");
             discountFeature.SetPublicDisplay(discountDisplay);
             discountFeature.SetActualDisplay(discountDisplay);
             discountFeature.isFeatureMatch = true;

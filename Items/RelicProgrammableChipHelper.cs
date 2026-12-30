@@ -90,7 +90,7 @@ namespace RelicArchive.Items
         public static GameItem Create()
         {
             GameItem chip = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get("item_relic_programmable_chip_name", "可编程遗物制作芯片"));
+                .SetName(LocUtil.Get("item_relic_programmable_chip_name"));
 
             ModContext.ApplySpriteWithFallback(
                 chip,
@@ -100,9 +100,7 @@ namespace RelicArchive.Items
                 3,
                 1);
 
-            chip.shortDescription = LocUtil.Get(
-                "item_relic_programmable_chip_desc",
-                "带有存储器的空白遗物制作芯片。拖到其他遗物制作芯片上可扫描收录配方，点击此芯片可选择或切换当前激活的遗物配方。");
+            chip.shortDescription = LocUtil.Get("item_relic_programmable_chip_desc");
             chip.unitValue = Price;
 
             chip.EnableTag(RelicItemIds.TagRelicChip);
@@ -475,8 +473,8 @@ namespace RelicArchive.Items
                 {
                     string relicName = LocUtil.Get($"item_{def.Id}_name", def.Id);
                     string cat = def.Category == RelicCategory.TechIce
-                        ? LocUtil.Get("cat_tech_ice", "寒星遗迹")
-                        : LocUtil.Get("cat_hist_earth", "地脉遗迹");
+                        ? LocUtil.Get("cat_tech_ice")
+                        : LocUtil.Get("cat_hist_earth");
                     string tier = GetTierLabel(def.Tier);
                     return $"{relicName} ({cat} · {tier})";
                 }
@@ -498,17 +496,17 @@ namespace RelicArchive.Items
                 }
             }
 
-            return LocUtil.Format("ui_relic_prog_chip_unknown", "未知配方 ({0})", chipId);
+            return LocUtil.Format("ui_relic_prog_chip_unknown", null, chipId);
         }
 
         private static string GetTierLabel(RelicTier tier)
         {
             switch (tier)
             {
-                case RelicTier.Low: return LocUtil.Get("tier_low", "普通");
-                case RelicTier.Mid: return LocUtil.Get("tier_mid", "精良");
-                case RelicTier.High: return LocUtil.Get("tier_high", "珍稀");
-                case RelicTier.Top: return LocUtil.Get("tier_top", "传世");
+                case RelicTier.Low: return LocUtil.Get("tier_low");
+                case RelicTier.Mid: return LocUtil.Get("tier_mid");
+                case RelicTier.High: return LocUtil.Get("tier_high");
+                case RelicTier.Top: return LocUtil.Get("tier_top");
                 default: return tier.ToString();
             }
         }
@@ -524,20 +522,20 @@ namespace RelicArchive.Items
             if (activeId.Length > 0)
             {
                 builder.AddLine(
-                    LocUtil.Format("tt_relic_prog_chip_active", "当前配方: {0}", GetRecipeName(activeId)),
+                    LocUtil.Format("tt_relic_prog_chip_active", null, GetRecipeName(activeId)),
                     ignoreEmpty: true,
                     RenderHandler.ColorPalette.LightGreen);
             }
             else
             {
                 builder.AddLine(
-                    LocUtil.Get("tt_relic_prog_chip_blank", "当前无激活配方"),
+                    LocUtil.Get("tt_relic_prog_chip_blank"),
                     ignoreEmpty: true,
                     RenderHandler.ColorPalette.LightOrange);
             }
 
             builder.AddLine(
-                LocUtil.Format("tt_relic_prog_chip_memory", "已收录配方: {0}", GetMemory(item).Count),
+                LocUtil.Format("tt_relic_prog_chip_memory", null, GetMemory(item).Count),
                 ignoreEmpty: true,
                 RenderHandler.ColorPalette.LightCyan);
         }
@@ -594,7 +592,7 @@ namespace RelicArchive.Items
             string activeId = GetActiveId(chip);
             bool busy = IsBusy(chip);
 
-            builder.AddLabel("<b>" + LocUtil.Format("ui_relic_prog_chip_memory_title", "已收录遗物配方: {0}", memory.Count) + "</b>");
+            builder.AddLabel("<b>" + LocUtil.Format("ui_relic_prog_chip_memory_title", null, memory.Count) + "</b>");
             builder.BeginScrollFlexible(ListMinHeight);
             listContent = builder.CurrentContainer;
             foreach (string chipId in memory)
@@ -604,7 +602,7 @@ namespace RelicArchive.Items
             builder.End();
 
             builder.BeginRow(6f, TextAnchor.MiddleLeft);
-            builder.AddButton(LocUtil.Get("ui_relic_prog_chip_btn_scan_all", "扫描全部已有遗物芯片"), () => OnScanAllClicked(chip));
+            builder.AddButton(LocUtil.Get("ui_relic_prog_chip_btn_scan_all"), () => OnScanAllClicked(chip));
             builder.End();
 
             if (prevPos.HasValue)
@@ -643,7 +641,7 @@ namespace RelicArchive.Items
             builder.AddFlexibleSpace();
             if (isActive)
             {
-                builder.AddLabel("<b>" + LocUtil.Get("ui_relic_prog_chip_active", "已激活") + "</b>");
+                builder.AddLabel("<b>" + LocUtil.Get("ui_relic_prog_chip_active") + "</b>");
             }
             else
             {
@@ -651,7 +649,7 @@ namespace RelicArchive.Items
                 builder.Last?.SetInteractable(!busy && exists);
             }
 
-            builder.AddButton(LocUtil.Get("ui_relic_prog_chip_btn_delete", "删除"), () => OnDeleteClicked(chip, chipId));
+            builder.AddButton(LocUtil.Get("ui_relic_prog_chip_btn_delete"), () => OnDeleteClicked(chip, chipId));
             builder.Last?.SetInteractable(!(isActive && busy));
             builder.End();
         }

@@ -155,7 +155,7 @@ namespace RelicArchive.Machines
             }
 
             // 优先使用当前语言的分隔标记，兼容仍把模组影响写在同一段正文里的旧翻译。
-            string localizedMarker = LocUtil.Get("mech_note_module_impact_header", "[Module Impact]:");
+            string localizedMarker = LocUtil.Get("mech_note_module_impact_header");
             int idx = IndexOfGuideNoteMarker(rawBody, localizedMarker);
             if (idx < 0)
             {

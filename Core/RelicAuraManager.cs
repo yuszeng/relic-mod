@@ -200,9 +200,7 @@ namespace RelicArchive.Core
             }
 
             GraphUtils.EmporiumTryAdd(food);
-            StoreUIManager.Instance?.Notify(LocUtil.Format(
-                "msg_aura_zero_gene_food",
-                "古代零号基因原株今晨结出了营养组织，店铺仓库新增 1 份「{0}」。",
+            StoreUIManager.Instance?.Notify(LocUtil.Format("msg_aura_zero_gene_food", null,
                 food.name));
         }
 
@@ -235,9 +233,7 @@ namespace RelicArchive.Core
             int roll = GetMithrilScaleReduction(day);
             if (roll <= 0)
             {
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_aura_mithril_scale_zero",
-                    "古代秘银天平的指针今日纹丝不动，未消除任何违禁品涉案记录。"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_aura_mithril_scale_zero"));
                 return;
             }
 
@@ -257,9 +253,7 @@ namespace RelicArchive.Core
 
             if (reduced > 0)
             {
-                StoreUIManager.Instance?.Notify(LocUtil.Format(
-                    "msg_aura_mithril_scale_reduced",
-                    "古代秘银天平悄然倾斜，昨夜消除了 {0} 信用点的违禁品涉案记录。",
+                StoreUIManager.Instance?.Notify(LocUtil.Format("msg_aura_mithril_scale_reduced", null,
                     reduced));
             }
         }

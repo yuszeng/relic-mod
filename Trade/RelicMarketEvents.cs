@@ -175,10 +175,10 @@ namespace RelicArchive.Trade
             int timer = RNG.GetRandomInt(1, 3);
             BuildBrokerDialog(
                 storeClient,
-                LocUtil.Get("info_relic_auction_1", "嘘，小声点——我刚从上层区拍卖行内线买到一条准信儿。"),
-                LocUtil.Format("info_relic_auction_2", "再过 {0} 天，上层区私人收藏界就要办一场年度古董拍卖会。", timer),
-                LocUtil.Get("info_relic_auction_3", "到时候不管寒星还是地脉，全品类旧时代遗物都会水涨船高，手里有货的可别提前贱卖了。"),
-                LocUtil.Format("info_relic_auction_last", "这波拍卖热潮大概会持续 {0} 天，条子我给你写好了，收着吧。", duration),
+                LocUtil.Get("info_relic_auction_1"),
+                LocUtil.Format("info_relic_auction_2", null, timer),
+                LocUtil.Get("info_relic_auction_3"),
+                LocUtil.Format("info_relic_auction_last", null, duration),
                 () => CreateAuctionEvent(duration),
                 timer);
         }
@@ -189,10 +189,10 @@ namespace RelicArchive.Trade
             int timer = RNG.GetRandomInt(1, 3);
             BuildBrokerDialog(
                 storeClient,
-                LocUtil.Get("info_relic_froststar_1", "你店里收冰块切出来的旧时代科技件吧？那这条情报你肯定用得上。"),
-                LocUtil.Format("info_relic_froststar_2", "我听说 {0} 天后，几家大研究所要联合公布寒星遗迹的新破译成果。", timer),
-                LocUtil.Get("info_relic_froststar_3", "消息一出，寒星系科技遗物的收购价肯定大幅飙升，趁早囤点好货准没错。"),
-                LocUtil.Format("info_relic_froststar_last", "这阵解密热大概会持续 {0} 天，情报条放柜台上了。", duration),
+                LocUtil.Get("info_relic_froststar_1"),
+                LocUtil.Format("info_relic_froststar_2", null, timer),
+                LocUtil.Get("info_relic_froststar_3"),
+                LocUtil.Format("info_relic_froststar_last", null, duration),
                 () => CreateFroststarBoomEvent(duration),
                 timer);
         }
@@ -203,10 +203,10 @@ namespace RelicArchive.Trade
             int timer = RNG.GetRandomInt(1, 3);
             BuildBrokerDialog(
                 storeClient,
-                LocUtil.Get("info_relic_leyline_1", "上层区艺术馆那边刚走漏了风声，我第一时间就跑来告诉你了。"),
-                LocUtil.Format("info_relic_leyline_2", "过 {0} 天，他们要揭幕一场「地脉遗迹」主题文物特展。", timer),
-                LocUtil.Get("info_relic_leyline_3", "那些附庸风雅的上层区收藏家很快就会疯抢地脉系古董，价格少不了大涨一波。"),
-                LocUtil.Format("info_relic_leyline_last", "特展热度预计能撑 {0} 天，条子给你留这儿了，别错过行情。", duration),
+                LocUtil.Get("info_relic_leyline_1"),
+                LocUtil.Format("info_relic_leyline_2", null, timer),
+                LocUtil.Get("info_relic_leyline_3"),
+                LocUtil.Format("info_relic_leyline_last", null, duration),
                 () => CreateLeylineExhibitEvent(duration),
                 timer);
         }
@@ -217,10 +217,10 @@ namespace RelicArchive.Trade
             int timer = RNG.GetRandomInt(1, 3);
             BuildBrokerDialog(
                 storeClient,
-                LocUtil.Get("info_relic_scandal_1", "老板，听我一句劝，手里要是有急着出手的遗物，最好抓紧这两天清一清。"),
-                LocUtil.Format("info_relic_scandal_2", "黑市刚刚被查出一批高仿旧时代遗物，估摸着 {0} 天后新闻就会彻底爆出来。", timer),
-                LocUtil.Get("info_relic_scandal_3", "到时候买家个个草木皆兵，整个旧时代遗物行情都会跟着跌一截。"),
-                LocUtil.Format("info_relic_scandal_last", "风波大概会持续 {0} 天，条子给你备好了，趁早做打算吧。", duration),
+                LocUtil.Get("info_relic_scandal_1"),
+                LocUtil.Format("info_relic_scandal_2", null, timer),
+                LocUtil.Get("info_relic_scandal_3"),
+                LocUtil.Format("info_relic_scandal_last", null, duration),
                 () => CreateCounterfeitScandalEvent(duration),
                 timer);
         }
@@ -273,20 +273,17 @@ namespace RelicArchive.Trade
         private static StoreEvent CreateBaseEvent(
             string id,
             string newsKey,
-            string newsFallback,
             string displayKey,
-            string displayFallback,
             string descKey,
-            string descFallback,
             int duration,
             int cooldown,
             int importance)
         {
             var ev = new StoreEvent();
             ev.identifier = id;
-            ev.newsName = LocUtil.Get(newsKey, newsFallback);
-            ev.displayName = LocUtil.Get(displayKey, displayFallback);
-            ev.newsDescription = LocUtil.Get(descKey, descFallback);
+            ev.newsName = LocUtil.Get(newsKey);
+            ev.displayName = LocUtil.Get(displayKey);
+            ev.newsDescription = LocUtil.Get(descKey);
             ev.duration = duration;
             ev.cooldown = cooldown;
             ev.importance = importance;
@@ -305,9 +302,9 @@ namespace RelicArchive.Trade
         {
             StoreEvent ev = CreateBaseEvent(
                 EventAuctionId,
-                "event_relic_auction_news", "上层区古董拍卖会",
-                "event_relic_auction_display", "古董拍卖热潮",
-                "event_relic_auction_desc", "上层区私人收藏界正在举办年度古董拍卖会，各类旧时代遗物市场行情显著走高。",
+                "event_relic_auction_news",
+                "event_relic_auction_display",
+                "event_relic_auction_desc",
                 duration: duration,
                 cooldown: 6,
                 importance: 4);
@@ -321,9 +318,9 @@ namespace RelicArchive.Trade
         {
             StoreEvent ev = CreateBaseEvent(
                 EventFroststarBoomId,
-                "event_relic_froststar_news", "寒星遗迹技术解密热",
-                "event_relic_froststar_display", "寒星遗物热销",
-                "event_relic_froststar_desc", "多家研究所联合公布寒星遗迹新破译成果，寒星遗迹出土的科技遗物收购价大幅上涨。",
+                "event_relic_froststar_news",
+                "event_relic_froststar_display",
+                "event_relic_froststar_desc",
                 duration: duration,
                 cooldown: 6,
                 importance: 4);
@@ -337,9 +334,9 @@ namespace RelicArchive.Trade
         {
             StoreEvent ev = CreateBaseEvent(
                 EventLeylineExhibitId,
-                "event_relic_leyline_news", "地脉遗迹文物巡展",
-                "event_relic_leyline_display", "地脉藏品走俏",
-                "event_relic_leyline_desc", "上层区艺术馆揭幕了地脉遗迹主题特展，带动地脉遗迹出土的历史藏品身价飙升。",
+                "event_relic_leyline_news",
+                "event_relic_leyline_display",
+                "event_relic_leyline_desc",
                 duration: duration,
                 cooldown: 6,
                 importance: 4);
@@ -353,9 +350,9 @@ namespace RelicArchive.Trade
         {
             StoreEvent ev = CreateBaseEvent(
                 EventCounterfeitScandalId,
-                "event_relic_scandal_news", "仿制遗物泛滥风波",
-                "event_relic_scandal_display", "遗物行情低迷",
-                "event_relic_scandal_desc", "黑市近期查获多起高仿旧时代遗物诈骗案，买家们趋于谨慎，各类遗物市场估价暂时回落。",
+                "event_relic_scandal_news",
+                "event_relic_scandal_display",
+                "event_relic_scandal_desc",
                 duration: duration,
                 cooldown: 8,
                 importance: 5);

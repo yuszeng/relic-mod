@@ -31,10 +31,10 @@ namespace RelicArchive.Machines
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.PowerPanel(batterySlot),
-                MachineHelper.Panel(LocUtil.Get("mech_label_module", "模块"), moduleGrid, "module"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_material", "封存物"), materialGrid, "material"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_output", "输出"), outputGrid, "output"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"), statusText, "status"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_module"), moduleGrid, "module"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_material"), materialGrid, "material"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_output"), outputGrid, "output"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status"), statusText, "status"),
                 MachineHelper.NotePanel(noteSlot));
 
             GameItem machine = RelicMachineCommon.CreateShell(
@@ -434,22 +434,22 @@ namespace RelicArchive.Machines
             int qualityBonus = GetQualityBonus(machine);
             int qualityTier = RelicBalance.GetCutterQualityTier(qualityBonus);
             int damagePct = RelicDropTable.GetDamageChancePercent(level);
-            string levelLine = LocUtil.Format(RelicTextKeys.MachineCutterLevel, "Lv.{0}/{1} (损坏率 {2}%)", level, CutterUpgrade.MaxLevel, damagePct);
+            string levelLine = LocUtil.Format(RelicTextKeys.MachineCutterLevel, null, level, CutterUpgrade.MaxLevel, damagePct);
             if (level < CutterUpgrade.MaxLevel)
             {
                 int pts = CutterUpgrade.GetPoints(machine);
                 int req = CutterUpgrade.GetNextLevelRequirement(level);
                 string matHint = level >= 2
-                    ? LocUtil.Get("machine_cutter_upg_mat_lv2", "真品古代电子组件+3")
-                    : LocUtil.Get("machine_cutter_upg_mat_low", "线缆/电子元件+1, 古代电子组件+3");
+                    ? LocUtil.Get("machine_cutter_upg_mat_lv2")
+                    : LocUtil.Get("machine_cutter_upg_mat_low");
                 levelLine += $" [{pts}/{req}] ({matHint})";
             }
 
-            string speedLine = LocUtil.Format(RelicTextKeys.MachineCutterSpeed, "工作速度: {0}/天 (普通块12 / 极寒·古雕24)", speed);
+            string speedLine = LocUtil.Format(RelicTextKeys.MachineCutterSpeed, null, speed);
             string bonusStr = qualityBonus >= 0 ? $"+{qualityBonus}" : qualityBonus.ToString();
             string qualityLine = LocUtil.Format(
                 qualityTier > 0 ? "machine_cutter_quality_active" : "machine_cutter_quality_idle",
-                "质量加成: {0}% ({1}档)",
+                null,
                 bonusStr,
                 qualityTier);
             string state = MachineProgressHelper.GetMachineState(machine);
@@ -465,10 +465,10 @@ namespace RelicArchive.Machines
                 (int cur, int target) = MachineProgressHelper.GetProgress(machine);
                 string blockName = targetBlock != null
                     ? LocUtil.Get($"item_{targetBlock.identifier}_name", targetBlock.identifier)
-                    : LocUtil.Get("machine_cutter_unknown_block", "封存块");
+                    : LocUtil.Get("machine_cutter_unknown_block");
                 workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
-                    ? LocUtil.Format(RelicTextKeys.MachineCutterCutting, "今晚切开: {0} ({1}/{2})", blockName, cur, target)
-                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerProg, "缺少电力: {0} ({1}/{2})", blockName, cur, target);
+                    ? LocUtil.Format(RelicTextKeys.MachineCutterCutting, null, blockName, cur, target)
+                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerProg, null, blockName, cur, target);
                 probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct, qualityTier);
             }
             else if (targetBlock != null)
@@ -478,13 +478,13 @@ namespace RelicArchive.Machines
                     : RelicBalance.CutterWorkNormal;
                 string blockName = LocUtil.Get($"item_{targetBlock.identifier}_name", targetBlock.identifier);
                 workLine = RelicMachineCommon.IsPowered(machine, batterySlot)
-                    ? LocUtil.Format(RelicTextKeys.MachineCutterReady, "今晚预计: {0} (需工作量 {1})", blockName, reqWork)
-                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerWork, "缺少电力: {0} (需工作量 {1})", blockName, reqWork);
+                    ? LocUtil.Format(RelicTextKeys.MachineCutterReady, null, blockName, reqWork)
+                    : LocUtil.Format(RelicTextKeys.MachineCutterNoPowerWork, null, blockName, reqWork);
                 probLine = BuildCutProbabilitySummary(targetBlock, level, damagePct, qualityTier);
             }
             else
             {
-                workLine = LocUtil.Get(RelicTextKeys.MachineCutterIdle, "待机: 请放入封存冰块或土块");
+                workLine = LocUtil.Get(RelicTextKeys.MachineCutterIdle);
             }
 
             string text = levelLine + "\n" + speedLine + "\n" + qualityLine + "\n" + workLine;
@@ -567,9 +567,7 @@ namespace RelicArchive.Machines
                 sb.Append(chainParts[i]);
             }
 
-            return LocUtil.Format(
-                "machine_cutter_chain_cut",
-                "今晚连切:\n{0}",
+            return LocUtil.Format("machine_cutter_chain_cut", null,
                 sb.ToString());
         }
 
@@ -631,9 +629,7 @@ namespace RelicArchive.Machines
             if (targetBlock.IsTag("TAG_CONSIGN_TARGET_ID"))
             {
                 int consignDamagePct = Math.Max(5, damagePct);
-                return LocUtil.Format(
-                    "machine_cutter_consign_prob",
-                    "委托切开: 必定出货 (损坏率 {0}%)",
+                return LocUtil.Format("machine_cutter_consign_prob", null,
                     consignDamagePct);
             }
 
@@ -653,14 +649,12 @@ namespace RelicArchive.Machines
             int effDamagedPct = Math.Max(0, 100 - effNormalPct - effPerfectPct);
 
             List<string> tierParts = new List<string>(4);
-            if (lowPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_low", "凡品{0}%", lowPct));
-            if (midPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_mid", "精良{0}%", midPct));
-            if (highPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_high", "珍稀{0}%", highPct));
-            if (topPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_top", "传世{0}%", topPct));
+            if (lowPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_low", null, lowPct));
+            if (midPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_mid", null, midPct));
+            if (highPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_high", null, highPct));
+            if (topPct > 0) tierParts.Add(LocUtil.Format("machine_cutter_tier_top", null, topPct));
 
-            return LocUtil.Format(
-                "machine_cutter_prob_summary",
-                "空块率: {0}% | 品相: 残{1}% 普{2}% 完{3}%\n出货档次: {4}",
+            return LocUtil.Format("machine_cutter_prob_summary", null,
                 emptyPct,
                 effDamagedPct,
                 effNormalPct,

@@ -218,8 +218,8 @@ namespace RelicArchive.Machines
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.PowerPanel(batterySlot),
-                MachineHelper.Panel(LocUtil.Get("mech_label_aging_chamber", "做旧仓"), chamberGrid, "chamber"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"), statusText, "status"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_aging_chamber"), chamberGrid, "chamber"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status"), statusText, "status"),
                 MachineHelper.NotePanel(noteSlot));
 
             GameItem machine = RelicMachineCommon.CreateShell(
@@ -350,21 +350,19 @@ namespace RelicArchive.Machines
             long minPerNight = AgingUpgrade.GetMinPerNight(machine);
 
             List<GameItem> relics = GetAgeableRelicsInChamber();
-            string header = LocUtil.Format(
-                "machine_aging_header_v2",
-                "等级 Lv.{0}/{1} | 仓容 {2}×{3} | +{4}%/晚 (保底+{5}, 上限 {6} 晚)",
+            string header = LocUtil.Format("machine_aging_header_v2", null,
                 level, AgingUpgrade.MaxLevel, gridW, gridH, ratePct, minPerNight, RelicStateHelper.MaxAgingNights);
             string upgradeLine = level >= AgingUpgrade.MaxLevel
-                ? LocUtil.Get("machine_aging_upgrade_max", "扩容升级: 已满级")
-                : LocUtil.Format("machine_aging_upgrade_progress", "扩容升级: {0}/{1}（拖入真品地脉凡品遗物）", points, req);
+                ? LocUtil.Get("machine_aging_upgrade_max")
+                : LocUtil.Format("machine_aging_upgrade_progress", null, points, req);
 
             if (relics.Count == 0)
             {
                 machine.ModifyTag(RelicMachineAnimator.AgingActiveTag, s => s.Enable().SetInt(0));
                 bool hasAnyRelic = chamberGrid?.childItems != null && chamberGrid.childItems.Count > 0;
                 string idleLine = hasAnyRelic
-                    ? LocUtil.Get("machine_aging_maxed", "待机: 仓内遗物均已达到做旧上限")
-                    : LocUtil.Get(RelicTextKeys.MachineAgingIdle, "待机: 请放入非消耗品遗物");
+                    ? LocUtil.Get("machine_aging_maxed")
+                    : LocUtil.Get(RelicTextKeys.MachineAgingIdle);
                 statusText.SetText(header + "\n" + upgradeLine + "\n" + idleLine);
                 return;
             }
@@ -372,8 +370,8 @@ namespace RelicArchive.Machines
             bool powered = RelicMachineCommon.IsPowered(machine, batterySlot);
             machine.ModifyTag(RelicMachineAnimator.AgingActiveTag, s => s.Enable().SetInt(powered ? 1 : 0));
             string powerLine = powered
-                ? LocUtil.Format(RelicTextKeys.MachineAgingRunning, "运行中: 仓内 {0} 件遗物将在今晚做旧", relics.Count)
-                : LocUtil.Format(RelicTextKeys.MachineAgingNoPower, "缺少电力: 仓内 {0} 件遗物暂停做旧", relics.Count);
+                ? LocUtil.Format(RelicTextKeys.MachineAgingRunning, null, relics.Count)
+                : LocUtil.Format(RelicTextKeys.MachineAgingNoPower, null, relics.Count);
             statusText.SetText(header + "\n" + upgradeLine + "\n" + powerLine);
         }
 

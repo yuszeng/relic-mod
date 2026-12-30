@@ -29,23 +29,23 @@ namespace RelicArchive.Machines
             GameSlotInventory outputSlot = new GameSlotInventory();
             GameSlotInventory noteSlot = new GameSlotInventory();
             MachineryText statusText = new MachineryText();
-            MachineryButton restoreButton = new MachineryButton(LocUtil.Get("mech_btn_restore", "开始修复"));
-            MachineryButton cancelButton = new MachineryButton(LocUtil.Get("mech_btn_cancel_restore", "取消修复"));
+            MachineryButton restoreButton = new MachineryButton(LocUtil.Get("mech_btn_restore"));
+            MachineryButton cancelButton = new MachineryButton(LocUtil.Get("mech_btn_cancel_restore"));
             MachineryRadioList targetList = new MachineryRadioList(new[]
             {
-                LocUtil.Get("restore_target_normal", "修复至普通"),
-                LocUtil.Get("restore_target_perfect", "修复至完美")
+                LocUtil.Get("restore_target_normal"),
+                LocUtil.Get("restore_target_perfect")
             });
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.PowerPanel(batterySlot),
-                MachineHelper.Panel(LocUtil.Get("mech_label_relic_in", "遗物"), relicSlot, "relic"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_material_parts", "材料"), materialGrid, "material"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_output", "输出"), outputSlot, "output"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_relic_in"), relicSlot, "relic"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_material_parts"), materialGrid, "material"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_output"), outputSlot, "output"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status"),
                     MachineryStack.Vertical(targetList, statusText), "status"),
                 MachineHelper.NotePanel(noteSlot),
-                MachineHelper.Panel(LocUtil.Get("mech_label_control", "操作"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_control"),
                     MachineryStack.Vertical(restoreButton, cancelButton), "control"));
 
             GameItem machine = RelicMachineCommon.CreateShell(
@@ -372,9 +372,7 @@ namespace RelicArchive.Machines
                 (int cur, int target) = MachineProgressHelper.GetProgress(machine);
                 int curNights = cur / RelicMachineCommon.BaseProcessingSpeed;
                 int totalNights = Math.Max(1, (target + RelicMachineCommon.BaseProcessingSpeed - 1) / RelicMachineCommon.BaseProcessingSpeed);
-                statusText.SetText(LocUtil.Format(
-                    "mech_refurb_working",
-                    "修复中:\n({0}/{1})晚",
+                statusText.SetText(LocUtil.Format("mech_refurb_working", null,
                     curNights,
                     totalNights));
                 return;
@@ -383,12 +381,12 @@ namespace RelicArchive.Machines
             if (CanStartNextBatch(out _))
             {
                 string qualityLabel = TargetQuality == RelicQuality.Perfect
-                    ? LocUtil.Get(RelicTextKeys.QualityPerfect, "完美")
-                    : LocUtil.Get(RelicTextKeys.QualityNormal, "普通");
+                    ? LocUtil.Get(RelicTextKeys.QualityPerfect)
+                    : LocUtil.Get(RelicTextKeys.QualityNormal);
                 int nights = 1;
                 string readyText = RelicMachineCommon.IsPowered(machine, batterySlot)
-                    ? LocUtil.Format(RelicTextKeys.MachineRefurbReady, "就绪:\n修复至 {0} (0/{1})晚", qualityLabel, nights)
-                    : LocUtil.Get(RelicTextKeys.MachineRefurbNoPower, "就绪:\n缺少电力");
+                    ? LocUtil.Format(RelicTextKeys.MachineRefurbReady, null, qualityLabel, nights)
+                    : LocUtil.Get(RelicTextKeys.MachineRefurbNoPower);
                 statusText.SetText(readyText);
                 return;
             }
@@ -401,29 +399,29 @@ namespace RelicArchive.Machines
             GameItem relic = FindFirstRelic();
             if (relic == null)
             {
-                return LocUtil.Get(RelicTextKeys.MachineRefurbIdle, "待机:\n请放入待修复遗物");
+                return LocUtil.Get(RelicTextKeys.MachineRefurbIdle);
             }
 
             if (RelicCatalog.TryGetRelic(relic.identifier, out RelicDefinition relicDef) && relicDef.Tier == RelicTier.Top)
             {
-                return LocUtil.Get("machine_refurb_err_top", "不可修复:\n顶级遗物无分级");
+                return LocUtil.Get("machine_refurb_err_top");
             }
             RelicQuality q = RelicStateHelper.GetQuality(relic);
             if (q == RelicQuality.Counterfeit)
             {
-                return LocUtil.Get(RelicTextKeys.MachineRefurbErrCounterfeit, "不可修复:\n仿制品无法修复");
+                return LocUtil.Get(RelicTextKeys.MachineRefurbErrCounterfeit);
             }
             if (q == RelicQuality.Perfect)
             {
-                return LocUtil.Get(RelicTextKeys.MachineRefurbErrPerfect, "不可修复:\n已达完美品质");
+                return LocUtil.Get(RelicTextKeys.MachineRefurbErrPerfect);
             }
             if (q == RelicQuality.Normal && TargetQuality == RelicQuality.Normal)
             {
-                return LocUtil.Get(RelicTextKeys.MachineRefurbErrAlreadyNormal, "不可修复:\n已是普通品质，\n请切换至「完美」");
+                return LocUtil.Get(RelicTextKeys.MachineRefurbErrAlreadyNormal);
             }
             if (q == RelicQuality.Damaged && TargetQuality == RelicQuality.Perfect)
             {
-                return LocUtil.Get("mech_refurb_err_skip_level", "不可跳级:\n残缺请先修至普通");
+                return LocUtil.Get("mech_refurb_err_skip_level");
             }
 
             int scrap = CountMaterial("scrap_metal");
@@ -435,14 +433,14 @@ namespace RelicArchive.Machines
             {
                 if (reqIngot > 0)
                 {
-                    return LocUtil.Format("mech_refurb_missing_4", "缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}\n电子元件 {4}/{5} 金属锭 {6}/{7}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec, ingot, reqIngot);
+                    return LocUtil.Format("mech_refurb_missing_4", null, scrap, ReqScrap, wire, ReqWire, elec, ReqElec, ingot, reqIngot);
                 }
                 return targetIndex == 1
-                    ? LocUtil.Format(RelicTextKeys.MachineRefurbMissing3, "缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}\n电子元件 {4}/{5}", scrap, ReqScrap, wire, ReqWire, elec, ReqElec)
-                    : LocUtil.Format(RelicTextKeys.MachineRefurbMissing2, "缺少材料:\n废金属 {0}/{1} 线缆 {2}/{3}", scrap, ReqScrap, wire, ReqWire);
+                    ? LocUtil.Format(RelicTextKeys.MachineRefurbMissing3, null, scrap, ReqScrap, wire, ReqWire, elec, ReqElec)
+                    : LocUtil.Format(RelicTextKeys.MachineRefurbMissing2, null, scrap, ReqScrap, wire, ReqWire);
             }
 
-            return LocUtil.Get("machine_idle_short", "待机");
+            return LocUtil.Get("machine_idle_short");
         }
 
         public bool CanAnimate()

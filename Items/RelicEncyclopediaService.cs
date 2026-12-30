@@ -191,8 +191,8 @@ namespace RelicArchive.Items
             int earthEnd = earthStart + Math.Max(1, earthPageCount) - 1;
             int brokerPageNum = brokerCount > 0 ? earthEnd + 1 : earthEnd;
             int specialPageNum = brokerPageNum + 1;
-            string iceCatName = LocUtil.Get("cat_tech_ice", "寒星遗迹");
-            string earthCatName = LocUtil.Get("cat_history_earth", "地脉遗迹");
+            string iceCatName = LocUtil.Get("cat_tech_ice");
+            string earthCatName = LocUtil.Get("cat_history_earth");
 
             for (int i = 0; i < coverPage.elements.Count; i++)
             {
@@ -201,46 +201,34 @@ namespace RelicArchive.Items
                 {
                     el.loc = null;
                     string brokerLine = brokerCount > 0
-                        ? "\n" + LocUtil.Format(
-                            "encyclopedia_cover_broker_page",
-                            "第 {0} 页　地下赌石秘藏（{1} 件暗标孤品）",
+                        ? "\n" + LocUtil.Format("encyclopedia_cover_broker_page", null,
                             brokerPageNum,
                             brokerCount)
                         : string.Empty;
                     // 封面进度与页码随收录状态动态变化，必须走 CSV，避免韩语等第三方语言被中英硬编码覆盖。
-                    el.text = LocUtil.Format(
-                            "encyclopedia_cover_progress",
-                            "已收录遗物：{0} / {1}　|　特殊装置：{2} / {3}",
+                    el.text = LocUtil.Format("encyclopedia_cover_progress", null,
                             unlockedCount,
                             total,
                             specialUnlocked,
                             specialTotal)
                         + "\n\n"
-                        + LocUtil.Format(
-                            "encyclopedia_cover_ice_pages",
-                            "第 {0}～{1} 页　{2}（{3} 件科技遗物）",
+                        + LocUtil.Format("encyclopedia_cover_ice_pages", null,
                             iceStart,
                             iceEnd,
                             iceCatName,
                             iceCount)
                         + "\n"
-                        + LocUtil.Format(
-                            "encyclopedia_cover_earth_pages",
-                            "第 {0}～{1} 页　{2}（{3} 件历史收藏）",
+                        + LocUtil.Format("encyclopedia_cover_earth_pages", null,
                             earthStart,
                             earthEnd,
                             earthCatName,
                             earthCount)
                         + brokerLine
                         + "\n"
-                        + LocUtil.Format(
-                            "encyclopedia_cover_special_page",
-                            "第 {0} 页　特殊古代装置（充能炉 / 熔炉 / 封装机 / 注能仪）",
+                        + LocUtil.Format("encyclopedia_cover_special_page", null,
                             specialPageNum)
                         + "\n\n"
-                        + LocUtil.Get(
-                            "encyclopedia_cover_hint",
-                            "未收录的条目仅显示轮廓，通过遗物切开机或地下切石掮客获得后自动解锁。");
+                        + LocUtil.Get("encyclopedia_cover_hint");
                     break;
                 }
             }
@@ -253,8 +241,8 @@ namespace RelicArchive.Items
                 return null;
             }
 
-            string headerText = LocUtil.Get("enc_broker_header", "地下赌石秘藏");
-            string subtitleText = LocUtil.Get("enc_broker_subtitle", "仅于地下切石掮客（9808）高阶暗标局现世的稀世孤品（不可仿制）");
+            string headerText = LocUtil.Get("enc_broker_header");
+            string subtitleText = LocUtil.Get("enc_broker_subtitle");
             var page = new PaperPageData
             {
                 name = headerText,
@@ -307,12 +295,10 @@ namespace RelicArchive.Items
 
                 string titleText = unlocked
                     ? ResolveRelicTitle(def)
-                    : LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
+                    : LocUtil.Get("encyclopedia_locked_title");
                 string descText = unlocked
                     ? ResolveRelicDesc(def)
-                    : LocUtil.Get(
-                        "enc_broker_locked_desc",
-                        "尚未在地下切石掮客（9808）高阶暗标局开出此孤品。\n预约高阶暗标场并在第二刀开出天糊即可解锁此条目。");
+                    : LocUtil.Get("enc_broker_locked_desc");
 
                 page.elements.Add(new PaperElementData
                 {
@@ -353,8 +339,8 @@ namespace RelicArchive.Items
 
             int totalPages = (relics.Count + RelicsPerPage - 1) / RelicsPerPage;
             string catName = category == RelicCategory.TechIce
-                ? LocUtil.Get("cat_tech_ice", "寒星遗迹")
-                : LocUtil.Get("cat_history_earth", "地脉遗迹");
+                ? LocUtil.Get("cat_tech_ice")
+                : LocUtil.Get("cat_history_earth");
 
             for (int pageIdx = 0; pageIdx < totalPages; pageIdx++)
             {
@@ -404,10 +390,8 @@ namespace RelicArchive.Items
                     string descText;
                     if (!unlocked)
                     {
-                        titleText = LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
-                        descText = LocUtil.Get(
-                            "encyclopedia_locked_desc",
-                            "尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。");
+                        titleText = LocUtil.Get("encyclopedia_locked_title");
+                        descText = LocUtil.Get("encyclopedia_locked_desc");
                     }
                     else
                     {
@@ -489,10 +473,10 @@ namespace RelicArchive.Items
         {
             switch (tier)
             {
-                case RelicTier.Low: return LocUtil.Get("tier_low", "凡品");
-                case RelicTier.Mid: return LocUtil.Get("tier_mid", "精良");
-                case RelicTier.High: return LocUtil.Get("tier_high", "珍稀");
-                case RelicTier.Top: return LocUtil.Get("tier_top", "传世");
+                case RelicTier.Low: return LocUtil.Get("tier_low");
+                case RelicTier.Mid: return LocUtil.Get("tier_mid");
+                case RelicTier.High: return LocUtil.Get("tier_high");
+                case RelicTier.Top: return LocUtil.Get("tier_top");
                 default: return string.Empty;
             }
         }
@@ -526,14 +510,12 @@ namespace RelicArchive.Items
                     if (i + 1 < page.elements.Count && page.elements[i + 1] != null && page.elements[i + 1].IsText)
                     {
                         page.elements[i + 1].loc = "encyclopedia_locked_title";
-                        page.elements[i + 1].text = LocUtil.Get("encyclopedia_locked_title", "???　[未收录]");
+                        page.elements[i + 1].text = LocUtil.Get("encyclopedia_locked_title");
                     }
                     if (i + 2 < page.elements.Count && page.elements[i + 2] != null && page.elements[i + 2].IsText)
                     {
                         page.elements[i + 2].loc = "encyclopedia_locked_desc";
-                        page.elements[i + 2].text = LocUtil.Get(
-                            "encyclopedia_locked_desc",
-                            "尚未从封存块中切出此遗物。\n请通过遗物切开机开启对应文明的封存块以解锁此条目。");
+                        page.elements[i + 2].text = LocUtil.Get("encyclopedia_locked_desc");
                     }
                 }
             }

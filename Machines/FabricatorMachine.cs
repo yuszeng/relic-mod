@@ -36,11 +36,11 @@ namespace RelicArchive.Machines
 
             PixelWindow window = MachineHelper.CreateMachineryWindow(true,
                 MachineHelper.PowerPanel(batterySlot),
-                MachineHelper.Panel(LocUtil.Get("mech_label_module", "模块"), moduleGrid, "module"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_chip", "芯片"), chipSlot, "chip"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_material_parts", "材料"), materialGrid, "material"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_output", "输出"), outputGrid, "output"),
-                MachineHelper.Panel(LocUtil.Get("mech_label_status", "状态"), statusText, "status"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_module"), moduleGrid, "module"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_chip"), chipSlot, "chip"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_material_parts"), materialGrid, "material"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_output"), outputGrid, "output"),
+                MachineHelper.Panel(LocUtil.Get("mech_label_status"), statusText, "status"),
                 MachineHelper.NotePanel(noteSlot));
 
             GameItem machine = RelicMachineCommon.CreateShell(
@@ -94,7 +94,7 @@ namespace RelicArchive.Machines
                 machine,
                 item => MachineProgressHelper.GetMachineState(item) == MachineProgressHelper.STATE_WORKING,
                 _ => engine.CancelCurrent(),
-                () => LocUtil.Get("mech_fabricator_cancel_confirm", "确定要取消当前制造吗？已消耗的材料不会退还。"));
+                () => LocUtil.Get("mech_fabricator_cancel_confirm"));
 
             engine.RefreshStatus();
             RelicMachineAnimator.SetActiveChecker(machine, () => engine.CanAnimate());
@@ -363,11 +363,9 @@ namespace RelicArchive.Machines
                 int pct = target > 0 ? Math.Min(100, cur * 100 / target) : 0;
                 string targetName = chip != null && TryGetChipTarget(chip, out RelicDefinition activeDef)
                     ? LocUtil.Get($"item_{activeDef.Id}_name", activeDef.Id)
-                    : LocUtil.Get(RelicTextKeys.QualityCounterfeit, "仿制");
+                    : LocUtil.Get(RelicTextKeys.QualityCounterfeit);
                 int queued = chip != null ? CountCraftableBatches(chip) : 0;
-                statusText.SetText(LocUtil.Format(
-                    RelicTextKeys.MachineFabRunning,
-                    "制造中（仿制）: {0}\n进度: {1}/{2} ({3}%)\n速度: {4}/晚 | 耗电: {5}kJ\n材料可续造队列: {6} 件",
+                statusText.SetText(LocUtil.Format(RelicTextKeys.MachineFabRunning, null,
                     targetName, cur, target, pct, speed, power, queued).Replace("\\n", "\n"));
                 return;
             }
@@ -376,15 +374,11 @@ namespace RelicArchive.Machines
             {
                 if (chip != null && RelicProgrammableChipHelper.IsProgrammableChip(chip))
                 {
-                    statusText.SetText(LocUtil.Format(
-                        "mech_fab_prog_chip_blank",
-                        "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n集成芯片尚未激活配方，\n请点击芯片选择配方。",
+                    statusText.SetText(LocUtil.Format("mech_fab_prog_chip_blank", null,
                         speed, power).Replace("\\n", "\n"));
                     return;
                 }
-                statusText.SetText(LocUtil.Format(
-                    RelicTextKeys.MachineFabIdle,
-                    "待机 | 速度: {0}/晚 | 耗电: {1}kJ\n请放入遗物制作芯片与对应材料\n（芯片不消耗）。",
+                statusText.SetText(LocUtil.Format(RelicTextKeys.MachineFabIdle, null,
                     speed, power).Replace("\\n", "\n"));
                 return;
             }
@@ -392,18 +386,14 @@ namespace RelicArchive.Machines
             string relicName = LocUtil.Get($"item_{def.Id}_name", def.Id);
             if (!def.AllowFabrication || !SamRouteState.CanFabricate(def.Tier))
             {
-                statusText.SetText(LocUtil.Format(
-                    RelicTextKeys.MachineFabTopBlocked,
-                    "目标: {0}（仿制）\n当前剧情路线禁止制造顶级遗物。",
+                statusText.SetText(LocUtil.Format(RelicTextKeys.MachineFabTopBlocked, null,
                     relicName).Replace("\\n", "\n"));
                 return;
             }
 
             if (!RelicMachineCommon.IsPowered(machine, batterySlot))
             {
-                statusText.SetText(LocUtil.Format(
-                    RelicTextKeys.MachineFabNoPower,
-                    "目标: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ\n电力不足，请接入电源或充电电池。",
+                statusText.SetText(LocUtil.Format(RelicTextKeys.MachineFabNoPower, null,
                     relicName, speed, power).Replace("\\n", "\n"));
                 return;
             }
@@ -411,16 +401,12 @@ namespace RelicArchive.Machines
             int batches = CountCraftableBatches(chip);
             if (batches <= 0)
             {
-                statusText.SetText(LocUtil.Format(
-                    RelicTextKeys.MachineFabMissingMat,
-                    "目标: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ\n材料不足，请参考芯片说明放入材料。",
+                statusText.SetText(LocUtil.Format(RelicTextKeys.MachineFabMissingMat, null,
                     relicName, speed, power).Replace("\\n", "\n"));
                 return;
             }
 
-            statusText.SetText(LocUtil.Format(
-                RelicTextKeys.MachineFabReady,
-                "就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ\n可连续制造: {3} 件",
+            statusText.SetText(LocUtil.Format(RelicTextKeys.MachineFabReady, null,
                 relicName, speed, power, batches).Replace("\\n", "\n"));
         }
 

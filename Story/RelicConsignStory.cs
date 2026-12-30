@@ -113,7 +113,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateOfferClient()
         {
-            string name = LocUtil.Get("npc_relic_consign_name", "代切委托人");
+            string name = LocUtil.Get("npc_relic_consign_name");
             bool isUpper = UnityEngine.Random.Range(0, 100) < 50;
             string spriteName = isUpper
                 ? SpriteDict.GetRandomUpperSpriteName()
@@ -137,11 +137,11 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("consign_offer_1", "老板，听说你店里有台「遗物切开机」，能把封存块完整剖开？"),
-                LocUtil.Format("consign_offer_2", "我手里这块封存块已经裂开一道缝了，找人照过——里面封着的是一件「{0}」，成色还是「{1}」的！", targetName, qualityLabel),
-                LocUtil.Format("consign_offer_3", "我自己硬砸肯定会切坏，不如拜托你代切？过两天我来取货，成了给你 {0} 信用点手工费；万一切坏了须交还残件并赔原值 50%，弄丢了可要按 150% 赔！", fee));
+                LocUtil.Get("consign_offer_1"),
+                LocUtil.Format("consign_offer_2", null, targetName, qualityLabel),
+                LocUtil.Format("consign_offer_3", null, fee));
 
-            string acceptText = LocUtil.Format("consign_choice_accept", "接下代切委托（两天后取货，手工费 {0}）", fee);
+            string acceptText = LocUtil.Format("consign_choice_accept", null, fee);
             RelicDialogueHelper.AddBranch(tail, "$", acceptText, acceptText, acceptNode =>
             {
                 bool isMid = targetDef.Tier == RelicTier.Mid;
@@ -174,17 +174,17 @@ namespace RelicArchive.Story
                 RelicDialogueHelper.EndWithLeave(
                     acceptNode.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("consign_accept_reply", "痛快！封存块和委托单都已经放你柜台上了，两天后我准时过来验货取件。")));
+                        LocUtil.Get("consign_accept_reply")));
             });
 
-            string declineText = LocUtil.Get("consign_choice_decline", "风险太大，暂不接单");
+            string declineText = LocUtil.Get("consign_choice_decline");
             RelicDialogueHelper.AddBranch(tail, null, declineText, declineText, declineNode =>
             {
                 RelicSaveData.SetInt(CooldownDayKey, day + 2);
                 RelicDialogueHelper.EndWithLeave(
                     declineNode.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("consign_decline_reply", "行吧，那我再另找别家试试。")));
+                        LocUtil.Get("consign_decline_reply")));
             });
 
             client.AddBasicDialog();
@@ -194,7 +194,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateReturnClient()
         {
-            string name = LocUtil.Get("npc_relic_consign_name", "代切委托人");
+            string name = LocUtil.Get("npc_relic_consign_name");
             bool isUpper = RelicSaveData.GetBool(IsUpperKey, false);
             string spriteName = RelicSaveData.GetString(SpriteNameKey, string.Empty);
             StoreClient client = CreateShell(ReturnClientId, name, isUpper, spriteName);
@@ -208,7 +208,7 @@ namespace RelicArchive.Story
             {
                 RelicSaveData.SetInt(StatusKey, 0);
                 RelicDialogueHelper.EndWithLeave(
-                    client.mainDialogue.SetText(name, LocUtil.Get("consign_invalid_target_leave", "算了，那笔代切的事先作罢吧。")));
+                    client.mainDialogue.SetText(name, LocUtil.Get("consign_invalid_target_leave")));
                 client.AddBasicDialog();
                 client.CompleteClientCreation(false);
                 return client;
@@ -225,9 +225,9 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Format("consign_return_1", "老板，约定取货的日子到了！我那件「{0}」（{1}）切得怎么样了？", targetName, qualityLabel));
+                LocUtil.Format("consign_return_1", null, targetName, qualityLabel));
 
-            string deliverBtn = LocUtil.Format("consign_choice_deliver", "交付柜台上的「{0}」（收手工费 {1}）", targetName, fee);
+            string deliverBtn = LocUtil.Format("consign_choice_deliver", null, targetName, fee);
             RelicDialogueHelper.AddBranch(
                 tail,
                 "$",
@@ -250,7 +250,7 @@ namespace RelicArchive.Story
                         RelicDialogueHelper.EndWithLeave(
                             reply.SetText(
                                 name,
-                                LocUtil.Format("consign_honest_reply", "成色一点没损！真不愧是专业作坊，这 {0} 信用点手工费请收好，以后有好料还找你！", fee)));
+                                LocUtil.Format("consign_honest_reply", null, fee)));
                         return;
                     }
 
@@ -265,17 +265,17 @@ namespace RelicArchive.Story
                         RelicDialogueHelper.EndWithLeave(
                             reply.SetText(
                                 name,
-                                LocUtil.Format("consign_cheat_reply", "看着确实是「{0}」的品相，谢啦老板！{1} 信用点手工费放柜台上了，我先拿回去啦！", qualityLabel, fee)));
+                                LocUtil.Format("consign_cheat_reply", null, qualityLabel, fee)));
                         return;
                     }
 
                     string banterText = HasAnyItemOnCounter()
-                        ? LocUtil.Format("consign_wrong_item_banter", "老板，你摆上来这件可不是我托你切的「{0}」（{1}）吧？别拿别的东西糊弄我呀～", targetName, qualityLabel)
-                        : LocUtil.Format("consign_missing_banter", "老板，你这柜台上怎么空空如也的，是在跟我演「皇帝的新遗物」吗？快把「{0}」（{1}）摆上来呀～", targetName, qualityLabel);
+                        ? LocUtil.Format("consign_wrong_item_banter", null, targetName, qualityLabel)
+                        : LocUtil.Format("consign_missing_banter", null, targetName, qualityLabel);
                     reply.SetText(name, banterText).SetNextDialogue(tail);
                 });
 
-            string brokenBtn = LocUtil.Format("consign_choice_broken", "坦白切坏，交还柜台上的残件并赔 50%（-{0} 信用点）", damagedCompensation);
+            string brokenBtn = LocUtil.Format("consign_choice_broken", null, damagedCompensation);
             RelicDialogueHelper.AddBranch(tail, null, brokenBtn, brokenBtn, node =>
             {
                 Dialogue reply = new Dialogue();
@@ -286,7 +286,7 @@ namespace RelicArchive.Story
                 {
                     reply.SetText(
                         name,
-                        LocUtil.Format("consign_broken_missing_item", "你说切坏了？那把切坏的「{0}」残件摆到柜台上来给我看！要是弄丢了，就按遗失 150% 赔偿！", targetName))
+                        LocUtil.Format("consign_broken_missing_item", null, targetName))
                         .SetNextDialogue(tail);
                     return;
                 }
@@ -297,7 +297,7 @@ namespace RelicArchive.Story
                     RelicDialogueHelper.EndWithLeave(
                         reply.SetText(
                             name,
-                            LocUtil.Format("consign_broken_no_cash", "切坏了还不赔偿？你手头现金不够 {0} 信用点，明天我再来找你结账！", damagedCompensation)));
+                            LocUtil.Format("consign_broken_no_cash", null, damagedCompensation)));
                     return;
                 }
 
@@ -309,10 +309,10 @@ namespace RelicArchive.Story
                 RelicDialogueHelper.EndWithLeave(
                     reply.SetText(
                         name,
-                        LocUtil.Format("consign_broken_reply", "唉，残件我先收回，这 {0} 信用点赔偿我也收下了，下次手稳着点吧。", damagedCompensation)));
+                        LocUtil.Format("consign_broken_reply", null, damagedCompensation)));
             });
 
-            string lostBtn = LocUtil.Format("consign_choice_lost", "物件遗失/无法交付，按 150% 赔偿（-{0} 信用点，声望 -15）", lostCompensation);
+            string lostBtn = LocUtil.Format("consign_choice_lost", null, lostCompensation);
             RelicDialogueHelper.AddBranch(tail, null, lostBtn, lostBtn, node =>
             {
                 Dialogue reply = new Dialogue();
@@ -326,7 +326,7 @@ namespace RelicArchive.Story
                     RelicDialogueHelper.EndWithLeave(
                         reply.SetText(
                             name,
-                            LocUtil.Format("consign_lost_no_cash", "东西弄没了连 {0} 信用点都赔不起？明天备齐钱，不然别怪我不客气！", lostCompensation)));
+                            LocUtil.Format("consign_lost_no_cash", null, lostCompensation)));
                     return;
                 }
 
@@ -338,7 +338,7 @@ namespace RelicArchive.Story
                 RelicDialogueHelper.EndWithLeave(
                     reply.SetText(
                         name,
-                        LocUtil.Format("consign_lost_reply", "东西交不出来，这 {0} 信用点赔款我拿走了，以后绝不会再把好料托付给你！", lostCompensation)));
+                        LocUtil.Format("consign_lost_reply", null, lostCompensation)));
             });
 
             client.AddBasicDialog();
@@ -348,7 +348,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateFollowupClient()
         {
-            string name = LocUtil.Get("npc_relic_consign_name", "代切委托人");
+            string name = LocUtil.Get("npc_relic_consign_name");
             bool isUpper = RelicSaveData.GetBool(IsUpperKey, false);
             string spriteName = RelicSaveData.GetString(SpriteNameKey, string.Empty);
             StoreClient client = CreateShell(FollowupClientId, name, isUpper, spriteName);
@@ -367,10 +367,10 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Format("consign_followup_1", "老板！你上次交给我那件「{0}」根本不对劲！", targetName),
-                LocUtil.Format("consign_followup_2", "我拿去给带鉴定机的行家一照，居然是拿假标签或仿制品糊弄我的！今天你必须赔我 {0} 信用点！", penalty));
+                LocUtil.Format("consign_followup_1", null, targetName),
+                LocUtil.Format("consign_followup_2", null, penalty));
 
-            string payBtn = LocUtil.Format("consign_choice_pay_penalty", "赔钱息事宁人（-{0} 信用点）", penalty);
+            string payBtn = LocUtil.Format("consign_choice_pay_penalty", null, penalty);
             RelicDialogueHelper.AddBranch(tail, "$", payBtn, payBtn, node =>
             {
                 Dialogue reply = new Dialogue();
@@ -380,7 +380,7 @@ namespace RelicArchive.Story
                 {
                     reply.SetText(
                         name,
-                        LocUtil.Format("consign_penalty_no_cash", "少装穷！手头连 {0} 信用点都不够还想打发我？没钱就别想息事宁人！", penalty))
+                        LocUtil.Format("consign_penalty_no_cash", null, penalty))
                         .SetNextDialogue(tail);
                     return;
                 }
@@ -391,10 +391,10 @@ namespace RelicArchive.Story
                 RelicDialogueHelper.EndWithLeave(
                     reply.SetText(
                         name,
-                        LocUtil.Get("consign_pay_penalty_reply", "算你识相！这笔账两清了，以后好自为之。")));
+                        LocUtil.Get("consign_pay_penalty_reply")));
             });
 
-            string refuseBtn = LocUtil.Get("consign_choice_refuse_penalty", "拒不承认，赶他出门（声望 -30，14天内不再来代切）");
+            string refuseBtn = LocUtil.Get("consign_choice_refuse_penalty");
             RelicDialogueHelper.AddBranch(tail, null, refuseBtn, refuseBtn, node =>
             {
                 string factionId = isUpper ? StoreReputation.FACTION_UPPER_LEVEL : StoreReputation.FACTION_LOWER_LEVEL;
@@ -408,7 +408,7 @@ namespace RelicArchive.Story
                 RelicDialogueHelper.EndWithLeave(
                     node.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("consign_refuse_penalty_reply", "好啊，黑店老板！你等着，我这就去街面上把你的丑事全抖出来，看谁还敢找你代切！")));
+                        LocUtil.Get("consign_refuse_penalty_reply")));
             });
 
             client.AddBasicDialog();
@@ -502,10 +502,8 @@ namespace RelicArchive.Story
                     return null;
                 }
 
-                string title = LocUtil.Get("item_consign_slip_title", "代切委托单");
-                string body = LocUtil.Format(
-                    "item_consign_slip_body",
-                    "委托遗物：{0}\n约定成色：{1}\n取货日期：第 {2} 天（2 天后）\n约定手工费：{3} 信用点\n\n※ 若切坏，请务必保留并交还残件（赔 50%）；丢弃或遗失按 150% 赔偿。",
+                string title = LocUtil.Get("item_consign_slip_title");
+                string body = LocUtil.Format("item_consign_slip_body", null,
                     targetName,
                     qualityLabel,
                     dueDay,

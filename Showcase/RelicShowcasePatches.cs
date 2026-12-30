@@ -143,17 +143,17 @@ namespace RelicArchive.Showcase
         {
             if (typeConst == RelicItemIds.TypeRelic || typeConst == RelicItemIds.TagRelic)
             {
-                __result = LocUtil.Get("type_relic_display", "旧时代遗物");
+                __result = LocUtil.Get("type_relic_display");
                 return false;
             }
             if (typeConst == RelicItemIds.TagIceCategory)
             {
-                __result = LocUtil.Get("type_relic_ice_display", "寒星藏品");
+                __result = LocUtil.Get("type_relic_ice_display");
                 return false;
             }
             if (typeConst == RelicItemIds.TagEarthCategory)
             {
-                __result = LocUtil.Get("type_relic_earth_display", "地脉藏品");
+                __result = LocUtil.Get("type_relic_earth_display");
                 return false;
             }
             return true;

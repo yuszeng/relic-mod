@@ -281,9 +281,7 @@ namespace RelicArchive.Items
                 rat.EnableTag(RelicItemIds.TagMutantGood, skipValidate: true);
                 rat.SyncModifiedState();
                 AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_syringe_mutant_good",
-                    "注射成功！实验鼠发生良性基因变异「巨硕」（已绝育），需连续喂饱 3 晚方可达至成熟。"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_syringe_mutant_good"));
             }
             else
             {
@@ -292,16 +290,14 @@ namespace RelicArchive.Items
                 ContrabandHelper.InitContrabandItem(rat, 2);
                 rat.SyncModifiedState();
                 AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_syringe_mutant_bad",
-                    "警告！实验鼠发生恶性基因「畸变」：已彻底绝育并被列为活体违禁品，需喂饱 4 晚成熟！"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_syringe_mutant_bad"));
             }
         }
 
         public static GameItem CreateMutantMeat()
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get("item_relic_mutant_meat_name", "变异肉"));
+                .SetName(LocUtil.Get("item_relic_mutant_meat_name"));
 
             ModContext.ApplySpriteWithFallback(
                 item,
@@ -311,12 +307,8 @@ namespace RelicArchive.Items
                 3,
                 2);
 
-            item.shortDescription = LocUtil.Get(
-                "item_relic_mutant_meat_desc",
-                "从畸变实验鼠身上切下的异常鲜肉，富含诡异的高能蛋白，但带有强烈的违禁病原体气息。");
-            item.flavorText = LocUtil.Get(
-                "item_relic_mutant_meat_flavor",
-                "黑市老饕愿意为其支付高价，但一旦被警官搜出便是铁证。");
+            item.shortDescription = LocUtil.Get("item_relic_mutant_meat_desc");
+            item.flavorText = LocUtil.Get("item_relic_mutant_meat_flavor");
 
             item.unitValue = 215L;
             item.SetGameItemType("FOOD");
@@ -331,7 +323,7 @@ namespace RelicArchive.Items
             feature.identifier = MutantMeatFeatureId;
             feature.category = MutantMeatFeatureId;
             feature.valueStage = ItemFeature.ValueStage.Innate;
-            string featDisplay = LocUtil.Get("item_feature_mutant_meat_prion", "朊病毒/畸变病原体");
+            string featDisplay = LocUtil.Get("item_feature_mutant_meat_prion");
             feature.SetPublicDisplay(featDisplay);
             feature.SetActualDisplay(featDisplay);
             feature.isFeatureMatch = true;
@@ -433,9 +425,7 @@ namespace RelicArchive.Items
                     float restored = Mathf.Min(maxHunger, maxHunger * 0.75f);
                     item.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(restored));
                     item.DisableTag("ANIMAL_IS_STARVING_TAG");
-                    StoreUIManager.Instance?.Notify(LocUtil.Get(
-                        "msg_mutant_rat_cannibalized",
-                        "笼内饲料不足，畸变实验鼠直接吞噬了同笼的 1 只活体老鼠以维持存活！"));
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_mutant_rat_cannibalized"));
                     return;
                 }
             }
@@ -444,9 +434,7 @@ namespace RelicArchive.Items
             HusbandryHelper.OnAnimalDead(item);
             TryApplyMutantRatAppearance(item, allowRelocate: false);
             item.SyncModifiedState();
-            StoreUIManager.Instance?.Notify(LocUtil.Get(
-                "msg_mutant_rat_starved_dead",
-                "变异实验鼠因当晚食量不足，已直接饥饿死亡！"));
+            StoreUIManager.Instance?.Notify(LocUtil.Get("msg_mutant_rat_starved_dead"));
         }
 
         private static void OnAnimalItemDayEndPostfix(GameItem item)
@@ -469,9 +457,7 @@ namespace RelicArchive.Items
                     HusbandryHelper.OnAnimalDead(item);
                     TryApplyMutantRatAppearance(item, allowRelocate: false);
                     item.SyncModifiedState();
-                    StoreUIManager.Instance?.Notify(LocUtil.Get(
-                        "msg_mutant_rat_overdue_dead",
-                        "变异鼠成熟后超过 2 天未屠宰，已衰竭死亡（尸体无法切出肉类）！"));
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_mutant_rat_overdue_dead"));
                 }
                 else
                 {
@@ -491,9 +477,7 @@ namespace RelicArchive.Items
             {
                 item.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(current), skipValidate: true);
                 item.SyncModifiedState();
-                StoreUIManager.Instance?.Notify(LocUtil.Get(
-                    "msg_mutant_rat_cage_full",
-                    "鼠笼空间不足，变异鼠暂时无法继续变大，请清理或扩容鼠笼！"));
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_mutant_rat_cage_full"));
                 return;
             }
             item.SyncModifiedState();
@@ -597,16 +581,16 @@ namespace RelicArchive.Items
                 string line;
                 if (HusbandryHelper.IsAnimalDead(item))
                 {
-                    line = LocUtil.Get("tt_mutant_dead_unusable", "[变异鼠·已死亡] 肉质已腐败，屠宰无法切出任何肉类");
+                    line = LocUtil.Get("tt_mutant_dead_unusable");
                 }
                 else if (raw >= GoodTargetNights)
                 {
                     int left = Math.Max(1, GoodTargetNights + MatureOverdueKillNights - raw);
-                    line = LocUtil.Format("tt_mutant_good_mature_countdown", "[巨硕·成熟] 屠宰可产出 ×2 优质大肉（{0} 晚内不杀将死亡）", left);
+                    line = LocUtil.Format("tt_mutant_good_mature_countdown", null, left);
                 }
                 else
                 {
-                    line = LocUtil.Format("tt_mutant_good_growing", "[巨硕·育肥中 {0}/{1}] 每日食量 1.5 倍", progress, GoodTargetNights);
+                    line = LocUtil.Format("tt_mutant_good_growing", null, progress, GoodTargetNights);
                 }
                 builder.AddLine(line, ignoreEmpty: true, HusbandryHelper.IsAnimalDead(item) ? RenderHandler.ColorPalette.LightRed : RenderHandler.ColorPalette.LightGreen);
             }
@@ -617,16 +601,16 @@ namespace RelicArchive.Items
                 string line;
                 if (HusbandryHelper.IsAnimalDead(item))
                 {
-                    line = LocUtil.Get("tt_mutant_dead_unusable", "[变异鼠·已死亡] 肉质已腐败，屠宰无法切出任何肉类");
+                    line = LocUtil.Get("tt_mutant_dead_unusable");
                 }
                 else if (raw >= BadTargetNights)
                 {
                     int left = Math.Max(1, BadTargetNights + MatureOverdueKillNights - raw);
-                    line = LocUtil.Format("tt_mutant_bad_mature_countdown", "[畸变·成熟] 屠宰可产出 ×3 变异肉 / 活体违禁品（{0} 晚内不杀将死亡）", left);
+                    line = LocUtil.Format("tt_mutant_bad_mature_countdown", null, left);
                 }
                 else
                 {
-                    line = LocUtil.Format("tt_mutant_bad_growing", "[畸变·育肥中 {0}/{1}] 食量 3 倍 / 断粮将吞噬同类（活体违禁品）", progress, BadTargetNights);
+                    line = LocUtil.Format("tt_mutant_bad_growing", null, progress, BadTargetNights);
                 }
                 builder.AddLine(line, ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
             }

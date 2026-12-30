@@ -180,7 +180,7 @@ namespace RelicArchive.Story
                 return BuildYouthLuxuryBuyer();
             }
 
-            string name = LocUtil.Get("npc_folding_youth_name", "楚楚可怜的少女");
+            string name = LocUtil.Get("npc_folding_youth_name");
             string sprite = RelicPortraitRegistry.Resolve(
                 RelicPortraitRegistry.FoldingGirl,
                 SpriteDict.GetRandomLowerLevelSpriteName());
@@ -200,8 +200,8 @@ namespace RelicArchive.Story
                 Dialogue tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("folding_youth_1", "呜……您好，店主先生！听说您店里收到了我们家弄丢的「古代空间折叠匣」，求您行行好还给我吧……"),
-                    LocUtil.Get("folding_youth_2", "我都把密码抄下来带来啦，匣盖上那圈亮晶晶的花边就是我们家的印记……里头大概就是个装旧衣服的小暗格吧？您可千万别卖给别人呀……"));
+                    LocUtil.Get("folding_youth_1"),
+                    LocUtil.Get("folding_youth_2"));
 
                 tail.SetStartAction(() => PopulateYouthRound1Choices(tail, name));
                 PopulateYouthRound1Choices(tail, name);
@@ -211,7 +211,7 @@ namespace RelicArchive.Story
                 Dialogue tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("folding_youth_revisit", "店主先生，您都考虑好了吗？那只「古代空间折叠匣」……求您快点还给我吧，我真的好怕被别人抢走……"));
+                    LocUtil.Get("folding_youth_revisit"));
 
                 tail.SetStartAction(() => PopulateYouthRound2Choices(tail, name));
                 PopulateYouthRound2Choices(tail, name);
@@ -231,13 +231,13 @@ namespace RelicArchive.Story
                 return;
             }
 
-            string waitChoice = LocUtil.Get("folding_youth_choice_wait", "我再考虑下");
+            string waitChoice = LocUtil.Get("folding_youth_choice_wait");
             RelicDialogueHelper.AddBranch(tail, null, waitChoice, waitChoice, waitNode =>
             {
                 RelicSaveData.SetBool(YouthMetKey, true);
                 RelicDialogueHelper.EndWithLeave(waitNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("folding_youth_intro_wait", "我知道啦，店主先生肯定要先确认清楚……等您想好了，我晚点再来求您哦。")));
+                    LocUtil.Get("folding_youth_intro_wait")));
             });
         }
 
@@ -250,7 +250,7 @@ namespace RelicArchive.Story
                 return;
             }
 
-            string giveYouth = LocUtil.Get("folding_youth_choice_give", "将折叠匣交给这位柔弱的女孩");
+            string giveYouth = LocUtil.Get("folding_youth_choice_give");
             RelicDialogueHelper.AddBranch(tail, RelicItemIds.AncientFoldingBox, giveYouth, giveYouth, giveNode =>
             {
                 GameItem box = FindOwnedFoldingBox();
@@ -258,7 +258,7 @@ namespace RelicArchive.Story
                 {
                     RelicDialogueHelper.EndWithLeave(giveNode.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("folding_missing_box", "咦，折叠匣已经不在您手上了吗？那真是太遗憾了……")));
+                        LocUtil.Get("folding_missing_box")));
                     return;
                 }
 
@@ -272,24 +272,24 @@ namespace RelicArchive.Story
                 Dialogue reply = RelicDialogueHelper.ChainLines(
                     giveNode.NextDialogue(),
                     name,
-                    LocUtil.Get("folding_youth_reveal_1", "太好了，谢谢店主先生！我试试看……咔哒，真的打开了！"),
-                    LocUtil.Get("folding_youth_reveal_2", "呵，果然好骗……啊不是，我是说外婆教我的密码果然没记错，真谢谢您这么好心帮我保管。"),
-                    LocUtil.Get("folding_youth_reveal_3", "喏，这件贴着「完美」标签的“传家宝”赏给你当谢礼啦——我有急事，先走一步咯～"));
+                    LocUtil.Get("folding_youth_reveal_1"),
+                    LocUtil.Get("folding_youth_reveal_2"),
+                    LocUtil.Get("folding_youth_reveal_3"));
                 RelicDialogueHelper.EndWithLeave(reply);
             });
 
-            string keepChoice = LocUtil.Get("folding_choice_keep", "我再留着确认一下");
+            string keepChoice = LocUtil.Get("folding_choice_keep");
             RelicDialogueHelper.AddBranch(tail, null, keepChoice, keepChoice, keepNode =>
             {
                 RelicDialogueHelper.EndWithLeave(keepNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("folding_youth_keep_reply", "唔……谨慎一点也是应该的嘛……那我晚点再来拜访您。")));
+                    LocUtil.Get("folding_youth_keep_reply")));
             });
         }
 
         private static StoreClient BuildYouthLuxuryBuyer()
         {
-            string name = LocUtil.Get("npc_folding_youth_rich_name", "发迹的走私女孩");
+            string name = LocUtil.Get("npc_folding_youth_rich_name");
             string sprite = RelicPortraitRegistry.Resolve(
                 RelicPortraitRegistry.FoldingGirlRich,
                 SpriteDict.GetRandomLowerLevelSpriteName());
@@ -305,17 +305,17 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("folding_youth_bad_1", "哟，老店主，近来发财啊？托你那只空间折叠匣的福，姐现在可是这片街区最风光的走私大亨啦！"),
-                LocUtil.Get("folding_youth_bad_2", "顺带告诉你个乐子：上面怀疑某个上层区家族跟我串通，直接把那大小姐发配到了下层区，前几天已经被我的人挤兑得没了活路，咽气咯。"),
-                LocUtil.Get("folding_youth_bad_3", "对了，我留给你的“传家宝”还好用吧？哈哈哈，我就顺路来看看你有多蠢，懒得在你这破店买东西，拜拜咯～"));
+                LocUtil.Get("folding_youth_bad_1"),
+                LocUtil.Get("folding_youth_bad_2"),
+                LocUtil.Get("folding_youth_bad_3"));
 
-            string badChoice = LocUtil.Get("folding_youth_bad_choice", "……（目送她离开）");
+            string badChoice = LocUtil.Get("folding_youth_bad_choice");
             RelicDialogueHelper.AddBranch(tail, null, badChoice, badChoice, choiceNode =>
             {
                 RelicSaveData.SetBool(YouthBadVisitedKey, true);
                 Dialogue leaveNode = choiceNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("folding_youth_bad_leave", "哈哈哈，拜拜咯～"));
+                    LocUtil.Get("folding_youth_bad_leave"));
                 RelicDialogueHelper.EndWithLeave(leaveNode);
             });
 
@@ -326,7 +326,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateOfficerClient()
         {
-            string name = LocUtil.Get("npc_folding_officer_name", "巡逻警官");
+            string name = LocUtil.Get("npc_folding_officer_name");
             StoreClient client = new StoreClient();
             client.identifier = OfficerClientId;
             client.displayName = name;
@@ -344,26 +344,26 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("folding_officer_1", "打扰了，店主。最近下层区出了个棘手的角色——我们要找一名看起来楚楚可怜的下层区少女，你见过吗？"),
-                LocUtil.Get("folding_officer_2", "别被她的长相骗了，她现在是下层区最大的走私犯！听说她不知从哪儿弄到了一件能藏违禁品、避开安检的折叠匣，短短几天就把整条黑市走私线吃下来了。"),
-                LocUtil.Get("folding_officer_3", "有目击者说，那只折叠匣上清清楚楚印着上层区某个家族的家徽！上面现在怀疑那个家族跟这走私犯串通，正准备发配查办呢。你要是见过人或者收到怪货，记得第一时间上报。"));
+                LocUtil.Get("folding_officer_1"),
+                LocUtil.Get("folding_officer_2"),
+                LocUtil.Get("folding_officer_3"));
 
-            string denyChoice = LocUtil.Get("folding_officer_choice_deny", "没见过，我这儿都是正经买卖");
+            string denyChoice = LocUtil.Get("folding_officer_choice_deny");
             RelicDialogueHelper.AddBranch(tail, null, denyChoice, denyChoice, denyNode =>
             {
                 MarkOfficerVisitedToday();
                 RelicDialogueHelper.EndWithLeave(denyNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("folding_officer_reply_deny", "行吧，我就随口一问。那丫头狡猾得很，你自己也留个心眼。")));
+                    LocUtil.Get("folding_officer_reply_deny")));
             });
 
-            string vagueChoice = LocUtil.Get("folding_officer_choice_vague", "前几天好像有个类似的女孩路过……");
+            string vagueChoice = LocUtil.Get("folding_officer_choice_vague");
             RelicDialogueHelper.AddBranch(tail, null, vagueChoice, vagueChoice, vagueNode =>
             {
                 MarkOfficerVisitedToday();
                 RelicDialogueHelper.EndWithLeave(vagueNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("folding_officer_reply_vague", "哦？看来她确实在这一带活动过。谢了店主，有了线索我就先去布控了。")));
+                    LocUtil.Get("folding_officer_reply_vague")));
             });
 
             client.AddBasicDialog();
@@ -380,7 +380,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateNobleClient()
         {
-            string name = LocUtil.Get("npc_folding_noble_name", "冷艳的上层区小姐");
+            string name = LocUtil.Get("npc_folding_noble_name");
             string sprite = RelicPortraitRegistry.Resolve(
                 RelicPortraitRegistry.FoldingNoble,
                 SpriteDict.GetRandomUpperFemaleSpriteName());
@@ -400,8 +400,8 @@ namespace RelicArchive.Story
                 Dialogue tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("folding_noble_1", "少废话！把我家族的「古代空间折叠匣」交出来！"),
-                    LocUtil.Get("folding_noble_2", "那匣子内层左角第三道暗锁上有我祖父当年磕出的划痕，夹层底还压着半枚黑色火漆印——除了我，没人能说得出来！"));
+                    LocUtil.Get("folding_noble_1"),
+                    LocUtil.Get("folding_noble_2"));
 
                 tail.SetStartAction(() => PopulateNobleRound1Choices(tail, name));
                 PopulateNobleRound1Choices(tail, name);
@@ -411,7 +411,7 @@ namespace RelicArchive.Story
                 Dialogue tail = RelicDialogueHelper.ChainLines(
                     client.mainDialogue,
                     name,
-                    LocUtil.Get("folding_noble_revisit", "考虑得怎么样了？我家族的「古代空间折叠匣」，今天到底交不交？"));
+                    LocUtil.Get("folding_noble_revisit"));
 
                 tail.SetStartAction(() => PopulateNobleRound2Choices(tail, name));
                 PopulateNobleRound2Choices(tail, name);
@@ -431,13 +431,13 @@ namespace RelicArchive.Story
                 return;
             }
 
-            string waitChoice = LocUtil.Get("folding_noble_choice_wait", "我再考虑下");
+            string waitChoice = LocUtil.Get("folding_noble_choice_wait");
             RelicDialogueHelper.AddBranch(tail, null, waitChoice, waitChoice, waitNode =>
             {
                 RelicSaveData.SetBool(NobleMetKey, true);
                 RelicDialogueHelper.EndWithLeave(waitNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("folding_noble_intro_wait", "哼，谨慎点也好，省得你被什么阿猫阿狗的鬼话骗了。等你查清楚，我再来取。")));
+                    LocUtil.Get("folding_noble_intro_wait")));
             });
         }
 
@@ -450,7 +450,7 @@ namespace RelicArchive.Story
                 return;
             }
 
-            string giveNoble = LocUtil.Get("folding_noble_choice_give", "将折叠匣归还给这位大小姐");
+            string giveNoble = LocUtil.Get("folding_noble_choice_give");
             RelicDialogueHelper.AddBranch(tail, RelicItemIds.AncientFoldingBox, giveNoble, giveNoble, giveNode =>
             {
                 GameItem box = FindOwnedFoldingBox();
@@ -458,7 +458,7 @@ namespace RelicArchive.Story
                 {
                     RelicDialogueHelper.EndWithLeave(giveNode.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("folding_noble_missing", "……慢了一步？匣子已经被人拿走了？！可恶！")));
+                        LocUtil.Get("folding_noble_missing")));
                     return;
                 }
 
@@ -471,17 +471,17 @@ namespace RelicArchive.Story
                 Dialogue reply = RelicDialogueHelper.ChainLines(
                     giveNode.NextDialogue(),
                     name,
-                    LocUtil.Get("folding_noble_good_1", "暗锁上的划痕还在……算你保管得不错。"),
-                    LocUtil.Get("folding_noble_good_2", "东西我拿走了。研究所那个叫艾琳娜的丫头一直在求我借她研究几天空间结构，我索性顺水推舟借她了，回头让她替我谢你。"));
+                    LocUtil.Get("folding_noble_good_1"),
+                    LocUtil.Get("folding_noble_good_2"));
                 RelicDialogueHelper.EndWithLeave(reply);
             });
 
-            string keepChoice = LocUtil.Get("folding_choice_keep", "我再留着确认一下");
+            string keepChoice = LocUtil.Get("folding_choice_keep");
             RelicDialogueHelper.AddBranch(tail, null, keepChoice, keepChoice, keepNode =>
             {
                 RelicDialogueHelper.EndWithLeave(keepNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("folding_noble_keep_reply", "哼！这匣子锁死了你也打不开。想通了就等着我再来取！")));
+                    LocUtil.Get("folding_noble_keep_reply")));
             });
         }
 
@@ -489,11 +489,11 @@ namespace RelicArchive.Story
         {
             bool alreadyGivenToOther = GetStage() == 1 || GetStage() == 2;
             string choiceLabel = alreadyGivenToOther
-                ? LocUtil.Get("folding_choice_given_away", "已经出掉了")
-                : LocUtil.Get("folding_choice_sold", "已经卖掉了");
+                ? LocUtil.Get("folding_choice_given_away")
+                : LocUtil.Get("folding_choice_sold");
             string replyText = isNoble
-                ? LocUtil.Get("folding_noble_missing", "……慢了一步？匣子已经被人拿走了？！可恶！")
-                : LocUtil.Get("folding_missing_box", "咦，折叠匣已经不在您手上了吗？那真是太遗憾了……");
+                ? LocUtil.Get("folding_noble_missing")
+                : LocUtil.Get("folding_missing_box");
 
             RelicDialogueHelper.AddBranch(tail, null, choiceLabel, choiceLabel, node =>
             {
@@ -518,7 +518,7 @@ namespace RelicArchive.Story
             ItemFeature qualityFeature = fake.FindItemFeatureByID(RelicItemIds.TagQuality);
             if (qualityFeature != null)
             {
-                string perfectLabel = LocUtil.Get("tt_relic_quality_perfect", "品质: 完美");
+                string perfectLabel = LocUtil.Get("tt_relic_quality_perfect");
                 qualityFeature.SetPublicDisplay(perfectLabel);
             }
             fake.SyncModifiedState();

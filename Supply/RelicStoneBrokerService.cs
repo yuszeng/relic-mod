@@ -118,7 +118,6 @@ namespace RelicArchive.Supply
             public WindowState Window;
             public SecondCutOutcome Outcome;
             public string ClueKey;
-            public string ClueFallback;
             public int BuybackPrice;
             public int BuybackJitterPct;
             public List<RewardSpec> Rewards = new List<RewardSpec>();
@@ -131,7 +130,6 @@ namespace RelicArchive.Supply
             public RelicCategory Faction;
             public StoneSlot[] Stones;
             public string ChatterKey;
-            public string ChatterFallback;
             public string ChatterLetter;
         }
 
@@ -178,7 +176,7 @@ namespace RelicArchive.Supply
         {
             if (key == BrokerLocId)
             {
-                __result = LocUtil.Get("npc_relic_stone_broker_name", "黑市原石掮客");
+                __result = LocUtil.Get("npc_relic_stone_broker_name");
                 return false;
             }
             return true;
@@ -254,15 +252,15 @@ namespace RelicArchive.Supply
                         BrokerUnlockUpgradeId,
                         RelicBalance.StoneBrokerUnlockCost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_stone_broker_unlock_title", "地下赌石人脉"),
-                        () => LocUtil.Get("network_stone_broker_unlock_desc", "向王尔德打通黑市原石掮客联络线。解锁后发放名片（9808），每 14 天可约掮客次日白天带料上门现切；寒星原冰与地脉原石单双轮换。"),
+                        () => LocUtil.Get("network_stone_broker_unlock_title"),
+                        () => LocUtil.Get("network_stone_broker_unlock_desc"),
                         onUnlock: OnBrokerUnlocked,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_stone_broker"),
                         prerequisites: new[] { WildeMinerService.StarterPackUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
-                        alreadyBought: () => LocUtil.Get("network_stone_broker_unlock_already", "已打通地下赌石人脉。"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title"),
+                        alreadyBought: () => LocUtil.Get("network_stone_broker_unlock_already"),
                         recommended: false);
 
                     ModHelper.AddNetworkUpgrade(
@@ -270,15 +268,15 @@ namespace RelicArchive.Supply
                         BrokerVipUpgradeId,
                         RelicBalance.StoneBrokerVipUnlockCost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_stone_broker_vip_title", "高阶暗标资格"),
-                        () => LocUtil.Get("network_stone_broker_vip_desc", "获得黑市原石掮客的高阶暗标拿货资格。拨打 9808 预约时新增高阶暗标料（750 / 1200 / 1800），同时保留常规毛料选项。"),
+                        () => LocUtil.Get("network_stone_broker_vip_title"),
+                        () => LocUtil.Get("network_stone_broker_vip_desc"),
                         onUnlock: null,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_stone_broker_vip"),
                         prerequisites: new[] { BrokerUnlockUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
-                        alreadyBought: () => LocUtil.Get("network_stone_broker_vip_already", "已解锁高阶暗标资格。"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title"),
+                        alreadyBought: () => LocUtil.Get("network_stone_broker_vip_already"),
                         recommended: false);
 
                     networkRegistered = true;
@@ -332,9 +330,9 @@ namespace RelicArchive.Supply
         {
             GameItem card = ItemDirectory.CreateEmptyItem();
             ModContext.ApplySpriteWithFallback(card, RelicItemIds.StoneBrokerCard, "Items/items_misc", "card_mining", 2, 1);
-            card.name = LocUtil.Get("item_relic_card_stone_broker_name", "原石掮客名片");
-            card.shortDescription = LocUtil.Get("item_relic_card_stone_broker_desc", "联络号码：9808。点击查看下批轮换毛料（寒星原冰/地脉原石单双轮换）、冷却进度与两刀博弈规则。");
-            card.flavorText = LocUtil.Get("item_relic_card_stone_broker_flavor", "“一刀看相，二刀定音。买定离手，神仙难救。”");
+            card.name = LocUtil.Get("item_relic_card_stone_broker_name");
+            card.shortDescription = LocUtil.Get("item_relic_card_stone_broker_desc");
+            card.flavorText = LocUtil.Get("item_relic_card_stone_broker_flavor");
             card.unitValue = 0L;
             card.canActivateSlotItemFunc = (_, __, ___) => true;
             card.mayActivateSlotItemFunc = (_, __, ___) => true;
@@ -470,18 +468,18 @@ namespace RelicArchive.Supply
             string statusPart;
             if (pending)
             {
-                statusPart = LocUtil.Get("ui_broker_card_pending", "状态：已预约，将于次日白天营业时段到店。");
+                statusPart = LocUtil.Get("ui_broker_card_pending");
             }
             else if (daysLeft > 0)
             {
-                statusPart = LocUtil.Format("ui_broker_card_cooldown", "状态：冷却中，剩余 {0} 天。", daysLeft);
+                statusPart = LocUtil.Format("ui_broker_card_cooldown", null, daysLeft);
             }
             else
             {
-                statusPart = LocUtil.Get("ui_broker_card_ready", "状态：可拨打 9808 预约。");
+                statusPart = LocUtil.Get("ui_broker_card_ready");
             }
 
-            brokerCardStatusText.text = LocUtil.Format("ui_broker_card_next", "下批轮换：{0}", factionLabel)
+            brokerCardStatusText.text = LocUtil.Format("ui_broker_card_next", null, factionLabel)
                 + "  |  " + statusPart;
         }
 
@@ -498,7 +496,7 @@ namespace RelicArchive.Supply
             int daysLeft = GetCooldownDaysRemaining(GetCurrentPhoneClient());
             bool pending = RelicSaveData.GetBool(PendingKey, false);
 
-            string title = LocUtil.Get("ui_broker_card_title", "切石掮客名片 · 9808");
+            string title = LocUtil.Get("ui_broker_card_title");
             CustomUIBuilder builder = CustomUIManager.Instance.CreateWindow(
                 CardWindowId,
                 title,
@@ -508,27 +506,22 @@ namespace RelicArchive.Supply
                 .SetDraggable(true)
                 .SetCloseOnEscape();
 
-            builder.AddHeader(LocUtil.Format("ui_broker_card_next", "下批轮换：{0}", factionLabel));
+            builder.AddHeader(LocUtil.Format("ui_broker_card_next", null, factionLabel));
             if (pending)
             {
-                builder.AddLabel("<color=#FFD166>" + LocUtil.Get("ui_broker_card_pending", "状态：已预约，将于次日白天营业时段到店。") + "</color>");
+                builder.AddLabel("<color=#FFD166>" + LocUtil.Get("ui_broker_card_pending") + "</color>");
             }
             else if (daysLeft > 0)
             {
-                builder.AddLabel("<color=#FF9F1C>" + LocUtil.Format("ui_broker_card_cooldown", "状态：冷却中，剩余 {0} 天。", daysLeft) + "</color>");
+                builder.AddLabel("<color=#FF9F1C>" + LocUtil.Format("ui_broker_card_cooldown", null, daysLeft) + "</color>");
             }
             else
             {
-                builder.AddLabel("<color=#6BCB77>" + LocUtil.Get("ui_broker_card_ready", "状态：可拨打 9808 预约。") + "</color>");
+                builder.AddLabel("<color=#6BCB77>" + LocUtil.Get("ui_broker_card_ready") + "</color>");
             }
 
             builder.AddSeparator();
-            builder.AddLabel(LocUtil.Get("ui_broker_card_rules",
-                "· 轮换规则：奇数次为寒星冰块专场，偶数次为地脉土块专场。\n" +
-                "· 三选一封块：普通场 250 / 450 / 700；高阶暗标 750 / 1200 / 1800。\n" +
-                "· 看皮听音：每块大封块附带皮壳与手感描述（含真假暗语）。\n" +
-                "· 第一刀（开窗）：判定垮相/平相/涨相并报出回购价。\n" +
-                "· 第二刀（全开）：一刀穷一刀富——小石也能爆重器，王石照样会切垮。"));
+            builder.AddLabel(LocUtil.Get("ui_broker_card_rules"));
 
             builder.Center();
             builder.Show();
@@ -555,7 +548,7 @@ namespace RelicArchive.Supply
                     return;
                 }
 
-                string displayName = LocUtil.Get("npc_relic_stone_broker_name", "地下切石掮客");
+                string displayName = LocUtil.Get("npc_relic_stone_broker_name");
                 if (!PlayerStore.Instance.PhoneClientDict.TryGetValue(BrokerPhoneNumber, out StorePhoneClient client) || client == null)
                 {
                     client = new StorePhoneClient
@@ -633,20 +626,20 @@ namespace RelicArchive.Supply
         private static string GetFactionName(RelicCategory category)
         {
             return category == RelicCategory.TechIce
-                ? LocUtil.Get("broker_faction_ice", "寒星原冰")
-                : LocUtil.Get("broker_faction_earth", "地脉原石");
+                ? LocUtil.Get("broker_faction_ice")
+                : LocUtil.Get("broker_faction_earth");
         }
 
         private static Dialogue BuildPhoneDialog(StorePhoneClient client)
         {
-            string name = LocUtil.Get("npc_relic_stone_broker_name", "黑市原石掮客");
+            string name = LocUtil.Get("npc_relic_stone_broker_name");
             Dialogue dialogue = new Dialogue();
 
             if (RelicSaveData.GetBool(PendingKey, false))
             {
                 int bookedVisit = RelicSaveData.GetInt(VisitCountKey, 0) + 1;
                 string bookedFaction = GetFactionName(GetFactionForVisit(bookedVisit));
-                dialogue.SetText(name, LocUtil.Format("phone_broker_pending", "急什么，明天白天营业我就带着「{0}」登门。", bookedFaction))
+                dialogue.SetText(name, LocUtil.Format("phone_broker_pending", null, bookedFaction))
                     .SetEndAction((Action)EndCall);
                 return dialogue;
             }
@@ -656,7 +649,7 @@ namespace RelicArchive.Supply
             {
                 int nextVisit = RelicSaveData.GetInt(VisitCountKey, 0) + 1;
                 string nextFaction = GetFactionName(GetFactionForVisit(nextVisit));
-                dialogue.SetText(name, LocUtil.Format("phone_broker_cooldown", "这批原石刚切完，下批好料还在攒着。再等 {0} 天吧，下次轮到「{1}」。", daysLeft, nextFaction))
+                dialogue.SetText(name, LocUtil.Format("phone_broker_cooldown", null, daysLeft, nextFaction))
                     .SetEndAction((Action)EndCall);
                 return dialogue;
             }
@@ -668,11 +661,11 @@ namespace RelicArchive.Supply
 
             Dialogue askNode = new Dialogue();
             string askText = hasVip
-                ? LocUtil.Format("phone_broker_ask_vip", "下一批轮到「{0}」。要我明天带常规毛料，还是高阶暗标料上门？", upcomingFaction)
-                : LocUtil.Format("phone_broker_ask", "下一批轮到「{0}」。要我明天白天带三块大毛料登门吗？", upcomingFaction);
+                ? LocUtil.Format("phone_broker_ask_vip", null, upcomingFaction)
+                : LocUtil.Format("phone_broker_ask", null, upcomingFaction);
             askNode.SetText(name, askText);
 
-            string normalChoice = LocUtil.Get("phone_broker_choice_normal", "预约常规毛料（250 / 450 / 700，次日白天带料上门）。");
+            string normalChoice = LocUtil.Get("phone_broker_choice_normal");
             Dialogue normalNode = new Dialogue();
             normalNode.SetText("PLAYER", normalChoice);
             askNode.AddChoice(DirectoryMaster.Item("$"), "", "", normalNode, () =>
@@ -680,7 +673,7 @@ namespace RelicArchive.Supply
 
             if (hasVip)
             {
-                string vipChoice = LocUtil.Get("phone_broker_choice_vip", "预约高阶暗标料（750 / 1200 / 1800，次日白天带料上门）。");
+                string vipChoice = LocUtil.Get("phone_broker_choice_vip");
                 Dialogue vipNode = new Dialogue();
                 vipNode.SetText("PLAYER", vipChoice);
                 askNode.AddChoice(DirectoryMaster.Item("$"), "", "", vipNode, () =>
@@ -688,11 +681,11 @@ namespace RelicArchive.Supply
             }
 
             Dialogue hangNode = new Dialogue();
-            hangNode.SetText("PLAYER", LocUtil.Get("phone_broker_choice_hangup", "改天再约，先挂了。"));
+            hangNode.SetText("PLAYER", LocUtil.Get("phone_broker_choice_hangup"));
             askNode.AddChoice(DirectoryMaster.Item("$"), "", "", hangNode, () =>
             {
                 hangNode.NextDialogue()
-                    .SetText(name, LocUtil.Format("phone_broker_bye", "行，下场还是「{0}」，想赌手气随时打来。", upcomingFaction))
+                    .SetText(name, LocUtil.Format("phone_broker_bye", null, upcomingFaction))
                     .SetEndAction((Action)(() => FinishCall(client, booked: false)));
             });
 
@@ -703,14 +696,14 @@ namespace RelicArchive.Supply
 
             if (isIntro)
             {
-                dialogue.SetText(name, LocUtil.Get("phone_broker_intro1", "喂？王尔德递的话吧？规矩简单：双周开局，白天进店，不走夜场。"))
+                dialogue.SetText(name, LocUtil.Get("phone_broker_intro1"))
                     .NextDialogue()
-                    .SetText(name, LocUtil.Get("phone_broker_intro2", "我摆三块特制大封块，你挑一块买断。第一刀开窗报价，第二刀全开定输赢。"))
+                    .SetText(name, LocUtil.Get("phone_broker_intro2"))
                     .SetNextDialogue(askNode);
             }
             else
             {
-                dialogue.SetText(name, LocUtil.Get("phone_broker_regular1", "喂？手又痒了？"))
+                dialogue.SetText(name, LocUtil.Get("phone_broker_regular1"))
                     .SetNextDialogue(askNode);
             }
 
@@ -739,12 +732,12 @@ namespace RelicArchive.Supply
             ModContext.Log?.Log($"Stone Broker booked (visit={upcomingVisit}, vip={isVip}, day={today}, seed={seed}).");
 
             string fieldLabel = isVip
-                ? LocUtil.Get("broker_field_vip", "高阶暗标料")
-                : LocUtil.Get("broker_field_normal", "常规毛料");
+                ? LocUtil.Get("broker_field_vip")
+                : LocUtil.Get("broker_field_normal");
             string nextAfterFaction = GetFactionName(GetFactionForVisit(upcomingVisit + 1));
 
             choiceNode.NextDialogue()
-                .SetText(name, LocUtil.Format("phone_broker_booked_ok", "成交！明天白天营业我带着「{0} · {1}」登门。备足现金，挑块时付钱。对了，这批之后下次轮到「{2}」。", upcomingFaction, fieldLabel, nextAfterFaction))
+                .SetText(name, LocUtil.Format("phone_broker_booked_ok", null, upcomingFaction, fieldLabel, nextAfterFaction))
                 .SetEndAction((Action)(() => FinishCall(client, booked: true)));
         }
 
@@ -793,7 +786,7 @@ namespace RelicArchive.Supply
 
         private static StoreClient BuildBrokerVisitorClient(int visitNumber, bool isVip, int seed)
         {
-            string speaker = LocUtil.Get("npc_relic_stone_broker_name", "黑市原石掮客");
+            string speaker = LocUtil.Get("npc_relic_stone_broker_name");
             RelicCategory faction = GetFactionForVisit(visitNumber);
             SessionData session = GenerateSession(seed, isVip, faction, visitNumber);
 
@@ -811,15 +804,15 @@ namespace RelicArchive.Supply
             client.tradeReputationMultiplier = 0.0;
 
             string fieldLabel = isVip
-                ? LocUtil.Get("broker_field_vip", "高阶暗标料")
-                : LocUtil.Get("broker_field_normal", "常规毛料");
+                ? LocUtil.Get("broker_field_vip")
+                : LocUtil.Get("broker_field_normal");
             string factionLabel = GetFactionName(faction);
 
             Dialogue intro = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 speaker,
-                LocUtil.Format("broker_visit_intro1", "哟，老板！今天给你带来的是「{0} · {1}」。", factionLabel, fieldLabel),
-                LocUtil.Get("broker_visit_intro2", "规矩照旧：三块大毛料我都摆到你前柜台上了，听我给你逐块说说皮壳和手感，心里有数再落锤。"));
+                LocUtil.Format("broker_visit_intro1", null, factionLabel, fieldLabel),
+                LocUtil.Get("broker_visit_intro2"));
             intro.SetEndAction(() => PlaceCounterStones(session));
             intro.SetNextDialogue(BuildSelectionNode(speaker, session, includeStoneLines: true));
 
@@ -832,9 +825,9 @@ namespace RelicArchive.Supply
         {
             switch (tierIndex)
             {
-                case 0: return LocUtil.Get("broker_tier_small", "小料");
-                case 1: return LocUtil.Get("broker_tier_mid", "中料");
-                default: return LocUtil.Get("broker_tier_king", "王料");
+                case 0: return LocUtil.Get("broker_tier_small");
+                case 1: return LocUtil.Get("broker_tier_mid");
+                default: return LocUtil.Get("broker_tier_king");
             }
         }
 
@@ -842,14 +835,14 @@ namespace RelicArchive.Supply
         {
             string spriteKey = GetStoneSpriteKey(session.Faction, session.IsVip, stone.TierIndex);
             string factionLabel = GetFactionName(session.Faction);
-            string clue = LocUtil.Get(stone.ClueKey, stone.ClueFallback);
+            string clue = LocUtil.Get(stone.ClueKey);
 
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Format("broker_stone_item_name", "{0} · {1}（{2} 信用点）", tierName, factionLabel, stone.Price));
+                .SetName(LocUtil.Format("broker_stone_item_name", null, tierName, factionLabel, stone.Price));
             ModContext.ApplySpriteWithFallback(item, spriteKey, "Items/items_misc", "card_mining", gridSize, gridSize);
             item.SetShape(new GridShapeBuilder(gridSize, gridSize).SetDataFill(gridSize, gridSize, 1));
             item.shortDescription = clue;
-            item.flavorText = LocUtil.Format("broker_stone_item_flavor", "买断价：{0} 信用点", stone.Price);
+            item.flavorText = LocUtil.Format("broker_stone_item_flavor", null, stone.Price);
             item.unitValue = stone.Price;
             item.SetGameItemType(RelicItemIds.TypeRelic);
             item.mayInventoryRemoveItemFunc = (_, __) => false;
@@ -936,10 +929,10 @@ namespace RelicArchive.Supply
             try
             {
                 string fieldLabel = session.IsVip
-                    ? LocUtil.Get("broker_field_vip", "高阶暗标场")
-                    : LocUtil.Get("broker_field_normal", "普通切石场");
+                    ? LocUtil.Get("broker_field_vip")
+                    : LocUtil.Get("broker_field_normal");
                 string factionLabel = GetFactionName(session.Faction);
-                string title = LocUtil.Format("ui_broker_showcase_title", "{0} · {1}", fieldLabel, factionLabel);
+                string title = LocUtil.Format("ui_broker_showcase_title", null, fieldLabel, factionLabel);
 
                 CustomUIBuilder builder = CustomUIManager.Instance.CreateWindow(
                     ShowcaseWindowId,
@@ -967,7 +960,7 @@ namespace RelicArchive.Supply
                         builder.AddImage(sp, 64f, 64f);
                     }
 
-                    string clue = LocUtil.Get(stone.ClueKey, stone.ClueFallback);
+                    string clue = LocUtil.Get(stone.ClueKey);
                     string line = $"<color=#FFD166>[{letter}] {stone.Price}</color>  {clue}";
                     builder.AddLabel(line);
                     builder.End();
@@ -981,8 +974,8 @@ namespace RelicArchive.Supply
                 if (selectedTier < 0 && !string.IsNullOrEmpty(session.ChatterKey))
                 {
                     builder.AddSeparator();
-                    string chatterBody = LocUtil.Format(session.ChatterKey, session.ChatterFallback, session.ChatterLetter);
-                    string chatterLine = LocUtil.Format("broker_chatter_prefix", "掮客压低声音：「{0}」", chatterBody);
+                    string chatterBody = LocUtil.Format(session.ChatterKey, null, session.ChatterLetter);
+                    string chatterLine = LocUtil.Format("broker_chatter_prefix", null, chatterBody);
                     builder.AddLabel($"<color=#D6C3A5>{chatterLine}</color>");
                 }
 
@@ -1012,19 +1005,19 @@ namespace RelicArchive.Supply
                 {
                     StoneSlot stone = session.Stones[i];
                     string tierName = GetTierDisplayName(i);
-                    string clue = LocUtil.Get(stone.ClueKey, stone.ClueFallback);
-                    lines.Add(LocUtil.Format("broker_stone_describe_line", "【{0}】{1} 信用点——{2}", tierName, stone.Price, clue));
+                    string clue = LocUtil.Get(stone.ClueKey);
+                    lines.Add(LocUtil.Format("broker_stone_describe_line", null, tierName, stone.Price, clue));
                 }
 
                 if (!string.IsNullOrEmpty(session.ChatterKey))
                 {
-                    string chatterBody = LocUtil.Format(session.ChatterKey, session.ChatterFallback, session.ChatterLetter);
-                    lines.Add(LocUtil.Format("broker_chatter_prefix", "掮客压低声音：「{0}」", chatterBody));
+                    string chatterBody = LocUtil.Format(session.ChatterKey, null, session.ChatterLetter);
+                    lines.Add(LocUtil.Format("broker_chatter_prefix", null, chatterBody));
                 }
 
                 string prompt = session.IsVip
-                    ? LocUtil.Get("broker_tiers_vip", "三块高阶暗标料都介绍完了，老板想买断哪块？")
-                    : LocUtil.Get("broker_tiers_normal", "三块常规毛料都介绍完了，老板想买断哪块？");
+                    ? LocUtil.Get("broker_tiers_vip")
+                    : LocUtil.Get("broker_tiers_normal");
                 lines.Add(prompt);
 
                 menu = RelicDialogueHelper.ChainLines(start, speaker, lines.ToArray());
@@ -1032,8 +1025,8 @@ namespace RelicArchive.Supply
             else
             {
                 string prompt = session.IsVip
-                    ? LocUtil.Get("broker_tiers_vip", "三块高阶暗标料都介绍完了，老板想买断哪块？")
-                    : LocUtil.Get("broker_tiers_normal", "三块常规毛料都介绍完了，老板想买断哪块？");
+                    ? LocUtil.Get("broker_tiers_vip")
+                    : LocUtil.Get("broker_tiers_normal");
                 menu = start.SetText(speaker, prompt);
             }
 
@@ -1041,8 +1034,8 @@ namespace RelicArchive.Supply
             {
                 StoneSlot stone = session.Stones[i];
                 string tierName = GetTierDisplayName(i);
-                string choiceLabel = LocUtil.Format("broker_pick_label", "买断「{0}」({1})", tierName, stone.Price);
-                string playerSpeech = LocUtil.Format("broker_pick_speech", "就要「{0}」这块，{1} 信用点拿去，开窗！", tierName, stone.Price);
+                string choiceLabel = LocUtil.Format("broker_pick_label", null, tierName, stone.Price);
+                string playerSpeech = LocUtil.Format("broker_pick_speech", null, tierName, stone.Price);
 
                 RelicDialogueHelper.AddBranch(
                     menu,
@@ -1055,8 +1048,8 @@ namespace RelicArchive.Supply
             RelicDialogueHelper.AddBranch(
                 menu,
                 "postit",
-                LocUtil.Get("broker_cancel_label", "放弃本局"),
-                LocUtil.Get("broker_cancel_speech", "今天先放弃，不切了。"),
+                LocUtil.Get("broker_cancel_label"),
+                LocUtil.Get("broker_cancel_speech"),
                 reply =>
                 {
                     ClearCounterStones();
@@ -1071,13 +1064,13 @@ namespace RelicArchive.Supply
                         RelicSaveData.SetInt(VisitCountKey, Math.Max(0, session.VisitNumber - 1));
                         string factionLabel = GetFactionName(session.Faction);
                         bye = reply.NextDialogue()
-                            .SetText(speaker, LocUtil.Format("broker_cancel_bye", "看你兜里连最便宜一块都凑不齐，这次不算开局，冷却给你退了。凑够钱随时打 9808，还是「{0}」。", factionLabel));
+                            .SetText(speaker, LocUtil.Format("broker_cancel_bye", null, factionLabel));
                     }
                     else
                     {
                         string nextFaction = GetFactionName(GetFactionForVisit(session.VisitNumber + 1));
                         bye = reply.NextDialogue()
-                            .SetText(speaker, LocUtil.Format("broker_cancel_bye_nocd", "货都摆上桌了你不落锤，那这趟就算过了。14 天后再约吧，下批轮到「{0}」。", nextFaction));
+                            .SetText(speaker, LocUtil.Format("broker_cancel_bye_nocd", null, nextFaction));
                     }
                     RelicDialogueHelper.EndWithLeave(bye);
                 });
@@ -1090,7 +1083,7 @@ namespace RelicArchive.Supply
             if (!RelicDialogueHelper.HasCash(stone.Price))
             {
                 Dialogue noCash = reply.NextDialogue()
-                    .SetText(speaker, LocUtil.Format("broker_no_cash", "老板，你手头现金不够 {0} 啊。要不换个便宜点的档位，或者先放弃本局？", stone.Price));
+                    .SetText(speaker, LocUtil.Format("broker_no_cash", null, stone.Price));
                 noCash.SetNextDialogue(BuildSelectionNode(speaker, session, includeStoneLines: false));
                 return;
             }
@@ -1108,22 +1101,22 @@ namespace RelicArchive.Supply
             RelicDialogueHelper.AddBranch(
                 decision,
                 "$",
-                LocUtil.Format("broker_take_buyback_label", "收手拿现金 ({0})", stone.BuybackPrice),
-                LocUtil.Format("broker_take_buyback_speech", "见好就收，{0} 信用点给我，这局不切了。", stone.BuybackPrice),
+                LocUtil.Format("broker_take_buyback_label", null, stone.BuybackPrice),
+                LocUtil.Format("broker_take_buyback_speech", null, stone.BuybackPrice),
                 acceptReply =>
                 {
                     CloseStoneShowcaseWindow();
                     RelicDialogueHelper.GrantCash(stone.BuybackPrice);
                     Dialogue endNode = acceptReply.NextDialogue()
-                        .SetText(speaker, LocUtil.Format("broker_buyback_done", "爽快！现金点收。下一局轮到「{0}」，两周后再会！", nextFaction));
+                        .SetText(speaker, LocUtil.Format("broker_buyback_done", null, nextFaction));
                     RelicDialogueHelper.EndWithLeave(endNode);
                 });
 
             RelicDialogueHelper.AddBranch(
                 decision,
                 RelicItemIds.CutterMachine,
-                LocUtil.Get("broker_second_cut_label", "拒绝回购，第二刀全开"),
-                LocUtil.Get("broker_second_cut_speech", "不卖！给我彻底切开！"),
+                LocUtil.Get("broker_second_cut_label"),
+                LocUtil.Get("broker_second_cut_speech"),
                 cutReply =>
                 {
                     CloseStoneShowcaseWindow();
@@ -1133,7 +1126,7 @@ namespace RelicArchive.Supply
                         cutReply.NextDialogue(),
                         speaker,
                         resultLine,
-                        LocUtil.Format("broker_leave_next", "这局就到这儿。下次开盘轮到「{0}」，14 天后再约！", nextFaction));
+                        LocUtil.Format("broker_leave_next", null, nextFaction));
                     RelicDialogueHelper.EndWithLeave(endNode);
                 });
         }
@@ -1145,31 +1138,31 @@ namespace RelicArchive.Supply
                 case WindowState.Surge:
                     if (stone.BuybackJitterPct >= 4)
                     {
-                        return LocUtil.Format("broker_window_surge_high", "第一刀开窗——好家伙，满眼金光！！我咬牙加价到 {0} 信用点现钱收回来！你真敢赌第二刀？切裂了可别怪我不提醒！", stone.BuybackPrice);
+                        return LocUtil.Format("broker_window_surge_high", null, stone.BuybackPrice);
                     }
                     if (stone.BuybackJitterPct <= -4)
                     {
-                        return LocUtil.Format("broker_window_surge_low", "第一刀开窗——嘿，涨相！看着有点光，不过深浅还难说。我出 {0} 信用点收了，见好就收？还是你要硬切第二刀？", stone.BuybackPrice);
+                        return LocUtil.Format("broker_window_surge_low", null, stone.BuybackPrice);
                     }
-                    return LocUtil.Format("broker_window_surge", "第一刀开窗——好家伙，涨相！里头透出刺眼金光和高能脉冲！我现场出价 {0} 信用点回购，落袋直接暴赚！还是你要继续第二刀全开？", stone.BuybackPrice);
+                    return LocUtil.Format("broker_window_surge", null, stone.BuybackPrice);
 
                 case WindowState.Flat:
                     if (stone.BuybackJitterPct >= 4)
                     {
-                        return LocUtil.Format("broker_window_flat_high", "第一刀开窗——平相，纹路挺顺眼。看在熟客份上，我多贴点凑个 {0} 信用点收回来；不卖就第二刀全开？", stone.BuybackPrice);
+                        return LocUtil.Format("broker_window_flat_high", null, stone.BuybackPrice);
                     }
                     if (stone.BuybackJitterPct <= -4)
                     {
-                        return LocUtil.Format("broker_window_flat_low", "第一刀开窗——平相，平平无奇。顶多 {0} 信用点回收，嫌少就自己第二刀全开赌逆袭。", stone.BuybackPrice);
+                        return LocUtil.Format("broker_window_flat_low", null, stone.BuybackPrice);
                     }
-                    return LocUtil.Format("broker_window_flat", "第一刀开窗——平相。纹路还算规整，有点微弱共鸣。我出 {0} 信用点回购，基本不亏；或者拒绝回购，第二刀全开赌逆袭？", stone.BuybackPrice);
+                    return LocUtil.Format("broker_window_flat", null, stone.BuybackPrice);
 
                 default:
                     if (stone.BuybackJitterPct >= 4)
                     {
-                        return LocUtil.Format("broker_window_bust_high", "第一刀开窗——嘶，垮相，切口发空……念在老主顾，我多添点给 {0} 信用点帮你止血。拿近半本钱收手，还是硬赌第二刀翻盘？", stone.BuybackPrice);
+                        return LocUtil.Format("broker_window_bust_high", null, stone.BuybackPrice);
                     }
-                    return LocUtil.Format("broker_window_bust", "第一刀开窗——嘶，垮相……切口发空还有暗裂。我最多给你 {0} 信用点止损回购。你是拿这笔钱止血，还是硬赌一把第二刀翻盘？", stone.BuybackPrice);
+                    return LocUtil.Format("broker_window_bust", null, stone.BuybackPrice);
             }
         }
 
@@ -1178,8 +1171,8 @@ namespace RelicArchive.Supply
             if (summary == null || summary.Count <= 0)
             {
                 return stone.Outcome == SecondCutOutcome.TotalBust
-                    ? LocUtil.Get("broker_cut_empty_total_bust", "咔嚓……彻底切开了——纯空块，里面连渣都不剩。赌石嘛，十赌九空，下次再看手气吧。")
-                    : LocUtil.Get("broker_cut_empty_bust", "嘶……切裂了，里头是空的。刚才真该收手拿回购价的……");
+                    ? LocUtil.Get("broker_cut_empty_total_bust")
+                    : LocUtil.Get("broker_cut_empty_bust");
             }
 
             string highlight = string.IsNullOrEmpty(summary.HighlightName) ? "???" : summary.HighlightName;
@@ -1187,8 +1180,8 @@ namespace RelicArchive.Supply
             if (summary.HasBrokerExclusive)
             {
                 return summary.Count == 1
-                    ? LocUtil.Format("broker_cut_exclusive_one", "天哪……居然一刀切出了暗标孤品【{0}】！！这玩意儿十年难见一块，柜台放不下就进库房了！", highlight)
-                    : LocUtil.Format("broker_cut_exclusive_multi", "天哪……居然切出了暗标孤品【{0}】！！连带其他重器一共 {1} 件，这玩意儿十年难见一块，柜台放不下就进库房了！", highlight, summary.Count);
+                    ? LocUtil.Format("broker_cut_exclusive_one", null, highlight)
+                    : LocUtil.Format("broker_cut_exclusive_multi", null, highlight, summary.Count);
             }
 
             switch (stone.Outcome)
@@ -1197,45 +1190,45 @@ namespace RelicArchive.Supply
                     if (summary.HasTop)
                     {
                         return summary.Count == 1
-                            ? LocUtil.Format("broker_cut_jackpot_top_one", "天糊暴富！！竟然硬生生切出了传世重宝【{0}】！！这一刀直接逆天改命，已放上柜台！", highlight)
-                            : LocUtil.Format("broker_cut_jackpot_top_multi", "天糊暴富！！竟然切出了传世重宝【{0}】等 {1} 件大货！！这一刀直接起飞，柜台放不下就进库房了！", highlight, summary.Count);
+                            ? LocUtil.Format("broker_cut_jackpot_top_one", null, highlight)
+                            : LocUtil.Format("broker_cut_jackpot_top_multi", null, highlight, summary.Count);
                     }
                     return summary.Count == 1
-                        ? LocUtil.Format("broker_cut_jackpot_one", "天糊暴富！！一刀切出极品【{0}】！这一刀直接起飞，已放上柜台！", highlight)
-                        : LocUtil.Format("broker_cut_jackpot", "天糊暴富！！切出【{0}】等整整 {1} 件重器！这一刀直接起飞，柜台放不下就进库房了！", highlight, summary.Count);
+                        ? LocUtil.Format("broker_cut_jackpot_one", null, highlight)
+                        : LocUtil.Format("broker_cut_jackpot", null, highlight, summary.Count);
 
                 case SecondCutOutcome.Miracle:
                     if (summary.HasTop)
                     {
                         return summary.Count == 1
-                            ? LocUtil.Format("broker_cut_miracle_top_one", "绝地翻盘！！烂皮底下居然藏着传世重宝【{0}】！！老板这心脏真大！", highlight)
-                            : LocUtil.Format("broker_cut_miracle_top_multi", "绝地翻盘！！烂皮底下居然切出传世重宝【{0}】等 {1} 件好货！！老板这心脏真大！", highlight, summary.Count);
+                            ? LocUtil.Format("broker_cut_miracle_top_one", null, highlight)
+                            : LocUtil.Format("broker_cut_miracle_top_multi", null, highlight, summary.Count);
                     }
                     return summary.Count == 1
-                        ? LocUtil.Format("broker_cut_miracle_one", "绝地翻盘！！皮烂芯好，硬是切出了【{0}】！老板这心脏真大！", highlight)
-                        : LocUtil.Format("broker_cut_miracle", "绝地翻盘！！皮烂芯好，硬是切出【{0}】等 {1} 件好货！老板这心脏真大！", highlight, summary.Count);
+                        ? LocUtil.Format("broker_cut_miracle_one", null, highlight)
+                        : LocUtil.Format("broker_cut_miracle", null, highlight, summary.Count);
 
                 case SecondCutOutcome.Upgrade:
                     return summary.Count == 1
-                        ? LocUtil.Format("broker_cut_upgrade_one", "切涨逆袭！里头藏着一件超值的【{0}】，稳稳博大了！", highlight)
-                        : LocUtil.Format("broker_cut_upgrade", "切涨逆袭！里头藏着【{0}】等 {1} 件超值好货，稳稳博大了！", highlight, summary.Count);
+                        ? LocUtil.Format("broker_cut_upgrade_one", null, highlight)
+                        : LocUtil.Format("broker_cut_upgrade", null, highlight, summary.Count);
 
                 case SecondCutOutcome.Solid:
                     return summary.Count == 1
-                        ? LocUtil.Format("broker_cut_solid_one", "稳妥落地，切出一件实实在在的【{0}】，已放上柜台。", highlight)
-                        : LocUtil.Format("broker_cut_solid", "稳妥落地，切出【{0}】等 {1} 件实实在在的真货，已放上柜台。", highlight, summary.Count);
+                        ? LocUtil.Format("broker_cut_solid_one", null, highlight)
+                        : LocUtil.Format("broker_cut_solid", null, highlight, summary.Count);
 
                 case SecondCutOutcome.Bust:
                     if (stone.Window == WindowState.Surge)
                     {
                         return summary.HasCounterfeitHigh
-                            ? LocUtil.Format("broker_cut_surge_bust", "反杀切垮！表面金光闪闪，切开居然是个高仿【{0}】……这刀太疼了。", highlight)
-                            : LocUtil.Format("broker_cut_surge_bust_generic", "反杀切垮！表面贴金，切开只剩个残次【{0}】……这刀太疼了。", highlight);
+                            ? LocUtil.Format("broker_cut_surge_bust", null, highlight)
+                            : LocUtil.Format("broker_cut_surge_bust_generic", null, highlight);
                     }
-                    return LocUtil.Format("broker_cut_bust", "可惜，切垮了，只剩个残次/仿制的【{0}】，勉强留个纪念吧。", highlight);
+                    return LocUtil.Format("broker_cut_bust", null, highlight);
 
                 default:
-                    return LocUtil.Format("broker_cut_total_bust", "彻底血亏……切开只剩个废料残件【{0}】，已给你放桌上了。", highlight);
+                    return LocUtil.Format("broker_cut_total_bust", null, highlight);
             }
         }
 
@@ -1329,7 +1322,7 @@ namespace RelicArchive.Supply
                 int buybackPrice = Math.Max(1, (int)Math.Round(price * effectiveMult, MidpointRounding.AwayFromZero));
 
                 SecondCutOutcome outcome = RollSecondCutOutcome(rng, window);
-                (string clueKey, string clueFallback) = PickClue(rng, faction, window);
+                string clueKey = PickClue(rng, faction, window);
 
                 StoneSlot slot = new StoneSlot
                 {
@@ -1338,7 +1331,6 @@ namespace RelicArchive.Supply
                     Window = window,
                     Outcome = outcome,
                     ClueKey = clueKey,
-                    ClueFallback = clueFallback,
                     BuybackPrice = buybackPrice,
                     BuybackJitterPct = jitterPct,
                     Rewards = BuildRewards(rng, isVip, i, faction, window, outcome)
@@ -1346,7 +1338,7 @@ namespace RelicArchive.Supply
                 stones[i] = slot;
             }
 
-            (string chatterKey, string chatterFallback, string chatterLetter) = PickBrokerChatter(rng, stones);
+            (string chatterKey, string chatterLetter) = PickBrokerChatter(rng, stones);
 
             return new SessionData
             {
@@ -1355,12 +1347,11 @@ namespace RelicArchive.Supply
                 Faction = faction,
                 Stones = stones,
                 ChatterKey = chatterKey,
-                ChatterFallback = chatterFallback,
                 ChatterLetter = chatterLetter
             };
         }
 
-        private static (string key, string fallback, string letter) PickBrokerChatter(System.Random rng, StoneSlot[] stones)
+        private static (string key, string letter) PickBrokerChatter(System.Random rng, StoneSlot[] stones)
         {
             int idx = rng.Next(stones.Length);
             string tierName = GetTierDisplayName(idx);
@@ -1387,17 +1378,17 @@ namespace RelicArchive.Supply
             {
                 switch (pick)
                 {
-                    case 0: return ("broker_chatter_hype_1", "顺嘴提一句，「{0}」这块我本来打算留着自己切的……今天算你走运。", tierName);
-                    case 1: return ("broker_chatter_hype_2", "我经手过上百块老料，「{0}」这成色最合我眼缘，不信你瞧瞧。", tierName);
-                    default: return ("broker_chatter_hype_3", "真要我押宝？我会选「{0}」——当然，切垮了别赖我。", tierName);
+                    case 0: return ("broker_chatter_hype_1", tierName);
+                    case 1: return ("broker_chatter_hype_2", tierName);
+                    default: return ("broker_chatter_hype_3", tierName);
                 }
             }
 
             switch (pick)
             {
-                case 0: return ("broker_chatter_warn_1", "提醒你一句，「{0}」那块皮壳看着有点悬，真不建议碰。", tierName);
-                case 1: return ("broker_chatter_warn_2", "「{0}」是上家急着脱手塞过来的，我心里也没底，你看着办。", tierName);
-                default: return ("broker_chatter_warn_3", "要我说啊，「{0}」今天邪门得很，换另外两块稳妥些。", tierName);
+                case 0: return ("broker_chatter_warn_1", tierName);
+                case 1: return ("broker_chatter_warn_2", tierName);
+                default: return ("broker_chatter_warn_3", tierName);
             }
         }
 
@@ -1449,7 +1440,7 @@ namespace RelicArchive.Supply
             }
         }
 
-        private static (string key, string fallback) PickClue(System.Random rng, RelicCategory faction, WindowState trueWindow)
+        private static string PickClue(System.Random rng, RelicCategory faction, WindowState trueWindow)
         {
             // 60% 准确倾向 + 40% 烟雾弹：全凭看皮壳、听暗语博弈
             WindowState clueWindow = trueWindow;
@@ -1467,26 +1458,26 @@ namespace RelicArchive.Supply
                     case WindowState.Surge:
                         switch (pick)
                         {
-                            case 0: return ("broker_clue_ice_surge_1", "表层冰壳透出幽蓝冷光，敲击回声清脆。");
-                            case 1: return ("broker_clue_ice_surge_2", "深层封冻极厚，隐约有金属反光。");
-                            case 2: return ("broker_clue_ice_surge_3", "贴近能听见极细的低温嗡鸣，分量沉得压手。");
-                            default: return ("broker_clue_ice_surge_4", "冰面凝着一层霜花，内里透着深海似的蓝影。");
+                            case 0: return "broker_clue_ice_surge_1";
+                            case 1: return "broker_clue_ice_surge_2";
+                            case 2: return "broker_clue_ice_surge_3";
+                            default: return "broker_clue_ice_surge_4";
                         }
                     case WindowState.Flat:
                         switch (pick)
                         {
-                            case 0: return ("broker_clue_ice_flat_1", "霜纹分布均匀，重量中规中矩。");
-                            case 1: return ("broker_clue_ice_flat_2", "冰芯略显浑浊，但没有明显断层。");
-                            case 2: return ("broker_clue_ice_flat_3", "手感扎实，敲起来闷实不发脆，看不透深浅。");
-                            default: return ("broker_clue_ice_flat_4", "冻层平整规矩，像是寻常深渊老料。");
+                            case 0: return "broker_clue_ice_flat_1";
+                            case 1: return "broker_clue_ice_flat_2";
+                            case 2: return "broker_clue_ice_flat_3";
+                            default: return "broker_clue_ice_flat_4";
                         }
                     default:
                         switch (pick)
                         {
-                            case 0: return ("broker_clue_ice_bust_1", "冰面有细密裂纹，手感偏轻。");
-                            case 1: return ("broker_clue_ice_bust_2", "边缘似有二次回冻痕迹，叩击声发空。");
-                            case 2: return ("broker_clue_ice_bust_3", "表面冰霜发白发酥，指节一敲带点空洞回响。");
-                            default: return ("broker_clue_ice_bust_4", "边角隐约有修补冰胶的糊痕，拎着有点飘。");
+                            case 0: return "broker_clue_ice_bust_1";
+                            case 1: return "broker_clue_ice_bust_2";
+                            case 2: return "broker_clue_ice_bust_3";
+                            default: return "broker_clue_ice_bust_4";
                         }
                 }
             }
@@ -1496,26 +1487,26 @@ namespace RelicArchive.Supply
                 case WindowState.Surge:
                     switch (pick)
                     {
-                        case 0: return ("broker_clue_earth_surge_1", "土壳沉得异常，边角渗出细碎金粉。");
-                        case 1: return ("broker_clue_earth_surge_2", "封土致密如石，隐约散发温热地脉气息。");
-                        case 2: return ("broker_clue_earth_surge_3", "压层紧得像铁坨，敲击竟带点金石余音。");
-                        default: return ("broker_clue_earth_surge_4", "泥壳缝里夹着几点暗金微光，坠手得很。");
+                        case 0: return "broker_clue_earth_surge_1";
+                        case 1: return "broker_clue_earth_surge_2";
+                        case 2: return "broker_clue_earth_surge_3";
+                        default: return "broker_clue_earth_surge_4";
                     }
                 case WindowState.Flat:
                     switch (pick)
                     {
-                        case 0: return ("broker_clue_earth_flat_1", "陶土包浆规整，分量还算扎实。");
-                        case 1: return ("broker_clue_earth_flat_2", "表层干燥板结，看不出大起大落。");
-                        case 2: return ("broker_clue_earth_flat_3", "老坑夯土摸着厚实，既无破绽也不见异象。");
-                        default: return ("broker_clue_earth_flat_4", "岩土纹路平顺，敲起来沉闷无杂音。");
+                        case 0: return "broker_clue_earth_flat_1";
+                        case 1: return "broker_clue_earth_flat_2";
+                        case 2: return "broker_clue_earth_flat_3";
+                        default: return "broker_clue_earth_flat_4";
                     }
                 default:
                     switch (pick)
                     {
-                        case 0: return ("broker_clue_earth_bust_1", "外壳有修补过的胶痕，叩击声发闷。");
-                        case 1: return ("broker_clue_earth_bust_2", "泥壳酥松发粉，侧边似乎有些发轻。");
-                        case 2: return ("broker_clue_earth_bust_3", "表土颜色深浅不一，像是后期掺泥回封的。");
-                        default: return ("broker_clue_earth_bust_4", "指尖一捻就掉渣，敲上去隐约有点中空。");
+                        case 0: return "broker_clue_earth_bust_1";
+                        case 1: return "broker_clue_earth_bust_2";
+                        case 2: return "broker_clue_earth_bust_3";
+                        default: return "broker_clue_earth_bust_4";
                     }
             }
         }

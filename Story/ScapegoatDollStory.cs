@@ -146,7 +146,7 @@ namespace RelicArchive.Story
 
         private static StoreClient BuildAct1RecognizeDoll()
         {
-            string name = LocUtil.Get("npc_hawk_name", "米露");
+            string name = LocUtil.Get("npc_hawk_name");
             string unluckySprite = RelicPortraitRegistry.Resolve(
                 RelicPortraitRegistry.MiluUnlucky,
                 SpriteDict.GetRandomLowerLevelSpriteName());
@@ -162,13 +162,13 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("hawk_act1_1", "唔哇……对不起对不起！刚才被门槛绊了一跤，没把店长你的地板砸坏吧？"),
-                LocUtil.Get("hawk_act1_2", "咦？我兜里掉出来的破铁片，怎么正好贴在橱窗那个泥偶底座上了……纹路竟然一模一样？"),
-                LocUtil.Get("hawk_act1_3", "听爸爸说，太爷爷当年在上层区撞破走私，被这东西暗算顶了罪，我们家就一直倒霉到现在……"),
-                LocUtil.Get("hawk_act1_4", "爷爷下井踩空，爸爸煮面把勺子断在锅里，我连走在路上都能撞到门框呢。"));
+                LocUtil.Get("hawk_act1_1"),
+                LocUtil.Get("hawk_act1_2"),
+                LocUtil.Get("hawk_act1_3"),
+                LocUtil.Get("hawk_act1_4"));
 
             // 选项 A：帮她砸碎破咒 → 锦鲤小福星常驻
-            string choiceA = LocUtil.Get("hawk_act1_choice_a", "那你拿去吧，狠狠摔碎它破除咒印");
+            string choiceA = LocUtil.Get("hawk_act1_choice_a");
             RelicDialogueHelper.AddBranch(tail, RelicItemIds.AncientScapegoatDoll, choiceA, choiceA, nodeA =>
             {
                 GameItem doll = FindDollInShowcase();
@@ -184,13 +184,13 @@ namespace RelicArchive.Story
                 Dialogue replyA = RelicDialogueHelper.ChainLines(
                     nodeA.NextDialogue(),
                     name,
-                    LocUtil.Get("hawk_act1_reply_a1", "真、真的可以摔吗？那我就不客气啦——看招！"),
-                    LocUtil.Get("hawk_act1_reply_a2", "咦，底座的红光暗下去了，头上晃了半天的招牌也不晃了……谢谢店长！过几天我一定回来报答你！"));
+                    LocUtil.Get("hawk_act1_reply_a1"),
+                    LocUtil.Get("hawk_act1_reply_a2"));
                 RelicDialogueHelper.EndWithLeave(replyA);
             });
 
             // 选项 B：暂不砸碎，继续摆在橱窗
-            string choiceB = LocUtil.Get("hawk_act1_choice_c", "先不砸，我想继续摆在橱窗里");
+            string choiceB = LocUtil.Get("hawk_act1_choice_c");
             RelicDialogueHelper.AddBranch(tail, null, choiceB, choiceB, nodeB =>
             {
                 int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
@@ -200,7 +200,7 @@ namespace RelicArchive.Story
                 Dialogue replyB = RelicDialogueHelper.ChainLines(
                     nodeB.NextDialogue(),
                     name,
-                    LocUtil.Get("hawk_act1_reply_c", "唔……这样呀。虽然有点可惜，但东西是店长的嘛……那我先走啦，希望出门别再撞到门了。"));
+                    LocUtil.Get("hawk_act1_reply_c"));
                 RelicDialogueHelper.EndWithLeave(replyB);
             });
 
@@ -211,15 +211,15 @@ namespace RelicArchive.Story
 
         private static StoreClient BuildAct2LuckyReturn()
         {
-            string name = LocUtil.Get("npc_hawk_name", "米露");
+            string name = LocUtil.Get("npc_hawk_name");
             StoreClient client = CreateMiluBuyerShell(name);
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("hawk_act2_1", "店长早上好呀！你看你看，我脸上的创可贴全撕掉啦！"),
-                LocUtil.Get("hawk_act2_2", "砸碎泥偶之后，我出门就捡到了掉落的信用点，天天故障的矿灯也不闪了，大家现在都叫我下层区小锦鲤呢！"),
-                LocUtil.Get("hawk_act2_3", "我想好了，以后我隔几天就来逛一圈，专门帮你把卖不出去的残次品、低阶废料还有假货全收走——说不定我拿着拿着，它们自己就变值钱了呢！"));
+                LocUtil.Get("hawk_act2_1"),
+                LocUtil.Get("hawk_act2_2"),
+                LocUtil.Get("hawk_act2_3"));
 
             RelicDialogueHelper.EndWithShop(tail, client);
             client.AddBasicDialog();
@@ -231,7 +231,7 @@ namespace RelicArchive.Story
 
         private static StoreClient BuildAct3ResidentLucky()
         {
-            string name = LocUtil.Get("npc_hawk_name", "米露");
+            string name = LocUtil.Get("npc_hawk_name");
             StoreClient client = CreateMiluBuyerShell(name);
 
             string[] greetKeys =
@@ -240,18 +240,12 @@ namespace RelicArchive.Story
                 "hawk_act3_greet_2",
                 "hawk_act3_greet_3"
             };
-            string[] greetFallbacks =
-            {
-                "店长！我今天又是顺顺当当走过来的，一次都没摔跤哦！店里有没有沾了霉运的残次品、废料或者假货呀？",
-                "店长早呀！今天路上捡到一枚亮闪闪的硬币，心情超好！店里有卖不出去的残缺遗物、废料或者仿制品吗？",
-                "店长，小锦鲤来巡店啦！有没有压箱底的残次品或者假货呀？拿出来让我帮店长转转运吧！"
-            };
             int greetIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % greetKeys.Length);
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get(greetKeys[greetIdx], greetFallbacks[greetIdx]));
+                LocUtil.Get(greetKeys[greetIdx]));
 
             // 彩蛋 1：拥有地脉十环或黄金征矿号角时触发一次性专属感叹
             if (PlayerStore.Instance != null)
@@ -262,7 +256,7 @@ namespace RelicArchive.Story
                     RelicSaveData.SetBool(EarthRingsEggSeenKey, true);
                     tail = tail.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("milu_egg_earth_rings", "哇——店长你店里那套「地脉十环」居然在发金光耶！我太爷爷的旧笔记里提过它，说是地脉神殿最顶级的镇矿圣物，隔着柜台都能感觉到满满的好运！"));
+                        LocUtil.Get("milu_egg_earth_rings"));
                 }
                 else if (PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.EarthMiningHorn) &&
                     !RelicSaveData.GetBool(MiningHornEggSeenKey, false))
@@ -270,7 +264,7 @@ namespace RelicArchive.Story
                     RelicSaveData.SetBool(MiningHornEggSeenKey, true);
                     tail = tail.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("milu_egg_mining_horn", "咦，那是「黄金征矿号角」吗？以前听老矿工们吹牛说听见号角声就能挖到富矿，没想到真的能在店长这里见到实物，太厉害啦！"));
+                        LocUtil.Get("milu_egg_mining_horn"));
                 }
             }
 
@@ -278,8 +272,8 @@ namespace RelicArchive.Story
             if (RelicStoneBrokerService.IsBookableNow(out bool nextIsIce) && UnityEngine.Random.Range(0, 100) < 60)
             {
                 string hintText = nextIsIce
-                    ? LocUtil.Get("milu_broker_hint_ice", "对了店长，我今天右眼皮轻轻跳了一下，感觉冷飕飕又亮晶晶的——要是你打算拨 9808 约寒星原冰上门开料，最近手气说不定很旺哦！")
-                    : LocUtil.Get("milu_broker_hint_earth", "对了店长，我刚才路过巷口闻到一股暖烘烘的泥土香——要是你打算拨 9808 约地脉原石上门开料，感觉最近挺适合去试试手气的！");
+                    ? LocUtil.Get("milu_broker_hint_ice")
+                    : LocUtil.Get("milu_broker_hint_earth");
                 tail = tail.NextDialogue().SetText(name, hintText);
             }
 
@@ -292,7 +286,7 @@ namespace RelicArchive.Story
 
         public static StoreClient CreateMysteryBuyerClient()
         {
-            string name = LocUtil.Get("npc_curio_collector_name", "神秘买家");
+            string name = LocUtil.Get("npc_curio_collector_name");
             StoreClient client = CreateShell(
                 CurioCollectorClientId,
                 name,
@@ -305,10 +299,10 @@ namespace RelicArchive.Story
             Dialogue tail = RelicDialogueHelper.ChainLines(
                 client.mainDialogue,
                 name,
-                LocUtil.Get("curio_act1_1", "啧啧，听说你橱窗里供着一尊带旧时代咒印的「古代替罪泥偶」？"),
-                LocUtil.Format("curio_act1_2", "我专好这种带晦气传说的奇珍异玩。开个实在价——{0} 信用点，我直接抱走。", CurioCollectorPrice));
+                LocUtil.Get("curio_act1_1"),
+                LocUtil.Format("curio_act1_2", null, CurioCollectorPrice));
 
-            string sellChoice = LocUtil.Format("curio_choice_sell", "成交，{0} 信用点归你了", CurioCollectorPrice);
+            string sellChoice = LocUtil.Format("curio_choice_sell", null, CurioCollectorPrice);
             RelicDialogueHelper.AddBranch(tail, "$", sellChoice, sellChoice, sellNode =>
             {
                 GameItem doll = FindDollInShowcase();
@@ -316,7 +310,7 @@ namespace RelicArchive.Story
                 {
                     RelicDialogueHelper.EndWithLeave(sellNode.NextDialogue().SetText(
                         name,
-                        LocUtil.Get("curio_missing", "咦？橱窗里怎么没了？算了，白跑一趟。")));
+                        LocUtil.Get("curio_missing")));
                     return;
                 }
                 doll.parentInventory?.Expel(doll);
@@ -326,17 +320,17 @@ namespace RelicArchive.Story
 
                 RelicDialogueHelper.EndWithLeave(sellNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("curio_sold_reply", "爽快！这尊泥偶摆在我的密室陈列柜里再合适不过了。")));
+                    LocUtil.Get("curio_sold_reply")));
             });
 
-            string keepChoice = LocUtil.Get("curio_choice_keep", "再留几天看看");
+            string keepChoice = LocUtil.Get("curio_choice_keep");
             RelicDialogueHelper.AddBranch(tail, null, keepChoice, keepChoice, keepNode =>
             {
                 int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
                 RelicSaveData.SetInt(RefusedDayKey, day);
                 RelicDialogueHelper.EndWithLeave(keepNode.NextDialogue().SetText(
                     name,
-                    LocUtil.Get("curio_keep_reply", "呵，随你便，只要还挂在橱窗里我过几天再来问。")));
+                    LocUtil.Get("curio_keep_reply")));
             });
 
             client.AddBasicDialog();
@@ -418,7 +412,7 @@ namespace RelicArchive.Story
                     bonus.identifier = LuckyBonusFeatureId;
                     bonus.category = LuckyBonusFeatureId;
                     bonus.valueStage = ItemFeature.ValueStage.Final;
-                    string label = LocUtil.Get("milu_lucky_bonus_feature", "锦鲤转运溢价");
+                    string label = LocUtil.Get("milu_lucky_bonus_feature");
                     bonus.SetPublicDisplay(label);
                     bonus.SetActualDisplay(label);
                     bonus.isFeatureMatch = true;
@@ -432,9 +426,9 @@ namespace RelicArchive.Story
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 name,
-                new[] { LocUtil.Get("hawk_trade_accept", "嘿嘿，看着破破烂烂的，但摸起来暖暖的，肯定能转运！") },
-                new[] { LocUtil.Get("hawk_trade_done", "那我背回去啦，店长也要天天走好运哦！") },
-                LocUtil.Get("hawk_trade_wrong", "唔……这东西太崭新太正常啦，我只收残缺品、低阶废料或者仿制品哦。"));
+                new[] { LocUtil.Get("hawk_trade_accept") },
+                new[] { LocUtil.Get("hawk_trade_done") },
+                LocUtil.Get("hawk_trade_wrong"));
         }
 
         private static StoreClient CreateShell(

@@ -40,9 +40,9 @@ namespace RelicArchive.Supply
 
         private static StoreClient CreateClient(int stockCount)
         {
-            string displayName = LocUtil.Get("npc_relic_excavator_name", "遗物挖掘师");
-            string greeting = LocUtil.Get("npc_relic_excavator_greet_sign", "看到你橱窗里的遗物灯牌了，我正好刚从遗迹层撬出来点封存货。");
-            string offer = LocUtil.Get("npc_relic_excavator_offer", "这东西封着不知道多少年了，切开兴许发财，兴许就一堆废料，你掂量着来。");
+            string displayName = LocUtil.Get("npc_relic_excavator_name");
+            string greeting = LocUtil.Get("npc_relic_excavator_greet_sign");
+            string offer = LocUtil.Get("npc_relic_excavator_offer");
 
             StoreClient client = new StoreClient();
             client.identifier = ClientId;
@@ -70,8 +70,8 @@ namespace RelicArchive.Supply
             RelicDialogueHelper.SetCustomTradeDialogues(
                 client,
                 displayName,
-                new[] { LocUtil.Get("npc_relic_excavator_sold", "谢啦老板，祝你切出好东西！") },
-                new[] { LocUtil.Get("npc_relic_excavator_done", "就这些了，我先回矿层那边转转，有新货再来找你。") });
+                new[] { LocUtil.Get("npc_relic_excavator_sold") },
+                new[] { LocUtil.Get("npc_relic_excavator_done") });
             client.CompleteClientCreation(false);
             return client;
         }

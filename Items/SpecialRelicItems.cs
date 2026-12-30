@@ -15,9 +15,6 @@ namespace RelicArchive.Items
         {
             return CreateSpecialRelic(
                 RelicItemIds.AncientSoulDice,
-                "超古代互换骰子",
-                "刻着交换图案的神秘骰子，还配套着一只古老的石制骰盅。旧时代科研院留下的违规玩具，摇动后会随机和身边的人发生意想不到的有趣反应。",
-                "骰面上的交换符文在指尖微微发烫，石制骰盅内壁似乎还残留着某次实验的焦痕。",
                 "Items/items_toy",
                 "dice",
                 2,
@@ -28,9 +25,6 @@ namespace RelicArchive.Items
         {
             return CreateSpecialRelic(
                 RelicItemIds.AncientScapegoatDoll,
-                "古代替罪泥偶",
-                "表面涂着粗糙陶泥、底座却刻有旧时代上层区秘纹咒印的古怪泥偶，仿佛专门用来替人承接灾厄与罪责。",
-                "底座的刻痕与某个矿工家族的祖传徽章隐约相合，摆在橱窗里或许会引来知情人。",
                 "Items/items_amenities",
                 "perfume2",
                 2,
@@ -39,16 +33,13 @@ namespace RelicArchive.Items
 
         private static GameItem CreateSpecialRelic(
             string id,
-            string defaultName,
-            string defaultDesc,
-            string defaultFlavor,
             string fallbackSheet,
             string fallbackSprite,
             int gridW,
             int gridH)
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{id}_name", defaultName));
+                .SetName(LocUtil.Get($"item_{id}_name"));
 
             ModContext.ApplySpriteWithFallback(item, id, fallbackSheet, fallbackSprite, gridW, gridH);
             var shape = new GridShapeBuilder(gridW, gridH);
@@ -60,8 +51,8 @@ namespace RelicArchive.Items
                 }
             }
             item.SetShape(shape);
-            item.shortDescription = LocUtil.Get($"item_{id}_desc", defaultDesc);
-            item.flavorText = LocUtil.Get($"item_{id}_flavor", defaultFlavor);
+            item.shortDescription = LocUtil.Get($"item_{id}_desc");
+            item.flavorText = LocUtil.Get($"item_{id}_flavor");
             item.unitValue = BasePrice;
             item.SetGameItemType(RelicItemIds.TypeRelic);
             item.EnableTag(RelicItemIds.TagRelic);

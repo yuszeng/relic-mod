@@ -75,7 +75,7 @@ namespace RelicArchive.Supply
         {
             if (key == MinerLocId)
             {
-                __result = LocUtil.Get("npc_relic_miner_crew_name", "遗物矿工队");
+                __result = LocUtil.Get("npc_relic_miner_crew_name");
                 return false;
             }
             return true;
@@ -158,15 +158,15 @@ namespace RelicArchive.Supply
                         StarterPackUpgradeId,
                         starterCost,
                         SetupCardSubtitle,
-                        () => LocUtil.Get("network_starter_pack_title", "遗物起步套组"),
-                        () => LocUtil.Get("network_starter_pack_desc", "购置第一台「遗物切开机」、「封块霓虹灯牌」与《旧时代遗物指南》，正式开启遗物发掘与封存块收购渠道；解锁后亦可在博士处复购补买。"),
+                        () => LocUtil.Get("network_starter_pack_title"),
+                        () => LocUtil.Get("network_starter_pack_desc"),
                         onUnlock: OnStarterPackUnlocked,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_starter"),
                         prerequisites: null,
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_setup_group_title", "遗物整备"),
-                        alreadyBought: () => LocUtil.Get("network_starter_pack_already", "已购入遗物起步套组。"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_setup_group_title"),
+                        alreadyBought: () => LocUtil.Get("network_starter_pack_already"),
                         recommended: true);
 
                     ModHelper.AddNetworkUpgrade(
@@ -174,15 +174,15 @@ namespace RelicArchive.Supply
                         MinerUnlockUpgradeId,
                         RelicBalance.MinerUnlockCost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_miner_unlock_title", "雇佣勘探队渠道"),
-                        () => LocUtil.Get("network_miner_unlock_desc", "向王尔德打通旧时代遗迹勘探队联络线。解锁后立即配发勘探队名片，拨打 8842 即可雇队前往寒星与地脉遗迹打捞封存块；后续可在王尔德处继续升级高阶编队。"),
+                        () => LocUtil.Get("network_miner_unlock_title"),
+                        () => LocUtil.Get("network_miner_unlock_desc"),
                         onUnlock: OnMinerNetworkUnlocked,
                         tab: null,
                         iconKey: modId + ":relic_network_miner",
                         prerequisites: new[] { StarterPackUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
-                        alreadyBought: () => LocUtil.Get("network_miner_unlock_already", "已打通遗物勘探队联络线。"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title"),
+                        alreadyBought: () => LocUtil.Get("network_miner_unlock_already"),
                         recommended: true);
 
                     ModHelper.AddNetworkUpgrade(
@@ -190,15 +190,15 @@ namespace RelicArchive.Supply
                         MinerUpgrade1Id,
                         RelicBalance.MinerUpgrade1Cost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_miner_upgrade_1_title", "重装运载编队"),
-                        () => LocUtil.Get("network_miner_upgrade_1_desc", "为 8842 勘探队扩编重装运载人手与货箱。派遣重装运载编队单趟带回 7-9 块，3-4 阶占比更高（60%），主打走量与材料补全。"),
+                        () => LocUtil.Get("network_miner_upgrade_1_title"),
+                        () => LocUtil.Get("network_miner_upgrade_1_desc"),
                         onUnlock: null,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_miner_upgrade_1"),
                         prerequisites: new[] { MinerUnlockUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
-                        alreadyBought: () => LocUtil.Get("network_miner_upgrade_1_already", "已解锁重装运载编队。"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title"),
+                        alreadyBought: () => LocUtil.Get("network_miner_upgrade_1_already"),
                         recommended: false);
 
                     ModHelper.AddNetworkUpgrade(
@@ -206,15 +206,15 @@ namespace RelicArchive.Supply
                         MinerUpgrade2Id,
                         RelicBalance.MinerUpgrade2Cost,
                         CardSubtitle,
-                        () => LocUtil.Get("network_miner_upgrade_2_title", "深渊特遣编队"),
-                        () => LocUtil.Get("network_miner_upgrade_2_desc", "组建直插寒星冰渊与地脉核心的精锐特遣队。派遣深渊编队单趟带回 6-8 块（剔除 1 阶浅层块，4 阶概率提升至 65%）。"),
+                        () => LocUtil.Get("network_miner_upgrade_2_title"),
+                        () => LocUtil.Get("network_miner_upgrade_2_desc"),
                         onUnlock: null,
                         tab: null,
                         iconKey: ResolveNetworkIconKey(modId, "relic_network_miner_upgrade_2"),
                         prerequisites: new[] { MinerUnlockUpgradeId },
                         cooldownDays: 0,
-                        subtitleLabel: () => LocUtil.Get("network_relic_group_title", "遗物勘探"),
-                        alreadyBought: () => LocUtil.Get("network_miner_upgrade_2_already", "已解锁深渊特遣编队。"),
+                        subtitleLabel: () => LocUtil.Get("network_relic_group_title"),
+                        alreadyBought: () => LocUtil.Get("network_miner_upgrade_2_already"),
                         recommended: false);
 
                     networkRegistered = true;
@@ -349,9 +349,9 @@ namespace RelicArchive.Supply
         {
             GameItem card = ItemDirectory.CreateEmptyItem();
             ModContext.ApplySpriteWithFallback(card, RelicItemIds.MinerCard, "Items/items_misc", "card_mining", 2, 1);
-            card.name = LocUtil.Get("item_relic_card_miner_name", "遗物勘探队名片");
-            card.shortDescription = LocUtil.Get("item_relic_card_miner_desc", "联络号码：8842。点击查看名片详情，拨打后可派遣勘探队前往寒星与地脉遗迹打捞封存块。");
-            card.flavorText = LocUtil.Get("item_relic_card_miner_flavor", "“冰渊与地脉深处，只认老主顾的委托。”");
+            card.name = LocUtil.Get("item_relic_card_miner_name");
+            card.shortDescription = LocUtil.Get("item_relic_card_miner_desc");
+            card.flavorText = LocUtil.Get("item_relic_card_miner_flavor");
             card.unitValue = 0L;
             card.canActivateSlotItemFunc = (_, __, ___) => true;
             card.mayActivateSlotItemFunc = (_, __, ___) => true;
@@ -468,7 +468,7 @@ namespace RelicArchive.Supply
                     return;
                 }
 
-                string displayName = LocUtil.Get("npc_relic_miner_crew_name", "遗物勘探队");
+                string displayName = LocUtil.Get("npc_relic_miner_crew_name");
                 if (!PlayerStore.Instance.PhoneClientDict.TryGetValue(MinerPhoneNumber, out StorePhoneClient client) || client == null)
                 {
                     client = new StorePhoneClient
@@ -503,20 +503,20 @@ namespace RelicArchive.Supply
 
         private static Dialogue BuildPhoneDialog(StorePhoneClient client)
         {
-            string name = LocUtil.Get("npc_relic_miner_crew_name", "遗物勘探队");
+            string name = LocUtil.Get("npc_relic_miner_crew_name");
             Dialogue dialogue = new Dialogue();
 
             if (client != null && client.phoneState == StorePhoneClient.PhoneState.Cooldown)
             {
                 int daysLeft = Math.Max(1, client.currentCooldown);
-                dialogue.SetText(name, LocUtil.Get("phone_miner_cooldown", "兄弟，队里刚从遗迹撤出来还在整备呢，再等 {0} 天才能再出发。").Replace("{0}", daysLeft.ToString()))
+                dialogue.SetText(name, LocUtil.Get("phone_miner_cooldown").Replace("{0}", daysLeft.ToString()))
                     .SetEndAction((Action)EndCall);
                 return dialogue;
             }
 
             if (RelicSaveData.GetBool(MinerPendingKey, false))
             {
-                dialogue.SetText(name, LocUtil.Get("phone_miner_pending", "这趟的货已经在路上了，送货员马上就到你店里。"))
+                dialogue.SetText(name, LocUtil.Get("phone_miner_pending"))
                     .SetEndAction((Action)EndCall);
                 return dialogue;
             }
@@ -531,23 +531,23 @@ namespace RelicArchive.Supply
             string askText;
             if (hasHeavy && hasAbyss)
             {
-                askText = LocUtil.Get("phone_miner_ask_abyss", "老主顾了，这趟派普通小队、重装运载编队，还是直接出动深渊特遣编队？");
+                askText = LocUtil.Get("phone_miner_ask_abyss");
             }
             else if (hasHeavy)
             {
-                askText = LocUtil.Get("phone_miner_ask_heavy", "老主顾了，这趟按普通小队走，还是直接上重装运载编队？");
+                askText = LocUtil.Get("phone_miner_ask_heavy");
             }
             else if (hasAbyss)
             {
-                askText = LocUtil.Get("phone_miner_ask_abyss_only", "老主顾了，这趟派普通小队，还是直接出动深渊特遣编队？");
+                askText = LocUtil.Get("phone_miner_ask_abyss_only");
             }
             else
             {
-                askText = LocUtil.Get("phone_miner_ask", "说说吧，这趟要派队去一趟吗？");
+                askText = LocUtil.Get("phone_miner_ask");
             }
             askNode.SetText(name, askText);
 
-            string hireText = LocUtil.Get("phone_miner_choice_hire", "派一支普通勘探队，{0} 信用点（3~5 块，2 天后送达）。").Replace("{0}", cost.ToString());
+            string hireText = LocUtil.Get("phone_miner_choice_hire").Replace("{0}", cost.ToString());
             Dialogue hireNode = new Dialogue();
             hireNode.SetText("PLAYER", hireText);
             askNode.AddChoice(DirectoryMaster.Item("$"), "", "", hireNode, () =>
@@ -556,7 +556,7 @@ namespace RelicArchive.Supply
             if (hasHeavy)
             {
                 int heavyCost = RelicBalance.MinerHeavyHireCost;
-                string heavyText = LocUtil.Get("phone_miner_choice_hire_heavy", "上重装运载编队，{0} 信用点（6~8 块走量货，2 天后送达）。").Replace("{0}", heavyCost.ToString());
+                string heavyText = LocUtil.Get("phone_miner_choice_hire_heavy").Replace("{0}", heavyCost.ToString());
                 Dialogue heavyNode = new Dialogue();
                 heavyNode.SetText("PLAYER", heavyText);
                 askNode.AddChoice(DirectoryMaster.Item("$"), "", "", heavyNode, () =>
@@ -566,20 +566,20 @@ namespace RelicArchive.Supply
             if (hasAbyss)
             {
                 int abyssCost = RelicBalance.MinerAbyssHireCost;
-                string abyssText = LocUtil.Get("phone_miner_choice_hire_abyss", "出动深渊特遣编队，{0} 信用点（3~5 块高阶精锐货，4 阶 60% 概率，2 天后送达）。").Replace("{0}", abyssCost.ToString());
+                string abyssText = LocUtil.Get("phone_miner_choice_hire_abyss").Replace("{0}", abyssCost.ToString());
                 Dialogue abyssNode = new Dialogue();
                 abyssNode.SetText("PLAYER", abyssText);
                 askNode.AddChoice(DirectoryMaster.Item("$"), "", "", abyssNode, () =>
                     TryHireExpedition(client, abyssNode, name, abyssCost, tier: 2));
             }
 
-            string hangText = LocUtil.Get("phone_miner_choice_hangup", "没事了，先挂了。");
+            string hangText = LocUtil.Get("phone_miner_choice_hangup");
             Dialogue hangNode = new Dialogue();
             hangNode.SetText("PLAYER", hangText);
             askNode.AddChoice(DirectoryMaster.Item("$"), "", "", hangNode, () =>
             {
                 hangNode.NextDialogue()
-                    .SetText(name, LocUtil.Get("phone_miner_bye", "行，要货再打。"))
+                    .SetText(name, LocUtil.Get("phone_miner_bye"))
                     .SetEndAction((Action)(() => FinishCall(client, hired: false)));
             });
 
@@ -590,14 +590,14 @@ namespace RelicArchive.Supply
 
             if (isIntro)
             {
-                dialogue.SetText(name, LocUtil.Get("phone_miner_intro1", "喂？王尔德介绍来的老板吧？"))
+                dialogue.SetText(name, LocUtil.Get("phone_miner_intro1"))
                     .NextDialogue()
-                    .SetText(name, LocUtil.Get("phone_miner_intro2", "我们专跑寒星冰渊和地脉深层，给钱就下井捞封存块，两天后给你送店里。"))
+                    .SetText(name, LocUtil.Get("phone_miner_intro2"))
                     .SetNextDialogue(askNode);
             }
             else
             {
-                dialogue.SetText(name, LocUtil.Get("phone_miner_regular1", "喂？又想进一批遗迹货了？"))
+                dialogue.SetText(name, LocUtil.Get("phone_miner_regular1"))
                     .SetNextDialogue(askNode);
             }
 
@@ -609,7 +609,7 @@ namespace RelicArchive.Supply
             if (PlayerStore.Instance == null || PlayerStore.Instance.GetCash() < cost)
             {
                 choiceNode.NextDialogue()
-                    .SetText(name, LocUtil.Get("phone_miner_no_cash", "老板，你手头现金不够 {0} 啊，凑齐了再打来。").Replace("{0}", cost.ToString()))
+                    .SetText(name, LocUtil.Get("phone_miner_no_cash").Replace("{0}", cost.ToString()))
                     .SetEndAction((Action)(() => FinishCall(client, hired: false)));
                 return;
             }
@@ -628,10 +628,10 @@ namespace RelicArchive.Supply
             ModContext.Log?.Log($"Expedition hired via phone (tier={tier}, cost={cost}, totalSpent={client?.amountSpent ?? 0}); queued courier delivery.");
 
             string okText = tier >= 2
-                ? LocUtil.Get("phone_miner_hired_abyss_ok", "明白！深渊特遣编队立刻下井直取核心区，两天后把高阶封存块准时送店里。")
+                ? LocUtil.Get("phone_miner_hired_abyss_ok")
                 : (tier == 1
-                    ? LocUtil.Get("phone_miner_hired_heavy_ok", "行，重装编队这就直插遗迹核心区，两天后准时送货上门。")
-                    : LocUtil.Get("phone_miner_hired_ok", "收到，人手这就动身，两天后把货给你送店里。"));
+                    ? LocUtil.Get("phone_miner_hired_heavy_ok")
+                    : LocUtil.Get("phone_miner_hired_ok"));
             choiceNode.NextDialogue()
                 .SetText(name, okText)
                 .SetEndAction((Action)(() => FinishCall(client, hired: true)));
@@ -639,7 +639,7 @@ namespace RelicArchive.Supply
 
         private static StoreClient CreateMinerCourierClient()
         {
-            string displayName = LocUtil.Get("npc_relic_miner_crew_name", "遗物勘探队");
+            string displayName = LocUtil.Get("npc_relic_miner_crew_name");
             int tier = RelicSaveData.GetInt(
                 MinerExpeditionTierKey,
                 RelicSaveData.GetBool(MinerHeavyTierKey, false) ? 1 : 0);
@@ -661,7 +661,7 @@ namespace RelicArchive.Supply
             client.tradeReputationMultiplier = 0.0;
 
             client.mainDialogue
-                .SetText(displayName, LocUtil.Get("courier_miner_deliver", "老板，勘探队这趟从寒星和地脉遗迹抢运回来 {0} 件封存货，全摆柜台上了，你挑着收吧！").Replace("{0}", yieldCount.ToString()))
+                .SetText(displayName, LocUtil.Get("courier_miner_deliver").Replace("{0}", yieldCount.ToString()))
                 .SetEndAction(delegate
                 {
                     AddCourierStock(yieldCount, tier);

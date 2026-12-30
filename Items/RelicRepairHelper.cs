@@ -105,16 +105,12 @@ namespace RelicArchive.Items
         public static GameItem CreateRepairedEnergyCell()
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.RepairedEnergyCell}_name", "古代能量电池"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.RepairedEnergyCell}_name"));
 
             ModContext.ApplySpriteWithFallback(item, RelicItemIds.IceEnergyCell, "Items/items_tool", "battery_dis100", 1, 2);
             item.SetShape(new GridShapeBuilder(1, 2).SetDataFill(1, 2, 1));
-            item.shortDescription = LocUtil.Get(
-                $"item_{RelicItemIds.RepairedEnergyCell}_desc",
-                "经古代材料修复激活的旧时代高密度储能单元，容量 300 kJ、输出 20 kW，且每晚自动恢复 +6 kJ 电量。");
-            item.flavorText = LocUtil.Get(
-                $"item_{RelicItemIds.RepairedEnergyCell}_flavor",
-                "指示灯重新亮起沉稳的幽蓝光芒，内部微型冷核仍在缓慢自发聚能。");
+            item.shortDescription = LocUtil.Get($"item_{RelicItemIds.RepairedEnergyCell}_desc");
+            item.flavorText = LocUtil.Get($"item_{RelicItemIds.RepairedEnergyCell}_flavor");
             item.unitValue = 350;
             PowerHelper.InitPowerSourceItem(item, RepairedBatteryEnergy, RepairedBatteryBandwidth);
             item.onCycleEndSlotItemFunc = (curItem, _, __) =>
@@ -139,16 +135,12 @@ namespace RelicArchive.Items
         public static GameItem CreateRepairedNeuralModule()
         {
             GameItem item = ItemDirectory.CreateEmptyItem()
-                .SetName(LocUtil.Get($"item_{RelicItemIds.RepairedNeuralModule}_name", "古代全能系统模组"));
+                .SetName(LocUtil.Get($"item_{RelicItemIds.RepairedNeuralModule}_name"));
 
             ModContext.ApplySpriteWithFallback(item, RelicItemIds.IceNeuralLink, "Items/items_module", "module_yellow_2", 2, 2);
             item.SetShape(new GridShapeBuilder(2, 2).SetDataFill(2, 2, 1));
-            item.shortDescription = LocUtil.Get(
-                $"item_{RelicItemIds.RepairedNeuralModule}_desc",
-                "经古代电子组件修复的旧时代神经桥接模组，可插入任意通用机器模组槽：性能 +50%、效率 +50%、质量 +50%。");
-            item.flavorText = LocUtil.Get(
-                $"item_{RelicItemIds.RepairedNeuralModule}_flavor",
-                "微型冷却鳍片与金手指重新恢复导通，远超废土现有的一切改装模块。");
+            item.shortDescription = LocUtil.Get($"item_{RelicItemIds.RepairedNeuralModule}_desc");
+            item.flavorText = LocUtil.Get($"item_{RelicItemIds.RepairedNeuralModule}_flavor");
             item.unitValue = 550;
             ModuleHelper.InitModuleItem(
                 item,
