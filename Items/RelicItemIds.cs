@@ -40,6 +40,8 @@ namespace RelicArchive.Items
         public const string TagCompactedRelicTargetId = "RELIC_COMPACTED_PACK_TARGET_STRING";
         public const string TagRelicScanned = "RELIC_SCANNED_TAG";
         public const string TagFakeCraftQuality = "RELIC_FAKE_CRAFT_QUALITY";
+        public const string TagNirvanaEnergy = "RELIC_NIRVANA_ENERGY_INT";
+        // 以下 3 个旧 Tag 仅用于旧存档（1bad6cd）迁移读取
         public const string TagNirvanaDepleted = "RELIC_NIRVANA_DEPLETED_TAG";
         public const string TagNirvanaChargeDays = "RELIC_NIRVANA_CHARGE_DAYS_INT";
         public const string TagNirvanaTargetDays = "RELIC_NIRVANA_TARGET_DAYS_INT";

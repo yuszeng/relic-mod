@@ -89,6 +89,7 @@ namespace RelicArchive.Items
                 foreach (GameItem item in items)
                 {
                     NormalizeSavedModSprite(item);
+                    NormalizeLegacySingleUseConsumable(item);
                     RelicStateHelper.NormalizeSavedRelic(item);
                     RelicHusbandryHelper.SyncLoadedMutantRat(item);
                     RelicCompactorHelper.NormalizeSavedPack(item);
@@ -105,6 +106,7 @@ namespace RelicArchive.Items
                 foreach (GameItem item in parked)
                 {
                     NormalizeSavedModSprite(item);
+                    NormalizeLegacySingleUseConsumable(item);
                     RelicStateHelper.NormalizeSavedRelic(item);
                     RelicHusbandryHelper.SyncLoadedMutantRat(item);
                     RelicCompactorHelper.NormalizeSavedPack(item);
@@ -117,6 +119,36 @@ namespace RelicArchive.Items
             }
         }
 
+        private static void NormalizeLegacySingleUseConsumable(GameItem item)
+        {
+            if (item == null)
+            {
+                return;
+            }
+            if (item.identifier == RelicItemIds.IceBatteryJuice
+                && item.IsTag(RelicItemIds.TagUseCharges)
+                && RelicConsumableTargetHelper.GetRemainingCharges(item, 2) <= 0)
+            {
+                item.parentInventory?.Expel(item);
+                item.Destroy();
+                return;
+            }
+            if (!RelicConsumableTargetHelper.IsSingleUseConsumableId(item.identifier))
+            {
+                return;
+            }
+            if (!item.IsTag(RelicItemIds.TagUseCharges))
+            {
+                return;
+            }
+            item.DisableTag(RelicItemIds.TagUseCharges, skipValidate: true);
+            if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
+            {
+                item.unitValue = def.BaseValue;
+            }
+            item.SyncModifiedState();
+        }
+
         private static void NormalizeSavedModSprite(GameItem item)
         {
             if (item == null || string.IsNullOrEmpty(item.identifier))
@@ -125,7 +157,7 @@ namespace RelicArchive.Items
             }
             if (item.identifier == RelicItemIds.NirvanaThunderCore)
             {
-                string desiredKey = HeteroRelicSystem.IsCoreDepleted(item)
+                string desiredKey = !HeteroRelicSystem.IsCoreFull(item)
                     ? HeteroRelicSystem.CoreSpriteDepleted
                     : HeteroRelicSystem.CoreSpriteFull;
                 if (item.useSpriteFromMod
@@ -213,21 +245,15 @@ namespace RelicArchive.Items
 
             if (def.Id == RelicItemIds.IceFrozenFruit)
             {
-                RelicConsumableTargetHelper.InitCharges(item, 1);
                 item.mayActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeFrozenFruit(curItem, curInv);
             }
             else if (def.Id == RelicItemIds.IceNeuralOverclockPowder)
             {
-                RelicConsumableTargetHelper.InitCharges(item, 1);
                 item.mayActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.canActivateSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem) && RelicStateHelper.IsAuthentic(curItem);
                 item.onActivateSlotItemFunc = (curItem, curInv, _) => ConsumeOverclockPowder(curItem, curInv);
-            }
-            else if (def.Id == RelicItemIds.IceGrowthSyringe)
-            {
-                RelicConsumableTargetHelper.InitCharges(item, 1);
             }
             else if (def.Id == RelicItemIds.EarthLeylineCompass
                 || def.Id == RelicItemIds.EarthIllusionOintment
@@ -255,14 +281,10 @@ namespace RelicArchive.Items
             {
                 return;
             }
-            if (RelicConsumableTargetHelper.GetRemainingCharges(item, 1) <= 0)
-            {
-                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
-                return;
-            }
 
             bool isAuthentic = RelicStateHelper.IsAuthentic(item);
-            RelicConsumableTargetHelper.ConsumeCharge(item, 1);
+            inventory?.Expel(item);
+            item.Destroy();
 
             if (isAuthentic)
             {
@@ -291,11 +313,6 @@ namespace RelicArchive.Items
             {
                 return;
             }
-            if (RelicConsumableTargetHelper.GetRemainingCharges(item, 1) <= 0)
-            {
-                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
-                return;
-            }
 
             const string LastDayKey = "overclock_powder_last_day";
             int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
@@ -306,7 +323,8 @@ namespace RelicArchive.Items
             }
 
             bool isAuthentic = RelicStateHelper.IsAuthentic(item);
-            RelicConsumableTargetHelper.ConsumeCharge(item, 1);
+            inventory?.Expel(item);
+            item.Destroy();
 
             if (isAuthentic)
             {
@@ -495,12 +513,10 @@ namespace RelicArchive.Items
                 }
                 else if (relic.Id == RelicItemIds.IceFrozenFruit)
                 {
-                    AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_frozen_fruit"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceNeuralOverclockPowder)
                 {
-                    AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_overclock_powder"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthLeylineCompass)
@@ -548,7 +564,6 @@ namespace RelicArchive.Items
                 }
                 else if (relic.Id == RelicItemIds.IceGrowthSyringe)
                 {
-                    AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_growth_syringe"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.IceQuantumDataCore)

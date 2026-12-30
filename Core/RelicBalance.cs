@@ -1,5 +1,6 @@
 using System;
 using RelicArchive.Domain;
+using RelicArchive.Items;
 
 namespace RelicArchive.Core
 {
@@ -151,10 +152,13 @@ namespace RelicArchive.Core
         public const int HeteroPityThreshold = 15;
         public const int HeteroGrade4PityWeight = 2;
 
-        public const int HeteroNightPowerDraw = 6;
-        public const int HeteroCooldownLowMidDays = 3;
-        public const int HeteroCooldownHighDays = 4;
-        public const int HeteroCooldownTopDays = 6;
+        public const int HeteroNightPowerDraw = 18;
+        public const int HeteroCoreMaxEnergy = 3;
+        public const int HeteroCoreRegenPerNight = 1;
+        public const int HeteroEnergyCostLow = 1;
+        public const int HeteroEnergyCostMid = 2;
+        public const int HeteroEnergyCostHigh = 3;
+        public const int HeteroEnergyCostTop = 3;
 
         public static int GetHeteroDropChancePercent(SealedGrade grade)
         {
@@ -167,13 +171,23 @@ namespace RelicArchive.Core
             }
         }
 
-        public static int GetHeteroCooldownDays(RelicTier tier)
+        public static int GetHeteroEnergyCost(RelicDefinition def)
         {
-            switch (tier)
+            if (def == null)
             {
-                case RelicTier.High: return HeteroCooldownHighDays;
-                case RelicTier.Top: return HeteroCooldownTopDays;
-                default: return HeteroCooldownLowMidDays;
+                return HeteroEnergyCostMid;
+            }
+            if (def.Id == RelicItemIds.EarthSpiritDew)
+            {
+                return HeteroEnergyCostHigh;
+            }
+            switch (def.Tier)
+            {
+                case RelicTier.Low: return HeteroEnergyCostLow;
+                case RelicTier.Mid: return HeteroEnergyCostMid;
+                case RelicTier.High: return HeteroEnergyCostHigh;
+                case RelicTier.Top: return HeteroEnergyCostTop;
+                default: return HeteroEnergyCostMid;
             }
         }
 

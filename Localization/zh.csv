@@ -1483,7 +1483,7 @@ item_relic_earth_dynasty_pedestal_name,古王朝铭文座
 item_relic_earth_dynasty_pedestal_desc,地脉王朝遗留的青铜机座，左侧凿着完全不像古代工艺的规整榫槽。将其与寒星产出的「寒星半截耦合舱」拖拽组合，竟能拼出一台可正常运转的机器。
 item_relic_earth_dynasty_pedestal_flavor,“史官记着，工匠当年对着一块天外落下的冷铁翻了模，说总有一天，另一半会自己找回来。”
 item_relic_hetero_recharger_machine_name,异构复能机
-item_relic_hetero_recharger_machine_desc,由寒星机舱与地脉青铜座意外咬合而成的奇异设备，拼合时电路与符文竟严丝合缝。装入满能的「涅槃雷火核」后，可向真品消耗遗物的残壳释放回溯脉冲，使其恢复使用次数（不支持仿制品）。
+item_relic_hetero_recharger_machine_desc,由寒星机舱与地脉青铜座意外咬合而成的奇异设备，拼合时电路与符文竟严丝合缝。装入「涅槃雷火核」后，可消耗核心能量向真品消耗遗物释放回溯脉冲，直接回满使用次数（不支持仿制品与模组槽）。
 item_relic_hetero_recharger_machine_flavor,“两个隔着漫长岁月、彼此从未听说过对方的文明，却在你的柜台后面，严丝合缝地拼回了一台机器。”
 item_relic_ice_overload_tesla_tube_name,过载特斯拉电管
 item_relic_ice_overload_tesla_tube_desc,寒星遗迹封存的实验型高压电管，内部奔涌着近乎失控的狂暴电能。因为一旦激发便会彻底烧毁湮灭，在旧时代始终被列为不可用的废案。可尝试与地脉产出的「微弱凤焰」组合。
@@ -1492,18 +1492,19 @@ item_relic_earth_weak_phoenix_flame_name,微弱凤焰
 item_relic_earth_weak_phoenix_flame_desc,地脉古墓中出土的奇异魔法火种，传闻采自古代凤凰的最后一缕余烬。即便被彻底掐灭，过上几日也会凭空重新燃起，只是火势太过微弱，单凭自身连一杯水都烧不开。可尝试与寒星产出的「过载特斯拉电管」组合。
 item_relic_earth_weak_phoenix_flame_flavor,“历代方士都想借它炼就长生炉，最后只用来点了三百年长明灯。”
 item_relic_nirvana_thunder_core_name,涅槃雷火核
-item_relic_nirvana_thunder_core_desc_full,将两个毫无交集的文明产物强行拼合后诞生的异质核心。狂暴的特斯拉电弧放大了凤凰火的复生特性，而凤焰又在燃尽时保住了电弧的火种。放入「异构复能机」即可为真品消耗遗物回溯次数。
-item_relic_nirvana_thunder_core_desc_depleted,脉冲已彻底耗尽，管内只剩一丝极淡的暗红余烬。将其留在通电的「异构复能机」内静置数日，凤焰便会带着电弧一同重新复燃。
+item_relic_nirvana_thunder_core_desc_full,将两个毫无交集的文明产物强行拼合后诞生的异质核心，固定无品质、能量上限 3 点。狂暴的特斯拉电弧放大了凤凰火的复生特性，而凤焰又在燃尽时保住了电弧的火种。放入「异构复能机」即可消耗能量将真品消耗遗物直接回满次数。
+item_relic_nirvana_thunder_core_desc_depleted,核心能量未满，管内电弧转入低伏余烬态。将其留在通电的「异构复能机」内过夜即可每晚耗电 18 回复 1 点能量（上限 3/3，满载待机不耗电）。只要剩余能量足够，仍可继续释放脉冲。
 item_relic_nirvana_thunder_core_flavor,“一个死得太快，一个活得太弱——没人能解释为什么它们凑在一起，刚好互相救了对方一命。”
 mech_label_hetero_core,能源槽
 mech_label_hetero_target,遗物槽
 mech_btn_hetero_recharge,释放回溯脉冲
 mech_note_hetero_name,异构复能机说明
-mech_note_hetero_body,装入满能「涅槃雷火核」与未满次真品消耗遗物，点击按钮释放回溯脉冲。\n· 凡品/精良：回满，核心蓄能 3 天\n· 珍稀：+1 次，核心蓄能 4 天\n· 传世/特殊：+1 次，核心蓄能 6 天\n枯竭核心留在通电机器内过夜可推进 1 天蓄能进度（基础功耗 6，仅效率模组减耗；性能/质量模组不生效）。
+mech_note_hetero_body,装入「涅槃雷火核」（固定无品质，上限 3 点）与未满次真品消耗遗物，点击按钮释放回溯脉冲，直接回满至当前品质上限。\n· 精良消耗遗物（火药/晶砂）：消耗 2 点\n· 珍稀与古代聚灵晶露：消耗 3 点\n· 冷核注能液、转基因果实、神经超频粉、基因催长针用完即销毁，不可放入。\n能量未满（0-2/3）时留在通电机器内过夜可回复 +1 点（每晚耗电 18，不支持模组槽；满载 3/3 待机不耗电，断电或取出暂停并保留进度）。
 tt_hetero_no_core,能源槽空：请装入「涅槃雷火核」
-tt_nirvana_core_full,雷火充盈（可充能）
-tt_nirvana_core_depleted,能源枯竭（蓄能进度 {0}/{1} 天，需留在通电机器内）
-tt_nirvana_charge_label,蓄能进度 
+tt_nirvana_core_full,雷火充盈（{0}/{1}，可充能）
+tt_nirvana_core_charging,蓄能中（{0}/{1}，仍可充低耗遗物）
+tt_nirvana_core_depleted,能源枯竭（{0}/{1}，需留在通电复能机内）
+tt_nirvana_charge_label,雷火能量 
 tt_hetero_part_machine_hint,拖拽提示：与另一文明的对应底座/机舱组合可拼成「异构复能机」
 tt_hetero_part_core_hint,拖拽提示：与另一文明的对应能源部件组合可拼成「涅槃雷火核」
 tt_consumable_depleted,已耗尽 (0/{0})
@@ -1513,19 +1514,22 @@ msg_hetero_part_dropped,切出了奇异的双文明部件：{0}！
 msg_hetero_crafted_machine,寒星机舱与地脉青铜座严丝合缝地咬合在了一起——拼成「异构复能机」！
 msg_hetero_crafted_core,特斯拉电弧与凤焰余烬相互共生——合成了满能「涅槃雷火核」！
 msg_hetero_no_core,请先在能源槽装入「涅槃雷火核」。
-msg_hetero_core_depleted,涅槃雷火核能源枯竭（蓄能进度 {0}/{1} 天），需留在通电的异构复能机内静置复燃。
+msg_hetero_core_depleted,涅槃雷火核能源枯竭（{0}/{1}），需留在通电的异构复能机内过夜蓄能。
+msg_hetero_insufficient_energy,雷火能量不足！当前剩余 {1}/{2} 点，不足以支付 {0} 点。
 msg_hetero_no_target,请先在遗物槽放入未满次的真品消耗类遗物。
 msg_hetero_reject_counterfeit,无法回溯仿制品的状态印记！
 msg_hetero_reject_full,该消耗遗物次数已满，无需充能。
-msg_hetero_recharged,回溯脉冲成功！{0} 已恢复至 {1}/{2} 次（核心需蓄能 {3} 天）。
-msg_nirvana_core_recovered,异构复能机内的「涅槃雷火核」已重新燃起，恢复满能状态！
-machine_hetero_power_ok,电网状态：已通电（枯竭蓄能每晚耗电 6，仅效率模组生效）
-machine_hetero_power_off,电网状态：未通电（枯竭核心暂停蓄能）
+msg_hetero_recharged,回溯脉冲成功！{0} 已回满至 {1}/{2} 次（消耗 {3} 点能量，剩余 {4}/{5}）。
+msg_nirvana_core_recovered,异构复能机内的「涅槃雷火核」已重新蓄满（3/3）！
+machine_hetero_power_idle,电网状态：满载待机不耗电
+machine_hetero_power_ok,电网状态：已通电（蓄能每晚耗电 {0}，不支持模组）
+machine_hetero_power_off,电网状态：未通电（暂停蓄能）
 machine_hetero_no_target,遗物槽：空（仅接受真品消耗类遗物）
 machine_hetero_invalid_target,遗物槽：该物品不是可充能的消耗类遗物
 machine_hetero_counterfeit_target,遗物槽：检测到仿制品——无法回溯状态印记！
 machine_hetero_full_target,遗物槽：{0}（{1}/{2}，次数已满）
-machine_hetero_ready_target,遗物槽：{0}（{1}/{2} → {3}/{4}，核心蓄能 {5} 天）
+machine_hetero_ready_target,遗物槽：{0}（{1}/{2} → {3}/{2}，耗能 {4} 点）
+machine_hetero_insufficient_target,遗物槽：{0}（{1}/{2} → {3}/{2}，需 {4} 点，当前仅 {5}/{6} 点）
 enc_hetero_header,双文明拼接遗物
 enc_hetero_locked_desc,尚未发现：玩家自切 2-4 阶封存块或双文明拼接解锁。
 enc_relic_ice_coupler_half_title,寒星半截耦合舱　[拼接部件]
@@ -1539,7 +1543,7 @@ enc_relic_ice_overload_tesla_tube_desc,出处：寒星 2-4 阶冰块自切掉落
 enc_relic_earth_weak_phoenix_flame_title,微弱凤焰　[能源部件]
 enc_relic_earth_weak_phoenix_flame_desc,出处：地脉 2-4 阶土块自切掉落。可与「过载特斯拉电管」拖拽拼成「涅槃雷火核」。
 enc_relic_nirvana_thunder_core_title,涅槃雷火核　[复合核心]
-enc_relic_nirvana_thunder_core_desc,合成：特斯拉电管 + 微弱凤焰。驱动异构复能机，枯竭后留在通电机器内数日即可复燃。
+enc_relic_nirvana_thunder_core_desc,合成：特斯拉电管 + 微弱凤焰。无品质 3 点能量池，驱动异构复能机将真品消耗遗物直接回满；留在通电机器内过夜每晚耗电 18 回 +1 点。
 guide_relic_p8_t1,双文明拼接与异构复能机
 guide_relic_p8_t2,玩家自切 2-4 阶封存块（代切委托不触发）有概率切出双文明部件（3%/8%/18%，各系有隐藏保底与补齐优先，全档唯一但误卖后可重出）：\n· 寒星半截耦合舱 + 古王朝铭文座 → 拖拽合成「异构复能机」\n· 过载特斯拉电管 + 微弱凤焰 → 拖拽合成「涅槃雷火核」（初始满能）
-guide_relic_p8_t3,异构复能机与消耗品空壳机制：\n· 消耗类遗物用完最后一次后不再消失，而是保留 0 次暗淡空壳（估值折算为 12%），委托与高价交易仅验收满次真品。\n· 将满能「涅槃雷火核」与未满次真品消耗遗物放入异构复能机，点击脉冲按钮即可回复次数（不支持仿制品）：\n  - 凡品/精良：回满，核心蓄能 3 天\n  - 珍稀：+1 次，核心蓄能 4 天\n  - 传世/特殊：+1 次，核心蓄能 6 天\n· 枯竭核心留在通电机器内（每晚耗电 6，仅效率模组减耗）过夜可推进 1 天蓄能进度，取出暂停但保留进度。
+guide_relic_p8_t3,异构复能机与消耗品空壳机制：\n· 可复能消耗遗物用完最后一次后保留 0 次暗淡空壳（估值折算 12%），委托与研究线仅验收满次真品。冷核注能液与转基因果实、神经超频粉、基因催长针用完即销毁，不进入空壳与复能流程。\n· 涅槃雷火核固定无品质、上限 3 点能量，点击脉冲直接将未满次真品回满（不支持仿制品）：\n  - 精良（火药/晶砂）：消耗 2 点\n  - 珍稀与古代聚灵晶露：消耗 3 点\n· 能量未满（0-2/3）时留在通电复能机内过夜可回复 +1 点（每晚耗电 18，不支持模组槽；满载 3/3 待机不耗电，断电或取出暂停并保留进度）。

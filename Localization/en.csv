@@ -1478,7 +1478,7 @@ item_relic_earth_dynasty_pedestal_name,Ancient Dynasty Inscribed Pedestal
 item_relic_earth_dynasty_pedestal_desc,"A bronze pedestal left by the Leyline Dynasty, carved on its left side with geometric tenon slots unlike any ancient craft. Drag it together with the 'Froststar Half-Coupler Pod' to assemble a working machine."
 item_relic_earth_dynasty_pedestal_flavor,"\"Chroniclers wrote that a smith cast a mold from a shard of cold sky-iron, swearing the other half would find its way back one day.\""
 item_relic_hetero_recharger_machine_name,Hetero Recharger
-item_relic_hetero_recharger_machine_desc,"An improbable machine formed where a Froststar pod locks flush onto a Leyline bronze pedestal, circuits meeting runes seamlessly. Load a charged 'Nirvana Thunder Core' to pulse authentic consumable relic shells back to life (counterfeits unsupported)."
+item_relic_hetero_recharger_machine_desc,"An improbable machine formed where a Froststar pod locks flush onto a Leyline bronze pedestal, circuits meeting runes seamlessly. Load a 'Nirvana Thunder Core' to spend core energy and fully restore authentic consumable relics (no counterfeits or module bay)."
 item_relic_hetero_recharger_machine_flavor,"\"Two civilizations separated by ages, never knowing the other existed—yet behind your counter, they locked back into a single machine.\""
 item_relic_ice_overload_tesla_tube_name,Overloaded Tesla Tube
 item_relic_ice_overload_tesla_tube_desc,"An experimental high-voltage tube sealed in Froststar ruins, surging with barely contained lightning. Because a single discharge annihilates it, old records dismissed it as a dead-end prototype. Try combining it with a 'Faint Phoenix Flame'."
@@ -1487,18 +1487,19 @@ item_relic_earth_weak_phoenix_flame_name,Faint Phoenix Flame
 item_relic_earth_weak_phoenix_flame_desc,"A curious ember found in a Leyline tomb, rumored to be the last spark of an ancient phoenix. Even if snuffed out completely, it reignites days later—yet it burns so weakly it cannot boil a cup of water. Try combining it with an 'Overloaded Tesla Tube'."
 item_relic_earth_weak_phoenix_flame_flavor,"\"Dynasty alchemists tried to forge an elixir furnace with it, and settled for a three-century nightlamp.\""
 item_relic_nirvana_thunder_core_name,Nirvana Thunder Core
-item_relic_nirvana_thunder_core_desc_full,"A composite core born by forcing two unrelated relics together. Tesla arcs amplify the phoenix flame's rebirth, while the flame shelters the spark when the arc burns out. Load into the Hetero Recharger to restore charges to authentic consumables."
-item_relic_nirvana_thunder_core_desc_depleted,"Its pulse is completely spent, leaving only a faint crimson ember inside the glass. Leave it inside a powered Hetero Recharger for several days and the flame will reignite alongside the arc."
+item_relic_nirvana_thunder_core_desc_full,"A composite core born by forcing two unrelated relics together, fixed with no quality and a 3-point energy pool. Tesla arcs amplify the phoenix flame's rebirth, while the flame shelters the spark when the arc burns out. Load into the Hetero Recharger to spend energy and fully restore authentic consumables."
+item_relic_nirvana_thunder_core_desc_depleted,"Its energy pool is not full and the arcs have dimmed to low embers. Leave it inside a powered Hetero Recharger overnight to draw 18 power and recover +1 energy per night (max 3/3; idle full cores draw 0). You can still pulse if enough energy remains."
 item_relic_nirvana_thunder_core_flavor,"\"One dies too fast, the other lives too weakly—nobody can explain why putting them together somehow saved them both.\""
 mech_label_hetero_core,Core Slot
 mech_label_hetero_target,Relic Slot
 mech_btn_hetero_recharge,Release Pulse
 mech_note_hetero_name,Hetero Recharger Manual
-mech_note_hetero_body,"Load a full 'Nirvana Thunder Core' and a non-full authentic consumable relic, then press the button to release a restoration pulse.\n· Common/Fine: Full restore, core cools 3 days\n· Rare: +1 charge, core cools 4 days\n· Heirloom/Special: +1 charge, core cools 6 days\nA depleted core recovers 1 day overnight inside a powered machine (base draw 6; only Efficiency modules reduce power, Performance/Quality have no effect)."
+mech_note_hetero_body,"Load a 'Nirvana Thunder Core' (no quality, max 3 energy) and a non-full authentic consumable relic, then press Pulse to fully restore it to its quality cap.\n· Fine consumables (Gunpowder/Aging Sand): 2 energy\n· Rare consumables & Spirit Dew: 3 energy\n· Battery Juice, Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and cannot enter.\nBelow full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (18 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
 tt_hetero_no_core,Core Slot Empty: Insert a 'Nirvana Thunder Core'
-tt_nirvana_core_full,Thunder-Fire Full (Ready)
-tt_nirvana_core_depleted,Core Depleted (Charging {0}/{1} days, keep inside powered machine)
-tt_nirvana_charge_label,Recharge 
+tt_nirvana_core_full,"Thunder-Fire Full ({0}/{1}, Ready)"
+tt_nirvana_core_charging,"Charging ({0}/{1}, can still pulse low-cost relics)"
+tt_nirvana_core_depleted,"Core Depleted ({0}/{1}, keep inside powered recharger)"
+tt_nirvana_charge_label,Core Energy 
 tt_hetero_part_machine_hint,Drag hint: Combine with the matching half from the other civilization to assemble the Hetero Recharger
 tt_hetero_part_core_hint,Drag hint: Combine with the matching energy part from the other civilization to craft the Nirvana Thunder Core
 tt_consumable_depleted,Depleted (0/{0})
@@ -1508,19 +1509,22 @@ msg_hetero_part_dropped,Recovered a mysterious cross-era component: {0}!
 msg_hetero_crafted_machine,"The Froststar pod snaps flush onto the Leyline pedestal—assembled 'Hetero Recharger'!"
 msg_hetero_crafted_core,"Tesla arcs and phoenix embers bind together—crafted a full 'Nirvana Thunder Core'!"
 msg_hetero_no_core,Insert a 'Nirvana Thunder Core' into the core slot first.
-msg_hetero_core_depleted,"The Nirvana Thunder Core is depleted ({0}/{1} days). Leave it in a powered Hetero Recharger to recover."
+msg_hetero_core_depleted,"The Nirvana Thunder Core is depleted ({0}/{1}). Leave it in a powered Hetero Recharger overnight to recharge."
+msg_hetero_insufficient_energy,"Insufficient core energy! {1}/{2} remaining, need {0}."
 msg_hetero_no_target,Place an authentic non-full consumable relic in the relic slot first.
 msg_hetero_reject_counterfeit,Cannot rewind the state imprint of a counterfeit relic!
 msg_hetero_reject_full,This consumable relic is already at full charges.
-msg_hetero_recharged,Pulse complete! {0} restored to {1}/{2} charges (core cooling for {3} days).
-msg_nirvana_core_recovered,"The 'Nirvana Thunder Core' inside the Hetero Recharger has reignited to full power!"
-machine_hetero_power_ok,"Grid: Powered (depleted recovery draws 6/night; Efficiency modules only)"
-machine_hetero_power_off,Grid: Unpowered (depleted core recovery paused)
+msg_hetero_recharged,"Pulse complete! {0} restored to full ({1}/{2}, spent {3} energy, {4}/{5} left)."
+msg_nirvana_core_recovered,"The 'Nirvana Thunder Core' inside the Hetero Recharger is fully charged (3/3)!"
+machine_hetero_power_idle,Grid: Full standby (0 power draw)
+machine_hetero_power_ok,"Grid: Powered (recharging draws {0}/night; no module bay)"
+machine_hetero_power_off,Grid: Unpowered (recharging paused)
 machine_hetero_no_target,Relic Slot: Empty (authentic consumables only)
 machine_hetero_invalid_target,Relic Slot: Item is not a rechargeable consumable relic
 machine_hetero_counterfeit_target,"Relic Slot: Counterfeit detected—cannot rewind state imprint!"
 machine_hetero_full_target,"Relic Slot: {0} ({1}/{2}, already full)"
-machine_hetero_ready_target,"Relic Slot: {0} ({1}/{2} -> {3}/{4}, core cools {5} days)"
+machine_hetero_ready_target,"Relic Slot: {0} ({1}/{2} -> {3}/{2}, cost {4} energy)"
+machine_hetero_insufficient_target,"Relic Slot: {0} ({1}/{2} -> {3}/{2}, need {4}, have {5}/{6})"
 enc_hetero_header,Cross-Era Assembly
 enc_hetero_locked_desc,Undiscovered: Self-cut Grade 2-4 sealed blocks or assemble the matching halves.
 enc_relic_ice_coupler_half_title,Froststar Half-Coupler Pod  [Part]
@@ -1534,7 +1538,7 @@ enc_relic_ice_overload_tesla_tube_desc,Source: Self-cut Grade 2-4 Froststar bloc
 enc_relic_earth_weak_phoenix_flame_title,Faint Phoenix Flame  [Core Part]
 enc_relic_earth_weak_phoenix_flame_desc,Source: Self-cut Grade 2-4 Leyline blocks. Combine with Overloaded Tesla Tube.
 enc_relic_nirvana_thunder_core_title,Nirvana Thunder Core  [Composite Core]
-enc_relic_nirvana_thunder_core_desc,Craft: Tesla Tube + Phoenix Flame. Powers the Hetero Recharger and recovers overnight.
+enc_relic_nirvana_thunder_core_desc,"Craft: Tesla Tube + Phoenix Flame. Quality-free 3-point energy core for the Hetero Recharger; recovers +1 energy/night at 18 power/night."
 guide_relic_p8_t1,Cross-Era Assembly & Hetero Recharger
 guide_relic_p8_t2,"Self-cutting Grade 2-4 blocks (consignments excluded) can drop cross-era parts (3%/8%/18% with hidden pity & pairing priority; unique per save, re-droppable if sold):\n· Froststar Half-Coupler Pod + Dynasty Pedestal -> Hetero Recharger\n· Overloaded Tesla Tube + Faint Phoenix Flame -> Nirvana Thunder Core (starts full)"
-guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Consumable relics no longer vanish at 0 charges—they remain as dimmed empty shells (12% value). Commissions only accept full-charge authentic relics.\n· Insert a full Nirvana Thunder Core and a non-full authentic consumable, then press Pulse (no counterfeits):\n  - Common/Fine: Full restore, 3-day core cooldown\n  - Rare: +1 charge, 4-day core cooldown\n  - Heirloom/Special: +1 charge, 6-day core cooldown\n· Leave a depleted core inside a powered machine (6 power/night, Efficiency modules only) to recover 1 day per night."
+guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Battery Juice, Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (18 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."

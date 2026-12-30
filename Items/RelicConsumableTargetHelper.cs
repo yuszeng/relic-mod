@@ -64,14 +64,15 @@ namespace RelicArchive.Items
             }
         }
 
+        public static bool IsSingleUseConsumableId(string id)
+        {
+            return id == RelicItemIds.IceFrozenFruit
+                || id == RelicItemIds.IceNeuralOverclockPowder
+                || id == RelicItemIds.IceGrowthSyringe;
+        }
+
         public static int GetMaxChargesForQuality(GameItem item, RelicQuality quality)
         {
-            if (item != null && (item.identifier == RelicItemIds.IceFrozenFruit
-                || item.identifier == RelicItemIds.IceNeuralOverclockPowder
-                || item.identifier == RelicItemIds.IceGrowthSyringe))
-            {
-                return 1;
-            }
             if (item != null && item.identifier == RelicItemIds.EarthLeylineGunpowder)
             {
                 switch (quality)
@@ -109,27 +110,20 @@ namespace RelicArchive.Items
 
         public static int GetDefaultCharges(GameItem item)
         {
-            if (item != null && (item.identifier == RelicItemIds.IceFrozenFruit
-                || item.identifier == RelicItemIds.IceNeuralOverclockPowder
-                || item.identifier == RelicItemIds.IceGrowthSyringe))
-            {
-                return 1;
-            }
             return item != null && item.identifier == RelicItemIds.IceBatteryJuice ? 2 : DefaultCharges;
         }
 
         public static bool IsRechargeableConsumable(GameItem item)
         {
-            if (item == null || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
-            {
-                return false;
-            }
-            return def.Role == RelicRole.Consumable || item.IsTag(RelicItemIds.TagUseCharges);
+            return item != null
+                && !IsSingleUseConsumableId(item.identifier)
+                && !IsBatteryJuice(item)
+                && item.IsTag(RelicItemIds.TagUseCharges);
         }
 
         public static bool IsFullChargesIfConsumable(GameItem item)
         {
-            if (item == null || !IsRechargeableConsumable(item))
+            if (item == null || IsSingleUseConsumableId(item.identifier) || !item.IsTag(RelicItemIds.TagUseCharges))
             {
                 return true;
             }
@@ -291,7 +285,6 @@ namespace RelicArchive.Items
             return IsGrowthSyringe(syringe)
                 && GeneralHelper.IsItemOwned(syringe)
                 && RelicStateHelper.IsAuthentic(syringe)
-                && GetRemainingCharges(syringe, 1) > 0
                 && target != null
                 && GeneralHelper.IsItemOwned(target)
                 && target.IsTag("ANIMAL_ITEM_TAG")
@@ -464,18 +457,14 @@ namespace RelicArchive.Items
 
             if (IsGrowthSyringe(__instance) && targetItem != null && targetItem.IsTag("ANIMAL_ITEM_TAG"))
             {
-                if (GetRemainingCharges(__instance, 1) <= 0)
-                {
-                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
-                    return false;
-                }
                 if (!CanUseGrowthSyringeOn(__instance, targetItem))
                 {
                     return false;
                 }
 
                 RelicQuality syringeQuality = RelicStateHelper.GetQuality(__instance);
-                ConsumeCharge(__instance, 1);
+                __instance.parentInventory?.Expel(__instance);
+                __instance.Destroy();
                 RelicHusbandryHelper.InjectGrowthSyringe(targetItem, syringeQuality);
                 return false;
             }
@@ -605,6 +594,12 @@ namespace RelicArchive.Items
         {
             int fallback = defaultCharges > 0 ? defaultCharges : GetDefaultCharges(item);
             int next = Math.Max(0, GetRemainingCharges(item, fallback) - 1);
+            if (next <= 0 && IsBatteryJuice(item))
+            {
+                item.parentInventory?.Expel(item);
+                item.Destroy();
+                return;
+            }
             item.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(next), skipValidate: true);
             if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {

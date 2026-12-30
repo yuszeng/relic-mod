@@ -101,8 +101,7 @@ namespace RelicArchive.Items
             item.unitValue = NirvanaCoreValue;
             item.SetGameItemType(RelicItemIds.TypeRelic);
             item.EnableTag("IMPORTANT_TAG");
-            item.ModifyTag(RelicItemIds.TagNirvanaChargeDays, t => t.Enable().SetInt(0), skipValidate: true);
-            item.ModifyTag(RelicItemIds.TagNirvanaTargetDays, t => t.Enable().SetInt(0), skipValidate: true);
+            item.ModifyTag(RelicItemIds.TagNirvanaEnergy, t => t.Enable().SetInt(RelicBalance.HeteroCoreMaxEnergy), skipValidate: true);
             item.SyncModifiedState();
             return item;
         }
@@ -151,61 +150,78 @@ namespace RelicArchive.Items
             return item != null && item.identifier == RelicItemIds.NirvanaThunderCore;
         }
 
-        public static bool IsCoreDepleted(GameItem core)
+        /// <summary>
+        /// 旧存档（1bad6cd）迁移：缺少 TagNirvanaEnergy 时根据旧枯竭标记映射为 0/3 或 3/3 并清理旧 Tag。
+        /// </summary>
+        public static void NormalizeLegacyCoreState(GameItem core)
         {
-            return IsNirvanaCore(core) && core.IsTag(RelicItemIds.TagNirvanaDepleted);
+            if (!IsNirvanaCore(core) || core.IsTag(RelicItemIds.TagNirvanaEnergy))
+            {
+                return;
+            }
+            int migratedEnergy = core.IsTag(RelicItemIds.TagNirvanaDepleted)
+                ? 0
+                : RelicBalance.HeteroCoreMaxEnergy;
+            core.ModifyTag(RelicItemIds.TagNirvanaEnergy, t => t.Enable().SetInt(migratedEnergy), skipValidate: true);
+            if (core.IsTag(RelicItemIds.TagNirvanaDepleted))
+            {
+                core.DisableTag(RelicItemIds.TagNirvanaDepleted, skipValidate: true);
+            }
+            if (core.IsTag(RelicItemIds.TagNirvanaChargeDays))
+            {
+                core.DisableTag(RelicItemIds.TagNirvanaChargeDays, skipValidate: true);
+            }
+            if (core.IsTag(RelicItemIds.TagNirvanaTargetDays))
+            {
+                core.DisableTag(RelicItemIds.TagNirvanaTargetDays, skipValidate: true);
+            }
         }
 
-        public static int GetCoreChargeDays(GameItem core)
-        {
-            return IsNirvanaCore(core) ? Math.Max(0, core.ReadTagInt(RelicItemIds.TagNirvanaChargeDays)) : 0;
-        }
-
-        public static int GetCoreTargetDays(GameItem core)
+        public static int GetCoreEnergy(GameItem core)
         {
             if (!IsNirvanaCore(core))
             {
                 return 0;
             }
-            int days = core.ReadTagInt(RelicItemIds.TagNirvanaTargetDays);
-            return days > 0 ? days : RelicBalance.HeteroCooldownLowMidDays;
+            NormalizeLegacyCoreState(core);
+            return Math.Clamp(core.ReadTagInt(RelicItemIds.TagNirvanaEnergy), 0, RelicBalance.HeteroCoreMaxEnergy);
         }
 
-        public static void DepleteCore(GameItem core, int cooldownDays)
+        public static bool IsCoreFull(GameItem core)
+        {
+            return IsNirvanaCore(core) && GetCoreEnergy(core) >= RelicBalance.HeteroCoreMaxEnergy;
+        }
+
+        public static void ConsumeCoreEnergy(GameItem core, int cost)
         {
             if (!IsNirvanaCore(core))
             {
                 return;
             }
-            int target = Math.Max(1, cooldownDays);
-            core.EnableTag(RelicItemIds.TagNirvanaDepleted, skipValidate: true);
-            core.ModifyTag(RelicItemIds.TagNirvanaChargeDays, t => t.Enable().SetInt(0), skipValidate: true);
-            core.ModifyTag(RelicItemIds.TagNirvanaTargetDays, t => t.Enable().SetInt(target), skipValidate: true);
+            int cur = GetCoreEnergy(core);
+            int next = Math.Max(0, cur - Math.Max(0, cost));
+            core.ModifyTag(RelicItemIds.TagNirvanaEnergy, t => t.Enable().SetInt(next), skipValidate: true);
             SyncCoreStateAndSprite(core);
         }
 
         /// <summary>
-        /// 推进 1 天蓄能进度；返回 true 表示已完成蓄能恢复满能。
+        /// 过夜蓄能 +1 点（封顶 HeteroCoreMaxEnergy）；仅在本次由不满变为满载时返回 true。
         /// </summary>
-        public static bool AdvanceCoreRecovery(GameItem core)
+        public static bool AdvanceCoreEnergy(GameItem core)
         {
-            if (!IsCoreDepleted(core))
+            if (!IsNirvanaCore(core))
             {
                 return false;
             }
-            int target = GetCoreTargetDays(core);
-            int next = GetCoreChargeDays(core) + 1;
-            if (next >= target)
+            int cur = GetCoreEnergy(core);
+            if (cur >= RelicBalance.HeteroCoreMaxEnergy)
             {
-                core.DisableTag(RelicItemIds.TagNirvanaDepleted, skipValidate: true);
-                core.ModifyTag(RelicItemIds.TagNirvanaChargeDays, t => t.Enable().SetInt(0), skipValidate: true);
-                core.ModifyTag(RelicItemIds.TagNirvanaTargetDays, t => t.Enable().SetInt(0), skipValidate: true);
-                SyncCoreStateAndSprite(core);
-                return true;
+                return false;
             }
-            core.ModifyTag(RelicItemIds.TagNirvanaChargeDays, t => t.Enable().SetInt(next), skipValidate: true);
+            int next = Math.Min(RelicBalance.HeteroCoreMaxEnergy, cur + RelicBalance.HeteroCoreRegenPerNight);
+            core.ModifyTag(RelicItemIds.TagNirvanaEnergy, t => t.Enable().SetInt(next), skipValidate: true);
             SyncCoreStateAndSprite(core);
-            return false;
+            return next >= RelicBalance.HeteroCoreMaxEnergy;
         }
 
         public static void SyncCoreStateAndSprite(GameItem core)
@@ -214,12 +230,12 @@ namespace RelicArchive.Items
             {
                 return;
             }
-            bool depleted = IsCoreDepleted(core);
-            string targetKey = depleted ? CoreSpriteDepleted : CoreSpriteFull;
+            bool isFull = IsCoreFull(core);
+            string targetKey = isFull ? CoreSpriteFull : CoreSpriteDepleted;
             core.shortDescription = LocUtil.Get(
-                depleted
-                    ? $"item_{RelicItemIds.NirvanaThunderCore}_desc_depleted"
-                    : $"item_{RelicItemIds.NirvanaThunderCore}_desc_full");
+                isFull
+                    ? $"item_{RelicItemIds.NirvanaThunderCore}_desc_full"
+                    : $"item_{RelicItemIds.NirvanaThunderCore}_desc_depleted");
             core.flavorText = LocUtil.Get($"item_{RelicItemIds.NirvanaThunderCore}_flavor");
             ModContext.ApplySpriteWithFallback(core, targetKey, "Items/items_tool", "powerblock", 3, 2);
             core.SyncModifiedState();
@@ -231,11 +247,17 @@ namespace RelicArchive.Items
             {
                 return LocUtil.Get("tt_hetero_no_core");
             }
-            if (!IsCoreDepleted(core))
+            int energy = GetCoreEnergy(core);
+            int max = RelicBalance.HeteroCoreMaxEnergy;
+            if (energy >= max)
             {
-                return LocUtil.Get("tt_nirvana_core_full");
+                return LocUtil.Format("tt_nirvana_core_full", null, energy, max);
             }
-            return LocUtil.Format("tt_nirvana_core_depleted", null, GetCoreChargeDays(core), GetCoreTargetDays(core));
+            if (energy > 0)
+            {
+                return LocUtil.Format("tt_nirvana_core_charging", null, energy, max);
+            }
+            return LocUtil.Format("tt_nirvana_core_depleted", null, energy, max);
         }
 
         public static void AppendCoreTooltip(RichTextBuilder builder, GameItem core)
@@ -244,19 +266,30 @@ namespace RelicArchive.Items
             {
                 return;
             }
-            bool depleted = IsCoreDepleted(core);
-            if (!depleted)
+            int energy = GetCoreEnergy(core);
+            int max = RelicBalance.HeteroCoreMaxEnergy;
+            float ratio = max > 0 ? Math.Clamp((float)energy / max, 0f, 1f) : 0f;
+
+            if (energy >= max)
             {
-                builder.AddLine(LocUtil.Get("tt_nirvana_core_full"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                builder.Add(LocUtil.Get("tt_nirvana_charge_label"), RenderHandler.ColorPalette.LightGreen);
+                builder.AddProgressBar(1f, 9, RenderHandler.ColorPalette.LightGreen, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+                builder.AddLine($"({energy}/{max})", ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                builder.AddLine(LocUtil.Format("tt_nirvana_core_full", null, energy, max), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 return;
             }
-            int cur = GetCoreChargeDays(core);
-            int target = GetCoreTargetDays(core);
-            float ratio = target > 0 ? Math.Clamp((float)cur / target, 0f, 1f) : 0f;
-            builder.Add(LocUtil.Get("tt_nirvana_charge_label"), RenderHandler.ColorPalette.Yellow);
-            builder.AddProgressBar(ratio, 8, RenderHandler.ColorPalette.Yellow, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
-            builder.AddLine($"({cur}/{target})", ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
-            builder.AddLine(LocUtil.Format("tt_nirvana_core_depleted", null, cur, target), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+            if (energy > 0)
+            {
+                builder.Add(LocUtil.Get("tt_nirvana_charge_label"), RenderHandler.ColorPalette.Yellow);
+                builder.AddProgressBar(ratio, 9, RenderHandler.ColorPalette.Yellow, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+                builder.AddLine($"({energy}/{max})", ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+                builder.AddLine(LocUtil.Format("tt_nirvana_core_charging", null, energy, max), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+                return;
+            }
+            builder.Add(LocUtil.Get("tt_nirvana_charge_label"), RenderHandler.ColorPalette.LightRed);
+            builder.AddProgressBar(0f, 9, RenderHandler.ColorPalette.LightRed, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+            builder.AddLine($"({energy}/{max})", ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
+            builder.AddLine(LocUtil.Format("tt_nirvana_core_depleted", null, energy, max), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
         }
 
         public static void AppendPartTooltip(RichTextBuilder builder, GameItem item)
