@@ -26,8 +26,22 @@ namespace RelicArchive.Core
         private const int MultNormalPct = 100;
         private const int MultPerfectPct = 175;
 
+        private static ConfigEntry<bool> autoGrantGuideEntry;
+        public static bool AutoGrantGuideOnLoad => autoGrantGuideEntry != null && autoGrantGuideEntry.Value;
+
         public static void Define(ModManifest manifest)
         {
+            if (manifest == null || string.IsNullOrEmpty(manifest.ID))
+            {
+                return;
+            }
+            ModConfig cfg = ModConfig.For(manifest.ID);
+            autoGrantGuideEntry = cfg.Define(
+                "auto_grant_guide_on_load",
+                false,
+                "Utility",
+                () => LocUtil.Get("cfg_auto_grant_guide_label"),
+                () => LocUtil.Get("cfg_auto_grant_guide_tip"));
         }
 
         public static int GetScavengerPrice(SealedGrade grade)

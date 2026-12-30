@@ -20,6 +20,8 @@ cfg_machine_cutter_work_grade4,切开机 极寒/鎏金封存块工作量
 cfg_machine_refurbish_work,翻新机工作量
 cfg_machine_printer_power_per_24,制作机每24工作量耗电(kJ)
 cfg_trade_commission_reward_pct,收藏委托报酬倍率(%)
+cfg_auto_grant_guide_label,读档自动补发《旧时代遗物指南》
+cfg_auto_grant_guide_tip,勾选并应用后，若当前存档没有《旧时代遗物指南》（如旧存档升级），将在下次读档时自动补发一本到后屋/仓库，方便查阅与复制诊断信息。
 
 # 通用提示词
 cat_tech_ice,寒星遗迹
@@ -433,7 +435,7 @@ sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我
 sam_choice_unlock_btn,解锁遗物制作机，{0} 信用点
 sam_choice_unlock_player,花 {0} 信用点解锁遗物制作机和芯片渠道
 sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。等凑够了下次再来找我吧！
-sam_unlock_success,痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，随时来我这儿都能再补买。
+sam_unlock_success,痛快！遗物制作机已经给你摆在前柜台上了，以后万一弄丢了，随时来我这儿都能再补买。
 sam_choice_skip,先不解锁
 sam_skip_reply,等什么时候想开仿制生产线了，下回再找我解锁呗！
 officer_greet,例行盘查。我们正在追查一批流出的旧时代加密芯片，有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？

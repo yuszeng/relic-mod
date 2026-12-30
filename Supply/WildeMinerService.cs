@@ -262,6 +262,18 @@ namespace RelicArchive.Supply
                     }
                     RelicSaveData.SetBool(MinerLegacyMigratedKey, true);
                 }
+
+                // 可选配置项：勾选后读档时若没有《旧时代遗物指南》，自动补发一本到后屋/仓库。
+                if (RelicBalance.AutoGrantGuideOnLoad
+                    && PlayerStore.Instance != null
+                    && !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicGuide))
+                {
+                    GameItem guide = DirectoryMaster.Item(RelicItemIds.RelicGuide);
+                    if (guide != null)
+                    {
+                        GrantToBackTableOrEmporium(guide);
+                    }
+                }
             }
             catch (Exception ex)
             {

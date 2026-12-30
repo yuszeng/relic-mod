@@ -19,6 +19,8 @@ cfg_machine_cutter_work_grade4,Cutter Work (Grade 4)
 cfg_machine_refurbish_work,Refurbisher Work
 cfg_machine_printer_power_per_24,Fabricator Power per 24 Work (kJ)
 cfg_trade_commission_reward_pct,Collector Commission Reward (%)
+cfg_auto_grant_guide_label,Auto-grant Old-World Relic Guide on Load
+cfg_auto_grant_guide_tip,When enabled, if your save does not own the Old-World Relic Guide (e.g. upgraded from an older save), one will be granted to your back room/storage on the next load for reference and diagnostics export.
 
 cat_tech_ice,Froststar Ruins
 cat_history_earth,Leyline Ruins
@@ -428,7 +430,7 @@ sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我
 sam_choice_unlock_btn,解锁遗物制作机（{0} 信用点）
 sam_choice_unlock_player,花 {0} 信用点解锁「遗物制作机」与芯片渠道
 sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。等凑够了下次再来找我吧！
-sam_unlock_success,痛快！遗物制作机已经给你搬进仓库了，以后万一弄丢了，周五来我这儿都能再补买。仿制芯片我也一并给你摆柜台上了，慢慢挑！
+sam_unlock_success,"Deal! I've placed the Relic Fabricator right on your front counter. If you ever lose it, you can always buy another from me."
 sam_choice_skip,先不解锁
 sam_skip_reply,等什么时候想开仿制生产线了，下回再找我解锁呗！
 officer_greet,例行盘查。我们正在追查一批流出的旧时代加密芯片，有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？

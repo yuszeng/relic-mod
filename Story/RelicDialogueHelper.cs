@@ -153,6 +153,7 @@ namespace RelicArchive.Story
             GameItem item = DirectoryMaster.Item(itemId);
             if (item != null)
             {
+                GeneralHelper.SetItemOwned(item, true);
                 GraphUtils.EmporiumTryAdd(item);
             }
         }

@@ -1088,11 +1088,6 @@ namespace RelicArchive.Supply
                 return;
             }
 
-            // 选定后立刻收起前柜台上的三块展示毛料，直接公布第一刀开窗结果
-            ClearCounterStones();
-            RelicDialogueHelper.SpendCash(stone.Price);
-            ModContext.Log?.Log($"Stone Broker first cut (visit={session.VisitNumber}, vip={session.IsVip}, tier={stone.TierIndex}, price={stone.Price}, window={stone.Window}, outcome={stone.Outcome}, buyback={stone.BuybackPrice}, jitter={stone.BuybackJitterPct}%).");
-
             string windowLine = FormatWindowQuoteLine(stone);
 
             Dialogue decision = reply.NextDialogue().SetText(speaker, windowLine);
@@ -1114,7 +1109,7 @@ namespace RelicArchive.Supply
 
             RelicDialogueHelper.AddBranch(
                 decision,
-                RelicItemIds.CutterMachine,
+                "postit",
                 LocUtil.Get("broker_second_cut_label"),
                 LocUtil.Get("broker_second_cut_speech"),
                 cutReply =>
@@ -1129,6 +1124,11 @@ namespace RelicArchive.Supply
                         LocUtil.Format("broker_leave_next", null, nextFaction));
                     RelicDialogueHelper.EndWithLeave(endNode);
                 });
+
+            // 全部节点构造成功后再收起柜台展示毛料并扣钱，避免中途异常导致白扣钱
+            ClearCounterStones();
+            RelicDialogueHelper.SpendCash(stone.Price);
+            ModContext.Log?.Log($"Stone Broker first cut (visit={session.VisitNumber}, vip={session.IsVip}, tier={stone.TierIndex}, price={stone.Price}, window={stone.Window}, outcome={stone.Outcome}, buyback={stone.BuybackPrice}, jitter={stone.BuybackJitterPct}%).");
         }
 
         private static string FormatWindowQuoteLine(StoneSlot stone)

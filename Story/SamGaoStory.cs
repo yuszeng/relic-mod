@@ -272,12 +272,45 @@ namespace RelicArchive.Story
                         return;
                     }
 
-                    RelicDialogueHelper.SpendCash(unlockCost);
-                    RelicQuestState.UnlockFabricator();
-                    if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
+                    if (RelicQuestState.IsFabricatorUnlocked())
                     {
-                        RelicDialogueHelper.GiveDirectItemOrEmporium(RelicItemIds.FabricatorMachine);
+                        RelicDialogueHelper.EndWithShop(
+                            RelicDialogueHelper.ChainLines(
+                                unlockNode.NextDialogue(),
+                                name,
+                                LocUtil.Get(RelicTextKeys.SamUnlockSuccess),
+                                LocUtil.Get("sam_unlock_success_2")),
+                            client,
+                            onEnterShop);
+                        return;
                     }
+
+                    bool alreadyOwns = false;
+                    try
+                    {
+                        alreadyOwns = PlayerStore.Instance != null
+                            && PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine);
+                    }
+                    catch (Exception ex)
+                    {
+                        ModContext.Log?.Error("SamGaoStory IsPlayerOwnThisItem check failed: " + ex);
+                    }
+
+                    try
+                    {
+                        if (!alreadyOwns)
+                        {
+                            RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.FabricatorMachine);
+                        }
+                        RelicQuestState.UnlockFabricator();
+                        RelicDialogueHelper.SpendCash(unlockCost);
+                    }
+                    catch (Exception ex)
+                    {
+                        ModContext.Log?.Error("SamGaoStory unlock fabricator failed: " + ex);
+                        StoreUIManager.Instance?.Notify(LocUtil.Get("sam_unlock_success"));
+                    }
+
                     RelicDialogueHelper.EndWithShop(
                         RelicDialogueHelper.ChainLines(
                             unlockNode.NextDialogue(),
@@ -371,7 +404,10 @@ namespace RelicArchive.Story
                 return;
             }
 
-            PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
+            if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
+            {
+                PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
+            }
             if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.ProgrammableRelicChip)
                 || UnityEngine.Random.Range(0, 100) < 20)
             {
