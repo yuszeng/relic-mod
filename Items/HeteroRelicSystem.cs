@@ -253,9 +253,13 @@ namespace RelicArchive.Items
             {
                 return LocUtil.Format("tt_nirvana_core_full", null, energy, max);
             }
-            if (energy > 0)
+            if (energy >= RelicBalance.HeteroEnergyCostMid)
             {
                 return LocUtil.Format("tt_nirvana_core_charging", null, energy, max);
+            }
+            if (energy > 0)
+            {
+                return LocUtil.Format("tt_nirvana_core_charging_low", null, energy, max);
             }
             return LocUtil.Format("tt_nirvana_core_depleted", null, energy, max);
         }
@@ -278,12 +282,20 @@ namespace RelicArchive.Items
                 builder.AddLine(LocUtil.Format("tt_nirvana_core_full", null, energy, max), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 return;
             }
-            if (energy > 0)
+            if (energy >= RelicBalance.HeteroEnergyCostMid)
             {
                 builder.Add(LocUtil.Get("tt_nirvana_charge_label"), RenderHandler.ColorPalette.Yellow);
                 builder.AddProgressBar(ratio, 9, RenderHandler.ColorPalette.Yellow, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
                 builder.AddLine($"({energy}/{max})", ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
                 builder.AddLine(LocUtil.Format("tt_nirvana_core_charging", null, energy, max), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+                return;
+            }
+            if (energy > 0)
+            {
+                builder.Add(LocUtil.Get("tt_nirvana_charge_label"), RenderHandler.ColorPalette.Yellow);
+                builder.AddProgressBar(ratio, 9, RenderHandler.ColorPalette.Yellow, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+                builder.AddLine($"({energy}/{max})", ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
+                builder.AddLine(LocUtil.Format("tt_nirvana_core_charging_low", null, energy, max), ignoreEmpty: true, RenderHandler.ColorPalette.Yellow);
                 return;
             }
             builder.Add(LocUtil.Get("tt_nirvana_charge_label"), RenderHandler.ColorPalette.LightRed);

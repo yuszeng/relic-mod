@@ -77,7 +77,6 @@ namespace RelicArchive.Machines
             FabricatorEngine engine = new FabricatorEngine(
                 machine, batterySlot, moduleGrid, chipSlot, materialGrid, outputGrid, statusText);
 
-            batterySlot.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, chipSlot, materialGrid, outputGrid);
             RelicProgrammableChipHelper.OnChipRecipeChanged += changed =>
             {
@@ -330,16 +329,9 @@ namespace RelicArchive.Machines
             }
 
             GameItem battery = batterySlot?.childItem;
-            if (battery != null)
+            if (battery != null && GeneralHelper.IsItemLocked(battery))
             {
-                if (working)
-                {
-                    GeneralHelper.LockItem(battery);
-                }
-                else if (GeneralHelper.IsItemLocked(battery))
-                {
-                    GeneralHelper.UnlockItem(battery);
-                }
+                GeneralHelper.UnlockItem(battery);
             }
         }
 

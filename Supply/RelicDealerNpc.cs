@@ -226,10 +226,10 @@ namespace RelicArchive.Supply
                 }
             }
 
-            // 诚实贩子进货价 75%~85% 折，黑市贩子进货价 80%~90% 折（买入后自动清除 TemporaryBuying）
+            // 诚实贩子进货价 85%~90%（10%~15% 折），黑市贩子进货价 88%~92%（8%~12% 折）；买入后自动清除 TemporaryBuying
             int discountPct = isShady
-                ? UnityEngine.Random.Range(10, 21)
-                : UnityEngine.Random.Range(15, 26);
+                ? UnityEngine.Random.Range(8, 13)
+                : UnityEngine.Random.Range(10, 16);
             ItemFeature discountFeature = new ItemFeature(ItemFeature.FeatureType.TemporaryBuying);
             discountFeature.identifier = "relic_dealer_discount";
             discountFeature.category = "relic_dealer_discount";

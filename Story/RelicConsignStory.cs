@@ -448,7 +448,7 @@ namespace RelicArchive.Story
             var pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (!def.BrokerExclusive && def.Tier == desiredTier)
+                if (RelicQuestState.IsEligibleCommissionTarget(def) && def.Tier == desiredTier)
                 {
                     pool.Add(def);
                 }

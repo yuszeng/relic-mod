@@ -100,13 +100,37 @@ namespace RelicArchive.Story
             return RollNewCollectorTarget();
         }
 
+        public static bool IsEligibleCommissionTarget(RelicDefinition def)
+        {
+            if (def == null || def.BrokerExclusive)
+            {
+                return false;
+            }
+            if (def.Role == RelicRole.Consumable)
+            {
+                return false;
+            }
+            if (!def.AllowFabrication)
+            {
+                return false;
+            }
+            if (def.Id == RelicItemIds.IceBatteryBlueprint
+                || def.Id == RelicItemIds.EarthInfusionConduit
+                || def.Id == RelicItemIds.IceHighEnergyCore
+                || def.Id == RelicItemIds.EarthEternalFire)
+            {
+                return false;
+            }
+            return true;
+        }
+
         public static string RollNewCollectorTarget()
         {
             int stage = GetCollectorStage();
             var pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.BrokerExclusive || def.Category == RelicCategory.TechIce)
+                if (!IsEligibleCommissionTarget(def) || def.Category == RelicCategory.TechIce)
                 {
                     continue;
                 }
@@ -150,11 +174,7 @@ namespace RelicArchive.Story
             var pool = new List<RelicDefinition>();
             foreach (RelicDefinition def in RelicCatalog.Relics)
             {
-                if (def.BrokerExclusive || def.Category != RelicCategory.TechIce)
-                {
-                    continue;
-                }
-                if (def.Id == RelicItemIds.IceBatteryBlueprint || def.Id == RelicItemIds.IceBatteryJuice)
+                if (!IsEligibleCommissionTarget(def) || def.Category != RelicCategory.TechIce)
                 {
                     continue;
                 }

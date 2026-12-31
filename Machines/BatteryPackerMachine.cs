@@ -80,7 +80,6 @@ namespace RelicArchive.Machines
             RelicMachineCommon.SetupGuideNote(machine, noteSlot, "mech_note_battery_packer_name", "mech_note_battery_packer_body");
 
             BatteryPackerEngine engine = new BatteryPackerEngine(machine, batterySlot, moduleGrid, inputGrid, juiceGrid, outputGrid, statusText);
-            batterySlot.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             moduleGrid.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, inputGrid, juiceGrid, outputGrid);
             Action sanitizeAndRefresh = () =>

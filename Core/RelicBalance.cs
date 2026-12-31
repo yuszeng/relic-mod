@@ -204,7 +204,7 @@ namespace RelicArchive.Core
         public const int HeteroPityThreshold = 15;
         public const int HeteroGrade4PityWeight = 2;
 
-        public const int HeteroNightPowerDraw = 18;
+        public const int HeteroNightPowerDraw = 50;
         public const int HeteroCoreMaxEnergy = 3;
         public const int HeteroCoreRegenPerNight = 1;
         public const int HeteroEnergyCostLow = 1;

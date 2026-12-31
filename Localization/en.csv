@@ -330,34 +330,34 @@ item_relic_ancient_scapegoat_doll_desc,A crude clay doll whose base bears an old
 item_relic_ancient_scapegoat_doll_flavor,The base carving matches a miner family's heirloom badge—displaying it in the showcase may draw someone who knows its story.
 # Auto-synced keys (ZH placeholder pending EN translation)
 machine_aging_header,Aging Bonus: +3%/night (min +5, max {0} nights)
-machine_aging_idle,待机: 请放入任意遗物
-machine_aging_running,运行中: 仓内 {0} 件遗物将在今晚做旧
-machine_aging_nopower,缺少电力: 仓内 {0} 件遗物暂停做旧
-machine_cutter_level,Lv.{0}/{1} (损坏率 {2}%)
-machine_cutter_speed,工作速度: {0}/天 (普通块需12 / 极寒·古雕需24)
-machine_cutter_cutting,切开中: {0}/{1}
-machine_cutter_nopower_prog,缺少电力 ({0}/{1})
-machine_cutter_ready,就绪: 待切(需工作量 {0})
-machine_cutter_nopower_work,缺少电力 (需工作量 {0})
-machine_cutter_idle,待机: 请放入封存冰块或土块
-machine_fab_running,制造中（仿制）: {0}\n进度: {1}/{2} ({3}%) | 速度: {4}/晚 | 耗电: {5}kJ\n材料可续造队列: {6} 件
-machine_fab_idle,待机 | 速度: {0}/晚 | 耗电: {1}kJ\n请放入遗物制作芯片与对应材料（芯片不消耗）。
-machine_fab_top_blocked,目标: {0}（仿制）\n当前剧情路线禁止制造顶级遗物。
-machine_fab_nopower,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n电力不足，请接入电源或充电电池。
-machine_fab_missing_mat,目标: {0}（仿制）| 速度: {1}/晚 | 耗电: {2}kJ\n材料不足，请参考芯片说明放入材料。
-machine_fab_ready,就绪: {0}（仿制）\n速度: {1}/晚 | 耗电: {2}kJ | 可连续制造: {3} 件
-machine_refurb_recipe_perfect,目标完美配方: 废金属×3 + 线缆×2 + 普通电子元件×1
-machine_refurb_recipe_normal,目标普通配方: 废金属×2 + 线缆×1
+machine_aging_idle,Idle: Place any relic inside
+machine_aging_running,Running: {0} relic(s) in chamber will age tonight
+machine_aging_nopower,No Power: {0} relic(s) paused
+machine_cutter_level,Lv.{0}/{1} (Damage {2}%)
+machine_cutter_speed,Speed: {0}/day (Normal 12 / Cryo·Relief 24)
+machine_cutter_cutting,Cutting: {0}/{1}
+machine_cutter_nopower_prog,No Power ({0}/{1})
+machine_cutter_ready,Ready: Pending cut (Work {0})
+machine_cutter_nopower_work,No Power (Work {0})
+machine_cutter_idle,Idle: Insert sealed Ice or Earth block
+machine_fab_running,Fabricating (Fake): {0}\nProgress: {1}/{2} ({3}%) | Speed: {4}/night | Power: {5}kJ\nQueued by materials: {6}
+machine_fab_idle,Idle | Speed: {0}/night | Power: {1}kJ\nInsert a relic chip and required materials (chip is not consumed).
+machine_fab_top_blocked,Target: {0} (Fake)\nCurrent story route forbids fabricating top-tier relics.
+machine_fab_nopower,Target: {0} (Fake) | Speed: {1}/night | Power: {2}kJ\nInsufficient power. Connect power or a charged battery.
+machine_fab_missing_mat,Target: {0} (Fake) | Speed: {1}/night | Power: {2}kJ\nMissing materials. Check the chip tooltip.
+machine_fab_ready,Ready: {0} (Fake)\nSpeed: {1}/night | Power: {2}kJ | Can queue: {3}
+machine_refurb_recipe_perfect,Perfect recipe: Scrap Metal x3 + Cable x2 + Electronics x1
+machine_refurb_recipe_normal,Normal recipe: Scrap Metal x2 + Cable x1
 machine_refurb_ready,Ready: Restore to {0} (0/{1}) nights
 mech_refurb_working,Restoring:\n({0}/{1}) nights
-machine_refurb_nopower,就绪: 缺少电力
-machine_refurb_idle,待机: 请放入待修复遗物
-machine_refurb_err_counterfeit,不可修复: 仿制品无法修复
-machine_refurb_err_perfect,不可修复: 已达完美品质
-machine_refurb_err_already_normal,不可修复: 已是普通品质，请切换目标为「完美」
-machine_refurb_missing_3,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}, 电子元件 {4}/{5}"
-machine_refurb_missing_2,"缺少材料: 废金属 {0}/{1}, 线缆 {2}/{3}"
-machine_idle_short,待机
+machine_refurb_nopower,Ready: No Power
+machine_refurb_idle,Idle: Insert a relic to refurbish
+machine_refurb_err_counterfeit,Cannot refurbish: Counterfeits cannot be repaired
+machine_refurb_err_perfect,Cannot refurbish: Already Perfect quality
+machine_refurb_err_already_normal,Cannot refurbish: Already Normal quality—switch target to 'Perfect'
+machine_refurb_missing_3,"Missing materials: Scrap Metal {0}/{1}, Cable {2}/{3}, Electronics {4}/{5}"
+machine_refurb_missing_2,"Missing materials: Scrap Metal {0}/{1}, Cable {2}/{3}"
+machine_idle_short,Idle
 collector_stage_label_0,Junior Collection
 collector_stage_label_1,Rare Collection
 collector_stage_label_2,Master Collection
@@ -392,82 +392,82 @@ collector_success_1_b,"Just one last genuine '{0}' left—don't drop the ball! I
 collector_choice_not_yet,"Not yet—feel free to browse first"
 collector_not_yet_reply,"Tch, how useless—I thought for sure you'd have it by now..."
 collector_not_yet_reply_2,"Fine, fine, a genuine '{0}' takes time—I'll let you off the hook this once! Let's see what other leyline relics you have."
-collector_choice_refresh_btn,刷新委托目标
-collector_choice_refresh,换一个委托目标
-collector_refresh_reply,真拿你没办法，那就顺着你的意思换成「{0}」（真品）好了。别想偷懒，我先看看你店里的地脉遗迹遗物。
-collector_choice_note,购买普通制作技术笔记（{0}）
-collector_note_no_cash,你手头现金不足 {0}。我先看看店里的货。
-collector_note_success,笔记已经放你柜台上了，顺便看看你店里还有什么好货。
-collector_choice_browse,先看看店里的货吧
-researcher_stage_label_0,初步研究
-researcher_stage_label_1,深入研究
-researcher_stage_label_2,古代技术
-researcher_stage0_greet,（她推了推鼻梁上的黑框眼镜，神情紧绷地打量着四周。）\n抱歉，我是周三例行过来采集旧时代科技样本的研究员。我随身带着高精度鉴定机，店里如果有冰块里切出来的科技遗物，只要是真品我都会按研究预算收下。
-researcher_stage0,研究所那边的老设备太缺乏有效对照组了，只有封存在极寒冰层里的旧时代零件才足够完整。\n【{0}任务】目前急需真品「{1}」作为对照样本，拜托你帮我留意一下。
-researcher_stage0_ask,最近实验刚好卡在对照组上，店里要是有原装正品的「{0}」，就先帮我留着吧。
-researcher_stage0_ask_2,不急着今天交，下周我再来取。既然来了，我也顺便看看你柜台上的其他寒星遗迹零件。
-researcher_stage1_greet,（她今天似乎没那么拘谨了，合上随身的实验记录本收进包里，露出的眉眼比上次柔和好看得多。）\n周三好，店主。上次你提供的样本数据比研究所预期的还要干净，让我少熬了好几个通宵呢。
-researcher_stage1,说起来，每次来你这儿挑样本，总比在研究所里被一帮老学究盯着写报告自在多了。\n【{0}任务】这周我需要真品「{1}」，要是柜台上有其他寒星遗迹遗物我也会一并看看。
-researcher_stage1_ask,接下来我需要一件货真价实的「{0}」做深入对照。
-researcher_stage1_ask_2,不急着今天交，下周我再来取，现在先看看你店里别的寒星遗迹科技件。
-researcher_stage2_greet,（她轻笑着走进店里，早已没了初见时那种生人勿近的学者架子，神态舒展又动人。）\n又是周三了，老实说，每周来你这里挑样本是我整周最轻松的时候——连实验室的咖啡喝起来都没你店里的空气顺口。
-researcher_stage2,我的寒星遗迹对照课题已经到了最后临门一脚，多亏了这段时间你一直帮我搜集完好的寒星遗迹遗物。\n【{0}任务】只要再拿到真品「{1}」，这项技术就能彻底突破瓶颈了。
-researcher_stage2_ask,手头的课题就差最后一点了，要是能凑到原装的「{0}」就能彻底跑通。
-researcher_stage2_ask_2,你先帮忙留意着，下周我再来取。现在先看看你柜台上别的寒星遗物吧。
-researcher_revisit_0_ask,你好，店主。上次拜托你留意的寒星遗迹原装样本「{0}」，这次有找到吗？
-researcher_revisit_1_ask,又见面啦，店主。上次说的那件「{0}」，这周实验室能拿到原装样品吗？
-researcher_revisit_2_ask,课题就差最后这件「{0}」就能彻底跑通了，这周有收到原装的吗？
-researcher_sam_concern,对了……听说以前在研究所共事过的那位老同事最近好像出事了，稽查队都在四处找他。店主，你最近有见过他吗？
-researcher_choice_submit_btn,提交「{0}」（真品）
-researcher_choice_submit,提交研究样本「{0}」（真品）
-researcher_missing,唔……我在店里没找到真品「{0}」，仿制品的结构参数没法用来做实验对照。没关系，我先看看你柜台上别的寒星遗迹遗物。
+collector_choice_refresh_btn,Refresh commission target
+collector_choice_refresh,Change commission target
+collector_refresh_reply,"Oh, all right—I'll switch it to an authentic '{0}'. Don't slack off; let me browse your Leyline relics first."
+collector_choice_note,Buy Basic Crafting Notes ({0})
+collector_note_no_cash,"You're short of {0} credits. I'll browse what you have."
+collector_note_success,"I've left the notes on your counter. Let me see what else you have."
+collector_choice_browse,Let me browse your shop
+researcher_stage_label_0,Preliminary Study
+researcher_stage_label_1,Deep Research
+researcher_stage_label_2,Ancient Tech
+researcher_stage0_greet,"(She adjusts her black-framed glasses, glancing around tensely.)\nExcuse me—I'm the researcher collecting Old-World tech samples every Wednesday. I carry a high-precision appraiser; if you have authentic tech relics cut from ice blocks, I'll buy them at research budget."
+researcher_stage0,"The old lab equipment lacks proper control groups—only Old-World parts sealed in deep cryo ice are intact enough. Urgently seeking an authentic '{1}' as a control sample. Please keep an eye out."
+researcher_stage0_ask,"My experiment is stuck on the control group—if you find an authentic '{0}', please save it for me."
+researcher_stage0_ask_2,"No rush today; I'll come back next week. While I'm here, let me browse your other Froststar tech relics."
+researcher_stage1_greet,"(She looks far less tense today, slipping her lab notebook into her bag with a much softer expression.)\nHappy Wednesday, shopkeeper. The sample data you gave me last time was cleaner than expected—saved me several all-nighters."
+researcher_stage1,"Honestly, picking samples here beats having old professors stare over my shoulder in the lab. This week I need an authentic '{1}'. I'll browse any other Froststar relics on your counter too."
+researcher_stage1_ask,"Next I need a genuine '{0}' for deeper comparison."
+researcher_stage1_ask_2,"No rush today; I'll pick it up next week. Let me see your other Froststar relics for now."
+researcher_stage2_greet,"(She walks in with a light smile, the stiff scholar act completely gone.)\nWednesday again—picking samples here is honestly the most relaxing part of my week. Even lab coffee tastes worse than the air in your shop."
+researcher_stage2,"My Froststar comparison project is right at the finish line, all thanks to the intact relics you've been gathering. One last authentic '{1}' and this tech breaks through the bottleneck."
+researcher_stage2_ask,"The project is just one piece short—an authentic '{0}' will let us finish the run."
+researcher_stage2_ask_2,"Keep an eye out for it; I'll check back next week. Meanwhile let me browse your other Froststar relics."
+researcher_revisit_0_ask,"Hello, shopkeeper. Any luck finding that authentic Froststar sample '{0}' I asked for?"
+researcher_revisit_1_ask,"Good to see you again! Did the lab get lucky with an authentic '{0}' this week?"
+researcher_revisit_2_ask,"We're just one authentic '{0}' away from finishing the project—find one this week?"
+researcher_sam_concern,"By the way... I heard my former colleague from the institute got into trouble, and inspectors are looking for him everywhere. Have you seen him?"
+researcher_choice_submit_btn,Submit '{0}' (Authentic)
+researcher_choice_submit,Submit research sample '{0}' (Authentic)
+researcher_missing,"Hmm... I don't see an authentic '{0}' here. Counterfeits can't be used as experimental controls. No worries—I'll browse your other Froststar relics."
 researcher_tech_unlock_msg,I heard that ancient civilization not only built the Ancient Energy Cell, but also had a mass-production process for batteries—one we could recreate with their old tech notes, chips, or hard drives. None of those relics have been discovered yet, so I'm still investigating; for now, please accept {0} credits as your research reward.
-researcher_complete_0_a,数据核验完全吻合！这是 {0} 信用点研究拨款。
-researcher_complete_0_b,接下来我需要原装的「{0}」做深入对照，给你时间慢慢收集，下周我再来取。
-researcher_complete_0_c,今天先看看柜台上的其他寒星遗物吧。
-researcher_complete_1_a,太棒了，这组样本成色比我预想的还要好，{0} 信用点已入账。
-researcher_complete_1_b,最后阶段还需拜托你留意货真价实的「{0}」，下周我再来取。
-researcher_complete_1_c,我先在店里逛逛，看看有没有别的寒星遗物。
+researcher_complete_0_a,Data verification matched perfectly! Here's your {0}-credit research grant.
+researcher_complete_0_b,"Next I need an authentic '{0}' for deeper comparison. Take your time—I'll pick it up next week."
+researcher_complete_0_c,Let me browse your other Froststar relics today.
+researcher_complete_1_a,"Wonderful—this sample is even cleaner than expected. {0} credits have been transferred."
+researcher_complete_1_b,"For the final stage, please keep an eye out for a genuine '{0}'. I'll be back next week."
+researcher_complete_1_c,I'll look around for any other Froststar relics in your shop.
 researcher_complete_2_a,It's finally done... Here is {0} credits in research funding.
 researcher_complete_2_b,"Oh, while sorting the Froststar archives, I found incomplete blueprints for an 'Ancient Battery Packer'."
 researcher_complete_2_c,"If you ever turn up a genuine 'Ancient Battery Prototype Blueprint' and 'Ancient Cryo-Core Electrolyte', just sell them to me."
 researcher_complete_2_d,"Once I have both, I can rebuild the machine back at the institute. For now, let me browse the Froststar relics on your counter."
-researcher_choice_not_yet,暂时还没收到，你先在店里逛逛
-researcher_choice_browse_done,先看看店里的货吧
-researcher_choice_refresh,更换研究样本
-researcher_refresh_reply,好的，我重新调整下实验清单，那就改找真品「{0}」吧。我先看看你店里的其他寒星遗迹遗物。
+researcher_choice_not_yet,"Not yet, feel free to browse"
+researcher_choice_browse_done,Let me browse your shop
+researcher_choice_refresh,Change research sample
+researcher_refresh_reply,"All right, I'll update my list to an authentic '{0}'. Let me browse your other Froststar relics first."
 researcher_sam_will_intro,I will inherit Sam Gao's will—why not use these lifelike counterfeits to bleed dry those arrogant collectors in the Upper District! I am only offering these 4 Legacy encrypted chips once, for {0} credits total. Will you take them?
-researcher_buy_top_btn,买下全部顶级芯片（{0}）
-researcher_choice_buy_top_chips,买下 4 种顶级加密芯片（{0} 信用点，仅此一次）
-researcher_buy_top_no_cash,你手头现金不够 {0} 信用点。没关系，我先看看你店里的货。
+researcher_buy_top_btn,Buy all top-tier chips ({0})
+researcher_choice_buy_top_chips,"Buy all 4 top-tier encrypted chips ({0} credits, one-time offer)"
+researcher_buy_top_no_cash,"You're short of {0} credits. No worries—I'll browse your shop first."
 researcher_buy_top_chips_reply,All 4 Legacy encrypted chips are now in your storage. This is the only time I will part with them—put them to good use against the Upper District!
-researcher_buy_top_skip,暂时先不买
-researcher_ask_sam_top,询问山姆·高与顶级芯片
+researcher_buy_top_skip,Not right now
+researcher_ask_sam_top,Ask about Sam Gao & top-tier chips
 researcher_rebuy_btn,Inherit Sam's Will: Buy Relic Fabricator ({0} credits)
 researcher_unlock_fab_btn,Inherit Sam's Will: Unlock & Buy Fabricator ({0} credits)
 researcher_rebuy_no_cash,You are short of {0} credits. Come back for the Fabricator once you have enough—meanwhile let me browse your Ice relics.
 researcher_rebuy_success,I will inherit Sam Gao's will—this Relic Fabricator is yours. Use these lifelike counterfeits to empty the pockets of those arrogant Upper District collectors!
-sam_betrayed_line,……（山姆·高已在拾荒场被警官带走。）
-sam_stage0_line1,老板，初次见面，我叫山姆·高！听说每周三都有位戴着黑框眼镜、一脸严肃的“旧时代研究家”来你这儿收样本？
-sam_stage0_line2,哈哈，别惊讶，我以前跟她可是同一个旧时代研究所的同事！不过她那人最死板了，看见我就像看见黑历史一样。
-sam_stage1_line1,又到周五啦，老板！今天我也带了批仿制芯片过来。
-sam_stage1_line2,跟你说个乐子，前几天我在街角差点撞见我那位前同事，她看见我扭头就走。
-sam_stage1_line3,说正经的，我最近在破解当年研究所封存的 4 种「顶级旧时代遗物」加密芯片——量子星图、失落王冠那种硬货。
-sam_stage2_line1,老板，出大事了……上层区稽查队已经顺着芯片序列号摸到这片街区了，我没法再在街面上露面。
-sam_stage2_line2,我先把今天带来的货摆柜台上给你，卖完这趟我就先去拾荒场避避风头！
-sam_choice_unlock_btn,解锁遗物制作机（{0} 信用点）
-sam_choice_unlock_player,花 {0} 信用点解锁「遗物制作机」与芯片渠道
-sam_unlock_no_cash,老板，解锁制作机需要 {0} 信用点，你手头现金还差了点。等凑够了下次再来找我吧！
+sam_betrayed_line,... (Sam Gao has been arrested by the officer at the scrapyard.)
+sam_stage0_line1,"Boss, nice to meet you—I'm Sam Gao! Heard a strict 'Old-World Researcher' in black-framed glasses stops by every Wednesday for samples?"
+sam_stage0_line2,"Haha, don't look surprised—we used to work at the same Old-World Institute! She's uptight as ever; looks at me like I'm a dark secret."
+sam_stage1_line1,"Friday again, boss! Brought another batch of counterfeit chips today."
+sam_stage1_line2,"Funny story—almost bumped into my former colleague on the corner the other day, and she turned right around and walked off."
+sam_stage1_line3,"Seriously though, I've been cracking 4 encrypted 'Top-Tier Old-World Relic' chips sealed by the institute—Quantum Star Chart, Lost Crown, the real heavy hitters."
+sam_stage2_line1,"Boss, big trouble... Upper District inspectors traced the chip serial numbers to this block. I can't show my face on the street anymore."
+sam_stage2_line2,"I'll leave today's stock on your counter first—once this run is done, I'm laying low at the scrapyard!"
+sam_choice_unlock_btn,Unlock Relic Fabricator ({0} credits)
+sam_choice_unlock_player,Spend {0} credits to unlock the Relic Fabricator & chip supply
+sam_unlock_no_cash,"Boss, unlocking the Fabricator takes {0} credits—you're a bit short. Come back when you've got it!"
 sam_unlock_success,"Deal! I've placed the Relic Fabricator right on your front counter. If you ever lose it, you can always buy another from me."
-sam_choice_skip,先不解锁
-sam_skip_reply,等什么时候想开仿制生产线了，下回再找我解锁呗！
-officer_greet,例行盘查。我们正在追查一批流出的旧时代加密芯片，有个叫山姆·高的嫌疑人最近应该来过这附近。店主，你见过他吗？
-officer_choice_seen_btn,见过（告诉警官他去了拾荒场）
-officer_choice_seen_player,见过，他刚往拾荒场那边去了
-officer_seen_reply,干得好，配合执法。我们这就带队去拾荒场逮捕山姆·高！这 500 信用点线人赏金归你了。
-officer_choice_unseen_btn,没见过（替山姆·高打掩护）
-officer_choice_unseen_player,没见过，我这里只做正经古董生意
-officer_unseen_reply,……哼，最好是这样。要是让我们查出你包庇非法芯片贩子，后果自负。
+sam_choice_skip,Not yet
+sam_skip_reply,"Whenever you're ready to start a counterfeit line, just hit me up next time!"
+officer_greet,"Routine check. We're tracking a batch of leaked Old-World encrypted chips. A suspect named Sam Gao should have passed through recently. Shopkeeper, have you seen him?"
+officer_choice_seen_btn,Yes (tell the officer he went to the scrapyard)
+officer_choice_seen_player,"Yes, he just headed toward the scrapyard"
+officer_seen_reply,"Good work cooperating with the law. We'll move in and arrest Sam Gao at the scrapyard right now! Here's your 500-credit informant bounty."
+officer_choice_unseen_btn,No (cover for Sam Gao)
+officer_choice_unseen_player,"No, I only run a legitimate antique shop here"
+officer_unseen_reply,"...Hmph, it better stay that way. If we find out you're harboring an illegal chip dealer, you'll pay the price."
 noble_stage0_line1,"Tch, the lower level is so cramped and shabby—even the air reeks of poverty. I wouldn't set foot in a rundown shop like this if it weren't on my way."
 noble_stage0_line2,"Doubt you have anything decent here. Cut the chatter—bring out your smokes, liquor, and dream dust. I'll make do."
 noble_stage1_greet,"Ahem... Shopkeeper, I heard rumors of a unique relic called 'Ancient Special Dream Dust'—supposed to be the ultimate high.\nKeep an eye out for one; if you find it, I'll pay you {0} credits!"
@@ -520,7 +520,7 @@ noble_stage6_intro3b,"I've grown used to this routine too—running supply lines
 noble_stage6_intro4,"Anyway, you helped me so much back then, and I'll never forget it!"
 noble_stage6_intro4b,"Down to business: from now on, every time I visit I'll bring you a batch of prime meat at 20% off—today's batch is already on your counter!"
 noble_stage6_repeat,"Shopkeeper, I brought another batch of 20%-off prime meat! It's all on the counter—take whatever you need~"
-buyer_normal_greet,听说店里有旧时代小玩意儿？我没带鉴定机，主要图个新鲜，只看便宜的低档货。
+buyer_normal_greet,"Heard you've got Old-World trinkets? I didn't bring an appraiser—just looking for something cheap and interesting."
 labeler_category_relic_quality,Relic Quality
 labeler_relic_quality_damaged,Damaged
 labeler_relic_quality_counterfeit,Counterfeit
@@ -990,12 +990,12 @@ guide_relic_p1_t3,"This manual records the complete workflow of old-world relics
 guide_relic_p2_t1,Sealed Block Sources
 guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
 guide_relic_p2_t3,Four Supply Channels
-guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 3-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 6-8 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 3-5 blocks | G1-4: 0/8/32/60%\nLast two unlock independently via Wilde.\n\n4. Stone Broker (9808, 7-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open)."
+guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 4-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 7-9 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 6-8 blocks | G1-4: 0/5/30/65%\nLast two unlock independently via Wilde.\n\n4. Stone Broker (9808, 7-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open)."
 guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
 guide_relic_p3_t1,Cutting & Quality System
 guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Quality Modules: +25%/+50%/+100% activate Tiers 1-3, rolling D→N then N→P before cutting damage (20%/15%, 40%/25%, 65%/45%; chain-jump allowed). Does not affect rarity tier, Heirloom relics, or consigned cuts.\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
 guide_relic_p3_t3,Empty Rates & Tier Drop Odds
-guide_relic_p3_t4,"· Empty Rate: Shallow 15% / Dense 10% / Deep 5% / Grade 4 0% (Lv.3 halves to 7% / 5% / 2% / 0%; Leyline Resonance or Quantum Data Core reduces to 0%)\n· Shallow: 85% Common / 15% Fine | Dense: 58% Common / 37% Fine / 5% Rare\n· Deep: 15% Common / 55% Fine / 26% Rare / 4% Heirloom\n· Cryo Core / Gilded Relief: 20% Fine / 72% Rare / 8% Heirloom (Leyline Resonance boosts Heirloom to 35% and never drops Damaged)\n· Undamaged Quality: 30% Damaged / 50% Normal / 20% Perfect (Quantum Core raises Perfect to 30%)"
+guide_relic_p3_t4,"· Empty Rate: Shallow 15% / Dense 10% / Deep 5% / Grade 4 0% (Lv.3 halves to 7% / 5% / 2% / 0%; Leyline Resonance or Quantum Data Core reduces to 0%)\n· Shallow: 85% Common / 15% Fine | Dense: 58% Common / 37% Fine / 5% Rare\n· Deep: 15% Common / 55% Fine / 26% Rare / 4% Heirloom\n· Cryo Core / Gilded Relief: 10% Fine / 80% Rare / 10% Heirloom (Leyline Resonance boosts Heirloom to 35% and never drops Damaged)\n· Undamaged Quality: 30% Damaged / 50% Normal / 20% Perfect (Quantum Core raises Perfect to 30%)"
 guide_relic_p3_t5,Four Qualities & Labeling
 guide_relic_p3_t6,"Relics come in Damaged, Counterfeit, Normal, and Perfect qualities. Only one Heirloom relic of each kind can exist in the shop at a time until sold or destroyed."
 guide_relic_p4_t1,"Restoration, Aging & Fabrication"
@@ -1303,7 +1303,7 @@ network_starter_pack_desc,"Purchase your first Relic Cutter, Sealed Block Neon S
 network_starter_pack_already,Relic Starter Pack already purchased.
 network_miner_unlock_already,Expedition crew contact already established.
 network_miner_upgrade_1_title,Heavy Haul Crew
-network_miner_upgrade_1_desc,"Expand the 8842 crew with heavy haulers and cargo crates. Heavy Haul Crews deliver 6-8 blocks per run with 60% Grade 3-4 odds, focused on volume and material coverage."
+network_miner_upgrade_1_desc,"Expand the 8842 crew with heavy haulers and cargo crates. Heavy Haul Crews deliver 7-9 blocks per run with 60% Grade 3-4 odds, focused on volume and material coverage."
 network_miner_upgrade_1_already,Heavy Haul Crew already unlocked.
 network_miner_upgrade_2_title,Abyss Task Force
 network_miner_upgrade_2_desc,"Assemble an elite task force for Froststar abyssal and Leyline core zones. Abyss squads deliver 6-8 blocks per run (no Grade 1 blocks, 65% Grade 4 odds)."
@@ -1516,16 +1516,17 @@ item_relic_earth_weak_phoenix_flame_desc,"A curious ember found in a Leyline tom
 item_relic_earth_weak_phoenix_flame_flavor,"\"Dynasty alchemists tried to forge an elixir furnace with it, and settled for a three-century nightlamp.\""
 item_relic_nirvana_thunder_core_name,Nirvana Thunder Core
 item_relic_nirvana_thunder_core_desc_full,"A composite core born by forcing two unrelated relics together, fixed with no quality and a 3-point energy pool. Tesla arcs amplify the phoenix flame's rebirth, while the flame shelters the spark when the arc burns out. Load into the Hetero Recharger to spend energy and fully restore authentic consumables."
-item_relic_nirvana_thunder_core_desc_depleted,"Its energy pool is not full and the arcs have dimmed to low embers. Leave it inside a powered Hetero Recharger overnight to draw 18 power and recover +1 energy per night (max 3/3; idle full cores draw 0). You can still pulse if enough energy remains."
+item_relic_nirvana_thunder_core_desc_depleted,"Its energy pool is not full and the arcs have dimmed to low embers. Leave it inside a powered Hetero Recharger overnight to draw 50 power and recover +1 energy per night (max 3/3; idle full cores draw 0). You can still pulse if enough energy remains."
 item_relic_nirvana_thunder_core_flavor,"\"One dies too fast, the other lives too weakly—nobody can explain why putting them together somehow saved them both.\""
 mech_label_hetero_core,Core Slot
 mech_label_hetero_target,Relic Slot
 mech_btn_hetero_recharge,Release Pulse
 mech_note_hetero_name,Hetero Recharger Manual
-mech_note_hetero_body,"Load a 'Nirvana Thunder Core' (no quality, max 3 energy) and a non-full authentic consumable relic, then press Pulse to fully restore it to its quality cap.\n· Fine consumables (Gunpowder/Aging Sand): 2 energy\n· Rare consumables & Spirit Dew: 3 energy\n· Battery Juice, Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and cannot enter.\nBelow full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (18 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
+mech_note_hetero_body,"Load a 'Nirvana Thunder Core' (no quality, max 3 energy) and a non-full authentic consumable relic, then press Pulse to fully restore it to its quality cap.\n· Fine consumables (Gunpowder/Aging Sand): 2 energy\n· Rare consumables & Spirit Dew: 3 energy\n· Battery Juice, Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and cannot enter.\nBelow full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
 tt_hetero_no_core,Core Slot Empty: Insert a 'Nirvana Thunder Core'
 tt_nirvana_core_full,"Thunder-Fire Full ({0}/{1}, Ready)"
-tt_nirvana_core_charging,"Charging ({0}/{1}, can still pulse low-cost relics)"
+tt_nirvana_core_charging,"Charging ({0}/{1}, can pulse Fine relics)"
+tt_nirvana_core_charging_low,"Charging ({0}/{1}, insufficient energy—keep powered overnight)"
 tt_nirvana_core_depleted,"Core Depleted ({0}/{1}, keep inside powered recharger)"
 tt_nirvana_charge_label,Core Energy 
 tt_hetero_part_machine_hint,Drag hint: Combine with the matching half from the other civilization to assemble the Hetero Recharger
@@ -1566,7 +1567,7 @@ enc_relic_ice_overload_tesla_tube_desc,Source: Self-cut Grade 2-4 Froststar bloc
 enc_relic_earth_weak_phoenix_flame_title,Faint Phoenix Flame  [Core Part]
 enc_relic_earth_weak_phoenix_flame_desc,Source: Self-cut Grade 2-4 Leyline blocks. Combine with Overloaded Tesla Tube.
 enc_relic_nirvana_thunder_core_title,Nirvana Thunder Core  [Composite Core]
-enc_relic_nirvana_thunder_core_desc,"Craft: Tesla Tube + Phoenix Flame. Quality-free 3-point energy core for the Hetero Recharger; recovers +1 energy/night at 18 power/night."
+enc_relic_nirvana_thunder_core_desc,"Craft: Tesla Tube + Phoenix Flame. Quality-free 3-point energy core for the Hetero Recharger; recovers +1 energy/night at 50 power/night."
 guide_relic_p8_t1,Cross-Era Assembly & Hetero Recharger
 guide_relic_p8_t2,"Self-cutting Grade 2-4 blocks (consignments excluded) can drop cross-era parts (3%/8%/18% with hidden pity & pairing priority; unique per save, re-droppable if sold):\n· Froststar Half-Coupler Pod + Dynasty Pedestal -> Hetero Recharger\n· Overloaded Tesla Tube + Faint Phoenix Flame -> Nirvana Thunder Core (starts full)"
-guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Battery Juice, Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (18 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
+guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Battery Juice, Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."

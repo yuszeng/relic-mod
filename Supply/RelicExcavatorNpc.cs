@@ -6,8 +6,9 @@ using RelicArchive.Story;
 namespace RelicArchive.Supply
 {
     /// <summary>
-    /// 每周三固定来访的「遗物挖掘师」NPC：
-    /// 每次展示 3 件随机组合的封存冰块/土块，按挖掘师价格出售，玩家可自由选购任意数量。
+    /// 放置「封块霓虹灯牌」吸引的「遗物挖掘师」NPC：
+    /// 每次展示随机组合的封存冰块/土块，数量随天数温和成长（1-2 → 2-3 → 2-4 → 3-4 块），
+    /// 数量与阶数概率均严格低于 8842 勘探队（普通 4-5 / 深渊 6-8 / 重装 7-9 块）。
     /// </summary>
     internal static class RelicExcavatorNpc
     {
@@ -31,9 +32,9 @@ namespace RelicArchive.Supply
         {
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
             int stockCount = day >= 80
-                ? UnityEngine.Random.Range(5, 9)
+                ? UnityEngine.Random.Range(3, 5)
                 : (day >= 50
-                    ? UnityEngine.Random.Range(4, 7)
+                    ? UnityEngine.Random.Range(2, 5)
                     : (day >= 20 ? UnityEngine.Random.Range(2, 4) : UnityEngine.Random.Range(1, 3)));
             return CreateClient(stockCount);
         }

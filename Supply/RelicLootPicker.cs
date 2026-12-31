@@ -53,28 +53,28 @@ namespace RelicArchive.Supply
 
                 case SupplyChannel.Excavator:
                 {
-                    // 遗物挖掘师（灯牌）：随天数提升高阶封存块概率
+                    // 遗物挖掘师（灯牌）：定位在拾荒客与 8842 普通小队之间，避免后期挤占 8842 雇佣价值
                     int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
                     if (day >= 50)
                     {
-                        // 10% / 25% / 40% / 25%
-                        if (roll < 10) return SealedGrade.Grade1;
-                        if (roll < 35) return SealedGrade.Grade2;
-                        if (roll < 75) return SealedGrade.Grade3;
+                        // 25% / 35% / 28% / 12%
+                        if (roll < 25) return SealedGrade.Grade1;
+                        if (roll < 60) return SealedGrade.Grade2;
+                        if (roll < 88) return SealedGrade.Grade3;
                         return SealedGrade.Grade4;
                     }
                     if (day >= 20)
                     {
-                        // 20% / 30% / 35% / 15%
-                        if (roll < 20) return SealedGrade.Grade1;
-                        if (roll < 50) return SealedGrade.Grade2;
-                        if (roll < 85) return SealedGrade.Grade3;
+                        // 35% / 35% / 23% / 7%
+                        if (roll < 35) return SealedGrade.Grade1;
+                        if (roll < 70) return SealedGrade.Grade2;
+                        if (roll < 93) return SealedGrade.Grade3;
                         return SealedGrade.Grade4;
                     }
-                    // 前期：35% / 35% / 25% / 5%
-                    if (roll < 35) return SealedGrade.Grade1;
-                    if (roll < 70) return SealedGrade.Grade2;
-                    if (roll < 95) return SealedGrade.Grade3;
+                    // 前期：45% / 37% / 15% / 3%
+                    if (roll < 45) return SealedGrade.Grade1;
+                    if (roll < 82) return SealedGrade.Grade2;
+                    if (roll < 97) return SealedGrade.Grade3;
                     return SealedGrade.Grade4;
                 }
 

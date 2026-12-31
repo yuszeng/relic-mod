@@ -259,39 +259,38 @@ namespace RelicArchive.Machines
                 int qualityBonus = GetQualityBonus(machine);
                 int qualityTier = RelicBalance.GetCutterQualityTier(qualityBonus);
                 bool quantumScan = RelicAuraManager.HasQuantumScanAura();
-                if (TrySpawnConsignedRelic(blockItem, level))
+                bool isConsigned = TrySpawnConsignedRelic(blockItem, level);
+                if (!isConsigned)
                 {
-                }
-                else if (TrySpawnHeteroPart(blockDef))
-                {
-                }
-                else if (TrySpawnUniqueSpecialRelic(blockDef))
-                {
-                }
-                else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan, qualityTier))
-                {
-                    GameItem relic = ItemSpawner.Spawn(relicDef.Id);
-                    if (relic != null)
+                    TrySpawnHeteroPart(blockDef);
+                    if (TrySpawnUniqueSpecialRelic(blockDef))
                     {
-                        if (relic.IsTag(RelicItemIds.TagUseCharges))
+                    }
+                    else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan, qualityTier))
+                    {
+                        GameItem relic = ItemSpawner.Spawn(relicDef.Id);
+                        if (relic != null)
                         {
-                            int initCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(relic, quality);
-                            relic.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(initCharges), skipValidate: true);
+                            if (relic.IsTag(RelicItemIds.TagUseCharges))
+                            {
+                                int initCharges = RelicConsumableTargetHelper.GetMaxChargesForQuality(relic, quality);
+                                relic.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(initCharges), skipValidate: true);
+                            }
+                            RelicStateHelper.ApplyState(relic, relicDef, quality, 0);
+                            RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
                         }
-                        RelicStateHelper.ApplyState(relic, relicDef, quality, 0);
-                        RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
+                        RelicCollectionTracker.MarkUnlocked(relicDef.Id);
+                        ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}, leyline={leylineResonant}).");
                     }
-                    RelicCollectionTracker.MarkUnlocked(relicDef.Id);
-                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}, leyline={leylineResonant}).");
-                }
-                else
-                {
-                    GameItem junk = ItemSpawner.Spawn(PickCutEmptyJunkId());
-                    if (junk != null)
+                    else
                     {
-                        RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, junk);
+                        GameItem junk = ItemSpawner.Spawn(PickCutEmptyJunkId());
+                        if (junk != null)
+                        {
+                            RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, junk);
+                        }
+                        ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> empty block (spawned 1 junk).");
                     }
-                    ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> empty block (spawned 1 junk).");
                 }
             }
 
