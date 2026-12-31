@@ -22,6 +22,34 @@ cfg_machine_printer_power_per_24,制作机每24工作量耗电(kJ)
 cfg_trade_commission_reward_pct,收藏委托报酬倍率(%)
 cfg_auto_grant_guide_label,读档自动补发《旧时代遗物指南》
 cfg_auto_grant_guide_tip,勾选并应用后，若当前存档没有《旧时代遗物指南》（如旧存档升级），将在下次读档时自动补发一本到后屋/仓库，方便查阅与复制诊断信息。
+cfg_npc_informant_label,启用 NPC：遗迹新闻导师
+cfg_npc_informant_tip,关闭后不再触发开局一次性的遗迹新闻播报导师。
+cfg_npc_researcher_label,启用 NPC：旧时代研究家（艾琳娜）
+cfg_npc_researcher_tip,关闭后周三不再生成旧时代研究家来访。
+cfg_npc_collector_label,启用 NPC：上层区收藏家（伊芙琳）
+cfg_npc_collector_tip,关闭后周六不再生成上层区收藏家来访。
+cfg_npc_sam_label,启用 NPC：山姆·高与警官
+cfg_npc_sam_tip,关闭后周五不再生成山姆·高及其相关盘查警官。
+cfg_npc_stubborn_noble_label,启用 NPC：顽固贵族奇遇
+cfg_npc_stubborn_noble_tip,关闭后不再触发顽固贵族奇遇线来访。
+cfg_npc_consign_label,启用 NPC：代切/开窗委托客
+cfg_npc_consign_tip,关闭后不再随机生成封存块代切委托客。
+cfg_npc_scapegoat_doll_label,启用 NPC：古代替罪泥偶支线
+cfg_npc_scapegoat_doll_tip,关闭后不再触发古代替罪泥偶相关来访。
+cfg_npc_folding_box_label,启用 NPC：古代空间折叠匣支线
+cfg_npc_folding_box_tip,关闭后不再触发古代空间折叠匣相关来访。
+cfg_npc_swap_dice_label,启用 NPC：互换骰子支线（希尔薇×露比）
+cfg_npc_swap_dice_tip,关闭后不再触发互换骰子五阶段支线来访。
+cfg_npc_dealer_label,启用 NPC：遗物贩子/收货商
+cfg_npc_dealer_tip,关闭后收购灯牌不再吸引遗物贩子上门。
+cfg_npc_excavator_label,启用 NPC：遗迹挖掘工
+cfg_npc_excavator_tip,关闭后展示灯牌不再吸引遗迹挖掘工上门。
+cfg_npc_buyers_label,启用 NPC：随机遗物买家
+cfg_npc_buyers_tip,关闭后橱窗遗物不再吸引本模组随机买家。
+cfg_npc_fraud_confront_label,启用 NPC：售假追责回访
+cfg_npc_fraud_confront_tip,关闭后售出仿制品不再触发顾客事后追责回访。
+msg_leyline_compass_fake,这枚地脉罗盘是仿制品，无法引动地脉共鸣。
+msg_leyline_compass_already_resonant,该封存块已带有「地脉共鸣」，无需重复使用。
 
 # 通用提示词
 cat_tech_ice,寒星遗迹

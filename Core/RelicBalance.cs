@@ -30,6 +30,34 @@ namespace RelicArchive.Core
         private static ConfigEntry<bool> autoGrantGuideEntry;
         public static bool AutoGrantGuideOnLoad => autoGrantGuideEntry != null && autoGrantGuideEntry.Value;
 
+        private static ConfigEntry<bool> npcInformantEntry;
+        private static ConfigEntry<bool> npcResearcherEntry;
+        private static ConfigEntry<bool> npcCollectorEntry;
+        private static ConfigEntry<bool> npcSamEntry;
+        private static ConfigEntry<bool> npcStubbornNobleEntry;
+        private static ConfigEntry<bool> npcConsignEntry;
+        private static ConfigEntry<bool> npcScapegoatDollEntry;
+        private static ConfigEntry<bool> npcFoldingBoxEntry;
+        private static ConfigEntry<bool> npcSwapDiceEntry;
+        private static ConfigEntry<bool> npcDealerEntry;
+        private static ConfigEntry<bool> npcExcavatorEntry;
+        private static ConfigEntry<bool> npcBuyersEntry;
+        private static ConfigEntry<bool> npcFraudConfrontEntry;
+
+        public static bool EnableNpcInformant => npcInformantEntry == null || npcInformantEntry.Value;
+        public static bool EnableNpcResearcher => npcResearcherEntry == null || npcResearcherEntry.Value;
+        public static bool EnableNpcCollector => npcCollectorEntry == null || npcCollectorEntry.Value;
+        public static bool EnableNpcSam => npcSamEntry == null || npcSamEntry.Value;
+        public static bool EnableNpcStubbornNoble => npcStubbornNobleEntry == null || npcStubbornNobleEntry.Value;
+        public static bool EnableNpcConsign => npcConsignEntry == null || npcConsignEntry.Value;
+        public static bool EnableNpcScapegoatDoll => npcScapegoatDollEntry == null || npcScapegoatDollEntry.Value;
+        public static bool EnableNpcFoldingBox => npcFoldingBoxEntry == null || npcFoldingBoxEntry.Value;
+        public static bool EnableNpcSwapDice => npcSwapDiceEntry == null || npcSwapDiceEntry.Value;
+        public static bool EnableNpcDealer => npcDealerEntry == null || npcDealerEntry.Value;
+        public static bool EnableNpcExcavator => npcExcavatorEntry == null || npcExcavatorEntry.Value;
+        public static bool EnableNpcBuyers => npcBuyersEntry == null || npcBuyersEntry.Value;
+        public static bool EnableNpcFraudConfront => npcFraudConfrontEntry == null || npcFraudConfrontEntry.Value;
+
         public static void Define(ModManifest manifest)
         {
             if (manifest == null || string.IsNullOrEmpty(manifest.ID))
@@ -43,6 +71,30 @@ namespace RelicArchive.Core
                 "Utility",
                 () => LocUtil.Get("cfg_auto_grant_guide_label"),
                 () => LocUtil.Get("cfg_auto_grant_guide_tip"));
+
+            npcInformantEntry = DefineNpcToggle(cfg, "npc_enable_informant", "cfg_npc_informant");
+            npcResearcherEntry = DefineNpcToggle(cfg, "npc_enable_researcher", "cfg_npc_researcher");
+            npcCollectorEntry = DefineNpcToggle(cfg, "npc_enable_collector", "cfg_npc_collector");
+            npcSamEntry = DefineNpcToggle(cfg, "npc_enable_sam", "cfg_npc_sam");
+            npcStubbornNobleEntry = DefineNpcToggle(cfg, "npc_enable_stubborn_noble", "cfg_npc_stubborn_noble");
+            npcConsignEntry = DefineNpcToggle(cfg, "npc_enable_consign", "cfg_npc_consign");
+            npcScapegoatDollEntry = DefineNpcToggle(cfg, "npc_enable_scapegoat_doll", "cfg_npc_scapegoat_doll");
+            npcFoldingBoxEntry = DefineNpcToggle(cfg, "npc_enable_folding_box", "cfg_npc_folding_box");
+            npcSwapDiceEntry = DefineNpcToggle(cfg, "npc_enable_swap_dice", "cfg_npc_swap_dice");
+            npcDealerEntry = DefineNpcToggle(cfg, "npc_enable_dealer", "cfg_npc_dealer");
+            npcExcavatorEntry = DefineNpcToggle(cfg, "npc_enable_excavator", "cfg_npc_excavator");
+            npcBuyersEntry = DefineNpcToggle(cfg, "npc_enable_buyers", "cfg_npc_buyers");
+            npcFraudConfrontEntry = DefineNpcToggle(cfg, "npc_enable_fraud_confront", "cfg_npc_fraud_confront");
+        }
+
+        private static ConfigEntry<bool> DefineNpcToggle(ModConfig cfg, string key, string locPrefix)
+        {
+            return cfg.Define(
+                key,
+                true,
+                "NPCs",
+                () => LocUtil.Get(locPrefix + "_label"),
+                () => LocUtil.Get(locPrefix + "_tip"));
         }
 
         public static int GetScavengerPrice(SealedGrade grade)

@@ -57,7 +57,10 @@ namespace RelicArchive.Trade
 
                 // 售假事后追责回访不受橱窗是否有遗物或停客封杀限制
                 // 橱窗遗物买家的生成已统一交由 RelicShowcasePatches.GetDisplayCasePredictionPostfix 处理（避免一天重复刷出多名买家）
-                RelicFraudPenaltyService.TrySpawnConfrontClient(manager);
+                if (RelicBalance.EnableNpcFraudConfront)
+                {
+                    RelicFraudPenaltyService.TrySpawnConfrontClient(manager);
+                }
             }
             catch (Exception ex)
             {

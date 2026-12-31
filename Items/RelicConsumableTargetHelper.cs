@@ -360,9 +360,19 @@ namespace RelicArchive.Items
         {
             if (IsCompass(__instance) && RelicStateHelper.IsSealedBlock(targetItem))
             {
+                if (!RelicStateHelper.IsAuthentic(__instance))
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_leyline_compass_fake"));
+                    return false;
+                }
                 if (GetRemainingCharges(__instance) <= 0)
                 {
                     StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
+                    return false;
+                }
+                if (targetItem.IsTag(RelicItemIds.TagLeylineResonant))
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_leyline_compass_already_resonant"));
                     return false;
                 }
                 if (!CanUseCompassOn(__instance, targetItem))

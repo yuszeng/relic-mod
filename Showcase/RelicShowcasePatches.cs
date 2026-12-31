@@ -78,13 +78,13 @@ namespace RelicArchive.Showcase
             }
 
             bool hasBuySign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicBuySign);
-            if (hasBuySign)
+            if (hasBuySign && RelicBalance.EnableNpcDealer)
             {
                 __result.Insert(0, (RelicDealerNpc.PickDailyDealerId(), RelicDealerNpc.GetAttractionChance(), RelicItemIds.RelicBuySign));
             }
 
             bool hasSign = ShowcaseHelper.IsShowcaseContainItemById(RelicItemIds.RelicSign);
-            if (hasSign)
+            if (hasSign && RelicBalance.EnableNpcExcavator)
             {
                 __result.Insert(0, (RelicExcavatorNpc.ClientId, 60, RelicItemIds.RelicSign));
             }
@@ -98,7 +98,7 @@ namespace RelicArchive.Showcase
             }
 
             int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-            if (RelicFraudPenaltyService.IsRelicBuyersBanned(today))
+            if (!RelicBalance.EnableNpcBuyers || RelicFraudPenaltyService.IsRelicBuyersBanned(today))
             {
                 __result.Remove(RelicItemIds.TypeRelic);
             }
@@ -112,7 +112,7 @@ namespace RelicArchive.Showcase
             }
 
             int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-            if (RelicFraudPenaltyService.IsRelicBuyersBanned(today))
+            if (!RelicBalance.EnableNpcBuyers || RelicFraudPenaltyService.IsRelicBuyersBanned(today))
             {
                 __result = null;
                 return false;

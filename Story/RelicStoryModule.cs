@@ -97,14 +97,23 @@ namespace RelicArchive.Story
                 }
 
                 // 首次安装模组：每个存档来访一次的导师，在拾荒者/供应商生成之前先来播报遗迹新闻
-                RuinsNewsInformantStory.TrySpawnVisitor(manager);
+                if (RelicBalance.EnableNpcInformant)
+                {
+                    RuinsNewsInformantStory.TrySpawnVisitor(manager);
+                }
 
                 // 古代替罪泥偶与古代空间折叠匣剧情线：提到最前面，避免橱窗原件先被普通/橱窗顾客买走
                 if (WildeMinerService.IsStarterUnlocked())
                 {
                     int earlyDay = StoreStation.Instance.dayCounter;
-                    ScapegoatDollStory.TrySpawnVisitors(manager, earlyDay);
-                    FoldingBoxStory.TrySpawnVisitors(manager, earlyDay);
+                    if (RelicBalance.EnableNpcScapegoatDoll)
+                    {
+                        ScapegoatDollStory.TrySpawnVisitors(manager, earlyDay);
+                    }
+                    if (RelicBalance.EnableNpcFoldingBox)
+                    {
+                        FoldingBoxStory.TrySpawnVisitors(manager, earlyDay);
+                    }
                 }
             }
             catch (Exception ex)
@@ -132,30 +141,42 @@ namespace RelicArchive.Story
                 int dow = day % 7;
 
                 // 周三：旧时代研究家
-                if (dow == 3 && RelicSaveData.GetInt(ResearcherVisitDayKey, -1) != day)
+                if (RelicBalance.EnableNpcResearcher && dow == 3 && RelicSaveData.GetInt(ResearcherVisitDayKey, -1) != day)
                 {
                     RelicSaveData.SetInt(ResearcherVisitDayKey, day);
                     manager.TryAddClient(ResearcherStory.CreateResearcherBuyer(), noDuplicate: true);
                 }
 
                 // 周五：山姆·高 & 危机警官盘查
-                SamGaoStory.TrySpawnVisitors(manager, day, dow);
+                if (RelicBalance.EnableNpcSam)
+                {
+                    SamGaoStory.TrySpawnVisitors(manager, day, dow);
+                }
 
                 // 周六：上层区收藏家
-                if (dow == 6 && RelicSaveData.GetInt(CollectorVisitDayKey, -1) != day)
+                if (RelicBalance.EnableNpcCollector && dow == 6 && RelicSaveData.GetInt(CollectorVisitDayKey, -1) != day)
                 {
                     RelicSaveData.SetInt(CollectorVisitDayKey, day);
                     manager.TryAddClient(CollectorStory.CreateCollectorBuyer(), noDuplicate: true);
                 }
 
                 // 上城区顽固男子奇遇线
-                StubbornNobleQuest.TrySpawnVisitor(manager);
+                if (RelicBalance.EnableNpcStubbornNoble)
+                {
+                    StubbornNobleQuest.TrySpawnVisitor(manager);
+                }
 
                 // 开窗赌石 / 代切掉包委托线
-                RelicConsignStory.TrySpawnVisitor(manager, day);
+                if (RelicBalance.EnableNpcConsign)
+                {
+                    RelicConsignStory.TrySpawnVisitor(manager, day);
+                }
 
                 // 超古代互换骰子五阶段支线（希尔薇 × 露比）
-                SwapDiceStory.TrySpawnVisitors(manager, day);
+                if (RelicBalance.EnableNpcSwapDice)
+                {
+                    SwapDiceStory.TrySpawnVisitors(manager, day);
+                }
             }
             catch (Exception ex)
             {

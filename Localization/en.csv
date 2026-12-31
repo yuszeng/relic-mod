@@ -21,6 +21,34 @@ cfg_machine_printer_power_per_24,Fabricator Power per 24 Work (kJ)
 cfg_trade_commission_reward_pct,Collector Commission Reward (%)
 cfg_auto_grant_guide_label,Auto-grant Old-World Relic Guide on Load
 cfg_auto_grant_guide_tip,When enabled, if your save does not own the Old-World Relic Guide (e.g. upgraded from an older save), one will be granted to your back room/storage on the next load for reference and diagnostics export.
+cfg_npc_informant_label,Enable NPC: Ruins News Mentor
+cfg_npc_informant_tip,When disabled, the one-time opening ruins news mentor will not spawn.
+cfg_npc_researcher_label,Enable NPC: Old-World Researcher (Elena)
+cfg_npc_researcher_tip,When disabled, Elena will not visit on Wednesdays.
+cfg_npc_collector_label,Enable NPC: Upper Collector (Evelyn)
+cfg_npc_collector_tip,When disabled, Evelyn will not visit on Saturdays.
+cfg_npc_sam_label,Enable NPC: Sam Gao & Officer
+cfg_npc_sam_tip,When disabled, Sam Gao and his inspection officer will not visit on Fridays.
+cfg_npc_stubborn_noble_label,Enable NPC: Stubborn Noble Quest
+cfg_npc_stubborn_noble_tip,When disabled, the Stubborn Noble questline visitors will not spawn.
+cfg_npc_consign_label,Enable NPC: Cutting Commission Clients
+cfg_npc_consign_tip,When disabled, random sealed-block cutting commission clients will not spawn.
+cfg_npc_scapegoat_doll_label,Enable NPC: Scapegoat Doll Quest
+cfg_npc_scapegoat_doll_tip,When disabled, Ancient Scapegoat Doll questline visitors will not spawn.
+cfg_npc_folding_box_label,Enable NPC: Folding Box Quest
+cfg_npc_folding_box_tip,When disabled, Ancient Folding Box questline visitors will not spawn.
+cfg_npc_swap_dice_label,Enable NPC: Swap Dice Quest (Sylvie & Ruby)
+cfg_npc_swap_dice_tip,When disabled, the Swap Dice questline visitors will not spawn.
+cfg_npc_dealer_label,Enable NPC: Relic Dealer
+cfg_npc_dealer_tip,When disabled, the Relic Buy Sign will no longer attract relic dealers.
+cfg_npc_excavator_label,Enable NPC: Relic Excavator
+cfg_npc_excavator_tip,When disabled, the Relic Sign will no longer attract excavators.
+cfg_npc_buyers_label,Enable NPC: Random Relic Buyers
+cfg_npc_buyers_tip,When disabled, showcase relics will no longer attract random mod buyers.
+cfg_npc_fraud_confront_label,Enable NPC: Fraud Confrontation
+cfg_npc_fraud_confront_tip,When disabled, selling counterfeits will not trigger return confrontation visits.
+msg_leyline_compass_fake,This Leyline Compass is a counterfeit and cannot trigger resonance.
+msg_leyline_compass_already_resonant,This sealed block already has Leyline Resonance.
 
 cat_tech_ice,Froststar Ruins
 cat_history_earth,Leyline Ruins

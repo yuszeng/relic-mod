@@ -262,6 +262,14 @@ namespace RelicArchive.Items
                 || def.Id == RelicItemIds.EarthSpiritDew)
             {
                 RelicConsumableTargetHelper.InitCharges(item, RelicConsumableTargetHelper.DefaultCharges);
+                if (def.Id == RelicItemIds.EarthLeylineCompass)
+                {
+                    item.maySelectSlotItemFunc = (curItem, _, __) => GeneralHelper.IsItemOwned(curItem);
+                    item.canSelectSlotItemFunc = (curItem, _, __) =>
+                        GeneralHelper.IsItemOwned(curItem)
+                        && RelicStateHelper.IsAuthentic(curItem)
+                        && RelicConsumableTargetHelper.GetRemainingCharges(curItem) > 0;
+                }
             }
             else if (def.Id == RelicItemIds.IceBatteryJuice)
             {

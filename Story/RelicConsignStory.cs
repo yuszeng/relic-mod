@@ -121,6 +121,7 @@ namespace RelicArchive.Story
             RelicSaveData.SetBool(IsUpperKey, isUpper);
             RelicSaveData.SetString(SpriteNameKey, spriteName);
             StoreClient client = CreateShell(OfferClientId, name, isUpper, spriteName);
+            client.dismissable = true;
 
             int day = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
             RelicDefinition targetDef = RollConsignTarget(day);
