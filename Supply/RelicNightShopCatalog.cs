@@ -185,6 +185,17 @@ namespace RelicArchive.Supply
             });
             Register(new NightShopEntry
             {
+                Id = "machine_leyline_infuser",
+                ItemId = RelicItemIds.LeylineInfuserMachine,
+                Category = NightShopCategory.Tools,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 100,
+                Weight = 10,
+                IsUnlocked = RelicQuestState.IsLeylineInfuserUnlocked,
+            });
+            Register(new NightShopEntry
+            {
                 Id = "tool_relic_guide",
                 ItemId = RelicItemIds.RelicGuide,
                 Category = NightShopCategory.Tools,

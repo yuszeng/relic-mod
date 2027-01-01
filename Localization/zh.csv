@@ -579,6 +579,7 @@ informant_news_1,刚收到一条地下黑市都在传的大新闻，顺路过来
 informant_news_2,勘探队最近在地下深处同时发现了两处大型旧时代遗迹——封存着高科技造物的「寒星遗迹」，还有埋藏着古老王朝秘宝的「地脉遗迹」。
 informant_news_3,消息已经传开了，往后拾荒客和遗物挖掘师都会频繁带回大量封存冰块和封存土块，店里少不了这门生意。
 informant_news_4,要是想把里面的遗物完好开出来，记得去王尔德的人脉面板解锁「遗物起步套组」，拿到第一台「遗物切开机」和「封块霓虹灯牌」就能正式开张了。
+informant_news_4_owned,我看你店里已经备着切开机和起步家伙了，正好趁这波热潮大干一场——顺手把「封块霓虹灯牌」也摆出来，挖掘师自然会找上门。
 event_relic_auction_news,上层区古董拍卖会
 event_relic_auction_display,古董拍卖热潮
 event_relic_auction_desc,上层区私人收藏界正在举办年度古董拍卖会，各类旧时代遗物市场行情显著走高。
@@ -1022,10 +1023,11 @@ guide_relic_p5_t3,三档通用买家全品级遗物通收（含压块）。橱�
 guide_relic_p5_t4,剧情专收买家与售假追责
 guide_relic_p5_t5,· 艾琳娜（研究家）：专收寒星遗迹（冰系）遗物；伊芙琳（收藏家）：专收地脉遗迹（土系）遗物。两人均 75% 携带鉴定仪，推进各自委托（Stage 0→3）可逐步提升收购预算。\n· 售假追责：携带鉴定仪的买家会当场识破假货与假标签；老实标「仿制」出售 0% 追责，仅贴虚高假标签卖给未带鉴定仪的买家时事后有概率上门追责（下层 12% / 上层 18%，每做旧 1 晚 -1%，质量模组每 +25% 降 3% 上限 -12%，保底 5%）。\n· 应对方式：选择赔付 40% 售出价可息事宁人（不扣声望）；强硬赶走则会 -8 声望并有 30% 概率引发短期假货风波（不会封杀停客）。
 guide_relic_p6_t1,特殊古代装置与功能遗物
-guide_relic_p6_t2,三台特殊古代装置速查
-guide_relic_p6_t3,· 古代充能炉：高阶冰块出产，免电，放入完美高能量核心或永恒之火每晚群充电池，可喂真品古代合金锭升级。\n· 古代地脉熔炉：高阶土块出产，免电，放入完美永恒之火或高能量核心每晚高速熔炼矿石与废金属。\n· 古代地脉重铸仪：伊芙琳追加线解锁，免电，常驻重铸台核心并消耗聚灵晶露，将 3 件同档次满耐久真品重铸为高一档真品（品质取 3 件原料中位数，3 传世换不同传世并附带满 10 晚做旧；完美核心 35% 概率省晶露）。
+guide_relic_p6_t2,四台特殊古代装置速查
+guide_relic_p6_t3,· 古代充能炉：高阶冰块出产，免电，放入完美高能量核心或永恒之火每晚群充电池，可喂真品古代合金锭升级。\n· 古代地脉熔炉：高阶土块出产，免电，放入完美永恒之火或高能量核心每晚高速熔炼矿石与废金属。\n· 古代地脉重铸仪：伊芙琳追加线解锁，免电，常驻重铸台核心并消耗聚灵晶露，将 3 件同档次满耐久真品重铸为高一档真品（品质取 3 件原料中位数，3 传世换不同传世并附带满 10 晚做旧；完美核心 35% 概率省晶露）。\n· 寒星古代水培机：高阶冰块出产，1.5倍速度与性能/品质倍率，兼容全部原版种子与水培模组。
 guide_relic_p6_t4,常用功能遗物速查
-guide_relic_p6_t5,· 地脉罗盘：为封存块赋予地脉共鸣，切开不出空且提高珍稀/传世概率。\n· 幻光魔膏：为待售遗物提供估价加成。\n· 低温催化剂：对液体除杂提纯。\n· 基因催长针：诱导活体鼠产生变异。\n· 地脉火药：压弹机高价弹药原料。\n· 光谱鉴定仪：手持开启时显示已拥有遗物的真实品质与真伪。
+guide_relic_p6_t5,· 地脉罗盘：为封存块赋予地脉共鸣，切开不出空且提高珍稀/传世概率。\n· 幻光魔膏：为待售遗物提供估价加成。\n· 低温催化剂：对液体除杂提纯。\n· 基因催长针：诱导活体鼠产生变异。\n· 古代基因复苏液：拖至真品种子胶囊，唤醒为 1 颗「古代复苏营养果种子」（无不育，固定产超大营养果，一次性）。\n· 古代高级滤水器：兼容原版过滤槽，对齐原版可恢复滤水器 1.5 倍（耐久 600、每晚恢复 +75）。\n· 地脉火药：压弹机高价弹药原料。
+
 enc_cover_title,遗物收藏图鉴
 enc_cover_subtitle,寒星遗迹 × 地脉遗迹 · 全遗物档案
 enc_p2_header,寒星遗迹遗物（一）
@@ -1455,8 +1457,8 @@ broker_clue_earth_bust_3,"表土颜色深浅不一，像是后期掺泥回封的
 broker_clue_earth_bust_4,"指尖一捻就掉渣，敲上去隐约有点中空。"
 ui_broker_showcase_title,{0} · {1}
 item_relic_ice_seed_capsule_name,古代温室种子胶囊
-item_relic_ice_seed_capsule_desc,封装着失活耐冻作物种子的极寒农业密封管，当年曾成箱分发给每座穹顶温室。
-item_relic_ice_seed_capsule_flavor,管内的种子早已在千年深冻中彻底失活，只留下防伪编号还清晰如新。
+item_relic_ice_seed_capsule_desc,封装着深度休眠耐冻作物种子的极寒农业密封管，似乎能用旧时代基因复苏液唤醒。
+item_relic_ice_seed_capsule_flavor,管内的种子在千年深冻中进入了深度休眠，封口防伪编号仍清晰如新——也许还有复苏的希望。
 item_relic_ice_dream_recorder_name,古代梦境录播仪
 item_relic_ice_dream_recorder_desc,接入脑机接口后可将整晚梦境录制成光碟反复回放的旧时代家用娱乐终端。
 item_relic_ice_dream_recorder_flavor,在室外常年暴雪的年代，人们宁可反复回看虚拟夏日的旧梦，也不愿推开窗。
@@ -1490,7 +1492,7 @@ enc_broker_header,地下赌石秘藏
 enc_broker_subtitle,仅于地下切石掮客（9808）高阶暗标局现世的稀世孤品（不可仿制）
 enc_broker_locked_desc,尚未在地下切石掮客（9808）高阶暗标局开出此孤品。\n预约高阶暗标场并在第二刀开出天糊即可解锁此条目。
 enc_relic_ice_seed_capsule_title,古代温室种子胶囊　[凡品]
-enc_relic_ice_seed_capsule_desc,功能：纯收藏遗物，无特殊加成。\n介绍：封装着失活耐冻作物种子的极寒农业密封管。
+enc_relic_ice_seed_capsule_desc,功能：基础收藏遗物；可被真品「古代基因复苏液」唤醒为「古代复苏营养果种子」。\n介绍：封装着深度休眠耐冻作物种子的极寒农业密封管。
 enc_relic_ice_dream_recorder_title,古代梦境录播仪　[精良]
 enc_relic_ice_dream_recorder_desc,功能：纯收藏遗物，无特殊加成。\n介绍：接入脑机可将整晚梦境录成光碟回放的旧时代家用终端。
 enc_relic_ice_upload_circlet_title,古代意识上传头环　[珍稀]
@@ -1518,7 +1520,7 @@ item_relic_earth_dynasty_pedestal_desc,地脉王朝遗留的青铜机座，左�
 item_relic_earth_dynasty_pedestal_flavor,“史官记着，工匠当年对着一块天外落下的冷铁翻了模，说总有一天，另一半会自己找回来。”
 item_relic_hetero_recharger_machine_name,异构复能机
 item_relic_hydroponic_machine_name,寒星古代水培机
-item_relic_hydroponic_machine_desc,来自寒星遗迹的高效水培舱。兼容所有原版种子、水培模组与水肥机制，基础生长速度（12）、基础耗电（12）、性能/品质倍率（3/3）均为原版水培机的 1.5 倍。
+item_relic_hydroponic_machine_desc,寒星遗迹出产的高效水培设备，用于种植各类作物。兼容所有原版种子、模组与水肥机制。
 item_relic_hydroponic_machine_flavor,“冰青色的光晕下，种子似乎忘记了自己曾被封存过几个纪元。”
 mech_note_hydroponic_title,寒星古代水培机说明
 mech_note_hydroponic_diff,寒星遗迹规格（原版 1.5 倍）：基础速度 12｜基础耗电 12｜性能/品质倍率 3/3
@@ -1586,7 +1588,7 @@ enc_relic_nirvana_thunder_core_title,涅槃雷火核　[复合核心]
 enc_relic_nirvana_thunder_core_desc,合成：特斯拉电管 + 微弱凤焰。无品质 3 点能量池，驱动异构复能机将真品消耗遗物直接回满；留在通电机器内过夜每晚耗电 50 回 +1 点。
 guide_relic_p8_t1,双文明拼接与异构复能机
 guide_relic_p8_t2,玩家自切 2-4 阶封存块（代切委托不触发）有概率切出双文明部件（3%/8%/18%，各系有隐藏保底与补齐优先，全档唯一但误卖后可重出）：\n· 寒星半截耦合舱 + 古王朝铭文座 → 拖拽合成「异构复能机」\n· 过载特斯拉电管 + 微弱凤焰 → 拖拽合成「涅槃雷火核」（初始满能）
-guide_relic_p8_t3,异构复能机与消耗品空壳机制：\n· 可复能消耗遗物用完最后一次后保留 0 次暗淡空壳（估值折算 12%），委托与研究线仅验收满次真品。转基因果实、神经超频粉、基因催长针用完即销毁，不进入空壳与复能流程。\n· 涅槃雷火核固定无品质、上限 3 点能量，点击脉冲直接将未满次真品回满（不支持仿制品）：\n  - 精良（火药/晶砂）：消耗 2 点\n  - 珍稀与古代聚灵晶露：消耗 3 点\n· 能量未满（0-2/3）时留在通电复能机内过夜可回复 +1 点（每晚耗电 50，不支持模组槽；满载 3/3 待机不耗电，断电或取出暂停并保留进度）。
+guide_relic_p8_t3,异构复能机与消耗品空壳机制：\n· 可复能消耗遗物用完最后一次后保留 0 次暗淡空壳（估值折算 12%），委托与研究线仅验收满次真品。转基因果实、神经超频粉、基因催长针、古代基因复苏液、古代高级滤水器用完即销毁，不进入空壳与复能流程。\n· 涅槃雷火核固定无品质、上限 3 点能量，点击脉冲直接将未满次真品回满（不支持仿制品）：\n  - 精良（火药/晶砂）：消耗 2 点\n  - 珍稀与古代聚灵晶露：消耗 3 点\n· 能量未满（0-2/3）时留在通电复能机内过夜可回复 +1 点（每晚耗电 50，不支持模组槽；满载 3/3 待机不耗电，断电或取出暂停并保留进度）。
 msg_retired_battery_refund,已下线的电池封装机、冷核注能液与原型图已回收补偿（{0} 件，共 {1} 信用点），请查看柜台上的作者留言纸条。
 note_retired_battery_author_name,作者的致歉与补偿留言
 note_retired_battery_author_body,店主你好：\n\n本次更新移除了「古代电池封装机」、「古代冷核注能液」以及「古代电池原型图」。\n为了不影响你的旧存档，相关物品已自动回收（共 {1} 件）{2}，并向你发放了 {0} 信用点作为补偿；如果机器里原本还放着电池或模组，也都已经安全退回到台面/仓库。\n\n这张纸条看完可以随手处理掉，祝游玩愉快！
@@ -1635,3 +1637,52 @@ workshop_cat_consumables,耗材
 workshop_cat_rare,周一稀有
 workshop_event_special_stock_title,周一稀有特供
 workshop_event_special_stock_desc,玛琪翻出了压箱底的珍稀遗物与高阶封存块，仅限周一夜间上架。
+item_relic_ice_seed_reviver_name,古代基因复苏液
+item_relic_ice_seed_reviver_desc,寒星穹顶温室配发的冻干基因唤醒安瓿。将真品拖至已拥有的真品「古代温室种子胶囊」上使用，可唤醒出 1 颗「古代复苏营养果种子」（一次性消耗，用完即销毁）。
+item_relic_ice_seed_reviver_flavor,摇晃安瓿时能看见微弱的冰青色星尘，仿佛沉睡的生机正在等待一声轻唤。
+tt_relic_seed_reviver,用法：拖至真品「古代温室种子胶囊」变成 1 颗古代复苏营养果种子（一次性，不可复能）
+enc_relic_ice_seed_reviver_title,古代基因复苏液　[精良]
+enc_relic_ice_seed_reviver_desc,功能：一次性消耗品；拖至真品「古代温室种子胶囊」上可唤醒 1 颗「古代复苏营养果种子」。\n介绍：寒星穹顶温室配发的冻干基因唤醒安瓿。
+item_relic_ancient_nutrifruit_seed_name,古代复苏营养果种子
+item_relic_ancient_nutrifruit_seed_desc,可种植于水培机中，培育高营养的寒星块茎作物，收获后可留种续种。
+item_relic_ancient_nutrifruit_seed_flavor,旧时代穹顶温室的改良种袋，封口处仍印着寒星农业标识。
+msg_seed_reviver_success,基因复苏成功！种子胶囊已唤醒为「古代复苏营养果种子」。
+msg_seed_reviver_fake,这是仿制的复苏液，没有任何反应！
+msg_seed_reviver_target_fake,这个种子胶囊是仿制品，里面根本没有活体胚芽！
+item_relic_ice_bio_filter_name,古代高级滤水器
+item_relic_ice_bio_filter_desc,在每天开始时将恢复75点耐久度。
+item_relic_ice_bio_filter_flavor,寒星遗迹出产的优质滤水器。能够高效地进行自我清洁。
+tt_relic_ice_bio_filter,在每天开始时将恢复75点耐久度。（仿品无效）
+enc_relic_ice_bio_filter_title,古代高级滤水器　[珍稀]
+enc_relic_ice_bio_filter_desc,功能：兼容原版过滤槽，对齐原版可恢复高级滤水器 1.5 倍（耐久 450/600/900，每天开始时恢复 75 点耐久度，仿品无效）。\n介绍：寒星遗迹出产的优质滤水器。能够高效地进行自我清洁。
+msg_ice_bio_filter_exhausted,古代高级滤水器已耗尽并解体。
+enc_relic_hydroponic_machine_title,寒星古代水培机　[特殊装置]
+enc_relic_hydroponic_machine_desc,功能：高阶寒星冰块有概率切出（掉落后遗物工坊 25% 刷新复购）；兼容全部原版种子、水培模组与水肥机制，基础生长速度（12）、耗电（12）、性能/品质倍率（3/3）均为原版的 1.5 倍。\n介绍：来自寒星遗迹的高效水培舱。
+item_relic_ancient_nutrifruit_name,古代复苏营养果
+item_relic_ancient_nutrifruit_s_name,小号古代复苏营养果
+item_relic_ancient_nutrifruit_l_name,大号古代复苏营养果
+item_relic_ancient_nutrifruit_xl_name,超大古代复苏营养果
+item_relic_ancient_nutrifruit_desc,寒星遗迹培育的高营养块茎作物，果肉紧实耐储。
+item_relic_ancient_nutrifruit_flavor,表皮泛着微凉的青灰光泽，是旧时代穹顶温室的常备主粮。
+scenario_relic_restorer_title,遗物切石师
+scenario_relic_restorer_tag,进阶开局
+scenario_relic_restorer_desc,在导师找到你之前，你曾在旧时代遗迹边缘打过几年下手，靠切开封存块和倒腾残片勉强糊口。如今接手店铺，你仍保留着那台便携切开机、备用电池和几块浅层封存块。
+scenario_relic_restorer_gear_1,《旧时代遗物指南》
+scenario_relic_restorer_gear_2,额外设备（遗物切开机、电池、封块灯牌）
+scenario_relic_restorer_gear_3,初始拥有一批一阶段封存块
+scenario_relic_restorer_gear_4,初始资金更少
+perk_relic_ancient_favored_name,古代眷顾者
+perk_relic_ancient_favored_desc,切开封存块时，空块概率减半，且高一档遗物的产出概率提升。
+perk_relic_obsession_name,古物执念
+perk_relic_obsession_desc,你不舍得轻易割爱——出售遗物时的成交价降低 10%。
+perk_relic_steady_hands_name,轻手巧匠
+perk_relic_steady_hands_desc,切开封存块时的切损率降低 5%（最低 0%）。
+perk_relic_clumsy_cutter_name,冒失切工
+perk_relic_clumsy_cutter_desc,切开封存块时的切损率提高 10%。
+feat_relic_obsession_penalty,古物执念
+dlg_mentor_relic_1,你把以前在遗迹边缘干活的那套切石家伙也带来啦？挺好，至少省了一笔置办机器的钱。
+dlg_mentor_relic_2,电池我已经帮你塞进切开机里了，手头那几块浅层封存块刚好够你开张试手。
+dlg_mentor_relic_3,不过别光顾着埋头切石头——店里的日常买卖和收货门道，还是得先记住。这两份笔记你收好。
+dlg_mentor_relic_4,切出来的遗物别急着贱卖，摆橱窗里多吸引点识货的买家。祝你好运，孩子。
+dlg_mentor_relic_player,谢了，师傅。我会照顾好这家店的。
+workshop_monday_rare_banner,★ 今日周一稀有特供：更容易刷出珍稀/更高稀有度遗物与高阶封存块（价格 +25%）

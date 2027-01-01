@@ -136,8 +136,17 @@ namespace RelicArchive.Machines
                 return list;
             }
 
+            string plantId = HydroponicHelper.GetPlantId(seed);
             string harvestItemId = HydroponicHelper.GetHarvestItemId(seed);
-            Sprite sprite = RenderHandler.TryLoadFromAtlas(VanillaAtlas, harvestItemId + "_p");
+            Sprite sprite = null;
+            if (plantId == RelicItemIds.AncientNutrifruitSeed && ModContext.TryGetModSprite("relic_ancient_nutrifruit_p", out Sprite modPlantSprite))
+            {
+                sprite = modPlantSprite;
+            }
+            if (sprite == null)
+            {
+                sprite = RenderHandler.TryLoadFromAtlas(VanillaAtlas, harvestItemId + "_p");
+            }
             if (HydroponicHelper.IsPerennial(seed) && HydroponicHelper.IsRipening(seed))
             {
                 Sprite ripeningSprite = RenderHandler.TryLoadFromAtlas(VanillaAtlas, harvestItemId + "_p2");

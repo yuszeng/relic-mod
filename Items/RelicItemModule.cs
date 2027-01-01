@@ -42,6 +42,8 @@ namespace RelicArchive.Items
             directory.Add(RelicItemIds.CompactedElecComp, RelicCompactorHelper.CreateCompactedElecComp);
             directory.Add(RelicItemIds.CompactedMetalPart, RelicCompactorHelper.CreateCompactedMetalPart);
             directory.Add(RelicItemIds.ProgrammableRelicChip, RelicProgrammableChipHelper.Create);
+            directory.Add(RelicItemIds.AncientNutrifruitSeed, RelicAncientSeedHelper.CreateSeed);
+            directory.Add(RelicItemIds.AncientNutrifruit, RelicAncientSeedHelper.CreateFruit);
             directory.Add(RelicItemIds.IceBatteryJuice, CreateRetiredIceBatteryJuiceStub);
             directory.Add(RelicItemIds.IceBatteryBlueprint, CreateRetiredIceBatteryBlueprintStub);
             HeteroRelicSystem.RegisterItems(directory);
@@ -92,6 +94,7 @@ namespace RelicArchive.Items
                 RelicRepairHelper.InstallPatches(harmony);
                 RelicCompactorHelper.InstallPatches(harmony);
                 RelicConsumableTargetHelper.InstallPatches(harmony);
+                RelicBioFilterHelper.InstallPatches(harmony);
                 RelicAmmoPressHelper.InstallPatches(harmony);
                 RelicHusbandryHelper.InstallPatches(harmony);
                 RelicEncyclopediaService.InstallPatches(harmony);
@@ -136,6 +139,7 @@ namespace RelicArchive.Items
                     NormalizeSavedModSprite(item);
                     NormalizeLegacySingleUseConsumable(item);
                     RelicStateHelper.NormalizeSavedRelic(item);
+                    RelicBioFilterHelper.NormalizeSavedFilter(item);
                     RelicHusbandryHelper.SyncLoadedMutantRat(item);
                     RelicCompactorHelper.NormalizeSavedPack(item);
                     if (HeteroRelicSystem.IsNirvanaCore(item))
@@ -153,6 +157,7 @@ namespace RelicArchive.Items
                     NormalizeSavedModSprite(item);
                     NormalizeLegacySingleUseConsumable(item);
                     RelicStateHelper.NormalizeSavedRelic(item);
+                    RelicBioFilterHelper.NormalizeSavedFilter(item);
                     RelicHusbandryHelper.SyncLoadedMutantRat(item);
                     RelicCompactorHelper.NormalizeSavedPack(item);
                     if (HeteroRelicSystem.IsNirvanaCore(item))
@@ -163,6 +168,10 @@ namespace RelicArchive.Items
                 }
             }
             CleanupRetiredBatteryItems();
+            if (RelicSaveData.GetBool(AncientHydroponicMachine.DroppedSaveKey, false))
+            {
+                RelicCollectionTracker.MarkUnlocked(RelicItemIds.HydroponicMachine);
+            }
         }
 
         private static void CleanupRetiredBatteryItems()
@@ -462,6 +471,7 @@ namespace RelicArchive.Items
         public void OnGameReady()
         {
             RelicStateHelper.RegisterLabelerConditions();
+            RelicAncientSeedHelper.RegisterPlantDefinition();
         }
 
         private static GameItem CreateSealedBlock(SealedBlockDefinition def)
@@ -547,6 +557,11 @@ namespace RelicArchive.Items
             else if (def.Id == RelicItemIds.EarthLeylineGunpowder)
             {
                 RelicConsumableTargetHelper.InitCharges(item, RelicAmmoPressHelper.MaxCharges);
+            }
+            else if (def.Id == RelicItemIds.IceBioFilter)
+            {
+                RelicBioFilterHelper.ConfigureFilterItem(item);
+                item.SyncModifiedState();
             }
 
             return item;
@@ -849,6 +864,14 @@ namespace RelicArchive.Items
                 else if (relic.Id == RelicItemIds.IceGrowthSyringe)
                 {
                     builder.AddLine(LocUtil.Get("tt_relic_growth_syringe"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceSeedReviver)
+                {
+                    builder.AddLine(LocUtil.Get("tt_relic_seed_reviver"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
+                }
+                else if (relic.Id == RelicItemIds.IceBioFilter)
+                {
+                    // 描述与自清洁说明已由 item_relic_ice_bio_filter_desc 提供，避免与 tt_relic_ice_bio_filter 重复
                 }
                 else if (relic.Id == RelicItemIds.IceQuantumDataCore)
                 {

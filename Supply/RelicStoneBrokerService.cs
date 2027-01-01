@@ -1782,7 +1782,7 @@ namespace RelicArchive.Supply
         private static RewardSpec MakeAuxFunctionalSpec(System.Random rng, RelicCategory faction, RelicQuality quality)
         {
             string[] ids = faction == RelicCategory.TechIce
-                ? new[] { RelicItemIds.IceEnergyCell, RelicItemIds.IceGrowthSyringe }
+                ? new[] { RelicItemIds.IceEnergyCell, RelicItemIds.IceGrowthSyringe, RelicItemIds.IceSeedReviver }
                 : new[] { RelicItemIds.EarthSpiritDew, RelicItemIds.EarthAgingSand, RelicItemIds.EarthLeylineGunpowder };
             string id = ids[rng.Next(ids.Length)];
             return new RewardSpec
@@ -1797,7 +1797,7 @@ namespace RelicArchive.Supply
         private static RewardSpec MakeTopFunctionalSpec(System.Random rng, RelicCategory faction)
         {
             string[] ids = faction == RelicCategory.TechIce
-                ? new[] { RelicItemIds.IceHighEnergyCore, RelicItemIds.IceEnergyCell, RelicItemIds.IceCryoCatalyst }
+                ? new[] { RelicItemIds.IceHighEnergyCore, RelicItemIds.IceEnergyCell, RelicItemIds.IceCryoCatalyst, RelicItemIds.IceBioFilter }
                 : new[] { RelicItemIds.EarthEternalFire, RelicItemIds.EarthInfusionConduit, RelicItemIds.EarthLeylineCompass };
             string id = ids[rng.Next(ids.Length)];
             return new RewardSpec

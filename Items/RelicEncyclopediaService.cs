@@ -73,6 +73,7 @@ namespace RelicArchive.Items
             RelicItemIds.ChargerMachine,
             RelicItemIds.FurnaceMachine,
             RelicItemIds.LeylineInfuserMachine,
+            RelicItemIds.HydroponicMachine,
             RelicItemIds.AncientFoldingBox,
             RelicItemIds.AncientScapegoatDoll,
             RelicItemIds.AncientSoulDice,
@@ -702,6 +703,7 @@ namespace RelicArchive.Items
                 RelicItemIds.ChargerMachine,
                 RelicItemIds.FurnaceMachine,
                 RelicItemIds.LeylineInfuserMachine,
+                RelicItemIds.HydroponicMachine,
             };
 
             const int perPage = 2;
@@ -984,6 +986,7 @@ namespace RelicArchive.Items
                 || spriteId == RelicItemIds.ChargerMachine
                 || spriteId == RelicItemIds.FurnaceMachine
                 || spriteId == RelicItemIds.LeylineInfuserMachine
+                || spriteId == RelicItemIds.HydroponicMachine
                 || spriteId == RelicItemIds.AncientFoldingBox
                 || spriteId == RelicItemIds.AncientScapegoatDoll
                 || spriteId == RelicItemIds.AncientSoulDice;

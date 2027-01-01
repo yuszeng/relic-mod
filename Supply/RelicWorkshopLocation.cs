@@ -372,6 +372,28 @@ namespace RelicArchive.Supply
             }.Every(AfterhourWeekday.Monday)
              .AddEffect(() => LocHelper.GetLocalizedMechanic("mech_afterhour_effect_rare_stock"), null, 0f, AfterhourEffectPolarity.Good)
              .AddEffect(() => LocHelper.GetLocalizedMechanic("mech_afterhour_effect_prices_higher", 25f), "workshop_sell_price", 25f, AfterhourEffectPolarity.Bad));
+
+            EnsureMondayEventActive();
+        }
+
+        public static void EnsureMondayEventActive()
+        {
+            try
+            {
+                if (PlayerStore.Instance == null || !RelicWorkshopStory.IsWorkshopUnlocked())
+                {
+                    return;
+                }
+                if (RelicNightShopCatalog.IsMondaySpecialDay(StoreStation.GetDayCounter())
+                    && !AfterhourEvents.IsActive(SpecialStockEventId))
+                {
+                    AfterhourEvents.Start(SpecialStockEventId);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicWorkshopLocation EnsureMondayEventActive failed: " + ex);
+            }
         }
 
         public static void Unregister()

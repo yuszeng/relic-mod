@@ -75,6 +75,7 @@ namespace RelicArchive.Story
             tail.SetEndAction(delegate
             {
                 UnlockWorkshop();
+                RelicArchive.Supply.RelicWorkshopLocation.EnsureMondayEventActive();
                 ReputationUIManager.Instance?.Notify(LocUtil.Get("workshop_unlocked_notify", "已解锁夜间地点：遗物工坊（周一至周四晚开放）"));
                 DialogUIManager.Instance?.CurrentClientLeave();
             });

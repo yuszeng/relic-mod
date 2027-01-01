@@ -68,7 +68,9 @@ namespace RelicArchive.Items
         {
             return id == RelicItemIds.IceFrozenFruit
                 || id == RelicItemIds.IceNeuralOverclockPowder
-                || id == RelicItemIds.IceGrowthSyringe;
+                || id == RelicItemIds.IceGrowthSyringe
+                || id == RelicItemIds.IceSeedReviver
+                || id == RelicItemIds.IceBioFilter;
         }
 
         public static int GetMaxChargesForQuality(GameItem item, RelicQuality quality)
@@ -189,7 +191,19 @@ namespace RelicArchive.Items
         private static bool IsOintment(GameItem item) => item != null && item.identifier == RelicItemIds.EarthIllusionOintment;
         private static bool IsCryoCatalyst(GameItem item) => item != null && item.identifier == RelicItemIds.IceCryoCatalyst;
         private static bool IsGrowthSyringe(GameItem item) => item != null && item.identifier == RelicItemIds.IceGrowthSyringe;
+        private static bool IsSeedReviver(GameItem item) => item != null && item.identifier == RelicItemIds.IceSeedReviver;
+        private static bool IsSeedCapsule(GameItem item) => item != null && item.identifier == RelicItemIds.IceSeedCapsule;
         private static bool IsAgingSand(GameItem item) => item != null && item.identifier == RelicItemIds.EarthAgingSand;
+
+        private static bool CanUseSeedReviverOn(GameItem reviver, GameItem target)
+        {
+            return IsSeedReviver(reviver)
+                && GeneralHelper.IsItemOwned(reviver)
+                && RelicStateHelper.IsAuthentic(reviver)
+                && IsSeedCapsule(target)
+                && GeneralHelper.IsItemOwned(target)
+                && RelicStateHelper.IsAuthentic(target);
+        }
 
         private static bool CanUseAgingSandOn(GameItem sand, GameItem target)
         {
@@ -277,6 +291,10 @@ namespace RelicArchive.Items
             {
                 __result = true;
             }
+            else if (IsSeedReviver(__instance) && IsSeedCapsule(targetItem))
+            {
+                __result = true;
+            }
             else if (IsAgingSand(__instance) && RelicStateHelper.IsRelic(targetItem) && !targetItem.IsTag(RelicItemIds.TagUseCharges))
             {
                 __result = true;
@@ -303,6 +321,10 @@ namespace RelicArchive.Items
             else if (IsGrowthSyringe(__instance) && targetItem != null && targetItem.IsTag("ANIMAL_ITEM_TAG"))
             {
                 __result = CanUseGrowthSyringeOn(__instance, targetItem);
+            }
+            else if (IsSeedReviver(__instance) && IsSeedCapsule(targetItem))
+            {
+                __result = CanUseSeedReviverOn(__instance, targetItem);
             }
             else if (IsAgingSand(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem) && !targetItem.IsTag(RelicItemIds.TagUseCharges))
             {
@@ -430,6 +452,71 @@ namespace RelicArchive.Items
                 __instance.parentInventory?.Expel(__instance);
                 __instance.Destroy();
                 RelicHusbandryHelper.InjectGrowthSyringe(targetItem, syringeQuality);
+                return false;
+            }
+
+            if (IsSeedReviver(__instance) && IsSeedCapsule(targetItem))
+            {
+                if (!RelicStateHelper.IsAuthentic(__instance))
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_seed_reviver_fake"));
+                    return false;
+                }
+                if (!RelicStateHelper.IsAuthentic(targetItem))
+                {
+                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_seed_reviver_target_fake"));
+                    return false;
+                }
+                if (!CanUseSeedReviverOn(__instance, targetItem))
+                {
+                    return false;
+                }
+
+                RelicQuality reviverQuality = RelicStateHelper.GetQuality(__instance);
+                GameInventory targetInv = targetItem.parentInventory;
+                int originX = targetItem.modifiedShape != null ? targetItem.modifiedShape.minX : -1;
+                int originY = targetItem.modifiedShape != null ? targetItem.modifiedShape.minY : -1;
+
+                __instance.parentInventory?.Expel(__instance);
+                __instance.Destroy();
+                targetInv?.Expel(targetItem);
+                targetItem.Destroy();
+
+                GameItem seed = RelicAncientSeedHelper.CreateSeedForReviverQuality(reviverQuality);
+                if (seed != null)
+                {
+                    GeneralHelper.SetItemOwned(seed, true);
+                    bool placed = false;
+                    if (targetInv is GameGridInventory targetGrid && originX >= 0 && originY >= 0)
+                    {
+                        GridShape exactShape = new GridShapeBuilder(1, 1)
+                            .SetDataFill(1, 1, 1)
+                            .SetPosition(originX, originY)
+                            .Build();
+                        if (targetGrid.CheckShapePlacement(seed, exactShape, new System.Collections.Generic.List<GameItem>()))
+                        {
+                            SlotMarker exactSlot = new SlotMarker
+                            {
+                                item = seed,
+                                inventory = targetGrid,
+                                itemGridShape = exactShape,
+                                numTransfer = 1
+                            };
+                            placed = exactSlot.TryAcceptOnce(1) > 0;
+                        }
+                    }
+                    if (!placed && targetInv != null)
+                    {
+                        placed = GraphUtils.TryAcceptAll(targetInv, seed) > 0;
+                    }
+                    if (!placed)
+                    {
+                        GraphUtils.EmporiumTryAdd(seed);
+                    }
+                }
+
+                AudioManager.Instance?.Play3("repair");
+                StoreUIManager.Instance?.Notify(LocUtil.Get("msg_seed_reviver_success"));
                 return false;
             }
 

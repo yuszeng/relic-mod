@@ -608,6 +608,7 @@ informant_news_1,"Big news is spreading fast in the underground—thought I'd sw
 informant_news_2,Prospectors just uncovered two massive old-world sites deep underground: Froststar Ruins, packed with cryo-sealed tech, and Leyline Ruins, hiding relics of an ancient dynasty.
 informant_news_3,Word is out, so scavengers and relic excavators will be hauling in plenty of sealed ice and earth blocks from now on.
 informant_news_4,"If you want to extract what's inside intact, head to Wilde's Network panel and unlock the Relic Starter Pack to get your first Relic Cutter and Sealed Block Neon Sign!"
+informant_news_4_owned,"I see you already have a cutter and starter gear ready—perfect timing to ride the wave. Put out a Sealed Block Neon Sign too, and excavators will come knocking."
 event_relic_auction_news,Upper-District Relic Auction
 event_relic_auction_display,Relic Auction Boom
 event_relic_auction_desc,Private collectors in the Upper District are hosting an annual auction, driving up prices across all old-world relics.
@@ -1017,10 +1018,10 @@ guide_relic_p5_t3,"General buyers accept all relic grades (including compacted p
 guide_relic_p5_t4,Story Buyers & Fraud Backlash
 guide_relic_p5_t5,"· Elena (Researcher): Buys Froststar (Ice) relics; Evelyn (Collector): Buys Leyline (Earth) relics. Both carry an appraiser 75% of the time; advancing their commissions (Stage 0→3) raises their budgets.\n· Fraud Backlash: Buyers with appraisers spot fakes and fake labels on the spot. Selling honestly labeled Counterfeits has 0% backlash; only selling inflated fake labels to unequipped buyers risks later confrontation (Lower 12% / Upper 18%, -1% per aging night, -3% per +25% Fabricator quality module up to -12%, min 5%).\n· Response: Paying 40% of the sold price settles it quietly (no Rep loss); kicking them out costs -8 Rep and has a 30% chance to trigger a short counterfeit scandal (never permanently bans buyers)."
 guide_relic_p6_t1,Special Ancient Devices & Utility Relics
-guide_relic_p6_t2,Three Special Ancient Devices
-guide_relic_p6_t3,"· Ancient Charging Furnace: High-grade Ice drop; grid-free, insert a Perfect High-Energy Core or Eternal Flame to charge batteries nightly. Feed genuine Alloy Ingots to upgrade.\n· Ancient Leyline Furnace: High-grade Earth drop; grid-free, insert a Perfect Eternal Flame or High-Energy Core to smelt ore and scrap nightly.\n· Ancient Leyline Reforger: Unlocked via Evelyn's follow-up; grid-free, keep a genuine Reforger Pedestal Core installed and spend Spirit Dew to reforge 3 same-tier full-charge genuine relics into 1 higher-tier relic (median quality; 3 Legendary yields a different Legendary with 10 aging nights; Perfect core has a 35% chance to spare dew)."
+guide_relic_p6_t2,Four Special Ancient Devices
+guide_relic_p6_t3,"· Ancient Charging Furnace: High-grade Ice drop; grid-free, insert a Perfect High-Energy Core or Eternal Flame to charge batteries nightly. Feed genuine Alloy Ingots to upgrade.\n· Ancient Leyline Furnace: High-grade Earth drop; grid-free, insert a Perfect Eternal Flame or High-Energy Core to smelt ore and scrap nightly.\n· Ancient Leyline Reforger: Unlocked via Evelyn's follow-up; grid-free, keep a genuine Reforger Pedestal Core installed and spend Spirit Dew to reforge 3 same-tier full-charge genuine relics into 1 higher-tier relic (median quality; 3 Legendary yields a different Legendary with 10 aging nights; Perfect core has a 35% chance to spare dew).\n· Froststar Ancient Hydroponic: High-grade Ice drop; 1.5x speed and performance/quality ratios, compatible with all vanilla seeds and modules."
 guide_relic_p6_t4,Common Utility Relics
-guide_relic_p6_t5,"· Leyline Compass: Grants Leyline Resonance to a sealed block (no empty roll, boosted Rare/Legendary odds).\n· Mirage Salve: Boosts appraised value on relics for sale.\n· Cryo Catalyst: Purifies impurities from liquids.\n· Gene Growth Needle: Mutates live rats.\n· Leyline Gunpowder: High-value ammo press ingredient.\n· Spectral Appraiser: Hold active to reveal true quality & authenticity of owned relics."
+guide_relic_p6_t5,"· Leyline Compass: Grants Leyline Resonance to a sealed block (no empty roll, boosted Rare/Legendary odds).\n· Mirage Salve: Boosts appraised value on relics for sale.\n· Cryo Catalyst: Purifies impurities from liquids.\n· Gene Growth Needle: Mutates live rats.\n· Ancient Gene Reviver: Drag onto a genuine Seed Capsule to awaken 1 Ancient Revived Nutrifruit Seed (no Infertile, yields Huge Nutrifruit, single-use).\n· Ancient Advanced Water Filter: Fits vanilla filter slots; 1.5x vanilla regenerating filter (600 durability, +75/night regen).\n· Leyline Gunpowder: High-value ammo press ingredient."
 enc_cover_title,Relic Encyclopedia
 enc_cover_subtitle,Froststar Ruins x Leyline Ruins · Complete Relic Archive
 enc_p2_header,Froststar Ruins Relics (I)
@@ -1450,8 +1451,8 @@ broker_clue_earth_bust_3,"Uneven soil coloration—looks like it was resealed wi
 broker_clue_earth_bust_4,"Flakes apart at a touch; sounds faintly hollow inside."
 ui_broker_showcase_title,{0} · {1}
 item_relic_ice_seed_capsule_name,Ancient Greenhouse Seed Capsule
-item_relic_ice_seed_capsule_desc,"A cryo-agriculture tube sealing dormant cold-hardy seeds, once issued by the crate to every domed farm."
-item_relic_ice_seed_capsule_flavor,"The seeds died out centuries ago in the deep freeze, leaving only the crisp anti-counterfeit serial intact."
+item_relic_ice_seed_capsule_desc,"A cryo-agriculture tube sealing deeply dormant cold-hardy seeds. It looks like an old-era gene revival serum might awaken them."
+item_relic_ice_seed_capsule_flavor,"The seeds fell into deep dormancy during the long freeze, yet the anti-counterfeit serial remains crisp—perhaps they can still be revived."
 item_relic_ice_dream_recorder_name,Ancient Dream Recorder
 item_relic_ice_dream_recorder_desc,"An old-era home terminal that linked to neural implants to record entire dreams onto optical discs for playback."
 item_relic_ice_dream_recorder_flavor,"During the endless blizzards, people would rather replay synthetic summer dreams than open the shutters."
@@ -1485,7 +1486,7 @@ enc_broker_header,Underground Broker Vault
 enc_broker_subtitle,Rare exclusives found only in Stone Broker (9808) High-Roller blind bids (Non-Fabricable)
 enc_broker_locked_desc,"Not yet won from the Stone Broker (9808) High-Roller session.\nBook a High-Roller blind bid and hit a second-cut jackpot to unlock."
 enc_relic_ice_seed_capsule_title,Ancient Greenhouse Seed Capsule  [Common]
-enc_relic_ice_seed_capsule_desc,"Role: Collectible relic with no special effect.\nNote: Sealed cryo-agriculture tube containing dormant cold-hardy seeds."
+enc_relic_ice_seed_capsule_desc,"Role: Base collectible relic; can be revived with a genuine Ancient Gene Reviver into an Ancient Revived Nutrifruit Seed.\nNote: Sealed cryo-agriculture tube containing deeply dormant cold-hardy seeds."
 enc_relic_ice_dream_recorder_title,Ancient Dream Recorder  [Fine]
 enc_relic_ice_dream_recorder_desc,"Role: Collectible relic with no special effect.\nNote: Old-era home device that recorded neural dreams onto optical discs."
 enc_relic_ice_upload_circlet_title,Ancient Mind-Upload Circlet  [Rare]
@@ -1513,7 +1514,7 @@ item_relic_earth_dynasty_pedestal_desc,"A bronze pedestal left by the Leyline Dy
 item_relic_earth_dynasty_pedestal_flavor,"\"Chroniclers wrote that a smith cast a mold from a shard of cold sky-iron, swearing the other half would find its way back one day.\""
 item_relic_hetero_recharger_machine_name,Hetero Recharger
 item_relic_hydroponic_machine_name,Froststar Ancient Hydroponic
-item_relic_hydroponic_machine_desc,"A high-efficiency hydroponic bay recovered from Froststar ruins. Fully compatible with all vanilla seeds, hydroponic modules, and water mechanics. Base speed (12), power draw (12), and performance/quality ratios (3/3) are all 1.5x vanilla."
+item_relic_hydroponic_machine_desc,"A high-efficiency hydroponic system from Froststar ruins used to grow crops. Compatible with all vanilla seeds, modules, and water mechanics."
 item_relic_hydroponic_machine_flavor,"\"Beneath the ice-cyan light, the seeds seem to forget how many eras they spent sealed away.\""
 mech_note_hydroponic_title,Froststar Hydroponic Manual
 mech_note_hydroponic_diff,Froststar Specs (1.5x vanilla): Base Speed 12 | Base Power 12 | Perf/Qual Ratio 3/3
@@ -1581,7 +1582,7 @@ enc_relic_nirvana_thunder_core_title,Nirvana Thunder Core  [Composite Core]
 enc_relic_nirvana_thunder_core_desc,"Craft: Tesla Tube + Phoenix Flame. Quality-free 3-point energy core for the Hetero Recharger; recovers +1 energy/night at 50 power/night."
 guide_relic_p8_t1,Cross-Era Assembly & Hetero Recharger
 guide_relic_p8_t2,"Self-cutting Grade 2-4 blocks (consignments excluded) can drop cross-era parts (3%/8%/18% with hidden pity & pairing priority; unique per save, re-droppable if sold):\n· Froststar Half-Coupler Pod + Dynasty Pedestal -> Hetero Recharger\n· Overloaded Tesla Tube + Faint Phoenix Flame -> Nirvana Thunder Core (starts full)"
-guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
+guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Transgenic Fruit, Neural Overclock Powder, Growth Syringe, Ancient Gene Reviver, and Ancient Advanced Water Filter are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
 msg_retired_battery_refund,"Retired Battery Packer, Electrolyte, and Blueprint refunded ({0} item(s), {1} credits). Check the note on your table."
 note_retired_battery_author_name,Note from the Mod Author
 note_retired_battery_author_body,"Hello shopkeeper,\n\nThis update removes the Ancient Battery Packer, Ancient Cryo-Core Electrolyte, and Ancient Battery Prototype Blueprint.\nTo keep your existing save clean, {1} retired item(s) have been collected automatically{2}, and {0} credits have been refunded as compensation. Any batteries or modules stored inside the machine were safely returned to your table or storage.\n\nFeel free to discard this note once you've read it. Have fun!"
@@ -1630,3 +1631,52 @@ workshop_cat_consumables,Supplies
 workshop_cat_rare,Monday Rare
 workshop_event_special_stock_title,Monday Rare Stock
 workshop_event_special_stock_desc,"Maki dug out rare relics and high-grade sealed blocks from the back—available Monday nights only."
+item_relic_ice_seed_reviver_name,Ancient Gene Reviver
+item_relic_ice_seed_reviver_desc,"A freeze-dried gene revival ampoule issued to Froststar domed farms. Drag an authentic one onto an owned genuine Ancient Greenhouse Seed Capsule to awaken 1 Ancient Revived Nutrifruit Seed (single-use, destroyed on use)."
+item_relic_ice_seed_reviver_flavor,"Faint ice-cyan dust swirls inside the vial, as if dormant life is waiting for a gentle wake-up call."
+tt_relic_seed_reviver,"Use: Drag onto a genuine Ancient Greenhouse Seed Capsule to awaken 1 Ancient Revived Nutrifruit Seed (single-use, non-rechargeable)"
+enc_relic_ice_seed_reviver_title,Ancient Gene Reviver  [Fine]
+enc_relic_ice_seed_reviver_desc,"Role: Single-use consumable; drag onto a genuine Ancient Greenhouse Seed Capsule to awaken 1 Ancient Revived Nutrifruit Seed.\nNote: Freeze-dried gene revival ampoule from Froststar domed farms."
+item_relic_ancient_nutrifruit_seed_name,Ancient Revived Nutrifruit Seed
+item_relic_ancient_nutrifruit_seed_desc,"Plant in a hydroponic bay to grow nutrient-dense Froststar tubers. Yields viable seeds for replanting."
+item_relic_ancient_nutrifruit_seed_flavor,"An old-era domed-farm seed packet bearing the Froststar agritech mark."
+msg_seed_reviver_success,"Gene revival succeeded! The seed capsule awakened into an Ancient Revived Nutrifruit Seed."
+msg_seed_reviver_fake,"This reviver is a counterfeit—nothing happened!"
+msg_seed_reviver_target_fake,"This seed capsule is a counterfeit—there is no viable embryo inside!"
+item_relic_ice_bio_filter_name,Ancient Advanced Water Filter
+item_relic_ice_bio_filter_desc,Restores 75 durability at the start of each day.
+item_relic_ice_bio_filter_flavor,A fine water filter recovered from Froststar ruins. Capable of efficiently cleaning itself.
+tt_relic_ice_bio_filter,Restores 75 durability at the start of each day. (Counterfeits fail)
+enc_relic_ice_bio_filter_title,Ancient Advanced Water Filter  [Rare]
+enc_relic_ice_bio_filter_desc,"Role: Fits vanilla filter slots; 1.5x vanilla advanced filter (450/600/900 durability by quality, restores 75 durability at the start of each day; fakes fail).\nNote: A fine water filter recovered from Froststar ruins. Capable of efficiently cleaning itself."
+msg_ice_bio_filter_exhausted,"The Ancient Advanced Water Filter has been exhausted and disintegrated."
+enc_relic_hydroponic_machine_title,Froststar Ancient Hydroponic  [Special Device]
+enc_relic_hydroponic_machine_desc,"Role: Chance drop from high-grade Froststar ice blocks (25% workshop restock after unlocking); compatible with all vanilla seeds, modules, and water mechanics. Base speed (12), power draw (12), and performance/quality ratios (3/3) are all 1.5x vanilla.\nNote: High-efficiency hydroponic bay recovered from Froststar ruins."
+item_relic_ancient_nutrifruit_name,Ancient Revived Nutrifruit
+item_relic_ancient_nutrifruit_s_name,Small Ancient Revived Nutrifruit
+item_relic_ancient_nutrifruit_l_name,Large Ancient Revived Nutrifruit
+item_relic_ancient_nutrifruit_xl_name,Huge Ancient Revived Nutrifruit
+item_relic_ancient_nutrifruit_desc,"A nutrient-dense root tuber bred in Froststar ruins. Hearty and easy to store."
+item_relic_ancient_nutrifruit_flavor,"Matte slate-teal skin hides firm flesh—a staple of old-era domed farms."
+scenario_relic_restorer_title,Relic Cutter
+scenario_relic_restorer_tag,Advanced Start
+scenario_relic_restorer_desc,"Before The Mentor found you, you spent years working the fringes of old-world ruins, scraping by on cracked sealed blocks and stray fragments. Taking over the shop, you still keep your portable cutter, a spare battery, and a few shallow sealed blocks."
+scenario_relic_restorer_gear_1,Old-World Relic Guide
+scenario_relic_restorer_gear_2,"Extra equipment (Relic Cutter, Energy Cell, Sealed Block Sign)"
+scenario_relic_restorer_gear_3,Start with a stock of Grade 1 sealed blocks
+scenario_relic_restorer_gear_4,Less starting cash
+perk_relic_ancient_favored_name,Ancient Favored
+perk_relic_ancient_favored_desc,"When cutting sealed blocks, empty block chance is halved and higher-tier relic odds are increased."
+perk_relic_obsession_name,Relic Obsession
+perk_relic_obsession_desc,"You hate parting with old treasures—reluctantly selling relics at 10% lower price."
+perk_relic_steady_hands_name,Steady Hands
+perk_relic_steady_hands_desc,"Reduces cutting damage chance by 5% when opening sealed blocks (minimum 0%)."
+perk_relic_clumsy_cutter_name,Clumsy Cutter
+perk_relic_clumsy_cutter_desc,"Increases cutting damage chance by 10% when opening sealed blocks."
+feat_relic_obsession_penalty,Relic Obsession
+dlg_mentor_relic_1,"Brought your old ruin-edge cutting gear with you, huh? Good—saves you a chunk of cash on machinery."
+dlg_mentor_relic_2,"I tucked a spare energy cell into the cutter already. Those shallow sealed blocks should be enough to get you started."
+dlg_mentor_relic_3,"Still, don't spend all day cracking rocks—you'll need to know how regular buying and selling work too. Take these two notes."
+dlg_mentor_relic_4,"Don't dump your best finds for cheap. Put 'em in the display case and pull in buyers who know their worth. Good luck, kid."
+dlg_mentor_relic_player,"Thanks, Mentor. I'll take good care of the shop."
+workshop_monday_rare_banner,"* Monday Special Stock: Higher chance of rare relics & high-grade sealed blocks (+25% prices)"

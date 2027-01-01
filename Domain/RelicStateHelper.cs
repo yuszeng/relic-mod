@@ -161,6 +161,10 @@ namespace RelicArchive.Domain
             SyncQualityFeature(item, def, effectiveQuality);
             SyncAuthenticityFeature(item, effectiveQuality);
             SyncContrabandVisibility(item, effectiveQuality);
+            if (def.Id == RelicItemIds.IceBioFilter)
+            {
+                RelicBioFilterHelper.SyncDurabilityForQuality(item, effectiveQuality, resetToMax: false);
+            }
             item.SyncModifiedState();
         }
 

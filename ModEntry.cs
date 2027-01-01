@@ -25,6 +25,7 @@ namespace RelicArchive
             new RelicTradeModule(),
             new RelicShowcaseModule(),
             new RelicStoryModule(),
+            new RelicScenarioModule(),
         };
 
         public void Init(ModManifest manifest)

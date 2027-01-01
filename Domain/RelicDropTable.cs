@@ -60,13 +60,25 @@ namespace RelicArchive.Domain
 
         public static int GetDamageChancePercent(int machineLevel)
         {
+            int pct;
             switch (machineLevel)
             {
-                case 0: return 15;
-                case 1: return 8;
-                case 2: return 3;
-                default: return 0;
+                case 0: pct = 15; break;
+                case 1: pct = 8; break;
+                case 2: pct = 3; break;
+                default: pct = 0; break;
             }
+
+            if (RelicScenarioModule.HasSteadyHandsPerk())
+            {
+                pct -= 5;
+            }
+            if (RelicScenarioModule.HasClumsyCutterPerk())
+            {
+                pct += 10;
+            }
+
+            return Math.Max(0, Math.Min(100, pct));
         }
 
         public static int GetEmptyChancePercent(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
@@ -76,24 +88,34 @@ namespace RelicArchive.Domain
                 return 0;
             }
 
+            int emptyPct;
             if (machineLevel >= 3)
             {
                 switch (grade)
                 {
-                    case SealedGrade.Grade1: return 7;
-                    case SealedGrade.Grade2: return 5;
-                    case SealedGrade.Grade3: return 2;
-                    default: return 0;
+                    case SealedGrade.Grade1: emptyPct = 7; break;
+                    case SealedGrade.Grade2: emptyPct = 5; break;
+                    case SealedGrade.Grade3: emptyPct = 2; break;
+                    default: emptyPct = 0; break;
+                }
+            }
+            else
+            {
+                switch (grade)
+                {
+                    case SealedGrade.Grade1: emptyPct = 15; break;
+                    case SealedGrade.Grade2: emptyPct = 10; break;
+                    case SealedGrade.Grade3: emptyPct = 5; break;
+                    default: emptyPct = 0; break;
                 }
             }
 
-            switch (grade)
+            if (emptyPct > 0 && RelicScenarioModule.HasAncientFavoredPerk())
             {
-                case SealedGrade.Grade1: return 15;
-                case SealedGrade.Grade2: return 10;
-                case SealedGrade.Grade3: return 5;
-                default: return 0;
+                emptyPct /= 2;
             }
+
+            return emptyPct;
         }
 
         public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
@@ -120,78 +142,55 @@ namespace RelicArchive.Domain
                 switch (grade)
                 {
                     case SealedGrade.Grade1:
-                        lowPct = 60; midPct = 40; return;
+                        lowPct = 60; midPct = 40; break;
                     case SealedGrade.Grade2:
-                        lowPct = 30; midPct = 50; highPct = 20; return;
+                        lowPct = 30; midPct = 50; highPct = 20; break;
                     case SealedGrade.Grade3:
-                        lowPct = 10; midPct = 35; highPct = 47; topPct = 8; return;
+                        lowPct = 10; midPct = 35; highPct = 47; topPct = 8; break;
                     default:
-                        midPct = 5; highPct = 60; topPct = 35; return;
+                        midPct = 5; highPct = 60; topPct = 35; break;
+                }
+            }
+            else
+            {
+                switch (grade)
+                {
+                    case SealedGrade.Grade1:
+                        lowPct = 85; midPct = 15; break;
+                    case SealedGrade.Grade2:
+                        lowPct = 58; midPct = 37; highPct = 5; break;
+                    case SealedGrade.Grade3:
+                        lowPct = 15; midPct = 55; highPct = 26; topPct = 4; break;
+                    default:
+                        midPct = 10; highPct = 80; topPct = 10; break;
                 }
             }
 
-            switch (grade)
+            // 「古代眷顾者」特性：小幅抬高高一档遗物产出概率（与实际 RollTier 同源）
+            if (RelicScenarioModule.HasAncientFavoredPerk())
             {
-                case SealedGrade.Grade1:
-                    lowPct = 85; midPct = 15; return;
-                case SealedGrade.Grade2:
-                    lowPct = 58; midPct = 37; highPct = 5; return;
-                case SealedGrade.Grade3:
-                    lowPct = 15; midPct = 55; highPct = 26; topPct = 4; return;
-                default:
-                    midPct = 10; highPct = 80; topPct = 10; return;
+                switch (grade)
+                {
+                    case SealedGrade.Grade1:
+                        lowPct -= 10; midPct += 10; break;
+                    case SealedGrade.Grade2:
+                        lowPct -= 10; midPct += 5; highPct += 5; break;
+                    case SealedGrade.Grade3:
+                        lowPct -= 5; highPct += 3; topPct += 2; break;
+                    default:
+                        midPct -= 5; topPct += 5; break;
+                }
             }
         }
 
         public static RelicTier RollTier(SealedGrade grade, bool leylineResonant = false)
         {
-            int roll = Rng.Next(1000);
-            if (leylineResonant)
-            {
-                switch (grade)
-                {
-                    case SealedGrade.Grade1:
-                        return roll < 600 ? RelicTier.Low : RelicTier.Mid;
-
-                    case SealedGrade.Grade2:
-                        if (roll < 300) return RelicTier.Low;
-                        if (roll < 800) return RelicTier.Mid;
-                        return RelicTier.High;
-
-                    case SealedGrade.Grade3:
-                        if (roll < 100) return RelicTier.Low;
-                        if (roll < 450) return RelicTier.Mid;
-                        if (roll < 920) return RelicTier.High;
-                        return RelicTier.Top;
-
-                    default:
-                        if (roll < 50) return RelicTier.Mid;
-                        if (roll < 650) return RelicTier.High;
-                        return RelicTier.Top;
-                }
-            }
-
-            switch (grade)
-            {
-                case SealedGrade.Grade1:
-                    return roll < 850 ? RelicTier.Low : RelicTier.Mid;
-
-                case SealedGrade.Grade2:
-                    if (roll < 580) return RelicTier.Low;
-                    if (roll < 950) return RelicTier.Mid;
-                    return RelicTier.High;
-
-                case SealedGrade.Grade3:
-                    if (roll < 150) return RelicTier.Low;
-                    if (roll < 700) return RelicTier.Mid;
-                    if (roll < 960) return RelicTier.High;
-                    return RelicTier.Top;
-
-                default:
-                    if (roll < 100) return RelicTier.Mid;
-                    if (roll < 900) return RelicTier.High;
-                    return RelicTier.Top;
-            }
+            GetTierProbabilities(grade, leylineResonant, out int lowPct, out int midPct, out int highPct, out _);
+            int roll = Rng.Next(100);
+            if (roll < lowPct) return RelicTier.Low;
+            if (roll < lowPct + midPct) return RelicTier.Mid;
+            if (roll < lowPct + midPct + highPct) return RelicTier.High;
+            return RelicTier.Top;
         }
 
         public static RelicDefinition RollRelicDefinition(RelicCategory category, RelicTier tier)

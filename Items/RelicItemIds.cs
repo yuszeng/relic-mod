@@ -45,6 +45,7 @@ namespace RelicArchive.Items
         public const string TagNirvanaDepleted = "RELIC_NIRVANA_DEPLETED_TAG";
         public const string TagNirvanaChargeDays = "RELIC_NIRVANA_CHARGE_DAYS_INT";
         public const string TagNirvanaTargetDays = "RELIC_NIRVANA_TARGET_DAYS_INT";
+        public const string TagAncientSeedQuality = "RELIC_ANCIENT_SEED_QUALITY_INT";
 
         // ---- 遗物压缩耗材包 ----
         public const string CompactedElecComp = "relic_compacted_elec_comp";
@@ -105,6 +106,10 @@ namespace RelicArchive.Items
         public const string AncientScapegoatDoll = "relic_ancient_scapegoat_doll";
         public const string MutantMeat = "relic_mutant_meat";
 
+        // ---- 衍生非图鉴物品 ----
+        public const string AncientNutrifruitSeed = "relic_ancient_nutrifruit_seed";
+        public const string AncientNutrifruit = "relic_ancient_nutrifruit";
+
         // ---- 24 种冰块科技遗物（5 凡 / 8 精 / 8 珍 / 3 传） ----
         public const string IceElecComp = "relic_ice_elec_comp";
         public const string IceEnergyCell = "relic_ice_energy_cell";
@@ -116,6 +121,8 @@ namespace RelicArchive.Items
         public const string IceMemoryChip = "relic_ice_memory_chip";
         public const string IceMechHeart = "relic_ice_mech_heart";
         public const string IceGrowthSyringe = "relic_ice_growth_syringe";
+        public const string IceSeedReviver = "relic_ice_seed_reviver";
+        public const string IceBioFilter = "relic_ice_bio_filter";
         public const string IceBatteryJuice = "relic_ice_battery_juice";
         public const string IceStarProjector = "relic_ice_star_projector";
         public const string IceDreamRecorder = "relic_ice_dream_recorder";
