@@ -649,16 +649,26 @@ namespace RelicArchive.Supply
                 .SetEndAction((Action)(() => FinishCall(client, hired: true)));
         }
 
+        public static StoreClient CreateDebugMinerCourierClient(int tier)
+        {
+            return BuildMinerCourierClient(tier);
+        }
+
         private static StoreClient CreateMinerCourierClient()
         {
-            string displayName = LocUtil.Get("npc_relic_miner_crew_name");
             int tier = RelicSaveData.GetInt(
                 MinerExpeditionTierKey,
                 RelicSaveData.GetBool(MinerHeavyTierKey, false) ? 1 : 0);
-            int yieldCount = RelicLootPicker.PickMinerYieldCount(tier);
             RelicSaveData.SetBool(MinerPendingKey, false);
             RelicSaveData.SetBool(MinerHeavyTierKey, false);
             RelicSaveData.SetInt(MinerExpeditionTierKey, 0);
+            return BuildMinerCourierClient(tier);
+        }
+
+        private static StoreClient BuildMinerCourierClient(int tier)
+        {
+            string displayName = LocUtil.Get("npc_relic_miner_crew_name");
+            int yieldCount = RelicLootPicker.PickMinerYieldCount(tier);
 
             StoreClient client = new StoreClient();
             client.identifier = MinerCourierId;

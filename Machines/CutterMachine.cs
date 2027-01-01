@@ -400,18 +400,20 @@ namespace RelicArchive.Machines
             }
             else if (blockDef.Id == RelicItemIds.IceBlock3)
             {
-                if (!RelicSaveData.GetBool("relic_charger_machine_dropped", false) &&
+                if (ModHelper.IsNetworkUpgradeUnlocked(NetworkUpgrade.RETIRED_FARMER) &&
+                    !RelicSaveData.GetBool(AncientHydroponicMachine.DroppedSaveKey, false) &&
                     UnityEngine.Random.Range(0, 100) < 15)
                 {
-                    return GrantUniqueSpecialRelic(RelicItemIds.ChargerMachine, "relic_charger_machine_dropped", blockDef.Id);
+                    return GrantUniqueSpecialRelic(RelicItemIds.HydroponicMachine, AncientHydroponicMachine.DroppedSaveKey, blockDef.Id);
                 }
             }
             else if (blockDef.Id == RelicItemIds.IceBlock4)
             {
-                if (!RelicSaveData.GetBool("relic_charger_machine_dropped", false) &&
+                if (ModHelper.IsNetworkUpgradeUnlocked(NetworkUpgrade.RETIRED_FARMER) &&
+                    !RelicSaveData.GetBool(AncientHydroponicMachine.DroppedSaveKey, false) &&
                     UnityEngine.Random.Range(0, 100) < 35)
                 {
-                    return GrantUniqueSpecialRelic(RelicItemIds.ChargerMachine, "relic_charger_machine_dropped", blockDef.Id);
+                    return GrantUniqueSpecialRelic(RelicItemIds.HydroponicMachine, AncientHydroponicMachine.DroppedSaveKey, blockDef.Id);
                 }
                 if (!RelicSaveData.GetBool("ancient_folding_box_dropped", false) &&
                     UnityEngine.Random.Range(0, 100) < 25)

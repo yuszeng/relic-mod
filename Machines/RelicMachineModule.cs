@@ -48,6 +48,7 @@ namespace RelicArchive.Machines
             directory.Add(RelicItemIds.BatteryPackerMachine, BatteryPackerMachine.Create);
             directory.Add(RelicItemIds.LeylineInfuserMachine, LeylineInfuserMachine.Create);
             directory.Add(RelicItemIds.HeteroRechargerMachine, HeteroRechargerMachine.Create);
+            directory.Add(RelicItemIds.HydroponicMachine, AncientHydroponicMachine.Create);
         }
 
         public void OnGameReady()

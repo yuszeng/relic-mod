@@ -803,6 +803,9 @@ tt_relic_scanned_mismatch,光谱实测: {0}（标签不符，可对质！）
 tt_relic_owned_label_mismatch,当前标签: {0}
 pager_btn_dealer_honest,呼叫：遗物贩子
 pager_btn_dealer_shady,呼叫：黑市遗物贩子
+pager_btn_miner_standard,呼叫：8842 勘探队（普通）
+pager_btn_miner_heavy,呼叫：8842 勘探队（重装）
+pager_btn_miner_abyss,呼叫：8842 勘探队（深渊）
 pager_btn_folding_youth,呼叫：折叠匣少女
 pager_btn_folding_noble,呼叫：折叠匣大小姐
 pager_btn_folding_officer,呼叫：折叠匣巡逻警官
@@ -1514,6 +1517,11 @@ item_relic_earth_dynasty_pedestal_name,古王朝铭文座
 item_relic_earth_dynasty_pedestal_desc,地脉王朝遗留的青铜机座，左侧凿着完全不像古代工艺的规整榫槽。将其与寒星产出的「寒星半截耦合舱」拖拽组合，竟能拼出一台可正常运转的机器。
 item_relic_earth_dynasty_pedestal_flavor,“史官记着，工匠当年对着一块天外落下的冷铁翻了模，说总有一天，另一半会自己找回来。”
 item_relic_hetero_recharger_machine_name,异构复能机
+item_relic_hydroponic_machine_name,寒星古代水培机
+item_relic_hydroponic_machine_desc,来自寒星遗迹的高效水培舱。兼容所有原版种子、水培模组与水肥机制，基础生长速度（12）、基础耗电（12）、性能/品质倍率（3/3）均为原版水培机的 1.5 倍。
+item_relic_hydroponic_machine_flavor,“冰青色的光晕下，种子似乎忘记了自己曾被封存过几个纪元。”
+mech_note_hydroponic_title,寒星古代水培机说明
+mech_note_hydroponic_diff,寒星遗迹规格（原版 1.5 倍）：基础速度 12｜基础耗电 12｜性能/品质倍率 3/3
 item_relic_hetero_recharger_machine_desc,由寒星机舱与地脉青铜座意外咬合而成的奇异设备，拼合时电路与符文竟严丝合缝。装入「涅槃雷火核」后，可消耗核心能量向真品消耗遗物释放回溯脉冲，直接回满使用次数（不支持仿制品与模组槽）。
 item_relic_hetero_recharger_machine_flavor,“两个隔着漫长岁月、彼此从未听说过对方的文明，却在你的柜台后面，严丝合缝地拼回了一台机器。”
 item_relic_ice_overload_tesla_tube_name,过载特斯拉电管

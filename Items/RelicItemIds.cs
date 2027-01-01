@@ -70,6 +70,7 @@ namespace RelicArchive.Items
         public const string BatteryPackerMachine = "relic_battery_packer_machine";
         public const string LeylineInfuserMachine = "relic_leyline_infuser_machine";
         public const string HeteroRechargerMachine = "relic_hetero_recharger_machine";
+        public const string HydroponicMachine = "relic_hydroponic_machine";
 
         // ---- 双文明拼接部件与核心 ----
         public const string IceCouplerHalf = "relic_ice_coupler_half";

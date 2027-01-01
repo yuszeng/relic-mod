@@ -174,6 +174,17 @@ namespace RelicArchive.Supply
             });
             Register(new NightShopEntry
             {
+                Id = "machine_hydroponic",
+                ItemId = RelicItemIds.HydroponicMachine,
+                Category = NightShopCategory.Tools,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 25,
+                Weight = 10,
+                IsUnlocked = () => RelicSaveData.GetBool(Machines.AncientHydroponicMachine.DroppedSaveKey, false),
+            });
+            Register(new NightShopEntry
+            {
                 Id = "tool_relic_guide",
                 ItemId = RelicItemIds.RelicGuide,
                 Category = NightShopCategory.Tools,

@@ -61,7 +61,7 @@ namespace RelicArchive.Story
 
             CustomUIBuilder builder = CustomUIManager.Instance
                 .CreateWindow(WindowId, LocUtil.Get("pager_ui_title"), "overlay")
-                .SetSize(340f, 820f)
+                .SetSize(340f, 920f)
                 .SetDraggable(true);
 
             SamRouteStatus samStatus = SamRouteState.GetStatus();
@@ -116,6 +116,12 @@ namespace RelicArchive.Story
                 () => RelicDealerNpc.CreateHonestDealer());
             AddCallButton(builder, LocUtil.Get("pager_btn_dealer_shady"),
                 () => RelicDealerNpc.CreateShadyDealer());
+            AddCallButton(builder, LocUtil.Get("pager_btn_miner_standard"),
+                () => WildeMinerService.CreateDebugMinerCourierClient(0));
+            AddCallButton(builder, LocUtil.Get("pager_btn_miner_heavy"),
+                () => WildeMinerService.CreateDebugMinerCourierClient(1));
+            AddCallButton(builder, LocUtil.Get("pager_btn_miner_abyss"),
+                () => WildeMinerService.CreateDebugMinerCourierClient(2));
 
             builder.AddSeparator();
             builder.AddLabel(LocUtil.Get("pager_ui_event_hint"));

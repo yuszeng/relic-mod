@@ -798,6 +798,9 @@ tt_relic_scanned_mismatch,"Spectral Result: {0} (Label mismatch—can confront!)
 tt_relic_owned_label_mismatch,Current Label: {0}
 pager_btn_dealer_honest,Call: Relic Dealer
 pager_btn_dealer_shady,Call: Black Market Relic Dealer
+pager_btn_miner_standard,Call: 8842 Crew (Standard)
+pager_btn_miner_heavy,Call: 8842 Crew (Heavy Haul)
+pager_btn_miner_abyss,Call: 8842 Crew (Abyss Force)
 pager_btn_folding_youth,Call: Folding Box Girl
 pager_btn_folding_noble,Call: Folding Box Lady
 pager_btn_folding_officer,Call: Folding Box Patrol Officer
@@ -1509,6 +1512,11 @@ item_relic_earth_dynasty_pedestal_name,Ancient Dynasty Inscribed Pedestal
 item_relic_earth_dynasty_pedestal_desc,"A bronze pedestal left by the Leyline Dynasty, carved on its left side with geometric tenon slots unlike any ancient craft. Drag it together with the 'Froststar Half-Coupler Pod' to assemble a working machine."
 item_relic_earth_dynasty_pedestal_flavor,"\"Chroniclers wrote that a smith cast a mold from a shard of cold sky-iron, swearing the other half would find its way back one day.\""
 item_relic_hetero_recharger_machine_name,Hetero Recharger
+item_relic_hydroponic_machine_name,Froststar Ancient Hydroponic
+item_relic_hydroponic_machine_desc,"A high-efficiency hydroponic bay recovered from Froststar ruins. Fully compatible with all vanilla seeds, hydroponic modules, and water mechanics. Base speed (12), power draw (12), and performance/quality ratios (3/3) are all 1.5x vanilla."
+item_relic_hydroponic_machine_flavor,"\"Beneath the ice-cyan light, the seeds seem to forget how many eras they spent sealed away.\""
+mech_note_hydroponic_title,Froststar Hydroponic Manual
+mech_note_hydroponic_diff,Froststar Specs (1.5x vanilla): Base Speed 12 | Base Power 12 | Perf/Qual Ratio 3/3
 item_relic_hetero_recharger_machine_desc,"An improbable machine formed where a Froststar pod locks flush onto a Leyline bronze pedestal, circuits meeting runes seamlessly. Load a 'Nirvana Thunder Core' to spend core energy and fully restore authentic consumable relics (no counterfeits or module bay)."
 item_relic_hetero_recharger_machine_flavor,"\"Two civilizations separated by ages, never knowing the other existed—yet behind your counter, they locked back into a single machine.\""
 item_relic_ice_overload_tesla_tube_name,Overloaded Tesla Tube
