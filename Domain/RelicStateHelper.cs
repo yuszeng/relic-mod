@@ -62,7 +62,7 @@ namespace RelicArchive.Domain
 
         public static RelicQuality GetQuality(GameItem item)
         {
-            if (item == null)
+            if (item == null || !item.IsTag(RelicItemIds.TagQuality))
             {
                 return RelicQuality.Normal;
             }

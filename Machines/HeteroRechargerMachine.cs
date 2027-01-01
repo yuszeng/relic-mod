@@ -44,6 +44,7 @@ namespace RelicArchive.Machines
 
             MachineryHelper.InitMachinery(machine, RelicBalance.HeteroNightPowerDraw);
             MachineHelper.SetupBatterySlot(batterySlot, machine);
+            machine.EnableTag("TURBO_BOOST_ELIGIBLE_TAG");
 
             coreSlot.mayInventoryAddItemFunc = (item, _) =>
                 item != null && GeneralHelper.IsItemOwned(item) && HeteroRelicSystem.IsNirvanaCore(item);
@@ -71,7 +72,11 @@ namespace RelicArchive.Machines
             };
             machine.onLoaded = (Action<GameItem>)Delegate.Combine(
                 machine.onLoaded,
-                (Action<GameItem>)(_ => sanitizeAndRefresh()));
+                (Action<GameItem>)(m =>
+                {
+                    m?.EnableTag("TURBO_BOOST_ELIGIBLE_TAG", skipValidate: true);
+                    sanitizeAndRefresh();
+                }));
             ModHook.OnGameLoadedLate += sanitizeAndRefresh;
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (_, __, ___) => engine.RunCycle();

@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Machines;
+using RelicArchive.Story;
 
 namespace RelicArchive.Items
 {
@@ -40,13 +42,50 @@ namespace RelicArchive.Items
             directory.Add(RelicItemIds.CompactedElecComp, RelicCompactorHelper.CreateCompactedElecComp);
             directory.Add(RelicItemIds.CompactedMetalPart, RelicCompactorHelper.CreateCompactedMetalPart);
             directory.Add(RelicItemIds.ProgrammableRelicChip, RelicProgrammableChipHelper.Create);
+            directory.Add(RelicItemIds.IceBatteryJuice, CreateRetiredIceBatteryJuiceStub);
+            directory.Add(RelicItemIds.IceBatteryBlueprint, CreateRetiredIceBatteryBlueprintStub);
             HeteroRelicSystem.RegisterItems(directory);
         }
+
+        private static readonly RelicDefinition RetiredIceBatteryJuiceDef = new RelicDefinition(
+            RelicItemIds.IceBatteryJuice,
+            RelicCategory.TechIce,
+            RelicTier.Mid,
+            230,
+            1,
+            2,
+            "Items/items_amenities",
+            "perfume1",
+            RelicRole.Consumable);
+
+        private static readonly RelicDefinition RetiredIceBatteryBlueprintDef = new RelicDefinition(
+            RelicItemIds.IceBatteryBlueprint,
+            RelicCategory.TechIce,
+            RelicTier.High,
+            420,
+            2,
+            2,
+            "Items/itematlas",
+            "codebook");
+
+        private static GameItem CreateRetiredIceBatteryJuiceStub()
+        {
+            return CreateRelic(RetiredIceBatteryJuiceDef);
+        }
+
+        private static GameItem CreateRetiredIceBatteryBlueprintStub()
+        {
+            return CreateRelic(RetiredIceBatteryBlueprintDef);
+        }
+
+        private const string OverclockLastDayKey = "overclock_powder_last_day";
+        private const string OverclockPendingDayKey = "overclock_powder_pending_day";
 
         public void OnEnable()
         {
             ModHook.OnCreateTooltipLate += AppendTooltip;
             ModHook.OnGameLoadedLate += NormalizeAllSavedRelics;
+            ModHook.OnShutterClosedLate += ApplyPendingOverclockPowder;
             try
             {
                 harmony = new Harmony("com.relicarchive.items");
@@ -62,6 +101,11 @@ namespace RelicArchive.Items
                 {
                     harmony.Patch(mechMethod, prefix: new HarmonyMethod(typeof(RelicItemModule), nameof(LocalizedMechanicPrefix)));
                 }
+                var sweptVisibleMethod = AccessTools.Method(typeof(ItemMultiSelectHandler), "IsSweptPartVisible");
+                if (sweptVisibleMethod != null)
+                {
+                    harmony.Patch(sweptVisibleMethod, postfix: new HarmonyMethod(typeof(RelicItemModule), nameof(IsSweptPartVisiblePostfix)));
+                }
             }
             catch (Exception ex)
             {
@@ -73,6 +117,7 @@ namespace RelicArchive.Items
         {
             ModHook.OnCreateTooltipLate -= AppendTooltip;
             ModHook.OnGameLoadedLate -= NormalizeAllSavedRelics;
+            ModHook.OnShutterClosedLate -= ApplyPendingOverclockPowder;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }
@@ -117,20 +162,206 @@ namespace RelicArchive.Items
                     RelicConsumableTargetHelper.SyncDepletedVisual(item);
                 }
             }
+            CleanupRetiredBatteryItems();
+        }
+
+        private static void CleanupRetiredBatteryItems()
+        {
+            var retiredPackers = new List<GameItem>();
+            var retiredJuices = new List<GameItem>();
+            var retiredBlueprints = new List<GameItem>();
+            var seen = new HashSet<GameItem>();
+
+            void Collect(IEnumerable<GameItem> source)
+            {
+                if (source == null)
+                {
+                    return;
+                }
+                foreach (GameItem item in source)
+                {
+                    if (item == null || !seen.Add(item))
+                    {
+                        continue;
+                    }
+                    if (item.identifier == RelicItemIds.BatteryPackerMachine)
+                    {
+                        retiredPackers.Add(item);
+                    }
+                    else if (item.identifier == RelicItemIds.IceBatteryJuice)
+                    {
+                        retiredJuices.Add(item);
+                    }
+                    else if (item.identifier == RelicItemIds.IceBatteryBlueprint)
+                    {
+                        retiredBlueprints.Add(item);
+                    }
+                }
+            }
+
+            Collect(EmporiumEntry.Instance?.GetAllItems());
+            Collect(HiddenStashHelper.GetParkedItems());
+
+            bool pendingPackerDelivery = RelicQuestState.IsResearcherPackerReady() && !RelicQuestState.IsBatteryPackerUnlocked();
+
+            if (retiredPackers.Count == 0 && retiredJuices.Count == 0 && retiredBlueprints.Count == 0 && !pendingPackerDelivery)
+            {
+                return;
+            }
+
+            int totalRefund = 0;
+            int removedCount = 0;
+
+            foreach (GameItem machine in retiredPackers)
+            {
+                try
+                {
+                    // 先把机器内部（电池槽、模组槽、输入/输出格等）的玩家物品安全弹出，避免吞东西。
+                    var nestedItems = GraphUtils.FindAllChildrenType<GameItem>(machine);
+                    if (nestedItems != null)
+                    {
+                        foreach (GameItem child in nestedItems)
+                        {
+                            if (child == null || child == machine)
+                            {
+                                continue;
+                            }
+                            if (child.identifier == RelicItemIds.IceBatteryJuice)
+                            {
+                                if (seen.Add(child))
+                                {
+                                    retiredJuices.Add(child);
+                                }
+                                continue;
+                            }
+                            if (child.identifier == RelicItemIds.IceBatteryBlueprint)
+                            {
+                                if (seen.Add(child))
+                                {
+                                    retiredBlueprints.Add(child);
+                                }
+                                continue;
+                            }
+                            if (child.identifier == "postit" || child.IsTag("MACHINE_MANUAL_TAG") || child.IsTag("NOTE_TAG") || child.identifier == "note" || child.name == LocUtil.Get("mech_note_battery_packer_name"))
+                            {
+                                continue;
+                            }
+                            child.parentInventory?.Expel(child);
+                            GraphNodeStorage backTable = EmporiumEntry.Instance?.backInvinvElement;
+                            if (backTable != null)
+                            {
+                                GraphUtils.EmporiumTryAdd(backTable, child);
+                            }
+                            else
+                            {
+                                GraphUtils.EmporiumTryAdd(child);
+                            }
+                        }
+                    }
+
+                    int refund = machine.unitValue > 0 ? (int)machine.unitValue : BatteryPackerMachine.Price;
+                    totalRefund += refund;
+                    removedCount++;
+                    machine.parentInventory?.Expel(machine);
+                    machine.Destroy();
+                }
+                catch (Exception ex)
+                {
+                    ModContext.Log?.Error("CleanupRetiredBatteryItems packer failed: " + ex);
+                }
+            }
+
+            foreach (GameItem juice in retiredJuices)
+            {
+                try
+                {
+                    int refund = juice.unitValue > 0 ? (int)juice.unitValue : (int)RetiredIceBatteryJuiceDef.BaseValue;
+                    totalRefund += refund;
+                    removedCount++;
+                    juice.parentInventory?.Expel(juice);
+                    juice.Destroy();
+                }
+                catch (Exception ex)
+                {
+                    ModContext.Log?.Error("CleanupRetiredBatteryItems juice failed: " + ex);
+                }
+            }
+
+            foreach (GameItem blueprint in retiredBlueprints)
+            {
+                try
+                {
+                    int refund = blueprint.unitValue > 0 ? (int)blueprint.unitValue : (int)RetiredIceBatteryBlueprintDef.BaseValue;
+                    totalRefund += refund;
+                    removedCount++;
+                    blueprint.parentInventory?.Expel(blueprint);
+                    blueprint.Destroy();
+                }
+                catch (Exception ex)
+                {
+                    ModContext.Log?.Error("CleanupRetiredBatteryItems blueprint failed: " + ex);
+                }
+            }
+
+            if (pendingPackerDelivery)
+            {
+                RelicQuestState.UnlockBatteryPacker();
+                totalRefund += BatteryPackerMachine.Price;
+            }
+
+            if (removedCount > 0 || pendingPackerDelivery)
+            {
+                if (totalRefund > 0)
+                {
+                    PlayerStore.Instance?.PayMoney(-totalRefund, playRegisterSound: false);
+                }
+                SpawnAuthorCompensationNote(removedCount, totalRefund, pendingPackerDelivery);
+                ModContext.Log?.Log($"Cleaned up {removedCount} retired battery item(s) (pendingDelivery={pendingPackerDelivery}), refunded {totalRefund}.");
+                StoreUIManager.Instance?.Notify(LocUtil.Format("msg_retired_battery_refund", null, removedCount, totalRefund));
+            }
+        }
+
+        private static void SpawnAuthorCompensationNote(int removedCount, int totalRefund, bool pendingPackerDelivery)
+        {
+            try
+            {
+                GameItem note = DirectoryMaster.Item("postit");
+                if (note == null)
+                {
+                    return;
+                }
+                note.name = LocUtil.Get("note_retired_battery_author_name");
+                note.shortDescription = LocUtil.Format(
+                    "note_retired_battery_author_body",
+                    null,
+                    totalRefund,
+                    removedCount,
+                    pendingPackerDelivery ? LocUtil.Get("note_retired_battery_author_pending_extra") : string.Empty);
+                note.flavorText = LocUtil.Get("note_retired_battery_author_flavor");
+                note.SetGameItemType("DOCUMENT");
+                note.unitValue = 0;
+                GeneralHelper.SetItemOwned(note, true);
+
+                GraphNodeStorage backTable = EmporiumEntry.Instance?.backInvinvElement;
+                if (backTable != null)
+                {
+                    GraphUtils.EmporiumTryAdd(backTable, note);
+                }
+                else
+                {
+                    GraphUtils.EmporiumTryAdd(note);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("SpawnAuthorCompensationNote failed: " + ex);
+            }
         }
 
         private static void NormalizeLegacySingleUseConsumable(GameItem item)
         {
             if (item == null)
             {
-                return;
-            }
-            if (item.identifier == RelicItemIds.IceBatteryJuice
-                && item.IsTag(RelicItemIds.TagUseCharges)
-                && RelicConsumableTargetHelper.GetRemainingCharges(item, 2) <= 0)
-            {
-                item.parentInventory?.Expel(item);
-                item.Destroy();
                 return;
             }
             if (!RelicConsumableTargetHelper.IsSingleUseConsumableId(item.identifier))
@@ -173,6 +404,48 @@ namespace RelicArchive.Items
                 && ModContext.TryGetModSprite(item.identifier, out _))
             {
                 item.SetSpriteAndShapeFromMod(ModContext.ModId, item.identifier);
+                if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def) && def.GridW > 0 && def.GridH > 0)
+                {
+                    item.SetShape(new GridShapeBuilder(def.GridW, def.GridH).SetDataFill(def.GridW, def.GridH, 1));
+                }
+            }
+        }
+
+        private static void IsSweptPartVisiblePostfix(GameItemElement element, UnityEngine.Vector2 sweptCenter, ref bool __result)
+        {
+            if (__result || element == null || element.middle == null || element.middle.rectTransform == null)
+            {
+                return;
+            }
+            GridShape shape = element.modifiedShape;
+            if (shape == null)
+            {
+                return;
+            }
+            // 原版仅对第一个重叠格的中心做单点射线检测，贴图边角透明像素较多或被轻微遮挡时会误判为不可见；
+            // 这里对所有物品补充逐格中心点检测，确保只要任意实体格实际露在最顶层即可被框选。
+            UnityEngine.Vector3 pos = element.middle.rectTransform.position;
+            UnityEngine.Vector3 scale = element.middle.rectTransform.lossyScale;
+            float cellW = (float)UISettings.current.gridSize * scale.x;
+            float cellH = (float)UISettings.current.gridSize * scale.y;
+            for (int y = 0; y < shape.height; y++)
+            {
+                for (int x = 0; x < shape.width; x++)
+                {
+                    if (shape.GetLocal(x, y) == 0)
+                    {
+                        continue;
+                    }
+                    var transformed = shape.ForwardTransform(x, y);
+                    float left = pos.x + (transformed.Item1 - shape.minX) * cellW;
+                    float top = pos.y - (transformed.Item2 - shape.minY) * cellH;
+                    UnityEngine.Vector2 cellCenter = new UnityEngine.Vector2(left + cellW * 0.5f, top - cellH * 0.5f);
+                    if (RenderHandler.RaycastElement<GameItem>(cellCenter) == element)
+                    {
+                        __result = true;
+                        return;
+                    }
+                }
             }
         }
 
@@ -271,10 +544,6 @@ namespace RelicArchive.Items
                         && RelicConsumableTargetHelper.GetRemainingCharges(curItem) > 0;
                 }
             }
-            else if (def.Id == RelicItemIds.IceBatteryJuice)
-            {
-                RelicConsumableTargetHelper.InitCharges(item, 2);
-            }
             else if (def.Id == RelicItemIds.EarthLeylineGunpowder)
             {
                 RelicConsumableTargetHelper.InitCharges(item, RelicAmmoPressHelper.MaxCharges);
@@ -322,9 +591,8 @@ namespace RelicArchive.Items
                 return;
             }
 
-            const string LastDayKey = "overclock_powder_last_day";
             int today = StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
-            if (RelicSaveData.GetInt(LastDayKey, -1) == today)
+            if (RelicSaveData.GetInt(OverclockLastDayKey, -1) == today)
             {
                 StoreUIManager.Instance?.Notify(LocUtil.Get("msg_overclock_powder_limit"));
                 return;
@@ -336,16 +604,37 @@ namespace RelicArchive.Items
 
             if (isAuthentic)
             {
-                RelicSaveData.SetInt(LastDayKey, today);
+                RelicSaveData.SetInt(OverclockLastDayKey, today);
                 if (PlayerStore.Instance != null)
                 {
-                    PlayerStore.Instance.visitLeftTonight += 1;
+                    if (PlayerStore.Instance.storeState == PlayerStore.StoreState.CLOSED)
+                    {
+                        PlayerStore.Instance.visitLeftTonight += 1;
+                    }
+                    else
+                    {
+                        RelicSaveData.SetInt(OverclockPendingDayKey, today);
+                    }
                 }
                 StoreUIManager.Instance?.Notify(LocUtil.Get("msg_overclock_powder_used"));
             }
             else
             {
                 StoreUIManager.Instance?.Notify(LocUtil.Get("msg_overclock_powder_fake"));
+            }
+        }
+
+        private static void ApplyPendingOverclockPowder()
+        {
+            if (PlayerStore.Instance == null || StoreStation.Instance == null)
+            {
+                return;
+            }
+            int today = StoreStation.Instance.dayCounter;
+            if (RelicSaveData.GetInt(OverclockPendingDayKey, -1) == today)
+            {
+                PlayerStore.Instance.visitLeftTonight += 1;
+                RelicSaveData.SetInt(OverclockPendingDayKey, -1);
             }
         }
 
@@ -505,11 +794,7 @@ namespace RelicArchive.Items
                         : (long)agingNights * RelicStateHelper.GetAgingValuePerNight(relic);
                     builder.AddLine(LocUtil.Format("tt_relic_aging", null, agingNights, bonus), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
                 }
-                if (relic.Id == RelicItemIds.IceElecComp)
-                {
-                    builder.AddLine(LocUtil.Get("tt_relic_repair_comp"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
-                }
-                else if (relic.Id == RelicItemIds.IceEnergyCell)
+                if (relic.Id == RelicItemIds.IceEnergyCell)
                 {
                     AppendRepairProgressTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_repair_battery"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
@@ -536,15 +821,6 @@ namespace RelicArchive.Items
                 {
                     AppendUseCountTooltip(builder, item);
                     builder.AddLine(LocUtil.Get("tt_relic_illusion_ointment"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
-                }
-                else if (relic.Id == RelicItemIds.IceBatteryJuice)
-                {
-                    AppendUseCountTooltip(builder, item);
-                    builder.AddLine(LocUtil.Get("tt_relic_battery_juice"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
-                }
-                else if (relic.Id == RelicItemIds.IceBatteryBlueprint)
-                {
-                    builder.AddLine(LocUtil.Get("tt_relic_battery_blueprint"), ignoreEmpty: true, RenderHandler.ColorPalette.LightGreen);
                 }
                 else if (relic.Id == RelicItemIds.EarthAgingSand)
                 {

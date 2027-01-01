@@ -35,7 +35,7 @@ namespace RelicArchive.Supply
                 ? UnityEngine.Random.Range(3, 5)
                 : (day >= 50
                     ? UnityEngine.Random.Range(2, 5)
-                    : (day >= 20 ? UnityEngine.Random.Range(2, 4) : UnityEngine.Random.Range(1, 3)));
+                    : (day >= 15 ? UnityEngine.Random.Range(2, 4) : UnityEngine.Random.Range(1, 3)));
             return CreateClient(stockCount);
         }
 

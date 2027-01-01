@@ -42,8 +42,6 @@ namespace RelicArchive.Story
             SwapDiceStory.InstallPatches(harmony);
             FoldingBoxItem.InstallPatches(harmony);
             RegisterAllClients();
-            ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItemsEarly;
-            ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItemsLate;
             ModHook.OnGenerateCustomerVeryEarly += OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal += OnGenerateScheduledVisitors;
             RelicDropTable.RegisterQuestNeedProvider("researcher", GetResearcherQuestNeeds);
@@ -64,8 +62,6 @@ namespace RelicArchive.Story
             CustomUIDebugPanel.Remove("RelicArchive");
             ModHook.OnGenerateCustomerVeryEarly -= OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal -= OnGenerateScheduledVisitors;
-            ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItemsEarly;
-            ModHook.OnPlaceInventorInventoryItemLate -= OnPlaceInventorItemsLate;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }
@@ -85,6 +81,7 @@ namespace RelicArchive.Story
             RuinsNewsInformantStory.RegisterClientFactory();
             RelicConsignStory.RegisterClientFactories();
             SwapDiceStory.RegisterClientFactories();
+            RelicWorkshopStory.RegisterClientFactory();
         }
 
         private static void OnGenerateEarlyVisitors(StoreClientManager manager)
@@ -100,6 +97,12 @@ namespace RelicArchive.Story
                 if (RelicBalance.EnableNpcInformant)
                 {
                     RuinsNewsInformantStory.TrySpawnVisitor(manager);
+                }
+
+                // 拥有「遗物切开机」后触发一次玛琪拜访，解锁夜间「遗物工坊」（新老存档通用）
+                if (RelicBalance.EnableNpcWorkshopMaki)
+                {
+                    RelicWorkshopStory.TrySpawnVisitor(manager);
                 }
 
                 // 古代替罪泥偶与古代空间折叠匣剧情线：提到最前面，避免橱窗原件先被普通/橱窗顾客买走
@@ -199,17 +202,6 @@ namespace RelicArchive.Story
                     yield return targetId;
                 }
             }
-            else if (stage >= 3 && !RelicQuestState.IsBatteryPackerUnlocked() && !RelicQuestState.IsResearcherPackerReady())
-            {
-                if (!RelicQuestState.HasResearcherSoldBlueprint())
-                {
-                    yield return RelicItemIds.IceBatteryBlueprint;
-                }
-                if (!RelicQuestState.HasResearcherSoldBatteryJuice())
-                {
-                    yield return RelicItemIds.IceBatteryJuice;
-                }
-            }
         }
 
         private static IEnumerable<string> GetCollectorQuestNeeds()
@@ -228,98 +220,6 @@ namespace RelicArchive.Story
                 yield return RelicItemIds.EarthInfusionConduit;
                 yield return RelicItemIds.EarthSpiritDew;
             }
-        }
-
-        private static void OnPlaceInventorItemsEarly(List<GameItem> playerOwnedItems)
-        {
-            try
-            {
-                if (PlayerStore.Instance == null || !RelicQuestState.IsFabricatorUnlocked())
-                {
-                    return;
-                }
-
-                if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine)
-                    || RNG.Roll(55))
-                {
-                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.FabricatorMachine);
-                }
-            }
-            catch (Exception ex)
-            {
-                ModContext.Log?.Error("RelicStoryModule OnPlaceInventorItemsEarly failed: " + ex);
-            }
-        }
-
-        private static void OnPlaceInventorItemsLate(List<GameItem> playerOwnedItems)
-        {
-            try
-            {
-                if (PlayerStore.Instance == null)
-                {
-                    return;
-                }
-
-                if (RelicQuestState.IsHydroreedChipUnlocked())
-                {
-                    TryStockItem(playerOwnedItems, RelicItemIds.HydroreedFilterChip);
-                }
-
-                if (RelicQuestState.IsFabricatorUnlocked()
-                    || PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine))
-                {
-                    bool ownsProgChip = HasOwnedItem(playerOwnedItems, RelicItemIds.ProgrammableRelicChip);
-                    int chance = ownsProgChip ? 10 : 50;
-                    if (RNG.Roll(chance))
-                    {
-                        PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.ProgrammableRelicChip);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ModContext.Log?.Error("RelicStoryModule OnPlaceInventorItemsLate failed: " + ex);
-            }
-        }
-
-        private static bool HasOwnedItem(List<GameItem> playerOwnedItems, string itemId)
-        {
-            if (PlayerStore.Instance != null && PlayerStore.Instance.IsPlayerOwnThisItem(itemId))
-            {
-                return true;
-            }
-            if (playerOwnedItems != null)
-            {
-                foreach (GameItem item in playerOwnedItems)
-                {
-                    if (item != null && item.identifier == itemId)
-                    {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-
-        private static void TryStockItem(List<GameItem> playerOwnedItems, string itemId)
-        {
-            if (PlayerStore.Instance.IsPlayerOwnThisItem(itemId))
-            {
-                return;
-            }
-
-            if (playerOwnedItems != null)
-            {
-                foreach (GameItem item in playerOwnedItems)
-                {
-                    if (item != null && item.identifier == itemId)
-                    {
-                        return;
-                    }
-                }
-            }
-
-            PlayerStore.Instance.AddDirectSellingItemToTable(itemId);
         }
     }
 }

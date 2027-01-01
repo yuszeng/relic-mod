@@ -494,6 +494,7 @@ namespace RelicArchive.Story
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieNormal, SpriteDict.GetRandomUpperFemaleSpriteName());
             int budget = UnityEngine.Random.Range(900, 1301);
             StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, RelicStateHelper.IsRelic);
+            client.clientIntent = StoreClient.ClientIntent.DIALOGUE;
             client.dismissable = false;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
@@ -518,7 +519,7 @@ namespace RelicArchive.Story
                     node.NextDialogue(),
                     name,
                     LocUtil.Get("swap_s1_sold"));
-                RelicDialogueHelper.EndWithShop(after, client);
+                RelicDialogueHelper.EndWithShop(after, client, () => client.clientIntent = StoreClient.ClientIntent.BUY);
             });
 
             string keepChoice = LocUtil.Get("swap_s1_choice_keep");
@@ -526,7 +527,8 @@ namespace RelicArchive.Story
             {
                 RelicDialogueHelper.EndWithShop(
                     node.NextDialogue().SetText(name, LocUtil.Get("swap_s1_keep")),
-                    client);
+                    client,
+                    () => client.clientIntent = StoreClient.ClientIntent.BUY);
             });
 
             client.AddBasicDialog();
@@ -650,6 +652,7 @@ namespace RelicArchive.Story
             string rubySpeaker = LocUtil.Get("npc_swap_ruby_in_sylvie_name");
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieRubySoul, SpriteDict.GetRandomUpperFemaleSpriteName());
             StoreClient client = CreateShell(SylvieClientId, rubySpeaker, sprite, isUpper: true, budget: 2000, IsFoodOrRelicNonContraband);
+            client.clientIntent = StoreClient.ClientIntent.DIALOGUE;
             client.dismissable = false;
 
             // 未接济过时不谈报答，改以来找原货主、懂旧时代物件为由摊牌。
@@ -695,7 +698,7 @@ namespace RelicArchive.Story
                     LocUtil.Get("swap_ending_b_1"),
                     LocUtil.Get("swap_ending_b_2"),
                     LocUtil.Get("swap_ending_b_3"));
-                RelicDialogueHelper.EndWithShop(after, client);
+                RelicDialogueHelper.EndWithShop(after, client, () => client.clientIntent = StoreClient.ClientIntent.BUY);
             });
 
             client.AddBasicDialog();
@@ -715,6 +718,7 @@ namespace RelicArchive.Story
             string sprite = RelicPortraitRegistry.Resolve(RelicPortraitRegistry.SylvieNormal, SpriteDict.GetRandomUpperFemaleSpriteName());
             int budget = UnityEngine.Random.Range(1400, 1801);
             StoreClient client = CreateShell(SylvieClientId, name, sprite, isUpper: true, budget: budget, RelicStateHelper.IsRelic);
+            client.clientIntent = StoreClient.ClientIntent.DIALOGUE;
             client.dismissable = false;
 
             Dialogue tail = RelicDialogueHelper.ChainLines(
@@ -727,6 +731,7 @@ namespace RelicArchive.Story
 
             RelicDialogueHelper.EndWithShop(tail, client, () =>
             {
+                client.clientIntent = StoreClient.ClientIntent.BUY;
                 if (!IsDiceReturned())
                 {
                     RelicSaveData.SetBool(SwapDiceReturnedKey, true);
@@ -793,8 +798,7 @@ namespace RelicArchive.Story
                 sprite,
                 isUpper: false,
                 budget: budget,
-                item => item != null && !ContrabandHelper.IsContraband(item)
-                    && (IsFoodItem(item) || item.unitValue <= 150 || RelicStateHelper.IsRelic(item)),
+                IsFoodItem,
                 acceptMarkup: false);
 
             string line;

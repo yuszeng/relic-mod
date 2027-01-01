@@ -144,14 +144,12 @@ namespace RelicArchive.Core
                     + $"refurbish={PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RefurbishMachine)}, "
                     + $"aging={PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.AgingMachine)}, "
                     + $"fabricator={PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine)}, "
-                    + $"packer={PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.BatteryPackerMachine)}, "
                     + $"infuser={PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.LeylineInfuserMachine)}");
             }
 
             sb.AppendLine(
                 "Flags: "
                 + $"restoration={RelicQuestState.IsRestorationUnlocked()}, "
-                + $"packer={RelicQuestState.IsBatteryPackerUnlocked()}, "
                 + $"infuser={RelicQuestState.IsLeylineInfuserUnlocked()}, "
                 + $"swapStage={SwapDiceStory.GetStage()}, "
                 + $"stoneBroker={RelicStoneBrokerService.HasUnlock()}/{RelicStoneBrokerService.HasVipUpgrade()}, "

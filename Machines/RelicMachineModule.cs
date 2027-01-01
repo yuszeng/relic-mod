@@ -16,17 +16,6 @@ namespace RelicArchive.Machines
     {
         private const string CardSubtitle = "RelicMining";
 
-        private static readonly string[] AlwaysShopIds =
-        {
-            RelicItemIds.CutterMachine,
-        };
-
-        private static readonly string[] RestorationShopIds =
-        {
-            RelicItemIds.RefurbishMachine,
-            RelicItemIds.AgingMachine,
-        };
-
         private Harmony harmony;
         private bool networkRegistered;
 
@@ -39,15 +28,11 @@ namespace RelicArchive.Machines
             ChargerUpgrade.Register();
             FurnaceUpgrade.InstallPatches(harmony);
             AgingUpgrade.InstallPatches(harmony);
-            ModHook.OnPlaceInventorInventoryItemEarly += OnPlaceInventorItemsEarly;
-            ModHook.OnPlaceInventorInventoryItemLate += OnPlaceInventorItemsLate;
         }
 
         public void OnDisable()
         {
             networkRegistered = false;
-            ModHook.OnPlaceInventorInventoryItemEarly -= OnPlaceInventorItemsEarly;
-            ModHook.OnPlaceInventorInventoryItemLate -= OnPlaceInventorItemsLate;
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }
@@ -143,95 +128,6 @@ namespace RelicArchive.Machines
             catch (Exception ex)
             {
                 ModContext.Log?.Error("GrantRestorationMachinesIfMissing failed: " + ex);
-            }
-        }
-
-        private static void OnPlaceInventorItemsEarly(List<GameItem> playerOwnedItems)
-        {
-            try
-            {
-                if (PlayerStore.Instance == null)
-                {
-                    return;
-                }
-
-                HashSet<string> ownedIds = CollectOwnedIds(playerOwnedItems);
-
-                if (WildeMinerService.IsStarterUnlocked())
-                {
-                    foreach (string machineId in AlwaysShopIds)
-                    {
-                        TryStockMachine(ownedIds, machineId);
-                    }
-                }
-
-                if (RelicQuestState.IsRestorationUnlocked())
-                {
-                    foreach (string machineId in RestorationShopIds)
-                    {
-                        TryStockMachine(ownedIds, machineId);
-                    }
-                }
-
-                if (RelicQuestState.IsBatteryPackerUnlocked())
-                {
-                    TryStockMachine(ownedIds, RelicItemIds.BatteryPackerMachine);
-                }
-
-                if (RelicQuestState.IsLeylineInfuserUnlocked())
-                {
-                    TryStockMachine(ownedIds, RelicItemIds.LeylineInfuserMachine);
-                }
-            }
-            catch (Exception ex)
-            {
-                ModContext.Log?.Error("RelicMachineModule OnPlaceInventorItemsEarly failed: " + ex);
-            }
-        }
-
-        private static void OnPlaceInventorItemsLate(List<GameItem> playerOwnedItems)
-        {
-            try
-            {
-                if (PlayerStore.Instance == null || !WildeMinerService.IsStarterUnlocked())
-                {
-                    return;
-                }
-
-                HashSet<string> ownedIds = CollectOwnedIds(playerOwnedItems);
-                if (!ownedIds.Contains(RelicItemIds.RelicGuide) && !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicGuide))
-                {
-                    PlayerStore.Instance.AddDirectSellingItemToTable(RelicItemIds.RelicGuide);
-                }
-            }
-            catch (Exception ex)
-            {
-                ModContext.Log?.Error("RelicMachineModule OnPlaceInventorItemsLate failed: " + ex);
-            }
-        }
-
-        private static HashSet<string> CollectOwnedIds(List<GameItem> playerOwnedItems)
-        {
-            HashSet<string> ownedIds = new HashSet<string>();
-            if (playerOwnedItems != null)
-            {
-                foreach (GameItem item in playerOwnedItems)
-                {
-                    if (item != null && !string.IsNullOrEmpty(item.identifier))
-                    {
-                        ownedIds.Add(item.identifier);
-                    }
-                }
-            }
-            return ownedIds;
-        }
-
-        private static void TryStockMachine(HashSet<string> ownedIds, string machineId)
-        {
-            bool owned = ownedIds.Contains(machineId) || PlayerStore.Instance.IsPlayerOwnThisItem(machineId);
-            if (!owned || RNG.Roll(55))
-            {
-                PlayerStore.Instance.AddDirectSellingItemToTable(machineId);
             }
         }
     }

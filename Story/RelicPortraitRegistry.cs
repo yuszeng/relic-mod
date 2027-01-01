@@ -36,6 +36,7 @@ namespace RelicArchive.Story
         public const string FoldingGirl = "relic_npc_folding_girl";
         public const string FoldingGirlRich = "relic_npc_folding_girl_rich";
         public const string FoldingNoble = "relic_npc_folding_noble";
+        public const string WorkshopMaki = "relic_npc_maki";
 
         private static readonly string[] AllKeys =
         {
@@ -64,6 +65,7 @@ namespace RelicArchive.Story
             FoldingGirl,
             FoldingGirlRich,
             FoldingNoble,
+            WorkshopMaki,
         };
 
         public static void EnsureRegistered()

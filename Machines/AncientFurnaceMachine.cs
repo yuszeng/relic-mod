@@ -45,6 +45,7 @@ namespace RelicArchive.Machines
 
             coreSlot.mayInventoryAddItemFunc = (item, _) =>
                 item != null && GeneralHelper.IsItemOwned(item) && IsValidFurnaceCore(item);
+            machine.EnableTag("TURBO_BOOST_ELIGIBLE_TAG");
 
             ContainerHelper.AllowOnlyOwnedItemsExcludeContainers(inputGrid);
             Func<GameItem, GameInventory, bool> prevInputRule = inputGrid.mayInventoryAddItemFunc;
@@ -75,7 +76,11 @@ namespace RelicArchive.Machines
             };
             machine.onLoaded = (Action<GameItem>)Delegate.Combine(
                 machine.onLoaded,
-                (Action<GameItem>)(_ => syncCapacity()));
+                (Action<GameItem>)(m =>
+                {
+                    m?.EnableTag("TURBO_BOOST_ELIGIBLE_TAG", skipValidate: true);
+                    syncCapacity();
+                }));
             FurnaceUpgrade.Upgraded += upgraded =>
             {
                 if (ReferenceEquals(upgraded, machine))

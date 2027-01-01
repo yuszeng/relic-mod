@@ -16,6 +16,9 @@ namespace RelicArchive.Items
     {
         private const string EncyclopediaFullId = "relic_archive:relic_encyclopedia";
         private const string SpritePrefix = "relic_archive:";
+        private const string ClaimRewardActionId = "claim_encyclopedia_reward";
+        private const string FullRewardClaimedKey = "encyclopedia_full_reward_claimed";
+        private const int FullCollectionReward = 8888;
         private const int RelicsPerPage = 4;
 
         private static PaperBookData cachedTemplate;
@@ -24,7 +27,74 @@ namespace RelicArchive.Items
         {
             ModHook.OnGameLoadedLate -= RefreshEntryData;
             ModHook.OnGameLoadedLate += RefreshEntryData;
+            ModHook.OnPaperOpened -= OnPaperOpened;
+            ModHook.OnPaperOpened += OnPaperOpened;
             RefreshEntryData();
+        }
+
+        private static void OnPaperOpened(string fullId, PaperUI ui)
+        {
+            if (fullId != EncyclopediaFullId || ui == null)
+            {
+                return;
+            }
+            try
+            {
+                ui.OnAction(ClaimRewardActionId, ClaimFullCollectionReward);
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicEncyclopediaService OnPaperOpened failed: " + ex);
+            }
+        }
+
+        private static void ClaimFullCollectionReward()
+        {
+            int total = RelicCatalog.Relics.Count;
+            int unlockedCount = RelicCollectionTracker.CountUnlocked(RelicCatalog.Relics);
+            int specialTotal = SpecialEntryIds.Length;
+            int specialUnlocked = CountSpecialUnlocked();
+            if (unlockedCount + specialUnlocked < total + specialTotal)
+            {
+                return;
+            }
+            if (RelicSaveData.GetBool(FullRewardClaimedKey, false))
+            {
+                return;
+            }
+            RelicSaveData.SetBool(FullRewardClaimedKey, true);
+            PlayerStore.Instance?.PayMoney(-FullCollectionReward, playRegisterSound: true);
+            StoreUIManager.Instance?.Notify(LocUtil.Format("msg_encyclopedia_reward_claimed", null, FullCollectionReward));
+            RefreshEntryData();
+        }
+
+        private static readonly string[] SpecialEntryIds =
+        {
+            RelicItemIds.ChargerMachine,
+            RelicItemIds.FurnaceMachine,
+            RelicItemIds.LeylineInfuserMachine,
+            RelicItemIds.AncientFoldingBox,
+            RelicItemIds.AncientScapegoatDoll,
+            RelicItemIds.AncientSoulDice,
+            RelicItemIds.IceCouplerHalf,
+            RelicItemIds.EarthDynastyPedestal,
+            RelicItemIds.HeteroRechargerMachine,
+            RelicItemIds.IceOverloadTeslaTube,
+            RelicItemIds.EarthWeakPhoenixFlame,
+            RelicItemIds.NirvanaThunderCore,
+        };
+
+        private static int CountSpecialUnlocked()
+        {
+            int count = 0;
+            for (int i = 0; i < SpecialEntryIds.Length; i++)
+            {
+                if (RelicCollectionTracker.IsUnlocked(SpecialEntryIds[i]))
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         public static void RefreshEntryData()
@@ -98,17 +168,8 @@ namespace RelicArchive.Items
 
             int total = RelicCatalog.Relics.Count;
             int unlockedCount = RelicCollectionTracker.CountUnlocked(RelicCatalog.Relics);
-            int specialTotal = 10;
-            int specialUnlocked = (RelicCollectionTracker.IsUnlocked(RelicItemIds.ChargerMachine) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.FurnaceMachine) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.BatteryPackerMachine) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.LeylineInfuserMachine) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.IceCouplerHalf) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.EarthDynastyPedestal) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.HeteroRechargerMachine) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.IceOverloadTeslaTube) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.EarthWeakPhoenixFlame) ? 1 : 0)
-                + (RelicCollectionTracker.IsUnlocked(RelicItemIds.NirvanaThunderCore) ? 1 : 0);
+            int specialTotal = SpecialEntryIds.Length;
+            int specialUnlocked = CountSpecialUnlocked();
 
             data.pages.Clear();
             if (coverPage != null)
@@ -124,10 +185,21 @@ namespace RelicArchive.Items
                 data.pages.Add(brokerPage);
             }
 
-            if (specialPage != null)
+            List<PaperPageData> specialPages = BuildSpecialDevicePages();
+            if (specialPages.Count > 0)
+            {
+                data.pages.AddRange(specialPages);
+            }
+            else if (specialPage != null)
             {
                 ApplyPageSilhouetteState(specialPage);
                 data.pages.Add(specialPage);
+            }
+
+            PaperPageData storySpecialPage = BuildStorySpecialPage();
+            if (storySpecialPage != null)
+            {
+                data.pages.Add(storySpecialPage);
             }
 
             PaperPageData heteroPage = BuildHeteroPage();
@@ -202,9 +274,18 @@ namespace RelicArchive.Items
             int earthStart = iceEnd + 1;
             int earthEnd = earthStart + Math.Max(1, earthPageCount) - 1;
             int brokerPageNum = brokerCount > 0 ? earthEnd + 1 : earthEnd;
-            int specialPageNum = brokerPageNum + 1;
+            int specialPageStart = brokerPageNum + 1;
+            int specialPageEnd = specialPageStart + 1;
+            int storyPageNum = specialPageEnd + 1;
+            int heteroPageNum = storyPageNum + 1;
             string iceCatName = LocUtil.Get("cat_tech_ice");
             string earthCatName = LocUtil.Get("cat_history_earth");
+
+            int allUnlocked = unlockedCount + specialUnlocked;
+            int allTotal = total + specialTotal;
+            bool isComplete = allTotal > 0 && allUnlocked >= allTotal;
+            bool claimed = RelicSaveData.GetBool(FullRewardClaimedKey, false);
+            int pct = allTotal > 0 ? (int)Math.Round(allUnlocked * 100.0 / allTotal, MidpointRounding.AwayFromZero) : 0;
 
             for (int i = 0; i < coverPage.elements.Count; i++)
             {
@@ -212,13 +293,21 @@ namespace RelicArchive.Items
                 if (el != null && el.id == "encyclopedia_progress")
                 {
                     el.loc = null;
+                    el.y = 216f;
+                    el.h = 122f;
+                    el.fontSize = 8.6f;
                     string brokerLine = brokerCount > 0
                         ? "\n" + LocUtil.Format("encyclopedia_cover_broker_page", null,
                             brokerPageNum,
                             brokerCount)
                         : string.Empty;
                     // 封面进度与页码随收录状态动态变化，必须走 CSV，避免韩语等第三方语言被中英硬编码覆盖。
-                    el.text = LocUtil.Format("encyclopedia_cover_progress", null,
+                    el.text = LocUtil.Format("encyclopedia_cover_total_bar_label", null,
+                            allUnlocked,
+                            allTotal,
+                            pct)
+                        + "\n"
+                        + LocUtil.Format("encyclopedia_cover_progress", null,
                             unlockedCount,
                             total,
                             specialUnlocked,
@@ -238,11 +327,84 @@ namespace RelicArchive.Items
                         + brokerLine
                         + "\n"
                         + LocUtil.Format("encyclopedia_cover_special_page", null,
-                            specialPageNum)
-                        + "\n\n"
-                        + LocUtil.Get("encyclopedia_cover_hint");
+                            specialPageStart,
+                            specialPageEnd)
+                        + "\n"
+                        + LocUtil.Format("encyclopedia_cover_story_page", null,
+                            storyPageNum)
+                        + "\n"
+                        + LocUtil.Format("encyclopedia_cover_hetero_page", null,
+                            heteroPageNum);
                     break;
                 }
+            }
+
+            // 进度条（轨道 + 填充）
+            const float barX1 = 57f;
+            const float barW = 200f;
+            const float barY = 204f;
+            coverPage.elements.Add(new PaperElementData
+            {
+                type = "line",
+                id = "encyclopedia_bar_bg",
+                x = barX1,
+                y = barY,
+                x2 = barX1 + barW,
+                y2 = barY,
+                thickness = 8f,
+                color = "#cfc3ae"
+            });
+
+            if (allTotal > 0 && allUnlocked > 0)
+            {
+                float ratio = Math.Min(1f, (float)allUnlocked / allTotal);
+                float fillW = Math.Max(4f, barW * ratio);
+                coverPage.elements.Add(new PaperElementData
+                {
+                    type = "line",
+                    id = "encyclopedia_bar_fill",
+                    x = barX1,
+                    y = barY,
+                    x2 = barX1 + fillW,
+                    y2 = barY,
+                    thickness = 8f,
+                    color = isComplete ? "#d49b27" : "#2f7d6d"
+                });
+            }
+
+            if (isComplete && !claimed)
+            {
+                coverPage.elements.Add(new PaperElementData
+                {
+                    type = "button",
+                    id = "encyclopedia_btn_claim_reward",
+                    x = 67f,
+                    y = 340f,
+                    w = 180f,
+                    h = 24f,
+                    text = LocUtil.Format("encyclopedia_reward_claim_btn", null, FullCollectionReward),
+                    action = ClaimRewardActionId
+                });
+            }
+            else
+            {
+                coverPage.elements.Add(new PaperElementData
+                {
+                    type = "text",
+                    id = "encyclopedia_reward_status",
+                    x = 23f,
+                    y = 342f,
+                    w = 268f,
+                    h = 22f,
+                    autoHeight = false,
+                    fontSize = 8.4f,
+                    align = "center",
+                    style = "caption",
+                    color = claimed ? "#2f7d6d" : "#6c5d49",
+                    text = claimed
+                        ? LocUtil.Format("encyclopedia_reward_claimed", null, FullCollectionReward)
+                        : LocUtil.Format("encyclopedia_reward_hint", null, FullCollectionReward)
+                });
             }
         }
 
@@ -533,6 +695,198 @@ namespace RelicArchive.Items
             }
         }
 
+        private static List<PaperPageData> BuildSpecialDevicePages()
+        {
+            string[] ids =
+            {
+                RelicItemIds.ChargerMachine,
+                RelicItemIds.FurnaceMachine,
+                RelicItemIds.LeylineInfuserMachine,
+            };
+
+            const int perPage = 2;
+            int totalPages = (ids.Length + perPage - 1) / perPage;
+            string baseHeader = LocUtil.Get("enc_p10_header");
+            var pages = new List<PaperPageData>(totalPages);
+
+            for (int pageIdx = 0; pageIdx < totalPages; pageIdx++)
+            {
+                string headerText = $"{baseHeader} ({pageIdx + 1}/{totalPages})";
+                var page = new PaperPageData
+                {
+                    name = headerText,
+                    elements = new List<PaperElementData>()
+                };
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 23f,
+                    y = 30f,
+                    w = 268f,
+                    h = 22f,
+                    autoHeight = false,
+                    fontSize = 15f,
+                    align = "left",
+                    style = "header",
+                    text = headerText
+                });
+
+                int start = pageIdx * perPage;
+                int end = Math.Min(ids.Length, start + perPage);
+                for (int i = start; i < end; i++)
+                {
+                    int slot = i - start;
+                    string id = ids[i];
+                    bool unlocked = RelicCollectionTracker.IsUnlocked(id);
+                    float yBase = 74f + slot * 142f;
+
+                    page.elements.Add(new PaperElementData
+                    {
+                        type = "image",
+                        x = 23f,
+                        y = yBase + 4f,
+                        w = 48f,
+                        h = 48f,
+                        sprite = SpritePrefix + id,
+                        fit = "fit",
+                        silhouette = !unlocked
+                    });
+
+                    string titleText = unlocked
+                        ? LocUtil.Get($"enc_{id}_title", LocUtil.Get($"item_{id}_name", id))
+                        : LocUtil.Get("encyclopedia_locked_title");
+                    string descText = unlocked
+                        ? LocUtil.Get($"enc_{id}_desc", LocUtil.Get($"item_{id}_desc", string.Empty))
+                        : LocUtil.Get("encyclopedia_locked_desc");
+
+                    page.elements.Add(new PaperElementData
+                    {
+                        x = 80f,
+                        y = yBase,
+                        w = 211f,
+                        h = 18f,
+                        autoHeight = false,
+                        fontSize = 10.5f,
+                        align = "left",
+                        style = "subheader",
+                        text = titleText
+                    });
+
+                    page.elements.Add(new PaperElementData
+                    {
+                        x = 80f,
+                        y = yBase + 20f,
+                        w = 211f,
+                        h = 108f,
+                        autoHeight = false,
+                        fontSize = 8.4f,
+                        align = "left",
+                        text = descText
+                    });
+                }
+
+                pages.Add(page);
+            }
+
+            return pages;
+        }
+
+        private static PaperPageData BuildStorySpecialPage()
+        {
+            string[] ids =
+            {
+                RelicItemIds.AncientFoldingBox,
+                RelicItemIds.AncientScapegoatDoll,
+                RelicItemIds.AncientSoulDice,
+            };
+
+            string headerText = LocUtil.Get("enc_story_special_header");
+            var page = new PaperPageData
+            {
+                name = headerText,
+                elements = new List<PaperElementData>()
+            };
+
+            page.elements.Add(new PaperElementData
+            {
+                x = 23f,
+                y = 30f,
+                w = 268f,
+                h = 22f,
+                autoHeight = false,
+                fontSize = 15f,
+                align = "left",
+                style = "header",
+                text = headerText
+            });
+
+            page.elements.Add(new PaperElementData
+            {
+                x = 23f,
+                y = 54f,
+                w = 268f,
+                h = 18f,
+                autoHeight = false,
+                fontSize = 8.4f,
+                align = "left",
+                style = "caption",
+                text = LocUtil.Get("enc_story_special_subtitle")
+            });
+
+            for (int i = 0; i < ids.Length; i++)
+            {
+                string id = ids[i];
+                bool unlocked = RelicCollectionTracker.IsUnlocked(id);
+                float yBase = 84f + i * 92f;
+
+                page.elements.Add(new PaperElementData
+                {
+                    type = "image",
+                    x = 23f,
+                    y = yBase + 6f,
+                    w = 42f,
+                    h = 42f,
+                    sprite = SpritePrefix + id,
+                    fit = "fit",
+                    silhouette = !unlocked
+                });
+
+                string titleText = unlocked
+                    ? LocUtil.Get($"item_{id}_name", id)
+                    : LocUtil.Get("encyclopedia_locked_title");
+                string descText = unlocked
+                    ? LocUtil.Get($"enc_{id}_desc", LocUtil.Get($"item_{id}_desc", string.Empty))
+                    : LocUtil.Get("enc_story_special_locked_desc");
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 74f,
+                    y = yBase,
+                    w = 217f,
+                    h = 18f,
+                    autoHeight = false,
+                    fontSize = 10.5f,
+                    align = "left",
+                    style = "subheader",
+                    text = titleText
+                });
+
+                page.elements.Add(new PaperElementData
+                {
+                    x = 74f,
+                    y = yBase + 19f,
+                    w = 217f,
+                    h = 62f,
+                    autoHeight = false,
+                    fontSize = 8.2f,
+                    align = "left",
+                    text = descText
+                });
+            }
+
+            return page;
+        }
+
         private static PaperPageData BuildHeteroPage()
         {
             string[] ids =
@@ -629,8 +983,10 @@ namespace RelicArchive.Items
                 || HeteroRelicSystem.IsHeteroItem(spriteId)
                 || spriteId == RelicItemIds.ChargerMachine
                 || spriteId == RelicItemIds.FurnaceMachine
-                || spriteId == RelicItemIds.BatteryPackerMachine
-                || spriteId == RelicItemIds.LeylineInfuserMachine;
+                || spriteId == RelicItemIds.LeylineInfuserMachine
+                || spriteId == RelicItemIds.AncientFoldingBox
+                || spriteId == RelicItemIds.AncientScapegoatDoll
+                || spriteId == RelicItemIds.AncientSoulDice;
         }
     }
 }

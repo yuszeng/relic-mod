@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Probably Stolen · Mod 管理器</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1e232d;
+    --border: #2a3140;
+    --text: #e6e9ef;
+    --muted: #98a2b3;
+    --accent: #5b8cff;
+    --accent-hover: #709cff;
+    --green: #38c172;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a78bfa;
+    --cyan: #22d3ee;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 20px 96px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .title-wrap .sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+  }
+  .pill.warn { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
+  .pill.local { border-color: rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.12); color: #67e8f9; }
+  .pill.workshop { border-color: rgba(91, 140, 255, 0.45); background: rgba(91, 140, 255, 0.12); color: #93c5fd; }
+  .pill.ok { border-color: rgba(56, 193, 114, 0.45); background: rgba(56, 193, 114, 0.12); color: #86efac; }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  button:hover { background: #262c38; border-color: #3a4459; }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: var(--accent-hover); }
+  button.green { background: rgba(56, 193, 114, 0.18); border-color: rgba(56, 193, 114, 0.45); color: #86efac; }
+  button.amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+  button.danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+  button.small { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .banner {
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .banner.warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #fde68a; }
+  .banner.toast {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    background: #1d2633;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    max-width: 420px;
+  }
+  .banner.toast.error { border-color: var(--red); background: #2b181b; color: #fecaca; }
+
+  .grid-modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .mode-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .mode-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(91, 140, 255, 0.25); }
+  .mode-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
+  .mode-desc { font-size: 12px; color: var(--muted); min-height: 32px; }
+  .mode-actions { display: flex; gap: 6px; margin-top: auto; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .section-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+
+  .preset-form { display: flex; gap: 8px; margin-bottom: 10px; }
+  input[type="text"], input[type="search"] {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="search"]:focus { border-color: var(--accent); }
+
+  .chip-list { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
+  .row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--panel-2);
+    border: 1px solid transparent;
+    font-size: 12.5px;
+  }
+  .row-item:hover { border-color: var(--border); }
+  .row-item .meta { color: var(--muted); font-size: 11.5px; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 999px;
+    background: var(--panel-2);
+  }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .mod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mod-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid transparent;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .mod-row:hover { border-color: var(--border); background: #222834; }
+  .mod-row.enabled { border-left: 3px solid var(--green); }
+  .mod-row.changed { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.06); }
+  .mod-row input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--green); }
+  .mod-title { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mod-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; color: var(--muted); }
+  .mod-desc { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge.local { color: #67e8f9; border-color: rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.1); }
+  .badge.ws { color: #93c5fd; border-color: rgba(91, 140, 255, 0.4); background: rgba(91, 140, 255, 0.08); }
+  .badge.keep { color: #86efac; border-color: rgba(56, 193, 114, 0.4); background: rgba(56, 193, 114, 0.1); }
+  .badge.missing { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.1); }
+
+  .sticky-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(15, 17, 21, 0.94);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    transform: translateY(100%);
+    transition: transform 0.2s ease;
+  }
+  .sticky-bar.show { transform: translateY(0); }
+  .sticky-inner {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .empty { color: var(--muted); font-size: 12.5px; text-align: center; padding: 14px; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .tab-btn:hover { background: var(--panel); color: var(--text); }
+  .tab-btn.active {
+    background: var(--panel-2);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .check-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .check-box .label { color: var(--muted); font-size: 11.5px; margin-bottom: 4px; }
+  .check-box .val { font-weight: 600; }
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+  pre.log-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    max-height: 220px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 10px 0 0;
+    color: #cbd5e1;
+  }
+  .mono-list {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    color: #cbd5e1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    max-height: 170px;
+    overflow-y: auto;
+  }
+  .mono-list div { padding: 2px 0; border-bottom: 1px solid rgba(42, 49, 64, 0.45); }
+  .mono-list div:last-child { border-bottom: none; }
+
+  .progress-wrap {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+  }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .step-item {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .step-item.active { color: #93c5fd; border-color: var(--accent); background: rgba(91, 140, 255, 0.12); font-weight: 600; }
+  .step-item.done { color: #86efac; border-color: rgba(56, 193, 114, 0.5); background: rgba(56, 193, 114, 0.1); }
+  .step-item.err { color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.12); }
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #5b8cff, #22d3ee);
+    transition: width 0.35s ease;
+  }
+  .bar-fill.done { background: linear-gradient(90deg, #38c172, #22c55e); }
+  .bar-fill.err { background: linear-gradient(90deg, #ef4444, #f97316); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-wrap">
+      <h1>Probably Stolen · Mod 管理器</h1>
+      <div class="sub" id="statusSub">正在读取本地配置...</div>
+    </div>
+    <div class="header-actions">
+      <span class="pill" id="sourcePill">遗物来源: -</span>
+      <button id="toggleSourceBtn" class="small">切换来源</button>
+      <button id="refreshBtn" class="small">刷新</button>
+      <button id="shutdownBtn" class="small danger">停止服务</button>
+    </div>
+  </header>
+
+  <div id="gameWarn" class="banner warn" style="display:none;">
+    <span>⚠️ 检测到《Probably Stolen》正在运行。修改后需要重启游戏才会生效。</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabModsBtn">Mod 管理</button>
+    <button class="tab-btn" id="tabReleaseBtn">发布与 Steam 公告</button>
+  </div>
+
+  <div id="panelMods">
+  <div class="grid-modes" id="modesGrid"></div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="section-head">
+        <h2>预设管理</h2>
+        <span class="badge" id="presetCount">0 个</span>
+      </div>
+      <div class="preset-form">
+        <input type="text" id="presetNameInput" placeholder="输入预设名（如：发版测试、满配日常）" />
+        <button class="primary small" id="savePresetBtn">保存当前勾选</button>
+      </div>
+      <div class="chip-list" id="presetList"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>审计日志历史（防丢失恢复）</h2>
+        <span class="badge" id="historyCount">0 条</span>
+      </div>
+      <div class="chip-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head">
+      <h2>Mod 列表</h2>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <span class="badge ok" id="selectedBadge">已勾选 0</span>
+        <button class="small" id="selectFilteredBtn">全选当前筛选</button>
+        <button class="small" id="clearFilteredBtn">取消当前筛选</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="搜索名称 / ID / 作者 / 工坊 ID / 描述..." />
+      <div class="filter-group" id="filterGroup">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="enabled">已勾选</button>
+        <button class="filter-btn" data-filter="disabled">未勾选</button>
+        <button class="filter-btn" data-filter="local">本地</button>
+        <button class="filter-btn" data-filter="workshop">工坊</button>
+      </div>
+    </div>
+
+    <div class="mod-list" id="modList"></div>
+  </div>
+  </div>
+
+  <div id="panelRelease" style="display:none;">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="section-head">
+        <h2>发布前检查 &amp; 构建上传</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="small" id="relRefreshBtn">刷新检查</button>
+          <button class="small primary" id="relBuildBtn">Release 构建部署</button>
+        </div>
+      </div>
+      <div class="check-grid" id="relChecks"></div>
+      <pre class="log-box" id="relBuildOutput" style="display:none;"></pre>
+
+      <div class="progress-wrap">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+          <input type="text" id="steamUserInput" placeholder="输入 Steam 登录用户名（自动记住）" style="max-width:260px;" />
+          <button class="small green" id="relUploadStartBtn">一键上传到 Steam</button>
+          <button class="small danger" id="relUploadCancelBtn" style="display:none;">取消上传</button>
+          <button class="small" id="relUploadBtn" title="首次登录或需要 Steam Guard 令牌时使用">弹窗交互上传</button>
+        </div>
+        <div class="steps-row" id="uploadSteps">
+          <div class="step-item" data-step="1">1. 准备与快照</div>
+          <div class="step-item" data-step="2">2. 连接登录</div>
+          <div class="step-item" data-step="3">3. 打包上传</div>
+          <div class="step-item" data-step="4">4. 完成发布</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="uploadBarFill"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:12px;">
+          <span id="uploadStatusText" style="color:var(--muted);">等待开始上传</span>
+          <span id="uploadPercentText" style="color:var(--muted);">0%</span>
+        </div>
+        <pre class="log-box" id="uploadLogBox" style="display:none; max-height:170px;"></pre>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="section-head">
+        <h2>Steam 上传更新说明（workshop.vdf · changenote）</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span class="badge" id="cnBytesBadge">0 B</span>
+          <button class="small" id="cnCopyBtn">复制</button>
+          <button class="small primary" id="cnSaveBtn">保存到 workshop.vdf</button>
+        </div>
+      </div>
+      <textarea id="changenoteInput" placeholder="每条以 • 开头，直接换行（不要写 \n 转义）..."></textarea>
+      <div id="cnWarn" style="font-size:12px; color:#fcd34d; margin-top:6px; display:none;"></div>
+      <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">
+        保存时自动使用真实换行并保留 appid / publishedfileid / contentfolder / previewfile 不变；请用 <code>-</code> 表示数值范围，避免同一行出现多个 <code>~</code>。
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="section-head">
+        <h2>Steam 简介更新公告（BBCode，直接粘贴替换「最新更新」区块）</h2>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span class="badge" id="bbBytesBadge">0 B</span>
+          <button class="small" id="cnToBbcodeBtn">按上方重新生成</button>
+          <button class="small primary" id="bbCopyBtn">一键复制</button>
+        </div>
+      </div>
+      <textarea id="bbcodeOutput" style="min-height:170px;" placeholder="会根据上方 changenote 自动生成，可直接复制粘贴到 Steam 简介..."></textarea>
+      <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">
+        只需复制这一小段「最新更新」区块去替换 Steam 简介里的旧更新即可，不用每次重贴整篇简介。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>上传历史记录（upload_history.json）</h2>
+        <span class="badge" id="uploadHistCount">0 条</span>
+      </div>
+      <div class="chip-list" id="uploadHistList" style="max-height:220px;"></div>
+      <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">
+        每次点击「打开 Steam 上传窗口」会自动记录当时的时间、版本、Git commit、<code>changenote</code> 与 BBCode 字节数。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-inner">
+    <div id="diffSummary" style="font-size:13.5px;"></div>
+    <div style="display:flex; gap:8px;">
+      <button id="revertBtn">撤销改动</button>
+      <button class="primary" id="applyBtn">应用到 SaveFile.es3</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="banner toast" style="display:none;"></div>
+
+<script>
+  let state = null;
+  let draftSet = new Set();
+  let filterMode = 'all';
+  let toastTimer = null;
+
+  const $ = id => document.getElementById(id);
+
+  function showToast(msg, isError = false) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'banner toast' + (isError ? ' error' : '');
+    el.style.display = 'flex';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+  }
+
+  async function api(path, body = null) {
+    const opt = body === null
+      ? { method: 'GET' }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    const res = await fetch(path, opt);
+    const data = await res.json();
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.error || ('请求失败: ' + res.status));
+    }
+    return data;
+  }
+
+  function orderFromSet(set) {
+    const saved = state.currentMods || [];
+    const backup = state.backupMods || [];
+    const ordered = [];
+    const seen = new Set();
+    for (const id of saved) {
+      if (set.has(id) && !seen.has(id)) { ordered.push(id); seen.add(id); }
+    }
+    for (const id of backup) {
+      if (set.has(id) && !seen.has(id)) { ordered.push(id); seen.add(id); }
+    }
+    for (const id of set) {
+      if (!seen.has(id)) { ordered.push(id); seen.add(id); }
+    }
+    return ordered;
+  }
+
+  function applyModList(mods, label, saveSnapshot = true) {
+    api('/api/apply', { mods, saveSnapshot })
+      .then(data => {
+        state = data;
+        draftSet = new Set(state.currentMods || []);
+        render();
+        showToast(label || data.message || '已应用');
+      })
+      .catch(err => showToast(err.message, true));
+  }
+
+  function loadToDraft(mods, label) {
+    draftSet = new Set(mods || []);
+    render();
+    showToast(label || `已载入 ${draftSet.size} 个 Mod 到勾选区，确认后点底部「应用到 SaveFile.es3」`);
+  }
+
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getFilteredMods() {
+    const q = ($('searchInput').value || '').trim().toLowerCase();
+    const all = [...(state.mods || [])];
+    const known = new Set(all.map(m => m.id));
+    for (const id of draftSet) {
+      if (!known.has(id)) {
+        all.push({ id, name: id, author: '', version: '', description: '未在本地/工坊目录检测到该 Mod', source: 'missing', workshopId: '', missing: true });
+      }
+    }
+    return all
+      .filter(m => {
+        const en = draftSet.has(m.id);
+        if (filterMode === 'enabled' && !en) return false;
+        if (filterMode === 'disabled' && en) return false;
+        if (filterMode === 'local' && m.source !== 'local') return false;
+        if (filterMode === 'workshop' && m.source !== 'workshop') return false;
+        if (!q) return true;
+        return [m.name, m.id, m.author, m.workshopId, m.description].some(v => String(v || '').toLowerCase().includes(q));
+      })
+      .sort((a, b) => {
+        const ae = draftSet.has(a.id) ? 0 : 1;
+        const be = draftSet.has(b.id) ? 0 : 1;
+        if (ae !== be) return ae - be;
+        return a.name.localeCompare(b.name, 'zh-CN');
+      });
+  }
+
+  function renderModes() {
+    const modeMap = {
+      vanilla: '纯原版模式',
+      minimal: '精简模式',
+      full: '完整模式'
+    };
+    $('statusSub').textContent = `当前存档状态：${modeMap[state.mode] || state.mode}（${state.currentMods.length} 个已启用 / 共检测到 ${state.mods.length} 个 Mod）`;
+
+    const grid = $('modesGrid');
+    const keep = state.keepMods || [];
+    const backup = state.backupMods || [];
+    const snap = state.snapshotMods || [];
+
+    grid.innerHTML = `
+      <div class="card mode-card ${state.mode === 'minimal' ? 'active' : ''}">
+        <div class="mode-title">精简模式 <span class="badge keep">${keep.length} 个</span></div>
+        <div class="mode-desc">仅保留 ${keep.join('、')}</div>
+        <div class="mode-actions">
+          <button class="green small" id="btnMinimal">直接切换</button>
+          <button class="small" id="btnMinimalDraft">仅勾选</button>
+        </div>
+      </div>
+      <div class="card mode-card ${state.mode === 'full' && state.currentMods.length === backup.length && backup.length > 0 ? 'active' : ''}">
+        <div class="mode-title">完整模式 <span class="badge ws">${backup.length} 个</span></div>
+        <div class="mode-desc">恢复 modOrder.full_backup.json（不会再被少量 Mod 误覆盖）</div>
+        <div class="mode-actions">
+          <button class="primary small" id="btnFull" ${backup.length === 0 ? 'disabled' : ''}>直接切换</button>
+          <button class="small" id="btnUpdateBackup">将当前勾选设为备份</button>
+        </div>
+      </div>
+      <div class="card mode-card ${state.mode === 'vanilla' ? 'active' : ''}">
+        <div class="mode-title">纯原版模式 <span class="badge">0 个</span></div>
+        <div class="mode-desc">关闭全部 Mod，排查原版行为或报错</div>
+        <div class="mode-actions">
+          <button class="danger small" id="btnVanilla">直接切换</button>
+        </div>
+      </div>
+      <div class="card mode-card">
+        <div class="mode-title">读档模式 <span class="badge amber">${snap.length} 个</span></div>
+        <div class="mode-desc">恢复上次切换前自动记录的快照列表</div>
+        <div class="mode-actions">
+          <button class="amber small" id="btnSnap" ${snap.length === 0 ? 'disabled' : ''}>直接切换</button>
+          <button class="small" id="btnSnapDraft" ${snap.length === 0 ? 'disabled' : ''}>仅勾选</button>
+        </div>
+      </div>
+    `;
+
+    $('btnMinimal').onclick = () => applyModList(keep, `已切换为精简模式（${keep.length} 个）`);
+    $('btnMinimalDraft').onclick = () => loadToDraft(keep, `已载入精简模式（${keep.length} 个）`);
+    $('btnFull').onclick = () => applyModList(backup, `已切换为完整模式（${backup.length} 个）`);
+    $('btnVanilla').onclick = () => applyModList([], '已切换为纯原版模式（0 个）');
+    $('btnSnap').onclick = () => applyModList(snap, `已恢复读档记录（${snap.length} 个）`);
+    $('btnSnapDraft').onclick = () => loadToDraft(snap, `已载入读档记录（${snap.length} 个）`);
+    $('btnUpdateBackup').onclick = () => {
+      const mods = orderFromSet(draftSet);
+      if (mods.length === 0) return showToast('不能将空列表设为完整备份', true);
+      if (mods.length < backup.length && !confirm(`当前只勾选了 ${mods.length} 个 Mod，少于现有备份（${backup.length} 个）。确定覆盖完整备份吗？`)) return;
+      api('/api/backup/update', { mods })
+        .then(data => { state = data; render(); showToast(data.message); })
+        .catch(err => showToast(err.message, true));
+    };
+  }
+
+  function renderPresets() {
+    const presets = state.presets || [];
+    $('presetCount').textContent = `${presets.length} 个`;
+    const list = $('presetList');
+    if (presets.length === 0) {
+      list.innerHTML = `<div class="empty">还没有保存的预设，在上方输入名称即可保存。</div>`;
+      return;
+    }
+    list.innerHTML = presets.map((p, idx) => `
+      <div class="row-item">
+        <div style="min-width:0;">
+          <div style="font-weight:600;">${escapeHtml(p.name)} <span class="badge">${(p.mods || []).length} 个</span></div>
+          <div class="meta">${escapeHtml(p.updatedAt || '')}</div>
+        </div>
+        <div style="display:flex; gap:5px; flex-shrink:0;">
+          <button class="small" data-preset-draft="${idx}">勾选</button>
+          <button class="small primary" data-preset-apply="${idx}">应用</button>
+          <button class="small danger" data-preset-del="${idx}">删</button>
+        </div>
+      </div>
+    `).join('');
+    list.querySelectorAll('[data-preset-draft]').forEach(btn => {
+      btn.onclick = () => {
+        const p = presets[Number(btn.dataset.presetDraft)];
+        loadToDraft(p.mods, `已载入预设「${p.name}」`);
+      };
+    });
+    list.querySelectorAll('[data-preset-apply]').forEach(btn => {
+      btn.onclick = () => {
+        const p = presets[Number(btn.dataset.presetApply)];
+        applyModList(p.mods, `已应用预设「${p.name}」（${(p.mods || []).length} 个）`);
+      };
+    });
+    list.querySelectorAll('[data-preset-del]').forEach(btn => {
+      btn.onclick = () => {
+        const p = presets[Number(btn.dataset.presetDel)];
+        api('/api/preset/delete', { name: p.name })
+          .then(data => { state = data; render(); showToast(data.message); })
+          .catch(err => showToast(err.message, true));
+      };
+    });
+  }
+
+  function renderHistory() {
+    const history = state.history || [];
+    $('historyCount').textContent = `${history.length} 条`;
+    const list = $('historyList');
+    if (history.length === 0) {
+      list.innerHTML = `<div class="empty">未在 mod-audit.log 中找到历史记录。</div>`;
+      return;
+    }
+    list.innerHTML = history.map((h, idx) => `
+      <div class="row-item">
+        <div style="min-width:0;">
+          <div style="font-weight:600;">${escapeHtml(h.time)} <span class="badge ws">${h.count} 个</span></div>
+          <div class="meta">当时共扫描 ${h.total} 个 Mod</div>
+        </div>
+        <div style="display:flex; gap:5px; flex-shrink:0;">
+          <button class="small" data-hist-draft="${idx}">勾选</button>
+          <button class="small primary" data-hist-apply="${idx}">恢复</button>
+        </div>
+      </div>
+    `).join('');
+    list.querySelectorAll('[data-hist-draft]').forEach(btn => {
+      btn.onclick = () => {
+        const h = history[Number(btn.dataset.histDraft)];
+        loadToDraft(h.mods, `已载入历史记录 ${h.time}（${h.count} 个）`);
+      };
+    });
+    list.querySelectorAll('[data-hist-apply]').forEach(btn => {
+      btn.onclick = () => {
+        const h = history[Number(btn.dataset.histApply)];
+        applyModList(h.mods, `已恢复历史记录 ${h.time}（${h.count} 个）`);
+      };
+    });
+  }
+
+  function renderDiffBar() {
+    const savedSet = new Set(state.currentMods || []);
+    let added = 0, removed = 0;
+    for (const id of draftSet) if (!savedSet.has(id)) added++;
+    for (const id of savedSet) if (!draftSet.has(id)) removed++;
+    const dirty = added > 0 || removed > 0;
+    $('stickyBar').classList.toggle('show', dirty);
+    $('diffSummary').innerHTML = `有未保存的改动：当前勾选 <b>${draftSet.size}</b> 个（<span style="color:#86efac;">+${added}</span> / <span style="color:#fca5a5;">-${removed}</span>）`;
+    $('selectedBadge').textContent = `已勾选 ${draftSet.size}`;
+  }
+
+  function renderModList() {
+    const savedSet = new Set(state.currentMods || []);
+    const keepSet = new Set(state.keepMods || []);
+    const mods = getFilteredMods();
+    const list = $('modList');
+    if (mods.length === 0) {
+      list.innerHTML = `<div class="empty">没有匹配的 Mod。</div>`;
+      return;
+    }
+    list.innerHTML = mods.map(m => {
+      const checked = draftSet.has(m.id);
+      const changed = checked !== savedSet.has(m.id);
+      const srcBadge = m.missing
+        ? '<span class="badge missing">未安装</span>'
+        : (m.source === 'local'
+            ? `<span class="badge local">本地${m.hasLocalOverride ? '覆盖' : ''}</span>`
+            : `<span class="badge ws">工坊 ${escapeHtml(m.workshopId)}</span>`);
+      const keepBadge = keepSet.has(m.id) ? '<span class="badge keep">精简保留</span>' : '';
+      return `
+        <label class="mod-row ${checked ? 'enabled' : ''} ${changed ? 'changed' : ''}">
+          <input type="checkbox" data-mod-id="${escapeHtml(m.id)}" ${checked ? 'checked' : ''} />
+          <div style="min-width:0;">
+            <div class="mod-title">
+              <span>${escapeHtml(m.name)}</span>
+              ${m.version ? `<span class="badge">v${escapeHtml(m.version)}</span>` : ''}
+              ${keepBadge}
+            </div>
+            <div class="mod-id">${escapeHtml(m.id)}${m.author ? ` · ${escapeHtml(m.author)}` : ''}</div>
+            ${m.description ? `<div class="mod-desc" title="${escapeHtml(m.description)}">${escapeHtml(m.description)}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+            ${srcBadge}
+          </div>
+        </label>
+      `;
+    }).join('');
+
+    list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.onchange = () => {
+        const id = cb.dataset.modId;
+        if (cb.checked) draftSet.add(id); else draftSet.delete(id);
+        renderDiffBar();
+        const row = cb.closest('.mod-row');
+        const saved = new Set(state.currentMods || []);
+        row.classList.toggle('enabled', cb.checked);
+        row.classList.toggle('changed', cb.checked !== saved.has(id));
+      };
+    });
+  }
+
+  function render() {
+    $('gameWarn').style.display = state.gameRunning ? 'flex' : 'none';
+    const src = state.relicSource || {};
+    const pill = $('sourcePill');
+    const toggleBtn = $('toggleSourceBtn');
+    if (src.active === 'local') {
+      pill.textContent = '遗物来源：本地开发版';
+      pill.className = 'pill local';
+      toggleBtn.textContent = '切为工坊版';
+    } else if (src.active === 'workshop') {
+      pill.textContent = '遗物来源：工坊线上版';
+      pill.className = 'pill workshop';
+      toggleBtn.textContent = src.hasLocalBak ? '切回本地版' : '未找到本地备份';
+      toggleBtn.disabled = !src.hasLocalBak;
+    } else {
+      pill.textContent = '遗物来源：未检测到';
+      pill.className = 'pill warn';
+      toggleBtn.textContent = '切换来源';
+    }
+    renderModes();
+    renderPresets();
+    renderHistory();
+    renderModList();
+    renderDiffBar();
+  }
+
+  async function refresh() {
+    try {
+      state = await api('/api/state');
+      draftSet = new Set(state.currentMods || []);
+      render();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  }
+
+  $('refreshBtn').onclick = () => refresh().then(() => showToast('已刷新状态'));
+  $('toggleSourceBtn').onclick = () => {
+    api('/api/source/toggle', {})
+      .then(data => { state = data; render(); showToast(data.message); })
+      .catch(err => showToast(err.message, true));
+  };
+  $('shutdownBtn').onclick = () => {
+    api('/api/shutdown', {})
+      .then(() => showToast('本地服务已停止，可以关闭此标签页'))
+      .catch(err => showToast(err.message, true));
+  };
+  $('savePresetBtn').onclick = () => {
+    const name = ($('presetNameInput').value || '').trim();
+    if (!name) return showToast('请输入预设名称', true);
+    const mods = orderFromSet(draftSet);
+    api('/api/preset/save', { name, mods })
+      .then(data => {
+        state = data;
+        $('presetNameInput').value = '';
+        render();
+        showToast(data.message);
+      })
+      .catch(err => showToast(err.message, true));
+  };
+  $('searchInput').oninput = renderModList;
+  $('filterGroup').querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      $('filterGroup').querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterMode = btn.dataset.filter;
+      renderModList();
+    };
+  });
+  $('selectFilteredBtn').onclick = () => {
+    for (const m of getFilteredMods()) draftSet.add(m.id);
+    renderModList();
+    renderDiffBar();
+  };
+  $('clearFilteredBtn').onclick = () => {
+    for (const m of getFilteredMods()) draftSet.delete(m.id);
+    renderModList();
+    renderDiffBar();
+  };
+  $('revertBtn').onclick = () => {
+    draftSet = new Set(state.currentMods || []);
+    renderModList();
+    renderDiffBar();
+  };
+  $('applyBtn').onclick = () => {
+    applyModList(orderFromSet(draftSet));
+  };
+
+  // --- Tabs & Release / Workshop Panel ---
+  let releaseState = null;
+
+  function utf8Bytes(str) {
+    return new TextEncoder().encode(str || '').length;
+  }
+
+  function switchTab(tab) {
+    const isMods = tab === 'mods';
+    $('tabModsBtn').classList.toggle('active', isMods);
+    $('tabReleaseBtn').classList.toggle('active', !isMods);
+    $('panelMods').style.display = isMods ? '' : 'none';
+    $('panelRelease').style.display = isMods ? 'none' : '';
+    if (!isMods) loadReleaseState();
+  }
+
+  $('tabModsBtn').onclick = () => switchTab('mods');
+  $('tabReleaseBtn').onclick = () => switchTab('release');
+
+  function updateChangenoteMeta() {
+    const text = $('changenoteInput').value || '';
+    $('cnBytesBadge').textContent = `${utf8Bytes(text)} B`;
+    const warns = [];
+    if (text.includes('\\n')) warns.push('检测到字面量 \\n 转义（保存时会自动替换为真实换行）');
+    if (text.split('\n').some(line => (line.match(/~/g) || []).length >= 2)) {
+      warns.push('某一行包含多个 ~，可能触发 Markdown 删除线，建议改用 -');
+    }
+    const wEl = $('cnWarn');
+    if (warns.length > 0) {
+      wEl.textContent = '⚠️ ' + warns.join('；');
+      wEl.style.display = 'block';
+    } else {
+      wEl.style.display = 'none';
+    }
+  }
+
+  function updateBbcodeMeta() {
+    const bytes = utf8Bytes($('bbcodeOutput').value || '');
+    const badge = $('bbBytesBadge');
+    badge.textContent = `${bytes} B`;
+    badge.className = 'badge ok';
+  }
+
+  function formatStampNow() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function buildUpdateAnnouncementBbcode(note) {
+    const lines = (note || '')
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .map(l => l.trim())
+      .filter(Boolean)
+      .map(l => l.replace(/^[•\-\*]\s*/, ''));
+    const items = lines.map(l => {
+      const m = l.match(/^([^：:]{1,30})([：:])\s*(.*)$/);
+      if (m) return `[*][b]${m[1]}[/b]${m[2]}${m[3]}`;
+      return `[*]${l}`;
+    }).join('\n');
+    return `[b]${formatStampNow()}更新：[/b]\n[list]\n${items}\n[/list]\n[i]提示：如更新后出现问号或设备无法打开，请在模组管理中确认「旧时代遗物」已重新批准并启用（或取消订阅 -> 重启游戏 -> 重新订阅）。[/i]`;
+  }
+
+  function renderRelease() {
+    if (!releaseState) return;
+    const m = releaseState.manifest || {};
+    const vdf = releaseState.workshop || {};
+    const checks = [
+      {
+        label: '游戏进程',
+        val: releaseState.gameRunning ? '运行中（构建前请关闭）' : '已关闭',
+        color: releaseState.gameRunning ? '#fcd34d' : '#86efac'
+      },
+      {
+        label: '遗物来源',
+        val: releaseState.hasLocalRelic ? '本地开发版（可部署上传）' : '未检测到本地版',
+        color: releaseState.hasLocalRelic ? '#67e8f9' : '#fca5a5'
+      },
+      {
+        label: '模组版本 / 工坊 ID',
+        val: `v${m.version || '-'} / ${vdf.publishedfileid || '-'}`,
+        color: '#e6e9ef'
+      },
+      {
+        label: 'steamcmd.exe',
+        val: releaseState.steamcmdExists ? '已就绪' : '未找到',
+        color: releaseState.steamcmdExists ? '#86efac' : '#fca5a5'
+      },
+      {
+        label: '上次更新时间',
+        val: ((releaseState.uploadHistory || []).length > 0 && releaseState.uploadHistory[0].time)
+          ? releaseState.uploadHistory[0].time
+          : (releaseState.workshopVdfLastWrite ? `${releaseState.workshopVdfLastWrite} (vdf)` : '暂无记录'),
+        color: '#93c5fd'
+      }
+    ];
+    $('relChecks').innerHTML = checks.map(c => `
+      <div class="check-box">
+        <div class="label">${escapeHtml(c.label)}</div>
+        <div class="val" style="color:${c.color};">${escapeHtml(c.val)}</div>
+      </div>
+    `).join('');
+
+    if (!$('changenoteInput').value && vdf.changenote) {
+      $('changenoteInput').value = vdf.changenote;
+    }
+    updateChangenoteMeta();
+    if (!$('bbcodeOutput').value && $('changenoteInput').value) {
+      $('bbcodeOutput').value = buildUpdateAnnouncementBbcode($('changenoteInput').value);
+    }
+    updateBbcodeMeta();
+
+    if (!$('steamUserInput').value && releaseState.detectedSteamUser) {
+      $('steamUserInput').value = releaseState.detectedSteamUser;
+    }
+
+    const uh = releaseState.uploadHistory || [];
+    $('uploadHistCount').textContent = `${uh.length} 条`;
+    const uhList = $('uploadHistList');
+    if (uh.length === 0) {
+      uhList.innerHTML = '<div class="empty">暂无上传记录。点击上方「打开 Steam 上传窗口」会自动存档。</div>';
+    } else {
+      uhList.innerHTML = uh.map((item, idx) => {
+        const preview = (item.changenote || '').split('\n')[0] || '(无说明)';
+        return `
+          <div class="row-item">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:600;">${escapeHtml(item.time)} <span class="badge ws">v${escapeHtml(item.version || '-')}</span>${item.commit ? ` <span class="badge">${escapeHtml(item.commit)}</span>` : ''}</div>
+              <div class="meta" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(preview)}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="small" data-uh-load="${idx}">回填</button>
+              <button class="small" data-uh-copy="${idx}">复制</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      uhList.querySelectorAll('[data-uh-load]').forEach(btn => {
+        btn.onclick = () => {
+          const item = uh[Number(btn.dataset.uhLoad)];
+          $('changenoteInput').value = item.changenote || '';
+          updateChangenoteMeta();
+          showToast(`已回填 ${item.time} 的上传说明`);
+        };
+      });
+      uhList.querySelectorAll('[data-uh-copy]').forEach(btn => {
+        btn.onclick = async () => {
+          const item = uh[Number(btn.dataset.uhCopy)];
+          try {
+            await navigator.clipboard.writeText(item.changenote || '');
+            showToast('已复制该次上传说明');
+          } catch { showToast('复制失败', true); }
+        };
+      });
+    }
+  }
+
+  async function loadReleaseState(forceReloadNote = false) {
+    try {
+      releaseState = await api('/api/release/state');
+      if (forceReloadNote && releaseState.workshop) {
+        $('changenoteInput').value = releaseState.workshop.changenote || '';
+        $('bbcodeOutput').value = buildUpdateAnnouncementBbcode($('changenoteInput').value);
+      }
+      renderRelease();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  }
+
+  $('changenoteInput').oninput = () => {
+    updateChangenoteMeta();
+    $('bbcodeOutput').value = buildUpdateAnnouncementBbcode($('changenoteInput').value || '');
+    updateBbcodeMeta();
+  };
+  $('bbcodeOutput').oninput = updateBbcodeMeta;
+
+  $('relRefreshBtn').onclick = () => loadReleaseState(true).then(() => showToast('已刷新发布检查'));
+
+  $('cnSaveBtn').onclick = () => {
+    const note = $('changenoteInput').value;
+    if (!note.trim()) return showToast('changenote 不能为空', true);
+    api('/api/release/changenote', { changenote: note })
+      .then(data => {
+        releaseState = data;
+        $('changenoteInput').value = data.savedNote || data.workshop.changenote || note;
+        updateChangenoteMeta();
+        showToast(data.message);
+      })
+      .catch(err => showToast(err.message, true));
+  };
+
+  $('cnCopyBtn').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('changenoteInput').value || '');
+      showToast('已复制 changenote');
+    } catch { showToast('复制失败，请手动 Ctrl+C', true); }
+  };
+
+  $('cnToBbcodeBtn').onclick = () => {
+    $('bbcodeOutput').value = buildUpdateAnnouncementBbcode($('changenoteInput').value || '');
+    updateBbcodeMeta();
+    showToast('已根据 changenote 重新生成更新公告');
+  };
+
+  $('bbCopyBtn').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('bbcodeOutput').value || '');
+      showToast('已复制 Steam 简介更新公告');
+    } catch { showToast('复制失败，请手动 Ctrl+C', true); }
+  };
+
+  $('relBuildBtn').onclick = () => {
+    const btn = $('relBuildBtn');
+    const outEl = $('relBuildOutput');
+    btn.disabled = true;
+    btn.textContent = '构建中...';
+    outEl.style.display = 'block';
+    outEl.textContent = '正在执行 dotnet build RelicArchive.csproj -c Release ...';
+    api('/api/release/build', {})
+      .then(data => {
+        outEl.textContent = data.output || '(无输出)';
+        showToast(data.message);
+      })
+      .catch(err => {
+        outEl.textContent = err.message;
+        showToast(err.message, true);
+      })
+      .finally(() => {
+        btn.disabled = false;
+        btn.textContent = 'Release 构建部署';
+      });
+  };
+
+  // --- Integrated SteamCMD Upload Progress ---
+  let uploadPollTimer = null;
+  const savedSteamUser = localStorage.getItem('ps_steam_user') || '';
+  if (savedSteamUser) $('steamUserInput').value = savedSteamUser;
+
+  function renderUploadProgress(j) {
+    if (!j) return;
+    const fill = $('uploadBarFill');
+    const pct = Math.max(0, Math.min(100, Number(j.progress || 0)));
+    fill.style.width = pct + '%';
+    fill.className = 'bar-fill' + (j.status === 'success' ? ' done' : (j.status === 'error' ? ' err' : ''));
+    $('uploadPercentText').textContent = `${pct}%`;
+    $('uploadStatusText').textContent = j.stepText || '等待开始上传';
+    $('uploadStatusText').style.color = j.status === 'success' ? '#86efac' : (j.status === 'error' ? '#fca5a5' : 'var(--muted)');
+
+    const curStep = Number(j.step || 0);
+    $('uploadSteps').querySelectorAll('.step-item').forEach(el => {
+      const s = Number(el.dataset.step);
+      el.classList.remove('active', 'done', 'err');
+      if (j.status === 'success' || s < curStep) {
+        el.classList.add('done');
+      } else if (s === curStep && curStep > 0) {
+        el.classList.add(j.status === 'error' ? 'err' : 'active');
+      }
+    });
+
+    const isRunning = j.status === 'running';
+    $('relUploadStartBtn').disabled = isRunning;
+    $('relUploadCancelBtn').style.display = isRunning ? 'inline-block' : 'none';
+
+    const logBox = $('uploadLogBox');
+    if (j.log && j.log.trim()) {
+      logBox.style.display = 'block';
+      logBox.textContent = j.log;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+  }
+
+  function stopUploadPolling() {
+    if (uploadPollTimer) { clearInterval(uploadPollTimer); uploadPollTimer = null; }
+  }
+
+  function startUploadPolling() {
+    stopUploadPolling();
+    uploadPollTimer = setInterval(async () => {
+      try {
+        const j = await api('/api/release/upload/status');
+        renderUploadProgress(j);
+        if (j.status !== 'running') {
+          stopUploadPolling();
+          if (j.status === 'success') showToast(j.stepText || '上传成功！');
+          else if (j.status === 'error') showToast(j.stepText || '上传失败', true);
+        }
+      } catch {
+        stopUploadPolling();
+      }
+    }, 1000);
+  }
+
+  $('relUploadStartBtn').onclick = () => {
+    const user = ($('steamUserInput').value || '').trim();
+    if (!user) return showToast('请先输入 Steam 登录用户名', true);
+    localStorage.setItem('ps_steam_user', user);
+    api('/api/release/upload/start', { username: user })
+      .then(data => {
+        if (data.uploadHistory && releaseState) {
+          releaseState.uploadHistory = data.uploadHistory;
+          renderRelease();
+        }
+        renderUploadProgress(data);
+        showToast(data.message || '已开始上传');
+        startUploadPolling();
+      })
+      .catch(err => showToast(err.message, true));
+  };
+
+  $('relUploadCancelBtn').onclick = () => {
+    api('/api/release/upload/cancel', {})
+      .then(data => {
+        stopUploadPolling();
+        renderUploadProgress(data);
+        showToast('已取消上传任务');
+      })
+      .catch(err => showToast(err.message, true));
+  };
+
+  $('relUploadBtn').onclick = () => {
+    api('/api/release/upload', {})
+      .then(data => {
+        if (data.uploadHistory) {
+          releaseState = data;
+          renderRelease();
+        }
+        showToast(data.message);
+      })
+      .catch(err => showToast(err.message, true));
+  };
+
+  refresh();
+</script>
+</body>
+</html>

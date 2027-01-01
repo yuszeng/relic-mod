@@ -1521,7 +1521,7 @@ namespace RelicArchive.Supply
         {
             List<RewardSpec> list = new List<RewardSpec>();
             string factionConsumableId = faction == RelicCategory.TechIce
-                ? RelicItemIds.IceBatteryJuice
+                ? RelicItemIds.IceGrowthSyringe
                 : RelicItemIds.EarthSpiritDew;
 
             // ---- 切垮 / 彻底血亏（贵石同样无保底，一刀穷到底） ----
@@ -1782,7 +1782,7 @@ namespace RelicArchive.Supply
         private static RewardSpec MakeAuxFunctionalSpec(System.Random rng, RelicCategory faction, RelicQuality quality)
         {
             string[] ids = faction == RelicCategory.TechIce
-                ? new[] { RelicItemIds.IceBatteryJuice, RelicItemIds.IceEnergyCell, RelicItemIds.IceGrowthSyringe }
+                ? new[] { RelicItemIds.IceEnergyCell, RelicItemIds.IceGrowthSyringe }
                 : new[] { RelicItemIds.EarthSpiritDew, RelicItemIds.EarthAgingSand, RelicItemIds.EarthLeylineGunpowder };
             string id = ids[rng.Next(ids.Length)];
             return new RewardSpec

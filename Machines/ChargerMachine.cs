@@ -42,6 +42,7 @@ namespace RelicArchive.Machines
 
             coreSlot.mayInventoryAddItemFunc = (item, _) =>
                 item != null && GeneralHelper.IsItemOwned(item) && IsValidChargingCore(item);
+            machine.EnableTag("TURBO_BOOST_ELIGIBLE_TAG");
 
             ContainerHelper.AllowOnlyOwnedItemsExcludeContainers(batteryGrid);
             Func<GameItem, GameInventory, bool> prevBatteryRule = batteryGrid.mayInventoryAddItemFunc;
@@ -62,11 +63,16 @@ namespace RelicArchive.Machines
                 {
                     batteryGrid.SetShape(GridW, targetH);
                 }
+                engine.UnlockLockedBatteries();
                 engine.RefreshStatus();
             };
             machine.onLoaded = (Action<GameItem>)Delegate.Combine(
                 machine.onLoaded,
-                (Action<GameItem>)(_ => syncCapacity()));
+                (Action<GameItem>)(m =>
+                {
+                    m?.EnableTag("TURBO_BOOST_ELIGIBLE_TAG", skipValidate: true);
+                    syncCapacity();
+                }));
             ChargerUpgrade.Upgraded += upgraded =>
             {
                 if (ReferenceEquals(upgraded, machine))
@@ -165,6 +171,31 @@ namespace RelicArchive.Machines
             return false;
         }
 
+        public int UnlockLockedBatteries()
+        {
+            List<GameItem> batteries = batteryGrid.childItems;
+            if (batteries == null || batteries.Count == 0)
+            {
+                return 0;
+            }
+
+            int unlocked = 0;
+            foreach (GameItem battery in batteries)
+            {
+                if (battery != null && GeneralHelper.IsItemLocked(battery))
+                {
+                    GeneralHelper.UnlockItem(battery);
+                    unlocked++;
+                }
+            }
+
+            if (unlocked > 0)
+            {
+                ModContext.Log?.Log($"ChargerMachine unlocked {unlocked} locked battery item(s).");
+            }
+            return unlocked;
+        }
+
         public void RunCycle()
         {
             try
@@ -173,6 +204,8 @@ namespace RelicArchive.Machines
                 {
                     return;
                 }
+
+                UnlockLockedBatteries();
 
                 GameItem core = coreSlot.childItem;
                 if (!ChargerMachine.IsValidChargingCore(core))
@@ -211,6 +244,8 @@ namespace RelicArchive.Machines
 
         public void RefreshStatus()
         {
+            UnlockLockedBatteries();
+
             if (statusText == null)
             {
                 return;

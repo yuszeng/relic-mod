@@ -43,6 +43,7 @@ namespace RelicArchive.Core
         private static ConfigEntry<bool> npcExcavatorEntry;
         private static ConfigEntry<bool> npcBuyersEntry;
         private static ConfigEntry<bool> npcFraudConfrontEntry;
+        private static ConfigEntry<bool> npcWorkshopMakiEntry;
 
         public static bool EnableNpcInformant => npcInformantEntry == null || npcInformantEntry.Value;
         public static bool EnableNpcResearcher => npcResearcherEntry == null || npcResearcherEntry.Value;
@@ -57,6 +58,7 @@ namespace RelicArchive.Core
         public static bool EnableNpcExcavator => npcExcavatorEntry == null || npcExcavatorEntry.Value;
         public static bool EnableNpcBuyers => npcBuyersEntry == null || npcBuyersEntry.Value;
         public static bool EnableNpcFraudConfront => npcFraudConfrontEntry == null || npcFraudConfrontEntry.Value;
+        public static bool EnableNpcWorkshopMaki => npcWorkshopMakiEntry == null || npcWorkshopMakiEntry.Value;
 
         public static void Define(ModManifest manifest)
         {
@@ -85,6 +87,7 @@ namespace RelicArchive.Core
             npcExcavatorEntry = DefineNpcToggle(cfg, "npc_enable_excavator", "cfg_npc_excavator");
             npcBuyersEntry = DefineNpcToggle(cfg, "npc_enable_buyers", "cfg_npc_buyers");
             npcFraudConfrontEntry = DefineNpcToggle(cfg, "npc_enable_fraud_confront", "cfg_npc_fraud_confront");
+            npcWorkshopMakiEntry = DefineNpcToggle(cfg, "npc_enable_workshop_maki", "cfg_npc_workshop_maki");
         }
 
         private static ConfigEntry<bool> DefineNpcToggle(ModConfig cfg, string key, string locPrefix)

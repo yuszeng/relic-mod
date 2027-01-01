@@ -177,10 +177,18 @@ namespace RelicArchive.Supply
 
             bool bringMaterial = UnityEngine.Random.Range(0, 100) < (isShady ? 30 : 50);
             var usedIds = new HashSet<string>(StringComparer.Ordinal);
+            if (bringMaterial)
+            {
+                GameItem materialItem = SpawnDealerRelic(isShady, spawnMaterialSlot: true, usedIds);
+                if (materialItem != null)
+                {
+                    usedIds.Add(materialItem.identifier);
+                    PlayerStore.Instance.AddDirectSellingItemToTable(materialItem);
+                }
+            }
             for (int i = 0; i < count; i++)
             {
-                bool spawnMaterialSlot = bringMaterial && i == 0;
-                GameItem item = SpawnDealerRelic(isShady, spawnMaterialSlot, usedIds);
+                GameItem item = SpawnDealerRelic(isShady, spawnMaterialSlot: false, usedIds);
                 if (item != null)
                 {
                     usedIds.Add(item.identifier);

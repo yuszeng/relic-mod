@@ -66,11 +66,14 @@ namespace RelicArchive.Story
                 if (!RelicSaveData.GetBool(AlchemyHintSeenKey, false))
                 {
                     RelicSaveData.SetBool(AlchemyHintSeenKey, true);
-                    doneTail = SetPortrait(doneTail.NextDialogue().SetText(
+                    doneTail = ChainLinesWithPortraits(
+                        doneTail.NextDialogue(),
                         name,
-                        LocUtil.Get("collector_alchemy_route_hint")),
                         client,
-                        normalSprite);
+                        (LocUtil.Get("collector_alchemy_route_hint"), normalSprite),
+                        (LocUtil.Get("collector_alchemy_route_hint_2"), normalSprite),
+                        (LocUtil.Get("collector_alchemy_route_hint_3"), normalSprite),
+                        (LocUtil.Get("collector_alchemy_route_hint_4"), normalSprite));
                 }
                 if (hasAppraiser)
                 {

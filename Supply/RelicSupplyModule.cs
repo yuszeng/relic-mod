@@ -25,6 +25,9 @@ namespace RelicArchive.Supply
 
         public void OnDisable()
         {
+            RelicWorkshopLocation.Unregister();
+            RelicWorkshopShopUI.Close();
+            RelicNightShopCatalog.ResetCache();
             RelicStoneBrokerService.Shutdown();
             WildeMinerService.Shutdown();
             RelicDealerNpc.Shutdown();
@@ -46,6 +49,9 @@ namespace RelicArchive.Supply
             RelicDealerNpc.Init();
             WildeMinerService.RegisterNetworkUpgrades();
             RelicStoneBrokerService.RegisterNetworkUpgrades();
+            RelicNightShopCatalog.ResetCache();
+            RelicWorkshopLocation.EnsureSharpTextures();
+            RelicWorkshopLocation.Register();
         }
     }
 }

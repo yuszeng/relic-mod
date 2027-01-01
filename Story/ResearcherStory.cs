@@ -45,56 +45,27 @@ namespace RelicArchive.Story
             }
 
             string wrongText = LocUtil.Get("researcher_trade_wrong");
-            AttachPackerMaterialListener(client, name, wrongText);
 
             if (stage >= 3)
             {
-                bool packerUnlocked = RelicQuestState.IsBatteryPackerUnlocked();
-                bool packerReady = RelicQuestState.IsResearcherPackerReady();
-                bool isDeliveringPacker = !packerUnlocked && packerReady;
-
                 bool hasPendingEvents =
-                    isDeliveringPacker ||
                     !RelicQuestState.HasResearcherGiftedEncyclopedia() ||
                     (FoldingBoxStory.GetStage() == 2 && !FoldingBoxStory.HasElenaGiftedSimpleBox()) ||
                     (samBetrayed && !RelicQuestState.HasResearcherSoldTopChipsOnce());
                 client.dismissable = !hasPendingEvents;
 
-                Dialogue doneTail;
-                if (isDeliveringPacker)
+                // 结题后按天轮换日常台词，避免反复提起样本与结题。
+                string[] dailyKeys =
                 {
-                    client.mainDialogue.SetStartAction(delegate
-                    {
-                        if (RelicQuestState.IsBatteryPackerUnlocked())
-                        {
-                            return;
-                        }
-                        RelicQuestState.UnlockBatteryPacker();
-                        RelicCollectionTracker.MarkUnlocked(RelicItemIds.BatteryPackerMachine);
-                        RelicDialogueHelper.GiveItemOnTableOrEmporium(RelicItemIds.BatteryPackerMachine);
-                    });
-                    doneTail = RelicDialogueHelper.ChainLines(
-                        client.mainDialogue,
-                        name,
-                        LocUtil.Get("researcher_packer_deliver_1"),
-                        LocUtil.Get("researcher_packer_deliver_2"),
-                        LocUtil.Get("researcher_packer_deliver_3"));
-                }
-                else
-                {
-                    // 结题后按天轮换日常台词，避免反复提起样本与结题。
-                    string[] dailyKeys =
-                    {
-                        "researcher_done_daily_a",
-                        "researcher_done_daily_b",
-                        "researcher_done_daily_c"
-                    };
-                    int dayIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % dailyKeys.Length);
-                    doneTail = RelicDialogueHelper.ChainLines(
-                        client.mainDialogue,
-                        name,
-                        LocUtil.Get(dailyKeys[dayIdx]));
-                }
+                    "researcher_done_daily_a",
+                    "researcher_done_daily_b",
+                    "researcher_done_daily_c"
+                };
+                int dayIdx = Math.Abs((StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0) % dailyKeys.Length);
+                Dialogue doneTail = RelicDialogueHelper.ChainLines(
+                    client.mainDialogue,
+                    name,
+                    LocUtil.Get(dailyKeys[dayIdx]));
 
                 doneTail = AppendEncyclopediaGiftIfFirstVisit(doneTail, name);
                 doneTail = AppendSimpleFoldingBoxGiftIfReady(doneTail, name);
@@ -304,78 +275,6 @@ namespace RelicArchive.Story
                 wrongText);
             client.CompleteClientCreation(false);
             return client;
-        }
-
-        private static void AttachPackerMaterialListener(StoreClient client, string name, string wrongText)
-        {
-            if (client == null || RelicQuestState.IsBatteryPackerUnlocked() || RelicQuestState.IsResearcherPackerReady())
-            {
-                return;
-            }
-
-            client.onItemBought = (Action<GameItem, int>)Delegate.Combine(
-                client.onItemBought,
-                (Action<GameItem, int>)((soldItem, _) =>
-                {
-                    if (soldItem == null
-                        || RelicQuestState.GetResearcherStage() < 3
-                        || RelicQuestState.IsBatteryPackerUnlocked()
-                        || RelicQuestState.IsResearcherPackerReady()
-                        || !RelicStateHelper.IsAuthentic(soldItem)
-                        || !RelicConsumableTargetHelper.IsFullChargesIfConsumable(soldItem))
-                    {
-                        return;
-                    }
-
-                    bool newlySold = false;
-                    string soldId = soldItem.identifier;
-                    if (soldId == RelicItemIds.IceBatteryBlueprint && !RelicQuestState.HasResearcherSoldBlueprint())
-                    {
-                        RelicQuestState.MarkResearcherSoldBlueprint();
-                        newlySold = true;
-                    }
-                    else if (soldId == RelicItemIds.IceBatteryJuice && !RelicQuestState.HasResearcherSoldBatteryJuice())
-                    {
-                        RelicQuestState.MarkResearcherSoldBatteryJuice();
-                        newlySold = true;
-                    }
-
-                    if (!newlySold)
-                    {
-                        return;
-                    }
-
-                    bool hasBp = RelicQuestState.HasResearcherSoldBlueprint();
-                    bool hasJuice = RelicQuestState.HasResearcherSoldBatteryJuice();
-                    if (hasBp && hasJuice)
-                    {
-                        RelicQuestState.MarkResearcherPackerReady();
-                        StoreUIManager.Instance?.Notify(LocUtil.Get("msg_researcher_packer_collected_all"));
-                        RelicDialogueHelper.SetCustomTradeDialogues(
-                            client,
-                            name,
-                            new[] { LocUtil.Get("researcher_packer_collected_accept") },
-                            new[] { LocUtil.Get("researcher_packer_collected_done") },
-                            wrongText);
-                        client.acceptDealDialoguePlayed = false;
-                    }
-                    else
-                    {
-                        string soldItemName = LocUtil.Get($"item_{soldId}_name", soldId);
-                        string missingId = hasBp ? RelicItemIds.IceBatteryJuice : RelicItemIds.IceBatteryBlueprint;
-                        string missingName = LocUtil.Get($"item_{missingId}_name", missingId);
-                        StoreUIManager.Instance?.Notify(LocUtil.Format("msg_researcher_packer_collected_one", null,
-                            soldItemName,
-                            missingName));
-                        RelicDialogueHelper.SetCustomTradeDialogues(
-                            client,
-                            name,
-                            new[] { LocUtil.Format("researcher_packer_one_accept", null, soldItemName, missingName) },
-                            new[] { LocUtil.Format("researcher_packer_one_done", null, soldItemName, missingName) },
-                            wrongText);
-                        client.acceptDealDialoguePlayed = false;
-                    }
-                }));
         }
 
         private static int GetScaledResearcherBudget(int stage)

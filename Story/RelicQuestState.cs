@@ -114,8 +114,7 @@ namespace RelicArchive.Story
             {
                 return false;
             }
-            if (def.Id == RelicItemIds.IceBatteryBlueprint
-                || def.Id == RelicItemIds.EarthInfusionConduit
+            if (def.Id == RelicItemIds.EarthInfusionConduit
                 || def.Id == RelicItemIds.IceHighEnergyCore
                 || def.Id == RelicItemIds.EarthEternalFire)
             {

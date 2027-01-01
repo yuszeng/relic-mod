@@ -14,9 +14,8 @@ namespace RelicArchive.Showcase
     {
         private static readonly string[] ShopItemIds =
         {
-            RelicItemIds.RelicSign,
-            RelicItemIds.RelicBuySign,
-            RelicItemIds.RelicScanner,
+            // 封块霓虹灯牌、遗物收购灯牌、遗物光谱鉴定仪已迁入夜间地点「遗物工坊」。
+            // 王尔德起步套组发放逻辑保持不变。
         };
 
         private Harmony harmony;

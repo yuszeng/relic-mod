@@ -381,7 +381,10 @@ collector_done_daily_b,"The upper-level collections get duller every time I look
 collector_done_daily_c,"Just passing through the lower level, so I thought I'd take a look—don't tell me the counter's empty today?"
 collector_finish_3_a,"...Fine, I admit I didn't misjudge you! I can barely put this '{0}' down... H-hey, stop staring at me!"
 collector_finish_3_b,"My display wall is finally complete. I'll compare these against my family's old leyline catalog—ahem, even without commissions, I'll still drop by now and then, so don't you dare go out of business! Let's see what else is on your counter."
-collector_alchemy_route_hint,By the way, I dug through my family's antique catalog the other day and found a fascinating rumor: the Ancient Leyline Compasses and Illusion Ointments on the market burn out once their charges run dry, yet at its peak the earth civilization had a tuning apparatus powered by Eternal Fire—feed it arcane dust or ancient metal and it could repeatedly recharge high-tier compasses and leyline tools. Sadly, the core relics recording its design—like Leyline Alchemy Notes or Tuning Discs—haven't surfaced yet... If word ever gets out that they've appeared, I'm coming straight to you to hunt them down.
+collector_alchemy_route_hint,"By the way, I dug through my family's antique catalog the other day and found a fascinating rumor:"
+collector_alchemy_route_hint_2,"The Ancient Leyline Compasses and Illusion Ointments on the market burn out once dry, yet at its peak the earth civilization had a tuning apparatus powered by Eternal Fire."
+collector_alchemy_route_hint_3,"Feed it arcane dust or ancient metal, and it could repeatedly recharge high-tier compasses and leyline tools."
+collector_alchemy_route_hint_4,"Sadly, core relics like Leyline Alchemy Notes and Tuning Discs haven't surfaced yet... If word gets out that they have, I'm coming straight to you to hunt them down."
 collector_choice_submit,"Hand over genuine '{0}'"
 collector_choice_submit_have,"I've been holding that '{0}' for you"
 collector_missing,"Pfft, empty-handed! I asked for a genuine '{0}'—forgeries won't fool my eyes. Fine, I'll browse the shop anyway."
@@ -429,9 +432,9 @@ researcher_complete_1_a,"Wonderful—this sample is even cleaner than expected. 
 researcher_complete_1_b,"For the final stage, please keep an eye out for a genuine '{0}'. I'll be back next week."
 researcher_complete_1_c,I'll look around for any other Froststar relics in your shop.
 researcher_complete_2_a,It's finally done... Here is {0} credits in research funding.
-researcher_complete_2_b,"Oh, while sorting the Froststar archives, I found incomplete blueprints for an 'Ancient Battery Packer'."
-researcher_complete_2_c,"If you ever turn up a genuine 'Ancient Battery Prototype Blueprint' and 'Ancient Cryo-Core Electrolyte', just sell them to me."
-researcher_complete_2_d,"Once I have both, I can rebuild the machine back at the institute. For now, let me browse the Froststar relics on your counter."
+researcher_complete_2_b,The institute has finished archiving every sample you brought in—your data helped enormously.
+researcher_complete_2_c,"Whenever you want to turn Froststar relics into credits, I'll still drop by from time to time."
+researcher_complete_2_d,"For now, let me browse the Froststar relics on your counter."
 researcher_choice_not_yet,"Not yet, feel free to browse"
 researcher_choice_browse_done,Let me browse your shop
 researcher_choice_refresh,Change research sample
@@ -619,10 +622,10 @@ event_relic_scandal_display,Relic Market Dip
 event_relic_scandal_desc,A wave of high-grade counterfeit relic scams has made buyers cautious, temporarily pulling down relic valuations.
 item_relic_encyclopedia_name,Relic Encyclopedia
 item_relic_encyclopedia_desc,An illustrated archive of Froststar and Leyline Ruins relics. Uncollected entries appear as silhouettes until extracted via the Relic Cutter.
-encyclopedia_cover_progress,Collected Relics: {0} / {1}  |  Devices: {2} / {3}
+encyclopedia_cover_progress,Collected Relics: {0} / {1}  |  Special: {2} / {3}
 encyclopedia_cover_ice_pages,Pages {0}-{1}  {2} ({3} Tech Relics)
 encyclopedia_cover_earth_pages,Pages {0}-{1}  {2} ({3} History Relics)
-encyclopedia_cover_special_page,Page {0}  Special Ancient Devices
+encyclopedia_cover_special_page,Pages {0}-{1}  Special Ancient Devices (4 Devices)
 encyclopedia_cover_broker_page,Page {0}  Underground Broker Vault ({1} Blind-Bid Exclusives)
 encyclopedia_cover_hint,Uncollected entries appear as silhouettes until extracted via the Relic Cutter or Stone Broker.
 encyclopedia_locked_title,???  [Locked]
@@ -991,7 +994,7 @@ guide_relic_p2_t1,Sealed Block Sources
 guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
 guide_relic_p2_t3,Four Supply Channels
 guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 4-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 7-9 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 6-8 blocks | G1-4: 0/5/30/65%\nLast two unlock independently via Wilde.\n\n4. Stone Broker (9808, 7-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open)."
-guide_relic_p2_t5,Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.
+guide_relic_p2_t5,"Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.\n\n* Owning the Relic Cutter unlocks the night location ""Relic Workshop"" (open Mon-Thu nights), stocking chips, specialty tools/signs, material relics, sealed blocks, and supplies."
 guide_relic_p3_t1,Cutting & Quality System
 guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Quality Modules: +25%/+50%/+100% activate Tiers 1-3, rolling D→N then N→P before cutting damage (20%/15%, 40%/25%, 65%/45%; chain-jump allowed). Does not affect rarity tier, Heirloom relics, or consigned cuts.\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
 guide_relic_p3_t3,Empty Rates & Tier Drop Odds
@@ -1000,7 +1003,7 @@ guide_relic_p3_t5,Four Qualities & Labeling
 guide_relic_p3_t6,"Relics come in Damaged, Counterfeit, Normal, and Perfect qualities. Only one Heirloom relic of each kind can exist in the shop at a time until sold or destroyed."
 guide_relic_p4_t1,"Restoration, Aging & Fabrication"
 guide_relic_p4_t2,Relic Restorer (Left) & Practical Mods
-guide_relic_p4_t3,"· The Restorer polishes Damaged/Normal authentic relics up to Perfect (Rare→Perfect also needs 2 Metal Ingots; vanilla compacted materials supported).\n· Authentic Ancient Elec. Components / Metal Parts can be compacted (cap 20, click to extract 1). Beyond hand-repairing (5+5), the unlocked Ancient Battery Packer uses Cryo-Core Electrolyte to batch-repack genuine or counterfeit damaged cells."
+guide_relic_p4_t3,"· The Restorer polishes Damaged/Normal authentic relics up to Perfect (Rare→Perfect also needs 2 Metal Ingots; vanilla compacted materials supported).\n· Authentic Ancient Elec. Components / Metal Parts can be compacted (cap 20, click to extract 1). Collect 5+5 to hand-repair damaged cells."
 guide_relic_p4_t4,Relic Aging Machine (Center)
 guide_relic_p4_t5,"· When powered, adds +3% base value per night to non-consumable relics inside (max 10 nights; does not alter quality or authenticity). Drag genuine Common Leyline relics onto it to upgrade capacity & speed (up to Lv.2, 10x6, +5%/night); Ancient Aging Sand instantly adds 2/3/4 nights."
 guide_relic_p4_t6,Relic Fabricator & Chips (Right)
@@ -1011,10 +1014,10 @@ guide_relic_p5_t3,"General buyers accept all relic grades (including compacted p
 guide_relic_p5_t4,Story Buyers & Fraud Backlash
 guide_relic_p5_t5,"· Elena (Researcher): Buys Froststar (Ice) relics; Evelyn (Collector): Buys Leyline (Earth) relics. Both carry an appraiser 75% of the time; advancing their commissions (Stage 0→3) raises their budgets.\n· Fraud Backlash: Buyers with appraisers spot fakes and fake labels on the spot. Selling honestly labeled Counterfeits has 0% backlash; only selling inflated fake labels to unequipped buyers risks later confrontation (Lower 12% / Upper 18%, -1% per aging night, -3% per +25% Fabricator quality module up to -12%, min 5%).\n· Response: Paying 40% of the sold price settles it quietly (no Rep loss); kicking them out costs -8 Rep and has a 30% chance to trigger a short counterfeit scandal (never permanently bans buyers)."
 guide_relic_p6_t1,Special Ancient Devices & Utility Relics
-guide_relic_p6_t2,Four Special Ancient Devices
-guide_relic_p6_t3,"· Ancient Charging Furnace: High-grade Ice drop; grid-free, insert a Perfect High-Energy Core or Eternal Flame to charge batteries nightly. Feed genuine Alloy Ingots to upgrade.\n· Ancient Leyline Furnace: High-grade Earth drop; grid-free, insert a Perfect Eternal Flame or High-Energy Core to smelt ore and scrap nightly.\n· Ancient Battery Packer: Unlocked via Elena after selling a genuine Prototype Blueprint & Cryo-Core Electrolyte; powered, consumes electrolyte to repack genuine/counterfeit damaged cells.\n· Ancient Leyline Reforger: Unlocked via Evelyn's follow-up; grid-free, keep a genuine Reforger Pedestal Core installed and spend Spirit Dew to reforge 3 same-tier full-charge genuine relics into 1 higher-tier relic (median quality; 3 Legendary yields a different Legendary with 10 aging nights; Perfect core has a 35% chance to spare dew)."
+guide_relic_p6_t2,Three Special Ancient Devices
+guide_relic_p6_t3,"· Ancient Charging Furnace: High-grade Ice drop; grid-free, insert a Perfect High-Energy Core or Eternal Flame to charge batteries nightly. Feed genuine Alloy Ingots to upgrade.\n· Ancient Leyline Furnace: High-grade Earth drop; grid-free, insert a Perfect Eternal Flame or High-Energy Core to smelt ore and scrap nightly.\n· Ancient Leyline Reforger: Unlocked via Evelyn's follow-up; grid-free, keep a genuine Reforger Pedestal Core installed and spend Spirit Dew to reforge 3 same-tier full-charge genuine relics into 1 higher-tier relic (median quality; 3 Legendary yields a different Legendary with 10 aging nights; Perfect core has a 35% chance to spare dew)."
 guide_relic_p6_t4,Common Utility Relics
-guide_relic_p6_t5,"· Cryo-Core Electrolyte: Drag onto a full Ancient Energy Cell for +120 kJ emergency charge (cap 300 kJ), or use in the Battery Packer.\n· Leyline Compass: Grants Leyline Resonance to a sealed block (no empty roll, boosted Rare/Legendary odds).\n· Mirage Salve: Boosts appraised value on relics for sale.\n· Cryo Catalyst: Purifies impurities from liquids.\n· Gene Growth Needle: Mutates live rats.\n· Leyline Gunpowder: High-value ammo press ingredient.\n· Spectral Appraiser: Hold active to reveal true quality & authenticity of owned relics."
+guide_relic_p6_t5,"· Leyline Compass: Grants Leyline Resonance to a sealed block (no empty roll, boosted Rare/Legendary odds).\n· Mirage Salve: Boosts appraised value on relics for sale.\n· Cryo Catalyst: Purifies impurities from liquids.\n· Gene Growth Needle: Mutates live rats.\n· Leyline Gunpowder: High-value ammo press ingredient.\n· Spectral Appraiser: Hold active to reveal true quality & authenticity of owned relics."
 enc_cover_title,Relic Encyclopedia
 enc_cover_subtitle,Froststar Ruins x Leyline Ruins · Complete Relic Archive
 enc_p2_header,Froststar Ruins Relics (I)
@@ -1109,7 +1112,7 @@ item_relic_ice_star_projector_desc,A precision optical relic that casts old-worl
 item_relic_ice_star_projector_flavor,Even in the sunless lower level, it lets passersby gaze at the stars for a moment.
 item_relic_ice_battery_blueprint_name,Ancient Battery Prototype Blueprint
 item_relic_ice_battery_blueprint_desc,Encrypted blueprint manuscripts detailing automated old-world high-density battery packaging.
-item_relic_ice_battery_blueprint_flavor,Key technical data Elena has been searching for to restore mass-packaging equipment.
+item_relic_ice_battery_blueprint_flavor,Old-world engineering manuscripts preserved from a Froststar energy workshop.
 item_relic_ice_weather_blackbox_name,Froststar Weather Blackbox
 item_relic_ice_weather_blackbox_desc,Pressure-resistant recorder preserving Froststar-era climate logs. A rare old-world scientific relic.
 item_relic_ice_weather_blackbox_flavor,It survived glacial crushing intact, its worn casing bearing witness to the years.
@@ -1126,7 +1129,7 @@ item_relic_earth_infusion_conduit_name,Reforger Pedestal Core
 item_relic_earth_infusion_conduit_desc,A masterwork pedestal core from old-world alchemical workshops; permanent core for the Ancient Leyline Reforger.
 item_relic_earth_infusion_conduit_flavor,Evelyn's family archive mentions this exact core for leyline reforging.
 tt_relic_battery_juice,Genuine only (1/2/3 uses by quality):\nDrag onto a non-full Ancient Energy Cell for +120 kJ emergency charge,\nor load into the Ancient Battery Packer.
-tt_relic_battery_blueprint,Key Research Relic (genuine only):\nBlueprint sought by Elena to unlock the Ancient Battery Packer.
+tt_relic_battery_blueprint,"Rare Research Relic:\nEncrypted blueprint of old-world battery packaging tech. High collectible value."
 tt_relic_aging_sand,Genuine only (2/3/4 uses by quality):\nDrag onto a non-consumable relic (<10 nights) to add +2/+3/+4 aging nights immediately (cap 10).
 tt_relic_spirit_dew,Genuine only (2/3/4 uses by quality):\nDedicated catalyst for the Ancient Leyline Reforger (1 use per reforge).
 tt_relic_infusion_conduit,Key Alchemy Relic (genuine only):\nPermanent core component for the Ancient Leyline Reforger.\nPerfect quality grants a 35% chance to spare Spirit Dew.
@@ -1137,7 +1140,7 @@ enc_relic_ice_battery_juice_desc,"Use: Genuine has 1/2/3 uses (Damaged/Normal/Pe
 enc_relic_ice_star_projector_title,Old-World Star-Track Projector  [Fine]
 enc_relic_ice_star_projector_desc,"Use: Pure collectible relic with no passive bonus.\nInfo: Precision optical projector that casts old-world star charts."
 enc_relic_ice_battery_blueprint_title,Ancient Battery Prototype Blueprint  [Rare]
-enc_relic_ice_battery_blueprint_desc,"Use: Deliver genuine with Cryo-Core Electrolyte to Elena to unlock the Ancient Battery Packer.\nInfo: Encrypted blueprint detailing automated battery packaging."
+enc_relic_ice_battery_blueprint_desc,"Use: Pure collectible relic with no passive bonus.\nInfo: Encrypted blueprint detailing automated battery packaging."
 enc_relic_ice_weather_blackbox_title,Froststar Weather Blackbox  [Rare]
 enc_relic_ice_weather_blackbox_desc,"Use: Pure collectible relic with no passive bonus.\nInfo: Pressure-resistant recorder preserving Froststar-era climate logs."
 enc_relic_earth_leyline_censer_title,Ancient Leyline Censer  [Fine]
@@ -1223,12 +1226,12 @@ tt_swap_dice_cooldown_short,"({0}/{1}d)"
 swap_end_a_sylvie_first,"I got Ruby settled into her new job and slipped down for some fresh air. Any new old-world relics on the counter today?"
 swap_end_a_sylvie_daily_1,"Stopped by again to see what interesting things you've found lately."
 swap_end_a_sylvie_daily_2,"The upper-level auctions are so stuffy. Hunting old relics here is much more relaxing."
-swap_end_a_ruby_first,"Boss! Sylvie really got me a great job! Just got my first paycheck and came straight here to celebrate with food and little trinkets!"
-swap_end_a_ruby_daily_1,"I'm back, boss! Got plenty of spare cash today—bring out the good food and affordable trinkets!"
-swap_end_a_ruby_daily_2,"Just had afternoon tea with Sylvie and swung by to see if you've got anything fresh."
+swap_end_a_ruby_first,"Boss! Sylvie really got me a great job! Just got my first paycheck and came straight here to celebrate with some good food!"
+swap_end_a_ruby_daily_1,"I'm back, boss! Got plenty of spare cash today—bring out the good food!"
+swap_end_a_ruby_daily_2,"Just had afternoon tea with Sylvie and swung by to see if you've got anything tasty."
 swap_end_a_ruby_accept,"Hehe, this is great! Thanks, boss!"
 swap_end_a_ruby_done,"I'll come back again on payday, boss!"
-swap_end_a_ruby_wrong,"No contraband or crazy pricey stuff—just food, affordable trinkets, and relics."
+swap_end_a_ruby_wrong,"I'm only looking for food right now—I'll pass on everything else."
 swap_end_b_ruby_first,"Boss, I quietly sent the settlement money over. Today I'm keeping my promise with a big budget—bring out the food and relics! An upper-level friend is right behind me!"
 swap_end_b_ruby_daily_1,"Boss! Brought a fresh budget to shop—show me the good food and your finest relics!"
 swap_end_b_ruby_daily_2,"Banquet desserts up top are all show. Your food and old-world pieces suit me way better, and I brought a rich friend along today!"
@@ -1570,4 +1573,52 @@ enc_relic_nirvana_thunder_core_title,Nirvana Thunder Core  [Composite Core]
 enc_relic_nirvana_thunder_core_desc,"Craft: Tesla Tube + Phoenix Flame. Quality-free 3-point energy core for the Hetero Recharger; recovers +1 energy/night at 50 power/night."
 guide_relic_p8_t1,Cross-Era Assembly & Hetero Recharger
 guide_relic_p8_t2,"Self-cutting Grade 2-4 blocks (consignments excluded) can drop cross-era parts (3%/8%/18% with hidden pity & pairing priority; unique per save, re-droppable if sold):\n· Froststar Half-Coupler Pod + Dynasty Pedestal -> Hetero Recharger\n· Overloaded Tesla Tube + Faint Phoenix Flame -> Nirvana Thunder Core (starts full)"
-guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Battery Juice, Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
+guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Transgenic Fruit, Neural Overclock Powder, and Growth Syringe are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
+msg_retired_battery_refund,"Retired Battery Packer, Electrolyte, and Blueprint refunded ({0} item(s), {1} credits). Check the note on your table."
+note_retired_battery_author_name,Note from the Mod Author
+note_retired_battery_author_body,"Hello shopkeeper,\n\nThis update removes the Ancient Battery Packer, Ancient Cryo-Core Electrolyte, and Ancient Battery Prototype Blueprint.\nTo keep your existing save clean, {1} retired item(s) have been collected automatically{2}, and {0} credits have been refunded as compensation. Any batteries or modules stored inside the machine were safely returned to your table or storage.\n\nFeel free to discard this note once you've read it. Have fun!"
+note_retired_battery_author_pending_extra," (including 1,000 credits for the pending Battery Packer delivery)"
+note_retired_battery_author_flavor,— Relic Archive Mod Author
+encyclopedia_cover_total_bar_label,Total Progress: {0} / {1} ({2}%)
+encyclopedia_cover_story_page,Page {0}  Story Relics (3 Unique Curios)
+encyclopedia_cover_hetero_page,Page {0}  Cross-Era Assembly
+encyclopedia_reward_claim_btn,Claim Full Reward ({0} Cr)
+encyclopedia_reward_claimed,Full-Collection Reward Claimed ({0} Cr)
+encyclopedia_reward_hint,Collect all relics and special entries to claim {0} Credits
+msg_encyclopedia_reward_claimed,Encyclopedia 100% complete! Awarded {0} Credits.
+enc_story_special_header,Story Special Relics
+enc_story_special_subtitle,Unique curios rarely found in Grade 4 sealed blocks. Display them to trigger special storylines.
+enc_story_special_locked_desc,Undiscovered: Extract from Grade 4 sealed ice or earth blocks to unlock.
+enc_relic_ancient_folding_box_desc,"Source: Grade 4 Sealed Ice Block (25%, 1 per save).\nInfo: Encrypted and locked. Display it to start the Folding Box storyline; good ending grants the Simple Folding Box (3x2, 6x6 hidden space)."
+enc_relic_ancient_scapegoat_doll_desc,"Source: Grade 4 Sealed Earth Block (25%, 1 per save).\nInfo: Display it to start the miner family scapegoat seal storyline and rewards."
+enc_relic_ancient_soul_dice_desc,"Source: Grade 4 Sealed Earth Block (20%, 1 per save).\nInfo: Triggers the Sylvie x Ruby dual-ending swap storyline. Returning it unlocks genuine/counterfeit swapping (4-day cooldown)."
+cfg_npc_workshop_maki_label,Enable NPC: Relic Workshop Visit (Maki)
+cfg_npc_workshop_maki_tip,When disabled, Maki's one-time visit after obtaining the Relic Cutter will not trigger (does not lock an already-unlocked workshop).
+npc_relic_workshop_maki_name,Maki
+maki_intro_1,"Whoa—h-hold on! I could smell the gorgeous scent of lube oil and frost-rust from a Relic Cutter three corridors away!"
+maki_intro_2,"Ahem, let me introduce myself—I'm Maki, the station's most seasoned (probably) relic fanatic. Wait, is my monocle crooked again?"
+maki_intro_3,"Old Wilde is still a stingy grouch selling cutters, and Elena's still frowning over her notebook all day... Anyway, I moved all the chips, tools, and signs down to the lower bay!"
+maki_intro_4,"I run the ""Relic Workshop"" down there—open Monday through Thursday nights! Come browse for chips, appraisers, material relics, sealed blocks, and supplies whenever you're free!"
+workshop_unlocked_notify,"Night location unlocked: Relic Workshop (Open Mon-Thu nights)"
+workshop_location_title,Relic Workshop
+workshop_location_panel_title,Relic Workshop · Maki
+workshop_panel_greeting,"Welcome in! Just polished my monocle and sorted the shelves (mostly)! Chips, specialty tools, and sealed blocks are all right here—browse away!"
+workshop_panel_hours,"Hours: Mon-Thu nights (Closed Fri-Sun)"
+workshop_open_shop_btn,Browse Workshop Shelves
+workshop_shop_close_btn,Close Shelves
+workshop_shop_cash,Current Cash: {0}
+workshop_shop_empty,This shelf's empty tonight—check back another night!
+workshop_stock_unlimited,Always stocked
+workshop_stock_sold_out,Sold out
+workshop_stock_left,{0} left
+workshop_buy_btn,Buy
+workshop_buy_no_cash,Not enough cash.
+workshop_buy_ok,Purchased: {0}
+workshop_cat_tools,Tools & Signs
+workshop_cat_chips,Chips
+workshop_cat_materials,Material Relics
+workshop_cat_sealed,Sealed Blocks
+workshop_cat_consumables,Supplies
+workshop_cat_rare,Monday Rare
+workshop_event_special_stock_title,Monday Rare Stock
+workshop_event_special_stock_desc,"Maki dug out rare relics and high-grade sealed blocks from the back—available Monday nights only."

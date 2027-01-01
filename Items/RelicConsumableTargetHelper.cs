@@ -85,18 +85,6 @@ namespace RelicArchive.Items
                         return RelicAmmoPressHelper.MaxCharges;
                 }
             }
-            if (item != null && item.identifier == RelicItemIds.IceBatteryJuice)
-            {
-                switch (quality)
-                {
-                    case RelicQuality.Damaged:
-                        return 1;
-                    case RelicQuality.Perfect:
-                        return 3;
-                    default:
-                        return 2;
-                }
-            }
             switch (quality)
             {
                 case RelicQuality.Damaged:
@@ -110,14 +98,13 @@ namespace RelicArchive.Items
 
         public static int GetDefaultCharges(GameItem item)
         {
-            return item != null && item.identifier == RelicItemIds.IceBatteryJuice ? 2 : DefaultCharges;
+            return DefaultCharges;
         }
 
         public static bool IsRechargeableConsumable(GameItem item)
         {
             return item != null
                 && !IsSingleUseConsumableId(item.identifier)
-                && !IsBatteryJuice(item)
                 && item.IsTag(RelicItemIds.TagUseCharges);
         }
 
@@ -202,32 +189,7 @@ namespace RelicArchive.Items
         private static bool IsOintment(GameItem item) => item != null && item.identifier == RelicItemIds.EarthIllusionOintment;
         private static bool IsCryoCatalyst(GameItem item) => item != null && item.identifier == RelicItemIds.IceCryoCatalyst;
         private static bool IsGrowthSyringe(GameItem item) => item != null && item.identifier == RelicItemIds.IceGrowthSyringe;
-        private static bool IsBatteryJuice(GameItem item) => item != null && item.identifier == RelicItemIds.IceBatteryJuice;
         private static bool IsAgingSand(GameItem item) => item != null && item.identifier == RelicItemIds.EarthAgingSand;
-
-        private const int BatteryJuiceChargeAmount = 120;
-        private const int RepairedBatteryMaxCharge = 300;
-
-        private static bool CanUseBatteryJuiceOn(GameItem juice, GameItem target)
-        {
-            if (!IsBatteryJuice(juice)
-                || !GeneralHelper.IsItemOwned(juice)
-                || !RelicStateHelper.IsAuthentic(juice)
-                || GetRemainingCharges(juice, 2) <= 0
-                || target == null
-                || !GeneralHelper.IsItemOwned(target)
-                || target.identifier != RelicItemIds.RepairedEnergyCell)
-            {
-                return false;
-            }
-            int max = target.ReadTagInt("power_source_item_max_energy");
-            int cur = target.ReadTagInt("power_source_item_energy");
-            if (max <= 0)
-            {
-                max = RepairedBatteryMaxCharge;
-            }
-            return cur < max;
-        }
 
         private static bool CanUseAgingSandOn(GameItem sand, GameItem target)
         {
@@ -315,10 +277,6 @@ namespace RelicArchive.Items
             {
                 __result = true;
             }
-            else if (IsBatteryJuice(__instance) && targetItem.identifier == RelicItemIds.RepairedEnergyCell)
-            {
-                __result = true;
-            }
             else if (IsAgingSand(__instance) && RelicStateHelper.IsRelic(targetItem) && !targetItem.IsTag(RelicItemIds.TagUseCharges))
             {
                 __result = true;
@@ -345,10 +303,6 @@ namespace RelicArchive.Items
             else if (IsGrowthSyringe(__instance) && targetItem != null && targetItem.IsTag("ANIMAL_ITEM_TAG"))
             {
                 __result = CanUseGrowthSyringeOn(__instance, targetItem);
-            }
-            else if (IsBatteryJuice(__instance) && targetItem != null && targetItem.identifier == RelicItemIds.RepairedEnergyCell)
-            {
-                __result = CanUseBatteryJuiceOn(__instance, targetItem);
             }
             else if (IsAgingSand(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem) && !targetItem.IsTag(RelicItemIds.TagUseCharges))
             {
@@ -479,48 +433,6 @@ namespace RelicArchive.Items
                 return false;
             }
 
-            if (IsBatteryJuice(__instance) && targetItem != null && targetItem.identifier == RelicItemIds.RepairedEnergyCell)
-            {
-                if (GetRemainingCharges(__instance, 2) <= 0)
-                {
-                    StoreUIManager.Instance?.Notify(LocUtil.Get("msg_consumable_depleted_hint"));
-                    return false;
-                }
-                if (!CanUseBatteryJuiceOn(__instance, targetItem))
-                {
-                    return false;
-                }
-
-                int max = targetItem.ReadTagInt("power_source_item_max_energy");
-                if (max <= 0)
-                {
-                    max = RepairedBatteryMaxCharge;
-                }
-                else if (max > RepairedBatteryMaxCharge)
-                {
-                    max = RepairedBatteryMaxCharge;
-                }
-                int cur = Math.Max(0, targetItem.ReadTagInt("power_source_item_energy"));
-                int next = Math.Min(max, cur + BatteryJuiceChargeAmount);
-                int added = next - cur;
-                if (added <= 0)
-                {
-                    return false;
-                }
-
-                targetItem.ModifyTag("power_source_item_energy", state => state.Enable().SetInt(next), skipValidate: true);
-                PowerHelper.UpdateEnergyCreditSprite(targetItem);
-                targetItem.SyncModifiedState();
-                ConsumeCharge(__instance, 2);
-                AudioManager.Instance?.Play3("repair");
-                StoreUIManager.Instance?.Notify(LocUtil.Format("msg_battery_juice_applied", null,
-                    targetItem.name,
-                    added,
-                    next,
-                    max));
-                return false;
-            }
-
             if (IsAgingSand(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem))
             {
                 if (GetRemainingCharges(__instance) <= 0)
@@ -604,12 +516,6 @@ namespace RelicArchive.Items
         {
             int fallback = defaultCharges > 0 ? defaultCharges : GetDefaultCharges(item);
             int next = Math.Max(0, GetRemainingCharges(item, fallback) - 1);
-            if (next <= 0 && IsBatteryJuice(item))
-            {
-                item.parentInventory?.Expel(item);
-                item.Destroy();
-                return;
-            }
             item.ModifyTag(RelicItemIds.TagUseCharges, t => t.Enable().SetInt(next), skipValidate: true);
             if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {

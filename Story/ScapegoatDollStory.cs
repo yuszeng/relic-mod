@@ -366,19 +366,21 @@ namespace RelicArchive.Story
 
         private static bool AcceptsUnluckyRelic(GameItem item)
         {
-            if (item == null || !RelicStateHelper.IsRelic(item))
+            if (item == null || !RelicStateHelper.IsRelic(item) || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {
                 return false;
             }
 
-            RelicQuality quality = RelicStateHelper.GetQuality(item);
-            if (quality == RelicQuality.Damaged || quality == RelicQuality.Counterfeit)
+            if (item.IsTag(RelicItemIds.TagQuality))
             {
-                return true;
+                RelicQuality quality = RelicStateHelper.GetQuality(item);
+                if (quality == RelicQuality.Damaged || quality == RelicQuality.Counterfeit)
+                {
+                    return true;
+                }
             }
 
-            if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def) &&
-                def.Tier == RelicTier.Low &&
+            if (def.Tier == RelicTier.Low &&
                 def.AllowFabrication &&
                 !def.BrokerExclusive)
             {

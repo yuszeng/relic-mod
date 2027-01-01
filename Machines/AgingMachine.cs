@@ -233,6 +233,7 @@ namespace RelicArchive.Machines
 
             MachineryHelper.InitMachinery(machine, PowerDraw);
             MachineHelper.SetupBatterySlot(batterySlot, machine);
+            machine.EnableTag("TURBO_BOOST_ELIGIBLE_TAG");
 
             ContainerHelper.AllowOnlyOwnedItemsExcludeContainers(chamberGrid);
             Func<GameItem, GameInventory, bool> prevRule = chamberGrid.mayInventoryAddItemFunc;
@@ -258,7 +259,11 @@ namespace RelicArchive.Machines
             };
             machine.onLoaded = (Action<GameItem>)Delegate.Combine(
                 machine.onLoaded,
-                (Action<GameItem>)(_ => syncCapacity()));
+                (Action<GameItem>)(m =>
+                {
+                    m?.EnableTag("TURBO_BOOST_ELIGIBLE_TAG", skipValidate: true);
+                    syncCapacity();
+                }));
             AgingUpgrade.Upgraded += upgraded =>
             {
                 if (ReferenceEquals(upgraded, machine))
