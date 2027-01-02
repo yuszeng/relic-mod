@@ -155,7 +155,7 @@ namespace RelicArchive.Items
             herb.shortDescription = LocUtil.Get($"item_{RelicItemIds.AstroHerb}_desc");
             herb.flavorText = LocUtil.Get($"item_{RelicItemIds.AstroHerb}_flavor");
             herb.unitValue = 35;
-            herb.SetGameItemType("MATERIAL");
+            herb.SetGameItemType("CHEMICAL_SUPPLIES");
             herb.SetGameItemType(RelicItemIds.TypeRelic);
             herb.EnableTag(RelicItemIds.TagRelic);
 
