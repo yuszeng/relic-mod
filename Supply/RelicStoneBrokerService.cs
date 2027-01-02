@@ -486,6 +486,16 @@ namespace RelicArchive.Supply
                 + "  |  " + statusPart;
         }
 
+        internal static void ReconcileLegacyState()
+        {
+            if (HasUnlock()
+                || (PlayerStore.Instance?.PhoneClientDict != null && PlayerStore.Instance.PhoneClientDict.ContainsKey(BrokerPhoneNumber)))
+            {
+                EnsurePhoneClientRegistered();
+            }
+            IsBrokerVisitActuallyPending();
+        }
+
         private static bool IsBrokerVisitActuallyPending()
         {
             if (!RelicSaveData.GetBool(PendingKey, false))
@@ -594,6 +604,10 @@ namespace RelicArchive.Supply
                     if (client.phoneState == StorePhoneClient.PhoneState.NotResponding)
                     {
                         client.phoneState = StorePhoneClient.PhoneState.Introduction;
+                    }
+                    else if (client.phoneState == StorePhoneClient.PhoneState.Cooldown && client.currentCooldown <= 0)
+                    {
+                        client.phoneState = StorePhoneClient.PhoneState.Regular;
                     }
                 }
             }

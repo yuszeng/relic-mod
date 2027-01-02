@@ -343,6 +343,90 @@ namespace RelicArchive.Story
             return (long)Math.Round(normalValue * (RelicBalance.CommissionRewardPercent / 100.0), MidpointRounding.AwayFromZero);
         }
 
+        public static void RefreshSavedAstroRecipeNotes()
+        {
+            if (EmporiumEntry.Instance == null)
+            {
+                return;
+            }
+
+            void RefreshCollection(System.Collections.Generic.IEnumerable<GameItem> source)
+            {
+                if (source == null)
+                {
+                    return;
+                }
+                foreach (GameItem item in source)
+                {
+                    if (item == null || (item.identifier != "handnote" && item.identifier != "postit"))
+                    {
+                        continue;
+                    }
+
+                    string titleTag = string.Empty;
+                    if (item.identifier == "handnote")
+                    {
+                        var tag = item.GetTagReadonly("HANDNOTE_TITLE");
+                        if (tag != null && tag.IsEnabled())
+                        {
+                            titleTag = tag.GetString() ?? string.Empty;
+                        }
+                    }
+
+                    int stage = MatchAstroRecipeNoteStage(titleTag, item.name);
+                    if (stage <= 0)
+                    {
+                        continue;
+                    }
+
+                    string latestTitle = LocUtil.Get($"astro_recipe_note_{stage}_title");
+                    string latestBody = LocUtil.Get($"astro_recipe_note_{stage}_body");
+                    item.name = latestTitle;
+
+                    if (item.identifier == "handnote")
+                    {
+                        item.ModifyTag("HANDNOTE_TITLE", state => state.Enable().SetString(latestTitle));
+                        item.ModifyTag("HANDNOTE_BODY", state => state.Enable().SetString(latestBody));
+                    }
+                    else
+                    {
+                        item.flavorText = latestBody;
+                    }
+                }
+            }
+
+            RefreshCollection(EmporiumEntry.Instance.GetAllItems());
+            RefreshCollection(HiddenStashHelper.GetParkedItems());
+        }
+
+        private static int MatchAstroRecipeNoteStage(string titleTag, string itemName)
+        {
+            for (int stage = 1; stage <= 3; stage++)
+            {
+                string localizedTitle = LocUtil.Get($"astro_recipe_note_{stage}_title");
+                if (titleTag == localizedTitle || itemName == localizedTitle)
+                {
+                    return stage;
+                }
+            }
+
+            string candidate = !string.IsNullOrEmpty(titleTag) ? titleTag : itemName;
+            switch (candidate)
+            {
+                case "残缺家族古方（1/3）":
+                case "Torn Family Formula (1/3)":
+                    return 1;
+                case "家族古方（2/3）":
+                case "Family Formula (2/3)":
+                    return 2;
+                case "完整家族星象古方":
+                case "Complete Family Astral Formula":
+                    return 3;
+                default:
+                    return 0;
+            }
+        }
+
         public static void GiveNoteToPlayer(string title, string body)
         {
             GameItem note = DirectoryMaster.Item("postit");

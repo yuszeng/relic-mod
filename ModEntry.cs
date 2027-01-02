@@ -89,8 +89,11 @@ namespace RelicArchive
 
         private void OnGameLoadedLate()
         {
-            // 物品栏在 OnGameLoadedNormal 之后才反序列化完成，此处再补记旧存档王尔德起步套组解锁状态并检查自动补发指南。
+            // 物品栏在 OnGameLoadedNormal 之后才反序列化完成，此处再补记旧存档王尔德起步套组解锁状态、清理残留配送标记并检查自动补发指南。
             Supply.WildeMinerService.BackfillLegacyNetworkUnlocks();
+            Supply.WildeMinerService.ReconcileLegacyState();
+            Supply.RelicStoneBrokerService.ReconcileLegacyState();
+            Story.RelicQuestState.RefreshSavedAstroRecipeNotes();
             Supply.WildeMinerService.EnsureGuideIfAutoGrantEnabled();
         }
 

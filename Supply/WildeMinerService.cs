@@ -275,6 +275,16 @@ namespace RelicArchive.Supply
             return false;
         }
 
+        internal static void ReconcileLegacyState()
+        {
+            if (ModHelper.IsNetworkUpgradeUnlocked(MinerUnlockUpgradeId)
+                || (PlayerStore.Instance?.PhoneClientDict != null && PlayerStore.Instance.PhoneClientDict.ContainsKey(MinerPhoneNumber)))
+            {
+                EnsurePhoneClientRegistered();
+            }
+            IsMinerDeliveryActuallyPending();
+        }
+
         private static bool IsMinerDeliveryActuallyPending()
         {
             if (!RelicSaveData.GetBool(MinerPendingKey, false))
@@ -576,6 +586,10 @@ namespace RelicArchive.Supply
                     if (client.phoneState == StorePhoneClient.PhoneState.NotResponding)
                     {
                         client.phoneState = StorePhoneClient.PhoneState.Introduction;
+                    }
+                    else if (client.phoneState == StorePhoneClient.PhoneState.Cooldown && client.currentCooldown <= 0)
+                    {
+                        client.phoneState = StorePhoneClient.PhoneState.Regular;
                     }
                 }
             }
