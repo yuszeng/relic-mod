@@ -16,7 +16,7 @@ namespace RelicArchive.Items
     ///    - relic_stardust_liq（古代星尘液）
     ///    - relic_ancient_salve_liq（宁神药膏液）
     /// 2) 搅拌机（MachineBlender）：真品「古代星象魔晶」→ 200 mL 星象晶浆 + 按 GetLoss(machine) 生成杂质 + 3% 天然矿尘。
-    /// 3) 加热板渐进萃取（40-85°C）：星象晶浆 + 酒精(1:2) → 逐步转化为「星象活性精粹」+ 10% debris。
+    /// 3) 加热板渐进萃取（40-85°C）：星象晶浆 + 酒精(2:1) → 逐步转化为「星象活性精粹」+ 10% debris。
     /// 4) 瓶内渐进分流合成：
     ///    - 古代星尘液（45-65°C，对标原版 HandleNomoreReaction）：精粹 + 还原剂 + 脂键剂 → 逐步转化为「古代星尘液」+ 15% debris。
     ///    - 宁神药膏液（26-60°C）：精粹 + 碱液(2) + 硫磺(1) → 逐步转化为「宁神药膏液」+ 10% debris。
