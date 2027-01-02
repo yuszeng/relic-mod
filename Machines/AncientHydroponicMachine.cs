@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RelicArchive.Core;
 using RelicArchive.Items;
@@ -30,6 +31,7 @@ namespace RelicArchive.Machines
             SetupInputSlot(inputSlot);
             SetupWaterSlot(waterSlot);
             SetupOutputGrid(outputGrid);
+            outputGrid.SetShape(HydroponicUpgrade.BaseGridWidth, HydroponicUpgrade.BaseGridHeight);
 
             GameItem machine = ItemDirectory.CreateEmptyItem()
                 .SetContentWindow(contentWindow)
@@ -107,6 +109,25 @@ namespace RelicArchive.Machines
                 UpdateSprite(item);
             };
 
+            Action syncCapacity = () =>
+            {
+                int targetW = HydroponicUpgrade.GetGridWidth(machine);
+                int targetH = HydroponicUpgrade.BaseGridHeight;
+                if (outputGrid.inventoryShape == null || outputGrid.inventoryShape.width != targetW || outputGrid.inventoryShape.height != targetH)
+                {
+                    outputGrid.SetShape(targetW, targetH);
+                }
+            };
+
+            HydroponicUpgrade.Upgraded += upgraded =>
+            {
+                if (ReferenceEquals(upgraded, machine))
+                {
+                    syncCapacity();
+                }
+            };
+            RelicMachineCommon.BindOnGameLoadedLate(machine, syncCapacity);
+
             machine.getItemSpriteModifierForItemFunc = self => BuildPlantOverlay(self);
             machine.onLoaded += item =>
             {
@@ -115,6 +136,7 @@ namespace RelicArchive.Machines
                     return;
                 }
                 item.getItemSpriteModifierForItemFunc = self => BuildPlantOverlay(self);
+                syncCapacity();
                 UpdateSprite(item);
             };
 

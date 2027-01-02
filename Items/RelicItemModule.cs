@@ -1105,6 +1105,30 @@ namespace RelicArchive.Items
                 return true;
             }
 
+            if (item.identifier == RelicItemIds.HydroponicMachine)
+            {
+                int level = HydroponicUpgrade.GetLevel(item);
+                int cur = HydroponicUpgrade.GetPoints(item);
+                int req = HydroponicUpgrade.GetNextLevelRequirement(level);
+                AppendUpgradeProgressBar(builder, level, HydroponicUpgrade.MaxLevel, cur, req);
+
+                int gridW = HydroponicUpgrade.GetGridWidth(item);
+                int gridH = HydroponicUpgrade.BaseGridHeight;
+                builder.AddLine(
+                    LocUtil.Format("tt_hydroponic_effect", null, gridW, gridH),
+                    ignoreEmpty: true,
+                    RenderHandler.ColorPalette.LightCyan);
+
+                if (level < HydroponicUpgrade.MaxLevel)
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_alloy_upgrade_mat"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.Yellow);
+                }
+                return true;
+            }
+
             return false;
         }
 

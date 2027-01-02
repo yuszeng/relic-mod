@@ -1339,6 +1339,7 @@ tt_aging_effect,Current Effect: Bay {0}×{1} | +{2}%/night (min +{3})
 tt_aging_mat,Upgrade Material: Drag Genuine Earth Common Relic (+1)
 tt_charger_effect,Current Effect: Bay {0}×{1} | +{2} kJ/night
 tt_furnace_effect,Current Effect: Input/Output Bay {0}×{1}
+tt_hydroponic_effect,Current Effect: Output Bay {0}×{1}
 tt_alloy_upgrade_mat,Upgrade Material: Drag Genuine Ancient Alloy Ingot (+1)
 npc_relic_stone_broker_name,Black-Market Stone Broker
 network_stone_broker_unlock_title,Underground Stone Broker Contact
@@ -1526,7 +1527,7 @@ item_relic_hydroponic_machine_name,Froststar Ancient Hydroponic
 item_relic_hydroponic_machine_desc,"A high-efficiency hydroponic system from Froststar ruins used to grow crops. Compatible with all vanilla seeds, modules, and water mechanics."
 item_relic_hydroponic_machine_flavor,"\"Beneath the ice-cyan light, the seeds seem to forget how many eras they spent sealed away.\""
 mech_note_hydroponic_title,Froststar Hydroponic Manual
-mech_note_hydroponic_diff,Froststar Specs (1.5x vanilla): Base Speed 12 | Base Power 12 | Perf/Qual Ratio 3/3
+mech_note_hydroponic_diff,Froststar Specs (1.5x vanilla): Base Speed 12 | Base Power 12 | Perf/Qual Ratio 3/3 | Base Output Bay 9×9 (drag Genuine Ancient Alloy Ingot to expand up to 13×9; no performance bonus)
 item_relic_hetero_recharger_machine_desc,"An improbable machine formed where a Froststar pod locks flush onto a Leyline bronze pedestal, circuits meeting runes seamlessly. Load a 'Nirvana Thunder Core' to spend core energy and fully restore authentic consumable relics (no counterfeits or module bay)."
 item_relic_hetero_recharger_machine_flavor,"\"Two civilizations separated by ages, never knowing the other existed—yet behind your counter, they locked back into a single machine.\""
 item_relic_ice_overload_tesla_tube_name,Overloaded Tesla Tube
@@ -1661,7 +1662,7 @@ enc_relic_ice_bio_filter_title,Ancient Advanced Water Filter  [Rare]
 enc_relic_ice_bio_filter_desc,"Role: Fits vanilla filter slots; 1.5x vanilla advanced filter (450/600/900 durability by quality, restores 75 durability at the start of each day; fakes fail).\nNote: A fine water filter recovered from Froststar ruins. Capable of efficiently cleaning itself."
 msg_ice_bio_filter_exhausted,"The Ancient Advanced Water Filter has been exhausted and disintegrated."
 enc_relic_hydroponic_machine_title,Froststar Ancient Hydroponic  [Special Device]
-enc_relic_hydroponic_machine_desc,"Role: Chance drop from high-grade Froststar ice blocks (15% / Mon 75% workshop restock after unlocking); compatible with all vanilla seeds, modules, and water mechanics. Base speed (12), power draw (12), and performance/quality ratios (3/3) are all 1.5x vanilla.\nNote: High-efficiency hydroponic bay recovered from Froststar ruins."
+enc_relic_hydroponic_machine_desc,"Role: Chance drop from high-grade Froststar ice blocks (15% / Mon 75% workshop restock after unlocking); compatible with all vanilla seeds, modules, and water mechanics. Base speed (12), power draw (12), performance/quality ratios (3/3), and output bay (9×9) are all 1.5x vanilla. Drag Genuine Ancient Alloy Ingots to expand the output bay up to 13×9 (no performance bonus).\nNote: High-efficiency hydroponic bay recovered from Froststar ruins."
 item_relic_ancient_nutrifruit_name,Ancient Revived Nutrifruit
 item_relic_ancient_nutrifruit_s_name,Small Ancient Revived Nutrifruit
 item_relic_ancient_nutrifruit_l_name,Large Ancient Revived Nutrifruit

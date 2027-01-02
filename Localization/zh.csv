@@ -1345,6 +1345,7 @@ tt_aging_effect,当前效果: 仓容 {0}×{1} | 每晚增值 +{2}% (保底 +{3})
 tt_aging_mat,升级材料: 拖入真品地脉凡品遗物(+1)
 tt_charger_effect,当前效果: 仓容 {0}×{1} | 每晚充能 +{2} kJ
 tt_furnace_effect,当前效果: 输入/输出仓容各 {0}×{1}
+tt_hydroponic_effect,当前效果: 输出仓容 {0}×{1}
 tt_alloy_upgrade_mat,升级材料: 拖入真品古代合金锭(+1)
 npc_relic_stone_broker_name,黑市原石掮客
 network_stone_broker_unlock_title,地下赌石人脉
@@ -1532,7 +1533,7 @@ item_relic_hydroponic_machine_name,寒星古代水培机
 item_relic_hydroponic_machine_desc,寒星遗迹出产的高效水培设备，用于种植各类作物。兼容所有原版种子、模组与水肥机制。
 item_relic_hydroponic_machine_flavor,“冰青色的光晕下，种子似乎忘记了自己曾被封存过几个纪元。”
 mech_note_hydroponic_title,寒星古代水培机说明
-mech_note_hydroponic_diff,寒星遗迹规格（原版 1.5 倍）：基础速度 12｜基础耗电 12｜性能/品质倍率 3/3
+mech_note_hydroponic_diff,寒星遗迹规格（原版 1.5 倍）：基础速度 12｜基础耗电 12｜性能/品质倍率 3/3｜基础输出仓容 9×9（拖入真品古代合金锭可扩容至 13×9，不加性能）
 item_relic_hetero_recharger_machine_desc,由寒星机舱与地脉青铜座意外咬合而成的奇异设备，拼合时电路与符文竟严丝合缝。装入「涅槃雷火核」后，可消耗核心能量向真品消耗遗物释放回溯脉冲，直接回满使用次数（不支持仿制品与模组槽）。
 item_relic_hetero_recharger_machine_flavor,“两个隔着漫长岁月、彼此从未听说过对方的文明，却在你的柜台后面，严丝合缝地拼回了一台机器。”
 item_relic_ice_overload_tesla_tube_name,过载特斯拉电管
@@ -1667,7 +1668,7 @@ enc_relic_ice_bio_filter_title,古代高级滤水器　[珍稀]
 enc_relic_ice_bio_filter_desc,功能：兼容原版过滤槽，对齐原版可恢复高级滤水器 1.5 倍（耐久 450/600/900，每天开始时恢复 75 点耐久度，仿品无效）。\n介绍：寒星遗迹出产的优质滤水器。能够高效地进行自我清洁。
 msg_ice_bio_filter_exhausted,古代高级滤水器已耗尽并解体。
 enc_relic_hydroponic_machine_title,寒星古代水培机　[特殊装置]
-enc_relic_hydroponic_machine_desc,功能：高阶寒星冰块有概率切出（掉落后遗物工坊 15%/周一75% 刷新复购）；兼容全部原版种子、水培模组与水肥机制，基础生长速度（12）、耗电（12）、性能/品质倍率（3/3）均为原版的 1.5 倍。\n介绍：来自寒星遗迹的高效水培舱。
+enc_relic_hydroponic_machine_desc,功能：高阶寒星冰块有概率切出（掉落后遗物工坊 15%/周一75% 刷新复购）；兼容全部原版种子、水培模组与水肥机制，基础生长速度（12）、耗电（12）、性能/品质倍率（3/3）及输出仓容（9×9）均为原版的 1.5 倍，可拖入真品古代合金锭扩容输出仓至 13×9（不加性能）。\n介绍：来自寒星遗迹的高效水培舱。
 item_relic_ancient_nutrifruit_name,古代复苏营养果
 item_relic_ancient_nutrifruit_s_name,小号古代复苏营养果
 item_relic_ancient_nutrifruit_l_name,大号古代复苏营养果

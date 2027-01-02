@@ -287,7 +287,6 @@ namespace RelicArchive.Supply
                     }
                 }
             };
-            client.AddBasicDialog();
             client.CompleteClientCreation(false);
             return client;
         }
@@ -341,6 +340,11 @@ namespace RelicArchive.Supply
             if (NegociationUIManager.Instance != null)
             {
                 NegociationUIManager.Instance.CloseUI();
+            }
+            if (DialogUIManager.Instance != null)
+            {
+                DialogUIManager.Instance.InterruptDialog();
+                DialogUIManager.Instance.HideChoiceBubble();
             }
 
             if (EmporiumEntry.Instance == null || instance == null)

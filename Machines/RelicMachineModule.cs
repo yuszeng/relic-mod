@@ -26,6 +26,7 @@ namespace RelicArchive.Machines
             harmony = new Harmony("com.relicarchive.machines");
             CutterUpgrade.InstallPatches(harmony);
             ChargerUpgrade.Register();
+            HydroponicUpgrade.Register();
             FurnaceUpgrade.InstallPatches(harmony);
             AgingUpgrade.InstallPatches(harmony);
         }
