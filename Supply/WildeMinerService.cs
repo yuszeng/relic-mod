@@ -232,7 +232,66 @@ namespace RelicArchive.Supply
             if (ModHelper.IsNetworkUpgradeUnlocked(MinerUnlockUpgradeId))
             {
                 EnsurePhoneClientRegistered();
+                IsMinerDeliveryActuallyPending();
             }
+        }
+
+        internal static bool IsClientQueuedOrActive(string clientId)
+        {
+            if (string.IsNullOrEmpty(clientId))
+            {
+                return false;
+            }
+
+            PlayerStore store = PlayerStore.Instance;
+            if (store == null)
+            {
+                // 存档尚未就绪时保守视为仍在等待，避免误清标记。
+                return true;
+            }
+
+            if (store.futurStoreClientIdQueue != null && store.futurStoreClientIdQueue.Contains(clientId))
+            {
+                return true;
+            }
+
+            var stack = store.storeClientManager?.clientStack;
+            if (stack != null)
+            {
+                for (int i = 0; i < stack.Count; i++)
+                {
+                    if (stack[i] != null && stack[i].identifier == clientId)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            if (store.currentClientInstance?.GetClientBlueprint()?.identifier == clientId)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        private static bool IsMinerDeliveryActuallyPending()
+        {
+            if (!RelicSaveData.GetBool(MinerPendingKey, false))
+            {
+                return false;
+            }
+
+            if (IsClientQueuedOrActive(MinerCourierId))
+            {
+                return true;
+            }
+
+            RelicSaveData.SetBool(MinerPendingKey, false);
+            RelicSaveData.SetBool(MinerHeavyTierKey, false);
+            RelicSaveData.SetInt(MinerExpeditionTierKey, 0);
+            ModContext.Log?.Log("Cleared stale miner_pending flag: courier not found in future queue, client stack, or current client.");
+            return false;
         }
 
         /// <summary>
@@ -539,7 +598,7 @@ namespace RelicArchive.Supply
                 return dialogue;
             }
 
-            if (RelicSaveData.GetBool(MinerPendingKey, false))
+            if (IsMinerDeliveryActuallyPending())
             {
                 dialogue.SetText(name, LocUtil.Get("phone_miner_pending"))
                     .SetEndAction((Action)EndCall);

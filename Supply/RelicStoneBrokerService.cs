@@ -465,7 +465,7 @@ namespace RelicArchive.Supply
             int nextVisit = RelicSaveData.GetInt(VisitCountKey, 0) + 1;
             string factionLabel = GetFactionName(GetFactionForVisit(nextVisit));
             int daysLeft = GetCooldownDaysRemaining(GetCurrentPhoneClient());
-            bool pending = RelicSaveData.GetBool(PendingKey, false);
+            bool pending = IsBrokerVisitActuallyPending();
 
             string statusPart;
             if (pending)
@@ -485,6 +485,24 @@ namespace RelicArchive.Supply
                 + "  |  " + statusPart;
         }
 
+        private static bool IsBrokerVisitActuallyPending()
+        {
+            if (!RelicSaveData.GetBool(PendingKey, false))
+            {
+                return false;
+            }
+
+            if (WildeMinerService.IsClientQueuedOrActive(BrokerVisitorId))
+            {
+                return true;
+            }
+
+            RelicSaveData.SetBool(PendingKey, false);
+            RelicSaveData.SetBool(PendingVipKey, false);
+            ModContext.Log?.Log("Cleared stale stone_broker_pending flag: broker not found in future queue, client stack, or current client.");
+            return false;
+        }
+
         private static void OpenBrokerCardInfoFallback()
         {
             if (CustomUIManager.Instance == null)
@@ -496,7 +514,7 @@ namespace RelicArchive.Supply
             RelicCategory nextFaction = GetFactionForVisit(nextVisit);
             string factionLabel = GetFactionName(nextFaction);
             int daysLeft = GetCooldownDaysRemaining(GetCurrentPhoneClient());
-            bool pending = RelicSaveData.GetBool(PendingKey, false);
+            bool pending = IsBrokerVisitActuallyPending();
 
             string title = LocUtil.Get("ui_broker_card_title");
             CustomUIBuilder builder = CustomUIManager.Instance.CreateWindow(
@@ -667,7 +685,7 @@ namespace RelicArchive.Supply
             string name = LocUtil.Get("npc_relic_stone_broker_name");
             Dialogue dialogue = new Dialogue();
 
-            if (RelicSaveData.GetBool(PendingKey, false))
+            if (IsBrokerVisitActuallyPending())
             {
                 int bookedVisit = RelicSaveData.GetInt(VisitCountKey, 0) + 1;
                 string bookedFaction = GetFactionName(GetFactionForVisit(bookedVisit));
