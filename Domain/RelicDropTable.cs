@@ -81,7 +81,12 @@ namespace RelicArchive.Domain
             return Math.Max(0, Math.Min(100, pct));
         }
 
-        public static int GetEmptyChancePercent(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
+        public static int GetEmptyChancePercent(
+            SealedGrade grade,
+            int machineLevel = 0,
+            bool leylineResonant = false,
+            bool quantumScan = false,
+            double? effectiveLuckOverride = null)
         {
             if (leylineResonant || quantumScan)
             {
@@ -115,12 +120,25 @@ namespace RelicArchive.Domain
                 emptyPct /= 2;
             }
 
+            double effLuck = effectiveLuckOverride ?? RelicBalance.GetEffectiveLuck();
+            if (emptyPct > 0 && Math.Abs(effLuck) > 0.0001)
+            {
+                double mult = 1.0 - effLuck / RelicBalance.CutterLuckEmptyDivisor;
+                emptyPct = (int)Math.Round(emptyPct * mult, MidpointRounding.AwayFromZero);
+                emptyPct = Math.Max(1, Math.Min(95, emptyPct));
+            }
+
             return emptyPct;
         }
 
-        public static bool IsEmptyBlock(SealedGrade grade, int machineLevel = 0, bool leylineResonant = false, bool quantumScan = false)
+        public static bool IsEmptyBlock(
+            SealedGrade grade,
+            int machineLevel = 0,
+            bool leylineResonant = false,
+            bool quantumScan = false,
+            double? effectiveLuckOverride = null)
         {
-            int emptyPct = GetEmptyChancePercent(grade, machineLevel, leylineResonant, quantumScan);
+            int emptyPct = GetEmptyChancePercent(grade, machineLevel, leylineResonant, quantumScan, effectiveLuckOverride);
             return emptyPct > 0 && Rng.Next(100) < emptyPct;
         }
 
@@ -130,7 +148,8 @@ namespace RelicArchive.Domain
             out int lowPct,
             out int midPct,
             out int highPct,
-            out int topPct)
+            out int topPct,
+            double? effectiveLuckOverride = null)
         {
             lowPct = 0;
             midPct = 0;
@@ -181,11 +200,110 @@ namespace RelicArchive.Domain
                         midPct -= 5; topPct += 5; break;
                 }
             }
+
+            double effLuck = effectiveLuckOverride ?? RelicBalance.GetEffectiveLuck();
+            ApplyLuckToTierProbabilities(grade, effLuck, ref lowPct, ref midPct, ref highPct, ref topPct);
         }
 
-        public static RelicTier RollTier(SealedGrade grade, bool leylineResonant = false)
+        private static void ApplyLuckToTierProbabilities(
+            SealedGrade grade,
+            double effLuck,
+            ref int lowPct,
+            ref int midPct,
+            ref int highPct,
+            ref int topPct)
         {
-            GetTierProbabilities(grade, leylineResonant, out int lowPct, out int midPct, out int highPct, out _);
+            if (Math.Abs(effLuck) < 0.0001)
+            {
+                return;
+            }
+
+            switch (grade)
+            {
+                case SealedGrade.Grade1:
+                {
+                    int delta = RelicBalance.ScaleByEffectiveLuck(RelicBalance.CutterLuckG1MidAt50, effLuck);
+                    delta = Math.Max(-midPct, Math.Min(lowPct, delta));
+                    lowPct -= delta;
+                    midPct += delta;
+                    break;
+                }
+                case SealedGrade.Grade2:
+                {
+                    int midDelta = RelicBalance.ScaleByEffectiveLuck(RelicBalance.CutterLuckG2MidAt50, effLuck);
+                    int highDelta = RelicBalance.ScaleByEffectiveLuck(RelicBalance.CutterLuckG2HighAt50, effLuck);
+                    if (effLuck > 0)
+                    {
+                        int totalTake = Math.Min(lowPct, Math.Max(0, midDelta) + Math.Max(0, highDelta));
+                        int highAdd = Math.Min(Math.Max(0, highDelta), totalTake);
+                        int midAdd = totalTake - highAdd;
+                        lowPct -= totalTake;
+                        midPct += midAdd;
+                        highPct += highAdd;
+                    }
+                    else
+                    {
+                        int highSub = Math.Min(highPct, Math.Max(0, -highDelta));
+                        int midSub = Math.Min(midPct, Math.Max(0, -midDelta));
+                        highPct -= highSub;
+                        midPct -= midSub;
+                        lowPct += highSub + midSub;
+                    }
+                    break;
+                }
+                case SealedGrade.Grade3:
+                {
+                    int highDelta = RelicBalance.ScaleByEffectiveLuck(RelicBalance.CutterLuckG3HighAt50, effLuck);
+                    int topDelta = RelicBalance.ScaleByEffectiveLuck(RelicBalance.CutterLuckG3TopAt50, effLuck);
+                    if (effLuck > 0)
+                    {
+                        int want = Math.Max(0, highDelta) + Math.Max(0, topDelta);
+                        int takeLow = Math.Min(lowPct, want);
+                        int takeMid = Math.Min(midPct, want - takeLow);
+                        int total = takeLow + takeMid;
+                        int topAdd = Math.Min(Math.Max(0, topDelta), total);
+                        int highAdd = total - topAdd;
+                        lowPct -= takeLow;
+                        midPct -= takeMid;
+                        highPct += highAdd;
+                        topPct += topAdd;
+                    }
+                    else
+                    {
+                        int topSub = Math.Min(topPct, Math.Max(0, -topDelta));
+                        int highSub = Math.Min(highPct, Math.Max(0, -highDelta));
+                        topPct -= topSub;
+                        highPct -= highSub;
+                        lowPct += topSub + highSub;
+                    }
+                    break;
+                }
+                default:
+                {
+                    int topDelta = RelicBalance.ScaleByEffectiveLuck(RelicBalance.CutterLuckG4TopAt50, effLuck);
+                    if (effLuck > 0)
+                    {
+                        int want = Math.Max(0, topDelta);
+                        int takeMid = Math.Min(midPct, want);
+                        int takeHigh = Math.Min(highPct, want - takeMid);
+                        midPct -= takeMid;
+                        highPct -= takeHigh;
+                        topPct += takeMid + takeHigh;
+                    }
+                    else
+                    {
+                        int topSub = Math.Min(topPct, Math.Max(0, -topDelta));
+                        topPct -= topSub;
+                        midPct += topSub;
+                    }
+                    break;
+                }
+            }
+        }
+
+        public static RelicTier RollTier(SealedGrade grade, bool leylineResonant = false, double? effectiveLuckOverride = null)
+        {
+            GetTierProbabilities(grade, leylineResonant, out int lowPct, out int midPct, out int highPct, out _, effectiveLuckOverride);
             int roll = Rng.Next(100);
             if (roll < lowPct) return RelicTier.Low;
             if (roll < lowPct + midPct) return RelicTier.Mid;
@@ -346,11 +464,32 @@ namespace RelicArchive.Domain
             return candidates[candidates.Count - 1];
         }
 
-        public static void GetQualityProbabilities(bool quantumScan, out int damagedPct, out int normalPct, out int perfectPct, int qualityTier = 0)
+        public static void GetQualityProbabilities(
+            bool quantumScan,
+            out int damagedPct,
+            out int normalPct,
+            out int perfectPct,
+            int qualityTier = 0,
+            double? effectiveLuckOverride = null)
         {
             damagedPct = quantumScan ? 20 : 30;
             normalPct = 50;
             perfectPct = quantumScan ? 30 : 20;
+
+            double effLuck = effectiveLuckOverride ?? RelicBalance.GetEffectiveLuck();
+            int luckShift = RelicBalance.ScaleByEffectiveLuck(RelicBalance.CutterLuckQualityShiftAt50, effLuck);
+            if (luckShift > 0)
+            {
+                int take = Math.Min(damagedPct, luckShift);
+                damagedPct -= take;
+                perfectPct += take;
+            }
+            else if (luckShift < 0)
+            {
+                int take = Math.Min(perfectPct, -luckShift);
+                perfectPct -= take;
+                damagedPct += take;
+            }
 
             if (qualityTier <= 0)
             {
@@ -375,9 +514,9 @@ namespace RelicArchive.Domain
             normalPct = Math.Max(0, 100 - damagedPct - perfectPct);
         }
 
-        public static RelicQuality RollNormalQuality(bool quantumScan = false)
+        public static RelicQuality RollNormalQuality(bool quantumScan = false, double? effectiveLuckOverride = null)
         {
-            GetQualityProbabilities(quantumScan, out int damagedPct, out int normalPct, out _);
+            GetQualityProbabilities(quantumScan, out int damagedPct, out int normalPct, out _, 0, effectiveLuckOverride);
             int roll = Rng.Next(100);
             if (roll < damagedPct) return RelicQuality.Damaged;
             if (roll < damagedPct + normalPct) return RelicQuality.Normal;
@@ -392,18 +531,19 @@ namespace RelicArchive.Domain
             out bool wasDamaged,
             bool leylineResonant = false,
             bool quantumScan = false,
-            int qualityTier = 0)
+            int qualityTier = 0,
+            double? effectiveLuckOverride = null)
         {
             relicDef = null;
             finalQuality = RelicQuality.Normal;
             wasDamaged = false;
 
-            if (blockDef == null || IsEmptyBlock(blockDef.Grade, machineLevel, leylineResonant, quantumScan))
+            if (blockDef == null || IsEmptyBlock(blockDef.Grade, machineLevel, leylineResonant, quantumScan, effectiveLuckOverride))
             {
                 return false;
             }
 
-            RelicTier tier = RollTier(blockDef.Grade, leylineResonant);
+            RelicTier tier = RollTier(blockDef.Grade, leylineResonant, effectiveLuckOverride);
             relicDef = RollRelicDefinition(blockDef.Category, tier);
             if (relicDef == null)
             {
@@ -418,7 +558,7 @@ namespace RelicArchive.Domain
                 return true;
             }
 
-            finalQuality = RollNormalQuality(quantumScan);
+            finalQuality = RollNormalQuality(quantumScan, effectiveLuckOverride);
             RelicBalance.GetCutterQualityBoost(qualityTier, out int rescuePct, out int upgradePct);
             if (leylineResonant)
             {

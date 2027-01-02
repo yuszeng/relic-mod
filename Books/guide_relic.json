@@ -214,7 +214,7 @@
           "autoHeight": false,
           "fontSize": 9,
           "align": "left",
-          "text": "提示：切开封存块也有概率遇到空块，空块不触发切开损坏。",
+          "text": "提示：切开封存块有概率遇到空块（空块不触发切开损坏）；玩家的幸运值会影响开石与黑市赌石概率。",
           "style": "caption",
           "color": "#616161",
           "loc": "guide_relic_p2_t5"

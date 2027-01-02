@@ -160,6 +160,66 @@ namespace RelicArchive.Core
         public static int StoneBrokerNormalBustEmptyChance => 65;
         public static int StoneBrokerVipBustEmptyChance => 70;
 
+        // ---- 幸运接入（开石 & 赌石）：0~50 满效率，50~100 折半衰减（eff ∈ [-30, 75]） ----
+        public const int LuckClampMin = -30;
+        public const int LuckClampMax = 100;
+        public const int LuckSoftCap = 50;
+
+        // 开石在 eff = 50 时的基准偏移
+        public const double CutterLuckEmptyDivisor = 125.0; // eff=50 -> 空块率 ×0.60；eff=75 -> ×0.40
+        public const int CutterLuckQualityShiftAt50 = 6;    // eff=50 -> 残-6% / 完+6%（上限 +9%，不追平量子核心 +10%）
+        public const int CutterLuckG1MidAt50 = 8;
+        public const int CutterLuckG2MidAt50 = 7;
+        public const int CutterLuckG2HighAt50 = 3;
+        public const int CutterLuckG3HighAt50 = 8;
+        public const int CutterLuckG3TopAt50 = 2;
+        public const int CutterLuckG4TopAt50 = 5;
+
+        // 赌石在 eff = 50 时的基准偏移（满 100 幸运时第一刀盲吃回购期望约 0.96x < 1.0x）
+        public const int BrokerLuckWindowBustDeltaAt50 = -8;
+        public const int BrokerLuckWindowSurgeDeltaAt50 = 7;
+        public const int BrokerLuckSurgeJackpotDeltaAt50 = 11;
+        public const int BrokerLuckFlatUpgradeDeltaAt50 = 8;
+        public const int BrokerLuckBustMiracleDeltaAt50 = 7;
+        public const int BrokerLuckBustEmptyDeltaAt50 = -15;
+        public const int BrokerLuckClueAccuracyDeltaAt50 = 6;
+
+        public static int GetRawLuck()
+        {
+            try
+            {
+                return HealthData.GetLuck();
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        public static double GetEffectiveLuck()
+        {
+            return ComputeEffectiveLuck(GetRawLuck());
+        }
+
+        public static double ComputeEffectiveLuck(int rawLuck)
+        {
+            int clamped = Math.Max(LuckClampMin, Math.Min(LuckClampMax, rawLuck));
+            if (clamped <= LuckSoftCap)
+            {
+                return clamped;
+            }
+            return LuckSoftCap + (clamped - LuckSoftCap) * 0.5;
+        }
+
+        public static int ScaleByEffectiveLuck(int deltaAt50, double effectiveLuck)
+        {
+            if (deltaAt50 == 0 || Math.Abs(effectiveLuck) < 0.0001)
+            {
+                return 0;
+            }
+            return (int)Math.Round(deltaAt50 * (effectiveLuck / 50.0), MidpointRounding.AwayFromZero);
+        }
+
         public static int GetQualityMultiplierPercent(RelicQuality quality)
         {
             switch (quality)
@@ -257,4 +317,3 @@ namespace RelicArchive.Core
         public static int TopCollectorBudget => 4000;
     }
 }
-

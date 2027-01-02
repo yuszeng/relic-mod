@@ -65,6 +65,7 @@ namespace RelicArchive.Machines
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, materialGrid, outputGrid);
             RelicMachineCommon.BindOnGameLoadedLate(machine, engine.RefreshStatus);
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
+            machine.onCycleEndEarlySlotItemFunc = (item, parentInventory, slot) => engine.CaptureNightlyLuck();
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
             RelicMachineAnimator.SetActiveChecker(machine, () => engine.CanAnimate());
@@ -86,6 +87,7 @@ namespace RelicArchive.Machines
         private readonly GameGridInventory materialGrid;
         private readonly GameGridInventory outputGrid;
         private readonly MachineryText statusText;
+        private double? nightlyLuckSnapshot;
 
         public CutterEngine(
             GameItem machine,
@@ -111,6 +113,13 @@ namespace RelicArchive.Machines
             {
                 RefreshStatus();
             }
+        }
+
+        public void CaptureNightlyLuck()
+        {
+            // PlayerStore.EndNight() 会先执行 healthData.OnSleep() 扣减液体幸运天数，再跑 onCycleEndSlotItemFunc；
+            // 在 Early 阶段先快照有效幸运，保证液体幸运第 3 晚仍与白天面板显示一致。
+            nightlyLuckSnapshot = RelicBalance.GetEffectiveLuck();
         }
 
         public void RunCycle()
@@ -198,6 +207,10 @@ namespace RelicArchive.Machines
             {
                 ModContext.Log?.Error("CutterEngine RunCycle failed: " + ex);
             }
+            finally
+            {
+                nightlyLuckSnapshot = null;
+            }
         }
 
         public bool IsWorking()
@@ -266,7 +279,7 @@ namespace RelicArchive.Machines
                     if (TrySpawnUniqueSpecialRelic(blockDef))
                     {
                     }
-                    else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan, qualityTier))
+                    else if (RelicDropTable.ResolveCut(blockDef, level, out RelicDefinition relicDef, out RelicQuality quality, out bool wasDamaged, leylineResonant, quantumScan, qualityTier, nightlyLuckSnapshot))
                     {
                         GameItem relic = ItemSpawner.Spawn(relicDef.Id);
                         if (relic != null)
@@ -280,7 +293,8 @@ namespace RelicArchive.Machines
                             RelicMachineCommon.PlaceInOutputOrInventory(outputGrid, relic);
                         }
                         RelicCollectionTracker.MarkUnlocked(relicDef.Id);
-                        ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}, leyline={leylineResonant}).");
+                        double usedLuck = nightlyLuckSnapshot ?? RelicBalance.GetEffectiveLuck();
+                        ModContext.Log?.Log($"Cutter opened {blockDef.Id} -> {relicDef.Id} ({quality}, damaged={wasDamaged}, leyline={leylineResonant}, effLuck={usedLuck:F1}).");
                     }
                     else
                     {
@@ -521,7 +535,14 @@ namespace RelicArchive.Machines
                 workLine = LocUtil.Get(RelicTextKeys.MachineCutterIdle);
             }
 
-            string text = levelLine + "\n" + speedLine + "\n" + qualityLine + "\n" + workLine;
+            int rawLuck = RelicBalance.GetRawLuck();
+            string text = levelLine + "\n" + speedLine + "\n" + qualityLine;
+            if (rawLuck != 0)
+            {
+                string luckStr = rawLuck > 0 ? $"+{rawLuck}" : rawLuck.ToString();
+                text += "\n" + LocUtil.Format("machine_cutter_luck_line", "幸运加成: {0}", luckStr);
+            }
+            text += "\n" + workLine;
             string chainLine = BuildChainCutPreview(speed, working, targetBlock);
             if (!string.IsNullOrEmpty(chainLine))
             {
