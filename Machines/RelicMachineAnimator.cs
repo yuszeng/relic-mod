@@ -26,6 +26,7 @@ namespace RelicArchive.Machines
             public Func<bool> HasItemChecker;
             public Func<string> KeyResolver;
             public string LastBaseKey;
+            public List<Sprite> CachedFrames;
             public int FrameIndex;
             public bool PlayingFrames;
             public bool HasBeenInitialized;
@@ -37,6 +38,8 @@ namespace RelicArchive.Machines
 
         private float frameTimer;
         private float stateTimer;
+        private LoadedMod cachedMod;
+        private string cachedModId;
         private RelicMachineAnimator() { }
 
         public static void Register(GameItem machine, Func<bool> hasItemChecker = null, Func<string> keyResolver = null)
@@ -191,6 +194,11 @@ namespace RelicArchive.Machines
 
         private void Update()
         {
+            if (TrackedMachines.Count == 0)
+            {
+                return;
+            }
+
             float dt = Time.unscaledDeltaTime;
             frameTimer += dt;
             stateTimer += dt;
@@ -216,7 +224,24 @@ namespace RelicArchive.Machines
                 return;
             }
 
-            LoadedMod loadedMod = ModLoader.Mods.Find(m => m.Manifest != null && m.Manifest.ID == modId);
+            if (cachedMod == null || !string.Equals(cachedModId, modId, StringComparison.Ordinal))
+            {
+                cachedModId = modId;
+                cachedMod = null;
+                var mods = ModLoader.Mods;
+                if (mods != null)
+                {
+                    for (int m = 0; m < mods.Count; m++)
+                    {
+                        if (mods[m].Manifest != null && mods[m].Manifest.ID == modId)
+                        {
+                            cachedMod = mods[m];
+                            break;
+                        }
+                    }
+                }
+            }
+            LoadedMod loadedMod = cachedMod;
             if (loadedMod == null)
             {
                 return;
@@ -239,6 +264,23 @@ namespace RelicArchive.Machines
                     continue;
                 }
                 entry.HasBeenInitialized = true;
+
+                // 参照原版 SpriteAnimationHelper.Tick：不可见的机器（如在关闭的窗口或后台区域）不触发状态判定与贴图切换，避免无意义的 UI Canvas 重建
+                if (!element.handler.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
+                // 仅在帧推进时钟到达且当前未到状态检查时钟时：空闲机器直接跳过，运行中机器直接推进缓存帧，避免高频重复执行 KeyResolver / HasItemChecker
+                if (!checkState && entry.LastBaseKey != null)
+                {
+                    if (advanceFrame && entry.PlayingFrames && entry.CachedFrames != null && entry.CachedFrames.Count > 0)
+                    {
+                        entry.FrameIndex = (entry.FrameIndex + 1) % entry.CachedFrames.Count;
+                        element.ApplyAnimationFrame(entry.CachedFrames[entry.FrameIndex]);
+                    }
+                    continue;
+                }
 
                 string baseKey;
                 if (entry.KeyResolver != null)
@@ -271,12 +313,18 @@ namespace RelicArchive.Machines
                     {
                         entry.FrameIndex = (entry.FrameIndex + 1) % frames.Count;
                     }
+                    bool shouldApply = stateChanged || advanceFrame || !entry.PlayingFrames;
                     entry.LastBaseKey = baseKey;
+                    entry.CachedFrames = frames;
                     entry.PlayingFrames = true;
-                    element.ApplyAnimationFrame(frames[entry.FrameIndex]);
+                    if (shouldApply)
+                    {
+                        element.ApplyAnimationFrame(frames[entry.FrameIndex]);
+                    }
                 }
                 else
                 {
+                    entry.CachedFrames = null;
                     if (stateChanged || entry.PlayingFrames)
                     {
                         entry.LastBaseKey = baseKey;

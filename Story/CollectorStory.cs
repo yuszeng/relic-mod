@@ -75,6 +75,22 @@ namespace RelicArchive.Story
                         (LocUtil.Get("collector_alchemy_route_hint_3"), normalSprite),
                         (LocUtil.Get("collector_alchemy_route_hint_4"), normalSprite));
                 }
+                if (RelicQuestState.GetAstroRecipeNoteStage() < 3)
+                {
+                    doneTail = SetPortrait(
+                        doneTail.NextDialogue().SetText(name, LocUtil.Get("collector_astro_retro_grant"))
+                            .SetStartAction(() => RelicQuestState.GrantAstroRecipeNote(3)),
+                        client,
+                        normalSprite);
+                }
+                if (!RelicQuestState.HasGiftedAstroSeed())
+                {
+                    doneTail = SetPortrait(
+                        doneTail.NextDialogue().SetText(name, LocUtil.Get("collector_astro_seed_gift"))
+                            .SetStartAction(() => RelicQuestState.GrantAstroSeedIfNeeded()),
+                        client,
+                        tsundereSprite);
+                }
                 if (hasAppraiser)
                 {
                     doneTail = SetPortrait(
@@ -291,12 +307,17 @@ namespace RelicArchive.Story
 
                 if (nextStage >= 3)
                 {
+                    RelicQuestState.GrantAstroRecipeNote(3, grantSamples: true);
+                    RelicQuestState.GrantAstroSeedIfNeeded();
                     Dialogue finishTail = ChainLinesWithPortraits(
                         submitNode.NextDialogue(),
                         name,
                         client,
                         (LocUtil.Format("collector_finish_3_a", null, targetName), tsundereSprite),
-                        (LocUtil.Get("collector_finish_3_b"), normalSprite));
+                        (LocUtil.Get("collector_finish_3_b"), normalSprite),
+                        (LocUtil.Get("collector_astro_reveal_3_a"), normalSprite),
+                        (LocUtil.Get("collector_astro_reveal_3_c"), tsundereSprite),
+                        (LocUtil.Get("collector_astro_seed_gift"), normalSprite));
                     EndWithNormalShop(finishTail, client, normalSprite);
                     return;
                 }
@@ -304,17 +325,22 @@ namespace RelicArchive.Story
                 string nextId = RelicQuestState.RollNewCollectorTarget();
                 string nextName = LocUtil.Get($"item_{nextId}_name", nextId);
                 RelicQuestState.MarkCollectorAssigned(nextStage, day);
+                RelicQuestState.GrantAstroRecipeNote(nextStage);
 
                 (string text, string sprite)[] successLines = stage == 0
                     ? new[]
                     {
                         (LocUtil.Format("collector_success_0_a", null, targetName), tsundereSprite),
-                        (LocUtil.Format("collector_success_0_b", null, nextName), normalSprite)
+                        (LocUtil.Format("collector_success_0_b", null, nextName), normalSprite),
+                        (LocUtil.Get("collector_astro_reveal_1_a"), normalSprite),
+                        (LocUtil.Get("collector_astro_reveal_1_c"), tsundereSprite)
                     }
                     : new[]
                     {
                         (LocUtil.Get("collector_success_1_a"), tsundereSprite),
-                        (LocUtil.Format("collector_success_1_b", null, nextName), normalSprite)
+                        (LocUtil.Format("collector_success_1_b", null, nextName), normalSprite),
+                        (LocUtil.Get("collector_astro_reveal_2_a"), normalSprite),
+                        (LocUtil.Get("collector_astro_reveal_2_b"), tsundereSprite)
                     };
 
                 EndWithNormalShop(

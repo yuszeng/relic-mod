@@ -567,7 +567,7 @@ namespace RelicArchive.Story
             client.clientIntent = intent;
             client.dismissable = GetStage() >= 6;
             client.isOfferWholesale = false;
-            client.isBargainAvailable = false;
+            client.isBargainAvailable = intent != StoreClient.ClientIntent.DIALOGUE;
             client.acceptRetailMarkup = false;
             client.tradeReputationMultiplier = 0.0;
             if (budget > 0)

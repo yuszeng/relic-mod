@@ -36,6 +36,11 @@ namespace RelicArchive.Items
 
         public static event Action<GameItem> OnChipRecipeChanged;
 
+        internal static void ClearRecipeSubscribers()
+        {
+            OnChipRecipeChanged = null;
+        }
+
         private static HashSet<string> OwnTags
         {
             get

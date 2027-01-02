@@ -21,6 +21,11 @@ namespace RelicArchive.Machines
 
         public static event Action<GameItem> Upgraded;
 
+        internal static void ClearSubscribers()
+        {
+            Upgraded = null;
+        }
+
         public static void InstallPatches(Harmony harmony)
         {
             if (harmony == null)

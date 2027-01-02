@@ -31,25 +31,37 @@ namespace RelicArchive.Story
         private const string ResearcherSoldBatteryJuiceKey = "researcher_sold_battery_juice";
         private const string ResearcherPackerReadyKey = "researcher_packer_ready";
         private const string LeylineInfuserUnlockedKey = "leyline_infuser_unlocked";
+        private const string AstroRecipeNoteStageKey = "astro_recipe_note_stage";
+        private const string AstroSeedGiftedKey = "astro_seed_gifted";
 
         public static int GetCollectorStage() => Math.Clamp(RelicSaveData.GetInt(CollectorStageKey, 0), 0, 3);
-        public static void SetCollectorStage(int stage) => RelicSaveData.SetInt(CollectorStageKey, Math.Clamp(stage, 0, 3));
+        public static void SetCollectorStage(int stage)
+        {
+            RelicSaveData.SetInt(CollectorStageKey, Math.Clamp(stage, 0, 3));
+            RelicItemBadgeOverlay.RefreshAllBadges();
+        }
         public static int GetCollectorAssignedStage() => RelicSaveData.GetInt(CollectorAssignedStageKey, -1);
         public static int GetCollectorAssignedDay() => RelicSaveData.GetInt(CollectorAssignedDayKey, -1);
         public static void MarkCollectorAssigned(int stage, int day)
         {
             RelicSaveData.SetInt(CollectorAssignedStageKey, Math.Clamp(stage, 0, 3));
             RelicSaveData.SetInt(CollectorAssignedDayKey, day);
+            RelicItemBadgeOverlay.RefreshAllBadges();
         }
 
         public static int GetResearcherStage() => Math.Clamp(RelicSaveData.GetInt(ResearcherStageKey, 0), 0, 3);
-        public static void SetResearcherStage(int stage) => RelicSaveData.SetInt(ResearcherStageKey, Math.Clamp(stage, 0, 3));
+        public static void SetResearcherStage(int stage)
+        {
+            RelicSaveData.SetInt(ResearcherStageKey, Math.Clamp(stage, 0, 3));
+            RelicItemBadgeOverlay.RefreshAllBadges();
+        }
         public static int GetResearcherAssignedStage() => RelicSaveData.GetInt(ResearcherAssignedStageKey, -1);
         public static int GetResearcherAssignedDay() => RelicSaveData.GetInt(ResearcherAssignedDayKey, -1);
         public static void MarkResearcherAssigned(int stage, int day)
         {
             RelicSaveData.SetInt(ResearcherAssignedStageKey, Math.Clamp(stage, 0, 3));
             RelicSaveData.SetInt(ResearcherAssignedDayKey, day);
+            RelicItemBadgeOverlay.RefreshAllBadges();
         }
 
         public static bool IsMoistureLimitUnlocked() => RelicSaveData.GetBool(MoistureUnlockedKey, false);
@@ -85,7 +97,88 @@ namespace RelicArchive.Story
         public static void MarkResearcherPackerReady() => RelicSaveData.SetBool(ResearcherPackerReadyKey, true);
 
         public static bool IsLeylineInfuserUnlocked() => RelicSaveData.GetBool(LeylineInfuserUnlockedKey, false);
-        public static void UnlockLeylineInfuser() => RelicSaveData.SetBool(LeylineInfuserUnlockedKey, true);
+        public static void UnlockLeylineInfuser()
+        {
+            RelicSaveData.SetBool(LeylineInfuserUnlockedKey, true);
+            RelicItemBadgeOverlay.RefreshAllBadges();
+        }
+
+        public static int GetAstroRecipeNoteStage() => Math.Clamp(RelicSaveData.GetInt(AstroRecipeNoteStageKey, 0), 0, 3);
+        public static void SetAstroRecipeNoteStage(int stage) => RelicSaveData.SetInt(AstroRecipeNoteStageKey, Math.Clamp(stage, 0, 3));
+
+        public static bool HasGiftedAstroSeed() => RelicSaveData.GetBool(AstroSeedGiftedKey, false);
+        public static void MarkAstroSeedGifted() => RelicSaveData.SetBool(AstroSeedGiftedKey, true);
+
+        public static void GrantAstroSeedIfNeeded()
+        {
+            if (HasGiftedAstroSeed())
+            {
+                return;
+            }
+            MarkAstroSeedGifted();
+            GameItem seed = ItemSpawner.Spawn(RelicItemIds.AstroHerbSeed);
+            if (seed == null)
+            {
+                return;
+            }
+            GeneralHelper.SetItemOwned(seed, true);
+            if (PlayerStore.Instance != null)
+            {
+                PlayerStore.Instance.AddDirectSellingItemToTable(seed, isOwend: true);
+            }
+            else
+            {
+                GraphUtils.EmporiumTryAdd(seed);
+            }
+        }
+
+        public static void GrantAstroRecipeNote(int stage, bool grantSamples = false)
+        {
+            int clamped = Math.Clamp(stage, 1, 3);
+            string title = LocUtil.Get($"astro_recipe_note_{clamped}_title");
+            string body = LocUtil.Get($"astro_recipe_note_{clamped}_body");
+            string author = LocUtil.Get(RelicTextKeys.NpcCollectorName);
+
+            GameItem note = PreBuiltItemHelper.CreateHandnote(body, title, author, 2);
+            if (note == null)
+            {
+                GiveNoteToPlayer(title, body);
+            }
+            else
+            {
+                note.name = title;
+                note.unitValue = 0;
+                if (PlayerStore.Instance != null)
+                {
+                    PlayerStore.Instance.AddDirectSellingItemToTable(note, isOwend: true);
+                }
+                else
+                {
+                    GraphUtils.EmporiumTryAdd(note);
+                }
+            }
+
+            if (grantSamples && PlayerStore.Instance != null)
+            {
+                GameItem stardust = ItemSpawner.Spawn(RelicItemIds.AncientStardust);
+                if (stardust != null)
+                {
+                    RelicAlchemySystem.ApplySamplePurity(stardust, RelicAlchemySystem.LiquidStardust);
+                    PlayerStore.Instance.AddDirectSellingItemToTable(stardust, isOwend: true);
+                }
+                GameItem salve = ItemSpawner.Spawn(RelicItemIds.AncientSalve);
+                if (salve != null)
+                {
+                    RelicAlchemySystem.ApplySamplePurity(salve, RelicAlchemySystem.LiquidAncientSalve);
+                    PlayerStore.Instance.AddDirectSellingItemToTable(salve, isOwend: true);
+                }
+            }
+
+            if (clamped > GetAstroRecipeNoteStage())
+            {
+                SetAstroRecipeNoteStage(clamped);
+            }
+        }
 
         public static string GetOrRollCollectorTarget()
         {
@@ -151,6 +244,7 @@ namespace RelicArchive.Story
                 ? pool[UnityEngine.Random.Range(0, pool.Count)]
                 : RelicCatalog.Relics[0];
             RelicSaveData.SetString(CollectorTargetKey, picked.Id);
+            RelicItemBadgeOverlay.RefreshAllBadges();
             return picked.Id;
         }
 
@@ -195,6 +289,7 @@ namespace RelicArchive.Story
                 ? pool[UnityEngine.Random.Range(0, pool.Count)]
                 : RelicCatalog.Relics[0];
             RelicSaveData.SetString(ResearcherTargetKey, picked.Id);
+            RelicItemBadgeOverlay.RefreshAllBadges();
             return picked.Id;
         }
 

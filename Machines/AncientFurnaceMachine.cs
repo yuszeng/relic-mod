@@ -159,9 +159,32 @@ namespace RelicArchive.Machines
 
         public bool HasSmeltableBatch()
         {
-            List<GameItem> scraps = GraphUtils.FindAllChildrenType<GameItem>(inputGrid, item => MaterialCompactorHelper.IsMaterialOrPacked(item, "scrap_metal"));
-            List<GameItem> ores = GraphUtils.FindAllChildrenType<GameItem>(inputGrid, item => item.identifier == "common_ore");
-            return MaterialCompactorHelper.CountUnits(scraps, "scrap_metal") + ores.Count >= 2;
+            if (inputGrid?.childItems == null || inputGrid.childItems.Count == 0)
+            {
+                return false;
+            }
+            int units = 0;
+            for (int i = 0; i < inputGrid.childItems.Count; i++)
+            {
+                GameItem item = inputGrid.childItems[i];
+                if (item == null)
+                {
+                    continue;
+                }
+                if (item.identifier == "common_ore")
+                {
+                    units += 1;
+                }
+                else
+                {
+                    units += MaterialCompactorHelper.UnitsOf(item, "scrap_metal");
+                }
+                if (units >= 2)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public void RunCycle()

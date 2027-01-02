@@ -105,11 +105,6 @@ namespace RelicArchive.Items
                 {
                     harmony.Patch(mechMethod, prefix: new HarmonyMethod(typeof(RelicItemModule), nameof(LocalizedMechanicPrefix)));
                 }
-                var sweptVisibleMethod = AccessTools.Method(typeof(ItemMultiSelectHandler), "IsSweptPartVisible");
-                if (sweptVisibleMethod != null)
-                {
-                    harmony.Patch(sweptVisibleMethod, postfix: new HarmonyMethod(typeof(RelicItemModule), nameof(IsSweptPartVisiblePostfix)));
-                }
                 var validateSelectMethod = AccessTools.Method(typeof(GameItemElement), nameof(GameItemElement.ValidateSelect), new[] { typeof(bool) });
                 if (validateSelectMethod != null)
                 {
@@ -422,44 +417,6 @@ namespace RelicArchive.Items
                 if (RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def) && def.GridW > 0 && def.GridH > 0)
                 {
                     item.SetShape(new GridShapeBuilder(def.GridW, def.GridH).SetDataFill(def.GridW, def.GridH, 1));
-                }
-            }
-        }
-
-        private static void IsSweptPartVisiblePostfix(GameItemElement element, UnityEngine.Vector2 sweptCenter, ref bool __result)
-        {
-            if (__result || element == null || element.middle == null || element.middle.rectTransform == null)
-            {
-                return;
-            }
-            GridShape shape = element.modifiedShape;
-            if (shape == null)
-            {
-                return;
-            }
-            // 原版仅对第一个重叠格的中心做单点射线检测，贴图边角透明像素较多或被轻微遮挡时会误判为不可见；
-            // 这里对所有物品补充逐格中心点检测，确保只要任意实体格实际露在最顶层即可被框选。
-            UnityEngine.Vector3 pos = element.middle.rectTransform.position;
-            UnityEngine.Vector3 scale = element.middle.rectTransform.lossyScale;
-            float cellW = (float)UISettings.current.gridSize * scale.x;
-            float cellH = (float)UISettings.current.gridSize * scale.y;
-            for (int y = 0; y < shape.height; y++)
-            {
-                for (int x = 0; x < shape.width; x++)
-                {
-                    if (shape.GetLocal(x, y) == 0)
-                    {
-                        continue;
-                    }
-                    var transformed = shape.ForwardTransform(x, y);
-                    float left = pos.x + (transformed.Item1 - shape.minX) * cellW;
-                    float top = pos.y - (transformed.Item2 - shape.minY) * cellH;
-                    UnityEngine.Vector2 cellCenter = new UnityEngine.Vector2(left + cellW * 0.5f, top - cellH * 0.5f);
-                    if (RenderHandler.RaycastElement<GameItem>(cellCenter) == element)
-                    {
-                        __result = true;
-                        return;
-                    }
                 }
             }
         }

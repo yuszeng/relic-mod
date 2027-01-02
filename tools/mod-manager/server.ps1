@@ -11,6 +11,7 @@ $relicManifestPath = Join-Path $repoRoot 'manifest.xml'
 $workshopIntroPath = Join-Path $repoRoot 'WorkshopBanners\WORKSHOP_INTRO.md'
 $uploadHistoryPath = Join-Path $scriptDir 'upload_history.json'
 $uploadLogPath = Join-Path $scriptDir 'steamcmd_last.log'
+$workshopCoversPath = Join-Path $scriptDir 'workshop_covers.json'
 $steamcmdPath = 'C:\Users\yus\Downloads\steamcmd.exe'
 
 $script:uploadJob = [ordered]@{
@@ -25,6 +26,7 @@ $script:uploadJob = [ordered]@{
     needInteractive = $false
     error = ''
 }
+$script:modImageMap = @{}
 
 $saveDir = Join-Path $env:USERPROFILE 'AppData\LocalLow\Questing Goose Studio\Probably Stolen'
 $saveFile = Join-Path $saveDir 'SaveFile.es3'
@@ -141,7 +143,30 @@ function Set-CurrentModOrder([string[]]$mods) {
     [System.IO.File]::WriteAllText($saveFile, $newRaw, $utf8NoBom)
 }
 
-function Parse-Manifest([string]$manifestPath, [string]$source, [string]$workshopId) {
+function Find-ModPreviewImage([string]$modDir) {
+    if ([string]::IsNullOrWhiteSpace($modDir) -or -not (Test-Path $modDir)) { return '' }
+    $exts = @('.png', '.jpg', '.jpeg', '.webp', '.gif')
+    $names = @('preview', 'icon', 'thumbnail', 'thumb', 'cover')
+    $files = @(Get-ChildItem -Path $modDir -File -ErrorAction SilentlyContinue)
+    foreach ($base in $names) {
+        foreach ($ext in $exts) {
+            $target = $base + $ext
+            $hit = $files | Where-Object { $_.Name.Equals($target, [System.StringComparison]::OrdinalIgnoreCase) } | Select-Object -First 1
+            if ($null -ne $hit) { return $hit.FullName }
+        }
+    }
+    foreach ($sub in @('Textures\Items', 'Textures', 'Assets')) {
+        $subDir = Join-Path $modDir $sub
+        if (-not (Test-Path $subDir)) { continue }
+        foreach ($ext in $exts) {
+            $cand = Join-Path $subDir ('preview' + $ext)
+            if (Test-Path $cand) { return $cand }
+        }
+    }
+    return ''
+}
+
+function Parse-Manifest([string]$manifestPath, [string]$source, [string]$workshopId, [string]$fallbackDir = '') {
     try {
         $content = [System.IO.File]::ReadAllText($manifestPath, $utf8NoBom)
         [xml]$xml = $content
@@ -155,6 +180,11 @@ function Parse-Manifest([string]$manifestPath, [string]$source, [string]$worksho
         $version = [string]$root.ModVersion
         $desc = [string]$root.Description
         if ($desc.Length -gt 240) { $desc = $desc.Substring(0, 240) + '...' }
+        $mfDir = Split-Path -Parent $manifestPath
+        $imgPath = Find-ModPreviewImage $mfDir
+        if ([string]::IsNullOrWhiteSpace($imgPath) -and -not [string]::IsNullOrWhiteSpace($fallbackDir) -and $fallbackDir -ne $mfDir) {
+            $imgPath = Find-ModPreviewImage $fallbackDir
+        }
         return [ordered]@{
             id = $id.Trim()
             name = $name.Trim()
@@ -164,14 +194,97 @@ function Parse-Manifest([string]$manifestPath, [string]$source, [string]$worksho
             source = $source
             workshopId = $workshopId
             hasLocalOverride = $false
+            hasImage = (-not [string]::IsNullOrWhiteSpace($imgPath))
+            _imagePath = $imgPath
         }
     } catch {
         return $null
     }
 }
 
+function Read-WorkshopCoversCache() {
+    $map = @{}
+    if (-not (Test-Path $workshopCoversPath)) { return $map }
+    try {
+        $text = [System.IO.File]::ReadAllText($workshopCoversPath, $utf8NoBom)
+        if ([string]::IsNullOrWhiteSpace($text)) { return $map }
+        $parsed = $text | ConvertFrom-Json
+        if ($null -ne $parsed) {
+            foreach ($prop in $parsed.PSObject.Properties) {
+                $val = [string]$prop.Value
+                if (-not [string]::IsNullOrWhiteSpace($val)) {
+                    $map[[string]$prop.Name] = $val
+                }
+            }
+        }
+    } catch {}
+    return $map
+}
+
+function Write-WorkshopCoversCache($map) {
+    $ordered = [ordered]@{}
+    foreach ($k in ($map.Keys | Sort-Object)) {
+        $ordered[$k] = [string]$map[$k]
+    }
+    $json = ConvertTo-Json -InputObject $ordered -Depth 2
+    [System.IO.File]::WriteAllText($workshopCoversPath, $json, $utf8NoBom)
+}
+
+function Fetch-WorkshopCovers([bool]$force = $false) {
+    $installed = Scan-InstalledMods
+    $cache = Read-WorkshopCoversCache
+    $targets = @()
+    foreach ($m in $installed) {
+        $wsId = [string]$m.workshopId
+        if ([string]::IsNullOrWhiteSpace($wsId)) { continue }
+        if ($force -or (-not [bool]$m.hasImage -and -not $cache.ContainsKey($wsId))) {
+            $targets += $wsId
+        }
+    }
+    $targets = @($targets | Select-Object -Unique)
+    $fetched = 0
+    $failed = 0
+    if ($targets.Count -gt 0) {
+        for ($i = 0; $i -lt $targets.Count; $i += 50) {
+            $end = [Math]::Min($i + 49, $targets.Count - 1)
+            $batch = $targets[$i..$end]
+            $body = @{ itemcount = $batch.Count }
+            for ($j = 0; $j -lt $batch.Count; $j++) {
+                $body["publishedfileids[$j]"] = [string]$batch[$j]
+            }
+            try {
+                $resp = Invoke-RestMethod -Uri 'https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/' -Method Post -Body $body -TimeoutSec 15
+                $details = $resp.response.publishedfiledetails
+                if ($null -ne $details) {
+                    foreach ($item in $details) {
+                        $id = [string]$item.publishedfileid
+                        $url = [string]$item.preview_url
+                        if ($item.result -eq 1 -and -not [string]::IsNullOrWhiteSpace($url)) {
+                            $cache[$id] = $url
+                            $fetched++
+                        } else {
+                            $failed++
+                        }
+                    }
+                }
+            } catch {
+                $failed += $batch.Count
+            }
+        }
+        Write-WorkshopCoversCache $cache
+    }
+    return [ordered]@{
+        requested = $targets.Count
+        fetched = $fetched
+        failed = $failed
+        totalCached = $cache.Count
+    }
+}
+
 function Scan-InstalledMods() {
     $map = [ordered]@{}
+    $newImageMap = @{}
+    $coversCache = Read-WorkshopCoversCache
 
     if (Test-Path $workshopRoot) {
         $wsDirs = Get-ChildItem -Path $workshopRoot -Directory -ErrorAction SilentlyContinue
@@ -181,8 +294,11 @@ function Scan-InstalledMods() {
                 $mfFound = Get-ChildItem -Path $d.FullName -Filter 'manifest.xml' -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 1
                 if ($mfFound) { $mf = $mfFound.FullName } else { continue }
             }
-            $info = Parse-Manifest $mf 'workshop' $d.Name
+            $info = Parse-Manifest $mf 'workshop' $d.Name $d.FullName
             if ($null -ne $info -and -not $map.Contains($info.id)) {
+                $imgPath = [string]$info._imagePath
+                $info.Remove('_imagePath')
+                if (-not [string]::IsNullOrWhiteSpace($imgPath)) { $newImageMap[$info.id] = $imgPath }
                 $map[$info.id] = $info
             }
         }
@@ -193,17 +309,33 @@ function Scan-InstalledMods() {
         foreach ($d in $localDirs) {
             $mf = Join-Path $d.FullName 'manifest.xml'
             if (-not (Test-Path $mf)) { continue }
-            $info = Parse-Manifest $mf 'local' ''
+            $info = Parse-Manifest $mf 'local' '' $d.FullName
             if ($null -ne $info) {
+                $imgPath = [string]$info._imagePath
+                $info.Remove('_imagePath')
                 if ($map.Contains($info.id)) {
                     $info.workshopId = $map[$info.id].workshopId
                     $info.hasLocalOverride = $true
+                    if ([string]::IsNullOrWhiteSpace($imgPath) -and $newImageMap.ContainsKey($info.id)) {
+                        $info.hasImage = $true
+                    }
                 }
+                if (-not [string]::IsNullOrWhiteSpace($imgPath)) { $newImageMap[$info.id] = $imgPath }
                 $map[$info.id] = $info
             }
         }
     }
 
+    foreach ($entry in $map.Values) {
+        $wsId = [string]$entry.workshopId
+        $coverUrl = ''
+        if (-not [string]::IsNullOrWhiteSpace($wsId) -and $coversCache.ContainsKey($wsId)) {
+            $coverUrl = [string]$coversCache[$wsId]
+        }
+        $entry['coverUrl'] = $coverUrl
+    }
+
+    $script:modImageMap = $newImageMap
     return ,@($map.Values)
 }
 
@@ -632,6 +764,51 @@ try {
             }
             elseif ($req.HttpMethod -eq 'GET' -and $path -eq '/api/state') {
                 Send-Json $res (Get-FullState)
+            }
+            elseif ($req.HttpMethod -eq 'POST' -and $path -eq '/api/workshop/fetch-covers') {
+                $body = Read-BodyJson $req
+                $force = ($null -ne $body -and [bool]$body.force)
+                $result = Fetch-WorkshopCovers $force
+                $state = Get-FullState
+                $state['coverFetch'] = $result
+                if ($result.requested -eq 0) {
+                    $state['message'] = '所有工坊 Mod 封面图均已就绪'
+                } elseif ($result.failed -gt 0) {
+                    $state['message'] = "已拉取 $($result.fetched) / $($result.requested) 个工坊封面（$($result.failed) 个失败）"
+                } else {
+                    $state['message'] = "已成功拉取 $($result.fetched) 个工坊 Mod 封面图"
+                }
+                Send-Json $res $state
+            }
+            elseif ($req.HttpMethod -eq 'GET' -and $path -eq '/api/mod-image') {
+                $modId = [string]$req.QueryString['id']
+                if ([string]::IsNullOrWhiteSpace($modId)) {
+                    Send-Json $res @{ ok = $false; error = 'Missing id' } 400
+                } else {
+                    if ($script:modImageMap.Count -eq 0) { $null = Scan-InstalledMods }
+                    $imgPath = ''
+                    if ($script:modImageMap.ContainsKey($modId)) { $imgPath = [string]$script:modImageMap[$modId] }
+                    if ([string]::IsNullOrWhiteSpace($imgPath) -or -not (Test-Path $imgPath)) {
+                        $res.StatusCode = 404
+                        $res.OutputStream.Close()
+                    } else {
+                        $ext = [System.IO.Path]::GetExtension($imgPath).ToLowerInvariant()
+                        $contentType = switch ($ext) {
+                            '.jpg' { 'image/jpeg' }
+                            '.jpeg' { 'image/jpeg' }
+                            '.webp' { 'image/webp' }
+                            '.gif' { 'image/gif' }
+                            default { 'image/png' }
+                        }
+                        $bytes = [System.IO.File]::ReadAllBytes($imgPath)
+                        $res.StatusCode = 200
+                        $res.ContentType = $contentType
+                        $res.Headers.Add('Cache-Control', 'private, max-age=300')
+                        $res.ContentLength64 = $bytes.Length
+                        $res.OutputStream.Write($bytes, 0, $bytes.Length)
+                        $res.OutputStream.Close()
+                    }
+                }
             }
             elseif ($req.HttpMethod -eq 'POST' -and $path -eq '/api/apply') {
                 $body = Read-BodyJson $req

@@ -64,7 +64,7 @@ namespace RelicArchive.Story
                 if (day >= cheatDueDay)
                 {
                     bool isUpper = RelicSaveData.GetBool(IsUpperKey, false);
-                    int catchChance = isUpper ? 85 : 75;
+                    int catchChance = isUpper ? 40 : 30;
                     if (UnityEngine.Random.Range(0, 100) < catchChance)
                     {
                         RelicSaveData.SetInt(VisitDayKey, day);

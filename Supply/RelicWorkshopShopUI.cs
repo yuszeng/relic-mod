@@ -126,8 +126,9 @@ namespace RelicArchive.Supply
         {
             try
             {
-                if (offer == null || offer.IsSoldOut || PlayerStore.Instance == null)
+                if (offer == null || offer.IsSoldOut || PlayerStore.Instance == null || RelicNightShopCatalog.ShouldHideOfferNow(offer))
                 {
+                    Open();
                     return;
                 }
 

@@ -10,13 +10,14 @@ namespace RelicArchive.Domain
     /// - 品质、做旧晚数通过 TagSystem 写入 GameItem.state（随 SaveItemNode 自动存档）
     /// - 仿照原版金属锭 IngotPurityHelper 为遗物挂载品质 ItemFeature 与标签，确保界面与鉴定系统可见
     /// - unitValue = Round(BaseValue * 品质倍率)
-    /// - lateUnitValue = AgingNights * AgingValuePerNight（加在市场倍率之后，不乘品质与零售加价）
+    /// - lateUnitValue = 各晚做旧收益累计（加在市场倍率之后，不乘品质与零售加价）
     /// </summary>
     public static class RelicStateHelper
     {
         public const string QualityFeatureCategory = "CATEGORY_RELIC_QUALITY";
         public const string AuthFeatureCategory = "CATEGORY_RELIC_AUTHENTICITY";
         public const string TagAgingValue = "RELIC_AGING_VALUE_INT";
+        public const int DefaultAgingNights = 10;
         public const int MaxAgingNights = 10;
 
         public static List<ItemCondition> BuildQualityConditions()
@@ -139,7 +140,7 @@ namespace RelicArchive.Domain
                 ? RelicItemIds.TagIceCategory
                 : RelicItemIds.TagEarthCategory);
 
-            int clampedNights = Math.Max(0, Math.Min(MaxAgingNights, agingNights));
+            int clampedNights = Math.Max(0, agingNights);
             item.ModifyTag(RelicItemIds.TagQuality, t => t.Enable().SetInt((int)effectiveQuality), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagAgingNights, t => t.Enable().SetInt(clampedNights), skipValidate: true);
             item.ModifyTag(RelicItemIds.TagCategory, t => t.Enable().SetInt((int)def.Category), skipValidate: true);
@@ -381,23 +382,27 @@ namespace RelicArchive.Domain
             ApplyState(item, def, quality, GetAgingNights(item));
         }
 
-        public static bool CanAgeFurther(GameItem item)
+        public static bool CanAgeFurther(GameItem item, int maxNights = MaxAgingNights)
         {
             if (item == null || !IsRelic(item) || item.IsTag(RelicItemIds.TagUseCharges))
             {
                 return false;
             }
-            return GetAgingNights(item) < MaxAgingNights;
+            if (maxNights <= 0)
+            {
+                return true;
+            }
+            return GetAgingNights(item) < maxNights;
         }
 
-        public static void AddAgingNight(GameItem item, int nights = 1, int ratePct = 3, long minPerNight = 5L)
+        public static void AddAgingNight(GameItem item, int nights = 1, int ratePct = 3, long minPerNight = 5L, int maxNights = MaxAgingNights)
         {
             if (item == null || nights <= 0 || item.IsTag(RelicItemIds.TagUseCharges) || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
             {
                 return;
             }
             int currentNights = GetAgingNights(item);
-            int nextNights = Math.Min(MaxAgingNights, currentNights + nights);
+            int nextNights = maxNights <= 0 ? currentNights + nights : Math.Min(maxNights, currentNights + nights);
             int addedNights = nextNights - currentNights;
             if (addedNights <= 0)
             {
@@ -444,7 +449,7 @@ namespace RelicArchive.Domain
             }
             int clampedNights = item.IsTag(RelicItemIds.TagUseCharges)
                 ? 0
-                : Math.Max(0, Math.Min(MaxAgingNights, GetAgingNights(item)));
+                : Math.Max(0, GetAgingNights(item));
             item.ModifyTag(RelicItemIds.TagAgingNights, t => t.Enable().SetInt(clampedNights), skipValidate: true);
             long baseAgingVal = (long)clampedNights * GetAgingValuePerNight(def);
             long savedAgingVal = clampedNights > 0 && item.IsTag(TagAgingValue) ? Math.Max(0L, item.ReadTagInt(TagAgingValue)) : 0L;

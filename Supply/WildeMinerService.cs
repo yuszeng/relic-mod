@@ -263,10 +263,23 @@ namespace RelicArchive.Supply
                     RelicSaveData.SetBool(MinerLegacyMigratedKey, true);
                 }
 
-                // 可选配置项：勾选后读档时若没有《旧时代遗物指南》，自动补发一本到后屋/仓库。
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("WildeMinerService BackfillLegacyNetworkUnlocks failed: " + ex);
+            }
+        }
+
+        /// <summary>
+        /// 可选配置项：在物品栏反序列化完成后（OnGameLoadedLate）检查，若没有《旧时代遗物指南》，自动补发一本到后屋/仓库。
+        /// </summary>
+        public static void EnsureGuideIfAutoGrantEnabled()
+        {
+            try
+            {
                 if (RelicBalance.AutoGrantGuideOnLoad
                     && PlayerStore.Instance != null
-                    && !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicGuide))
+                    && !RelicNightShopCatalog.PlayerOwnsUniqueItem(RelicItemIds.RelicGuide))
                 {
                     GameItem guide = DirectoryMaster.Item(RelicItemIds.RelicGuide);
                     if (guide != null)
@@ -277,7 +290,7 @@ namespace RelicArchive.Supply
             }
             catch (Exception ex)
             {
-                ModContext.Log?.Error("WildeMinerService BackfillLegacyNetworkUnlocks failed: " + ex);
+                ModContext.Log?.Error("WildeMinerService EnsureGuideIfAutoGrantEnabled failed: " + ex);
             }
         }
 
@@ -303,7 +316,7 @@ namespace RelicArchive.Supply
                     GrantToBackTableOrEmporium(sign);
                 }
 
-                if (!PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicGuide))
+                if (!RelicNightShopCatalog.PlayerOwnsUniqueItem(RelicItemIds.RelicGuide))
                 {
                     GameItem guide = DirectoryMaster.Item(RelicItemIds.RelicGuide);
                     GrantToBackTableOrEmporium(guide);
@@ -678,7 +691,7 @@ namespace RelicArchive.Supply
             StoreClientFactionSetup.InitScav(client);
             client.clientIntent = StoreClient.ClientIntent.SELL;
             client.isOfferWholesale = false;
-            client.isBargainAvailable = false;
+            client.isBargainAvailable = true;
             client.acceptRetailMarkup = false;
             client.tradeReputationMultiplier = 0.0;
 

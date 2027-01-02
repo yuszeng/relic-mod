@@ -36,7 +36,11 @@ namespace RelicArchive.Core
             "beis_icecream",
         };
 
+        private const float AttractivenessCacheTtlSeconds = 1.0f;
+
         private static Harmony harmony;
+        private static readonly Dictionary<string, (bool Active, float ExpireAt)> AuthenticTopRelicCache =
+            new Dictionary<string, (bool Active, float ExpireAt)>();
 
         public static void Install()
         {
@@ -66,8 +70,30 @@ namespace RelicArchive.Core
         public static void Uninstall()
         {
             ModHook.OnWakingUpLate -= OnMorningSettlement;
+            InvalidateAuraCache();
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
+        }
+
+        private static void InvalidateAuraCache()
+        {
+            AuthenticTopRelicCache.Clear();
+        }
+
+        private static bool HasAuthenticTopRelicCached(string relicId)
+        {
+            if (string.IsNullOrEmpty(relicId))
+            {
+                return false;
+            }
+            float now = UnityEngine.Time.unscaledTime;
+            if (AuthenticTopRelicCache.TryGetValue(relicId, out var entry) && now < entry.ExpireAt)
+            {
+                return entry.Active;
+            }
+            bool active = HasAuthenticTopRelic(relicId);
+            AuthenticTopRelicCache[relicId] = (active, now + AttractivenessCacheTtlSeconds);
+            return active;
         }
 
         public static bool HasExistingTopRelic(string relicId)
@@ -138,9 +164,11 @@ namespace RelicArchive.Core
             return false;
         }
 
-        public static bool HasQuantumScanAura()
+        public static bool HasQuantumScanAura(bool allowCache = false)
         {
-            return HasAuthenticTopRelic(RelicItemIds.IceQuantumDataCore);
+            return allowCache
+                ? HasAuthenticTopRelicCached(RelicItemIds.IceQuantumDataCore)
+                : HasAuthenticTopRelic(RelicItemIds.IceQuantumDataCore);
         }
 
         public static int GetMithrilScaleReduction(int day)
@@ -157,6 +185,7 @@ namespace RelicArchive.Core
 
         private static void OnMorningSettlement()
         {
+            InvalidateAuraCache();
             try
             {
                 if (PlayerStore.Instance == null || StoreStation.Instance == null)
@@ -260,7 +289,7 @@ namespace RelicArchive.Core
 
         private static void AttractivenessPostfix(ref int __result)
         {
-            if (HasAuthenticTopRelic(RelicItemIds.EarthLostCrown))
+            if (HasAuthenticTopRelicCached(RelicItemIds.EarthLostCrown))
             {
                 __result += CrownAttractivenessBonus;
             }

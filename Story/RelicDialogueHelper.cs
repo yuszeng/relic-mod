@@ -1,4 +1,8 @@
 using System;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using RelicArchive.Core;
 
 namespace RelicArchive.Story
 {
@@ -7,6 +11,239 @@ namespace RelicArchive.Story
     /// </summary>
     internal static class RelicDialogueHelper
     {
+        private static readonly ConditionalWeakTable<Dialogue, object> WrongItemDialogues =
+            new ConditionalWeakTable<Dialogue, object>();
+
+        private static readonly object Marker = new object();
+        private static int itemPlacementDialogueDepth;
+        private static bool startingApproach;
+
+        public static void InstallPatches(Harmony harmony)
+        {
+            if (harmony == null)
+            {
+                return;
+            }
+
+            MethodInfo startDialogue = AccessTools.Method(
+                typeof(DialogUIManager),
+                nameof(DialogUIManager.StartDialogue),
+                new[] { typeof(Dialogue), typeof(bool) });
+            if (startDialogue != null)
+            {
+                harmony.Patch(
+                    startDialogue,
+                    prefix: new HarmonyMethod(typeof(RelicDialogueHelper), nameof(StartDialoguePrefix)));
+            }
+
+            MethodInfo startApproach = AccessTools.Method(typeof(StoreClientMono), nameof(StoreClientMono.StartApprochingStore));
+            if (startApproach != null)
+            {
+                harmony.Patch(
+                    startApproach,
+                    prefix: new HarmonyMethod(typeof(RelicDialogueHelper), nameof(StartApproachPrefix)),
+                    finalizer: new HarmonyMethod(typeof(RelicDialogueHelper), nameof(StartApproachFinalizer)));
+            }
+
+            MethodInfo onArrived = AccessTools.Method(typeof(StoreClientMono), nameof(StoreClientMono.OnArrived));
+            if (onArrived != null)
+            {
+                harmony.Patch(
+                    onArrived,
+                    prefix: new HarmonyMethod(typeof(RelicDialogueHelper), nameof(OnClientArrivedPrefix)));
+            }
+
+            MethodInfo startMainDialogue = AccessTools.Method(typeof(StoreClient), nameof(StoreClient.StartMainDialogue));
+            if (startMainDialogue != null)
+            {
+                harmony.Patch(
+                    startMainDialogue,
+                    prefix: new HarmonyMethod(typeof(RelicDialogueHelper), nameof(StartMainDialoguePrefix)));
+            }
+
+            HarmonyMethod enterPlacement = new HarmonyMethod(typeof(RelicDialogueHelper), nameof(EnterItemPlacementDialogue));
+            HarmonyMethod exitPlacement = new HarmonyMethod(typeof(RelicDialogueHelper), nameof(ExitItemPlacementDialogue));
+
+            PatchPlacementScope(
+                harmony,
+                AccessTools.Method(typeof(PlayerStore), nameof(PlayerStore.PlacedItemForSelling), new[] { typeof(GameItem) }),
+                enterPlacement,
+                exitPlacement);
+            PatchPlacementScope(
+                harmony,
+                AccessTools.Method(typeof(StoreClient), nameof(StoreClient.ClientExposeFeature), new[] { typeof(GameItem) }),
+                enterPlacement,
+                exitPlacement);
+            PatchPlacementScope(
+                harmony,
+                AccessTools.Method(typeof(StoreClient), "TrySayRemoveFilterLine", new[] { typeof(GameItem) }),
+                enterPlacement,
+                exitPlacement);
+        }
+
+        private static void PatchPlacementScope(Harmony harmony, MethodInfo target, HarmonyMethod prefix, HarmonyMethod finalizer)
+        {
+            if (target != null)
+            {
+                harmony.Patch(target, prefix: prefix, finalizer: finalizer);
+            }
+        }
+
+        private static void EnterItemPlacementDialogue()
+        {
+            itemPlacementDialogueDepth++;
+        }
+
+        private static void ExitItemPlacementDialogue()
+        {
+            if (itemPlacementDialogueDepth > 0)
+            {
+                itemPlacementDialogueDepth--;
+            }
+        }
+
+        private static void StartApproachPrefix()
+        {
+            startingApproach = true;
+        }
+
+        private static void StartApproachFinalizer()
+        {
+            startingApproach = false;
+        }
+
+        /// <summary>
+        /// 防止 StoreClientMono.StartApprochingStore 在重置 DOTweenPath 期间因 walkingIn 已置 true
+        /// 同步误触 OnArrived，导致客人还没走到柜台就提前进入主对话。
+        /// </summary>
+        private static bool OnClientArrivedPrefix()
+        {
+            if (startingApproach)
+            {
+                ModContext.Log?.Log("Blocked spurious OnArrived during StartApprochingStore.");
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 防止 OnNextClientArrived 的 0.25s 延迟协程在前一位客人已离店或被替换后仍弹出旧主对话；
+        /// 若在移动中或未到店时触发，记录完整诊断现场以便排查。
+        /// </summary>
+        private static bool StartMainDialoguePrefix(StoreClient __instance)
+        {
+            if (__instance == null || PlayerStore.Instance == null)
+            {
+                return true;
+            }
+
+            try
+            {
+                StoreClient current = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
+                if (!ReferenceEquals(__instance, current))
+                {
+                    ModContext.Log?.Log($"Blocked stale StartMainDialogue for '{__instance.identifier}' (current='{current?.identifier ?? "null"}').");
+                    return false;
+                }
+
+                bool isOutside = MapUIManager.Instance != null && MapUIManager.Instance.isOutside;
+                bool moving = StoreClientMono.Instance != null && StoreClientMono.Instance.IsMoving();
+                if (!isOutside && (!PlayerStore.Instance.isClientArrived || moving))
+                {
+                    ModContext.Log?.Log($"[Diag] StartMainDialogue fired early for '{__instance.identifier}': isClientArrived={PlayerStore.Instance.isClientArrived}, isMoving={moving}");
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicDialogueHelper StartMainDialoguePrefix failed: " + ex);
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 当前是否正处于不可被临时交易/对质提示打断的剧情对话中。
+        /// 仅在屏幕上存在未结束的 currentDialog 时才需要保护；对话已播完清空（currentDialog == null）时不再拦截。
+        /// </summary>
+        public static bool IsStoryDialogueProtected()
+        {
+            return IsStoryDialogueProtected(DialogUIManager.Instance, PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint());
+        }
+
+        private static bool IsStoryDialogueProtected(DialogUIManager manager, StoreClient bp)
+        {
+            Dialogue current = manager?.currentDialog;
+            if (current == null)
+            {
+                return false;
+            }
+
+            if (bp != null && !bp.dismissable)
+            {
+                return true;
+            }
+
+            return HasPendingStoryChain(current);
+        }
+
+        /// <summary>
+        /// 防止在顾客尚未进入可交易/可遣散状态，或当前剧情对话链仍有分支与回调未完成时，
+        /// 柜台摆上物品触发的临时提示对话（摆错物品、摆对物品、识破瑕疵、拒收违禁品/已买物品/带滤芯水瓶等）
+        /// 将主线对话直接冲掉，导致对话消失、无法遣散且队列有重要人物时无法关门软锁。
+        /// </summary>
+        private static bool StartDialoguePrefix(DialogUIManager __instance, Dialogue dialogue, bool forcedStart)
+        {
+            if (forcedStart || dialogue == null || __instance == null)
+            {
+                return true;
+            }
+
+            try
+            {
+                StoreClient bp = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
+                bool isTradePrompt = itemPlacementDialogueDepth > 0
+                    || WrongItemDialogues.TryGetValue(dialogue, out _)
+                    || (bp != null && (ReferenceEquals(dialogue, bp.placedWrongItemWhenSellingToDialogue)
+                        || ReferenceEquals(dialogue, bp.placeRightItemWhenSellingToDialogue)));
+                if (!isTradePrompt)
+                {
+                    return true;
+                }
+
+                if (IsStoryDialogueProtected(__instance, bp))
+                {
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicDialogueHelper StartDialoguePrefix failed: " + ex);
+            }
+
+            return true;
+        }
+
+        private static bool HasPendingStoryChain(Dialogue dialogue)
+        {
+            int guard = 0;
+            for (Dialogue node = dialogue; node != null && guard < 64; node = node.nextDialogue, guard++)
+            {
+                if (node.choices != null && node.choices.Count > 0)
+                {
+                    return true;
+                }
+                if (node != dialogue && node.startAction != null)
+                {
+                    return true;
+                }
+                if (node.endAction != null && !node.isEndActionExecuted)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
         public static GameItem FindEmporiumItem(Func<GameItem, bool> predicate)
         {
             if (EmporiumEntry.Instance == null || predicate == null)
@@ -140,7 +377,9 @@ namespace RelicArchive.Story
 
             if (!string.IsNullOrEmpty(wrongItemLine))
             {
-                client.placedWrongItemWhenSellingToDialogue = new Dialogue().SetText(speaker, wrongItemLine);
+                Dialogue wrongDlg = new Dialogue().SetText(speaker, wrongItemLine);
+                WrongItemDialogues.Add(wrongDlg, Marker);
+                client.placedWrongItemWhenSellingToDialogue = wrongDlg;
             }
         }
 

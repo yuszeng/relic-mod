@@ -154,7 +154,7 @@ item_relic_earth_pocket_watch_desc,Engraved brass watch driven by clockwork and 
 item_relic_earth_pocket_watch_flavor,Inscribed inside the lid: "Earthfire has reached the third shaft. May this watch stop in peaceful times."
 item_relic_earth_astro_crystal_name,Ancient Astral Mana Crystal
 item_relic_earth_astro_crystal_desc,Faceted divination crystal used by court astrologers to forecast leyline exhaustion.
-item_relic_earth_astro_crystal_flavor,Scorched fractures spiderweb through its core, pointing straight toward the royal capital.
+item_relic_earth_astro_crystal_flavor,"Scorched fractures spiderweb through its core, pointing straight toward the royal capital. Rumored to be brittle enough to blend directly into 200 mL of liquid slurry."
 item_relic_earth_mine_pact_name,Ancient Mine Pact Tablet
 item_relic_earth_mine_pact_desc,Basalt contract tablet bearing royal wax seals and noble bloodline pledges for deep-shaft rights.
 item_relic_earth_mine_pact_flavor,As veins dried up, nobles wagered entire bloodlines just to claim the last few deep tunnels.
@@ -574,7 +574,7 @@ tt_relic_auth_counterfeit,Replica
 tt_relic_auth_line,Status: {0}
 tt_relic_overclock_powder,Genuine only:\nActivate to gain +1 night outing tonight (1/night max).
 tt_relic_leyline_compass,Genuine only (2/3/4 charges by quality):\nDrag onto a sealed block to cast Leyline Resonance (0% empty cut & higher tier odds).
-tt_relic_illusion_ointment,Genuine only (charges & bonus scale with quality):\nDrag onto merchandise valued <= 1000 to apply Illusion Coating (Damaged +12%-18% / Normal +20%-25% / Perfect +25%-32%).
+tt_relic_illusion_ointment,Genuine only (charges & bonus scale with quality):\nDrag onto merchandise valued up to 1000 to apply Illusion Coating (Damaged +12%-18% / Normal +20%-25% / Perfect +25%-32%).
 tt_relic_repair_comp_label,Elec. Components: 
 tt_relic_repair_part_label,Metal Parts: 
 tt_relic_quantum_aura,Heirloom Trait (Genuine owned):\nCutting sealed blocks never yields empty (even at Lv.0/Lv.1),\nand base Perfect quality chance +{0}%.
@@ -668,7 +668,7 @@ item_relic_earth_leyline_gunpowder_name,Ancient Leyline Gunpowder
 item_relic_earth_leyline_gunpowder_desc,Ancient propellant dusted with leyline crystals. Authentic pieces can be loaded into the Ammo Press for 4 reloads, infusing rounds with Leyline Charge.
 item_relic_earth_leyline_gunpowder_flavor,A single pinch hums with faint mineral resonance and burns with a violet-blue flame.
 item_relic_ice_cryo_catalyst_name,Ancient Cryo Catalyst
-item_relic_ice_cryo_catalyst_desc,Cryogenic phase-separation rod (3 uses). Authentic pieces purge 80%-100% of heavy metals, chlorine, organic waste, and pollutants from liquid bottles while preserving all active ingredients.
+item_relic_ice_cryo_catalyst_desc,Cryogenic phase-separation rod (3 uses). Authentic pieces purge 80%-100% of heavy metals, chlorine, microbes, organic waste, and pollutants from liquid bottles while preserving all active ingredients.
 item_relic_ice_cryo_catalyst_flavor,Forever coated in frost, capable of freezing impurities right out of any solution.
 item_relic_ice_growth_syringe_name,Ancient Gene Growth Syringe
 item_relic_ice_growth_syringe_desc,Single-use genetic inducer. Authentic pieces inject a living rat for an immediate 50% Giant or 50% Aberrant mutation.
@@ -683,13 +683,13 @@ item_feature_leyline_charged_ammo,Leyline Charged
 item_feature_mutant_meat_prion,Prion / Aberrant Pathogen
 item_feature_dealer_discount,Dealer Discount
 tt_relic_leyline_gunpowder,Authentic only (45/60/75 uses by quality):\nLoad into Ammo Press powder grid to craft high-value Leyline Charged ammunition.
-tt_relic_cryo_catalyst,Authentic only (charges & purge rate scale with quality):\nDrag onto a liquid bottle to purge heavy metals, chlorine, organic waste, and pollutants (60%-80% / 80%-95% / 100%),\nwithout touching active ingredients or solvents.
+tt_relic_cryo_catalyst,"Authentic only (charges & purge rate scale with quality):\nDrag onto a liquid bottle to purge heavy metals, chlorine, microbes, organic waste, and pollutants (60%-80% / 80%-95% / 100%),\nwithout touching active ingredients or solvents."
 tt_relic_growth_syringe,Single-use (Authentic only):\nDrag onto a living rat to trigger Giant or Aberrant mutation (Giant odds: Damaged 35% / Normal 50% / Perfect 75%).
 tt_mutant_good_mature,[Giant · Mature] Butchers into ×2 Raw Meat
 tt_mutant_good_growing,[Giant · Fattening {0}/{1}] 1.5× daily hunger
 tt_mutant_bad_mature,[Aberrant · Mature] Butchers into ×3 Mutant Meat (Contraband)
 tt_mutant_bad_growing,[Aberrant · Fattening {0}/{1}] 3× hunger / cannibalizes cage mates (Contraband)
-msg_cryo_catalyst_clean,No heavy metals, chlorine, organic waste, or pollutants detected—no purification needed (0 charges used).
+msg_cryo_catalyst_clean,No heavy metals, chlorine, microbes, organic waste, or pollutants detected—no purification needed (0 charges used).
 msg_cryo_catalyst_purified,Ancient Cryo Catalyst purged the impurities while preserving all active ingredients!
 msg_syringe_mutant_good,Injection succeeded! The rat developed the benign Giant mutation (sterilized)—feed for 3 nights to mature.
 msg_syringe_mutant_bad,Warning! Aberrant mutation triggered: sterilized, flagged as living contraband, and requires 4 nights of feeding!
@@ -1003,30 +1003,30 @@ guide_relic_p2_t3,Supply Channels (I)
 guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 4-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 7-9 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 6-8 blocks | G1-4: 0/5/30/65%\nLast two unlock independently via Wilde."
 guide_relic_p2b_t1,Sealed Block Sources (Cont.)
 guide_relic_p2b_t2,"4. Stone Broker (9808, 7-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open).\n\n* Owning the Relic Cutter unlocks the night location ""Relic Workshop"" (open Mon-Thu nights), stocking chips, specialty tools/signs, material relics, sealed blocks, and supplies."
-guide_relic_p2_t5,"Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage."
+guide_relic_p2_t5,"Tip: Cutting sealed blocks may yield empty blocks (never triggers cutting damage); your Luck stat affects both cutting and Stone Broker odds."
 guide_relic_p3_t1,Cutting & Quality System
-guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Quality Modules: +25%/+50%/+100% activate Tiers 1-3, rolling D→N then N→P before cutting damage (20%/15%, 40%/25%, 65%/45%; chain-jump allowed). Does not affect rarity tier, Heirloom relics, or consigned cuts.\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
+guide_relic_p3_t2,"Relic Cutter: Power on to cut blocks top-to-bottom, left-to-right.\n· Workload: 12 normal / 24 Grade 4; base speed 12/day (module-boostable).\n· Damage (Lv.0→3): 15% / 8% / 3% / 0% (Consignments keep 5% at Lv.3).\n· Quality Modules: +25%/+50%/+100% activate Tiers 1-3, rolling D→N then N→P pre-damage (20%/15%, 40%/25%, 65%/45%; chain-jump OK). Skips rarity, Heirlooms & consignments.\n· Upgrades (3/6/9 pts): Lv.0→2 takes Cables/Electronics (+1) or genuine Ancient Elec. Components (+3); Lv.2→3 takes only genuine Ancient Elec. Components or Organizer Box (+3). Lv.3 halves empty rate."
 guide_relic_p3_t3,Empty Rates & Tier Drop Odds
-guide_relic_p3_t4,"· Empty Rate: Shallow 15% / Dense 10% / Deep 5% / Grade 4 0% (Lv.3 halves to 7% / 5% / 2% / 0%; Leyline Resonance or Quantum Data Core reduces to 0%)\n· Shallow: 85% Common / 15% Fine | Dense: 58% Common / 37% Fine / 5% Rare\n· Deep: 15% Common / 55% Fine / 26% Rare / 4% Heirloom\n· Cryo Core / Gilded Relief: 10% Fine / 80% Rare / 10% Heirloom (Leyline Resonance boosts Heirloom to 35% and never drops Damaged)\n· Undamaged Quality: 30% Damaged / 50% Normal / 20% Perfect (Quantum Core raises Perfect to 30%)"
+guide_relic_p3_t4,"· Empty: Shallow 15% / Dense 10% / Deep 5% / G4 0% (Lv.3 halves to 7/5/2/0%; Resonance or Quantum Core = 0%)\n· Shallow: 85% Common / 15% Fine | Dense: 58% Common / 37% Fine / 5% Rare\n· Deep: 15% Common / 55% Fine / 26% Rare / 4% Heirloom\n· Grade 4: 10% Fine / 80% Rare / 10% Heirloom (Resonance: 35% Heirloom, no Damaged)\n· Undamaged Quality: 30% Damaged / 50% Normal / 20% Perfect (Quantum Core: 30% Perfect)"
 guide_relic_p3_t5,Four Qualities & Labeling
 guide_relic_p3_t6,"Relics come in Damaged, Counterfeit, Normal, and Perfect qualities. Only one Heirloom relic of each kind can exist in the shop at a time until sold or destroyed."
 guide_relic_p4_t1,"Restoration, Aging & Fabrication"
 guide_relic_p4_t2,Relic Restorer (Left) & Practical Mods
 guide_relic_p4_t3,"· The Restorer polishes Damaged/Normal authentic relics up to Perfect (Rare→Perfect also needs 2 Metal Ingots; vanilla compacted materials supported).\n· Authentic Ancient Elec. Components / Metal Parts can be compacted (cap 20, click to extract 1). Collect 5+5 to hand-repair damaged cells."
 guide_relic_p4_t4,Relic Aging Machine (Center)
-guide_relic_p4_t5,"· When powered, adds +3% base value per night to non-consumable relics inside (max 10 nights; does not alter quality or authenticity). Drag genuine Common Leyline relics onto it to upgrade capacity & speed (up to Lv.2, 10x6, +5%/night); Ancient Aging Sand instantly adds 2/3/4 nights."
+guide_relic_p4_t5,"· When powered, adds +3% base value per night to non-consumable relics inside (Lv.0/1/2 cap 10/15/20 nights, or unlimited in config; does not alter quality or authenticity). Drag genuine Common Leyline relics onto it to upgrade capacity & speed (up to Lv.2, 10x6, +5%/night); Ancient Aging Sand instantly adds 2/3/4 nights."
 guide_relic_p4_t6,Relic Fabricator & Chips (Right)
 guide_relic_p4_t7,"· Insert a ""Relic 3D Print Chip"" and supply 3D Print Filament, Metal Ingots, Electronics, or Scrap Metal (vanilla compacted materials supported) to mass-produce Counterfeit relics.\n· Tip: Counterfeits cannot be compacted or restored, and selling them to buyers without an appraiser carries a chance of post-sale backlash (see next page)."
 guide_relic_p5_t1,Relic Buyers & Dynamic Budgets
 guide_relic_p5_t2,Three Tiers of General Buyers
 guide_relic_p5_t3,"General buyers accept all relic grades (including compacted packs). Higher showcase value attracts wealthier Upper District buyers (high-value counterfeits or fake labels can act as bait), and higher shop attractiveness boosts visit rate & budget:\n· Curio Browser (Tier 1): Budget 200-400, 0% appraiser.\n· Upper Connoisseur (Tier 2): Unlocks at single >=180 or total >=350; budget 900-2400, 25% appraiser.\n· Upper Tycoon (Tier 3): Unlocks at single >=450 or total >=1000 (replaces Tier 1); budget 1800-5500, 50% appraiser."
 guide_relic_p5_t4,Story Buyers & Fraud Backlash
-guide_relic_p5_t5,"· Elena (Researcher): Buys Froststar (Ice) relics; Evelyn (Collector): Buys Leyline (Earth) relics. Both carry an appraiser 75% of the time; advancing their commissions (Stage 0→3) raises their budgets.\n· Fraud Backlash: Buyers with appraisers spot fakes and fake labels on the spot. Selling honestly labeled Counterfeits has 0% backlash; only selling inflated fake labels to unequipped buyers risks later confrontation (Lower 12% / Upper 18%, -1% per aging night, -3% per +25% Fabricator quality module up to -12%, min 5%).\n· Response: Paying 40% of the sold price settles it quietly (no Rep loss); kicking them out costs -8 Rep and has a 30% chance to trigger a short counterfeit scandal (never permanently bans buyers)."
+guide_relic_p5_t5,"· Elena (Researcher): Froststar (Ice) relics; Evelyn (Collector): Leyline (Earth) relics. Both carry appraisers 75% of the time; Stages 0→3 raise budgets.\n· Fraud Backlash: Equipped buyers spot fakes immediately. Honest Counterfeit labels have 0% backlash; inflated fake labels sold to unequipped buyers risk confrontation (Lower 12% / Upper 18%, -1%/aging night, -3% per +25% Fabricator quality module up to -12%, min 5%).\n· Response: Refund 40% to settle (0 Rep loss); kick them out for -8 Rep & 30% chance of a brief scandal (never bans buyers)."
 guide_relic_p6_t1,Special Ancient Devices & Utility Relics
 guide_relic_p6_t2,Four Special Ancient Devices
-guide_relic_p6_t3,"· Ancient Charging Furnace: High-grade Ice drop; grid-free, insert a Perfect High-Energy Core or Eternal Flame to charge batteries nightly. Feed genuine Alloy Ingots to upgrade.\n· Ancient Leyline Furnace: High-grade Earth drop; grid-free, insert a Perfect Eternal Flame or High-Energy Core to smelt ore and scrap nightly.\n· Ancient Leyline Reforger: Unlocked via Evelyn's follow-up; grid-free, keep a genuine Reforger Pedestal Core installed and spend Spirit Dew to reforge 3 same-tier full-charge genuine relics into 1 higher-tier relic (median quality; 3 Legendary yields a different Legendary with 10 aging nights; Perfect core has a 35% chance to spare dew).\n· Froststar Ancient Hydroponic: High-grade Ice drop; 1.5x speed and performance/quality ratios, compatible with all vanilla seeds and modules."
+guide_relic_p6_t3,"· Ancient Charging Furnace: High-grade Ice drop; grid-free, insert Perfect High-Energy Core or Eternal Flame to charge batteries nightly. Upgrade with genuine Alloy Ingots.\n· Ancient Leyline Furnace: High-grade Earth drop; grid-free, insert Perfect Eternal Flame or High-Energy Core to smelt ore/scrap nightly.\n· Ancient Leyline Reforger: Evelyn follow-up; grid-free, install genuine Pedestal Core & spend Spirit Dew to reforge 3 same-tier full-charge genuine relics up 1 tier (median quality; 3 Heirlooms yield a different Heirloom with 10 aging nights; Perfect core: 35% free dew).\n· Froststar Ancient Hydroponic: High-grade Ice drop; 1.5x speed & quality/perf, supports all vanilla seeds & modules."
 guide_relic_p6_t4,Common Utility Relics
-guide_relic_p6_t5,"· Leyline Compass: Grants Leyline Resonance to a sealed block (no empty roll, boosted Rare/Legendary odds).\n· Mirage Salve: Boosts appraised value on relics for sale.\n· Cryo Catalyst: Purifies impurities from liquids.\n· Gene Growth Needle: Mutates live rats.\n· Ancient Gene Reviver: Drag onto a genuine Seed Capsule to awaken a replantable Ancient Revived Nutrifruit Seed (no Infertile, yields Small-Huge by health, single-use).\n· Ancient Advanced Water Filter: Fits vanilla filter slots; 1.5x vanilla regenerating filter (600 durability, +75/night regen).\n· Leyline Gunpowder: High-value ammo press ingredient."
+guide_relic_p6_t5,"· Leyline Compass: Adds Leyline Resonance to a block (0% empty, higher Rare/Heirloom odds).\n· Illusion Ointment: Boosts appraised value on goods for sale.\n· Cryo Catalyst: Purifies impurities from liquid bottles.\n· Gene Growth Needle: Mutates live rats.\n· Ancient Gene Reviver: Drag onto genuine Seed Capsule for a replantable Revived Nutrifruit Seed (no Infertile, Small-Huge by health, 1 use).\n· Ancient Advanced Water Filter: Fits vanilla slots; 1.5x vanilla regen filter (600 dur., +75/night).\n· Leyline Gunpowder: High-value ammo press ingredient."
 enc_cover_title,Relic Encyclopedia
 enc_cover_subtitle,Froststar Ruins x Leyline Ruins · Complete Relic Archive
 enc_p2_header,Froststar Ruins Relics (I)
@@ -1064,7 +1064,7 @@ enc_relic_ice_quantum_data_core_desc,"Use: While holding authentic, cutting Ice/
 enc_relic_ice_growth_syringe_title,Ancient Gene Growth Syringe  [Fine]
 enc_relic_ice_growth_syringe_desc,"Use: Authentic injects 1 live rat (1 use), sterilizing it with 50% benign ""Giant"" or 50% malignant ""Mutated"" (contraband/cannibal/mutant meat).\nInfo: Radical old-world gene inducer sealed in a sub-zero ampoule."
 enc_relic_ice_cryo_catalyst_title,Ancient Cryo Catalyst  [Rare]
-enc_relic_ice_cryo_catalyst_desc,"Use: Authentic has 3 uses; drag onto liquid bottles to purge 80%-100% heavy metals, chlorine & pollutants while keeping active ingredients.\nInfo: Catalytic rod using ultra-low-temperature phase crystallization to strip toxic impurities."
+enc_relic_ice_cryo_catalyst_desc,"Use: Authentic has 3 uses; drag onto liquid bottles to purge 80%-100% heavy metals, chlorine, microbes & pollutants while keeping active ingredients.\nInfo: Catalytic rod using ultra-low-temperature phase crystallization to strip toxic impurities."
 enc_p6_header,Leyline Ruins Relics (I)
 enc_relic_earth_coin_title,Ancient Civilization Coin  [Common]
 enc_relic_earth_coin_desc,"Use: Standard historical relic; can be restored, aged, or sold.\nInfo: Old-dynasty circulating coin alloyed with faint magic-ore dust."
@@ -1089,7 +1089,7 @@ enc_relic_earth_royal_gold_coin_desc,"Use: Standard high-tier relic; can be rest
 enc_relic_earth_bronze_vessel_title,Ancient Bronze Vessel  [Rare]
 enc_relic_earth_bronze_vessel_desc,"Use: Standard high-tier relic; can be restored, aged, or sold.\nInfo: Heavy ritual bronze vessel inscribed with runes meant to pacify leyline tremors."
 enc_relic_earth_illusion_ointment_title,Ancient Illusion Ointment  [Rare]
-enc_relic_earth_illusion_ointment_desc,"Use: Authentic has 3 uses (2-4 by quality); drag onto goods valued <= 1000 to apply ""Illusion Coating"" (Normal +20%-25% temporary appraisal).\nInfo: Pearlescent alchemical coating balm that refracts an aura of luxury."
+enc_relic_earth_illusion_ointment_desc,"Use: Authentic has 3 uses (2-4 by quality); drag onto goods valued up to 1000 to apply ""Illusion Coating"" (Normal +20%-25% temporary appraisal).\nInfo: Pearlescent alchemical coating balm that refracts an aura of luxury."
 enc_relic_earth_gold_statue_title,Ancient Gold Statue  [Rare]
 enc_relic_earth_gold_statue_desc,"Use: Standard high-tier relic; can be restored, aged, or sold.\nInfo: Ornate pure-gold miniature idol dedicated to the deities of earthfire and ore veins."
 enc_p9_header,Leyline Ruins Relics (IV)
@@ -1139,7 +1139,7 @@ item_relic_earth_infusion_conduit_desc,A masterwork pedestal core from old-world
 item_relic_earth_infusion_conduit_flavor,Evelyn's family archive mentions this exact core for leyline reforging.
 tt_relic_battery_juice,Genuine only (1/2/3 uses by quality):\nDrag onto a non-full Ancient Energy Cell for +120 kJ emergency charge,\nor load into the Ancient Battery Packer.
 tt_relic_battery_blueprint,"Rare Research Relic:\nEncrypted blueprint of old-world battery packaging tech. High collectible value."
-tt_relic_aging_sand,Genuine only (2/3/4 uses by quality):\nDrag onto a non-consumable relic (<10 nights) to add +2/+3/+4 aging nights immediately (cap 10).
+tt_relic_aging_sand,Genuine only (2/3/4 uses by quality):\nDrag onto a non-consumable relic (under 20 nights) to add +2/+3/+4 aging nights immediately (cap 20; unlimited if configured).
 tt_relic_spirit_dew,Genuine only (2/3/4 uses by quality):\nDedicated catalyst for the Ancient Leyline Reforger (1 use per reforge).
 tt_relic_infusion_conduit,Key Alchemy Relic (genuine only):\nPermanent core component for the Ancient Leyline Reforger.\nPerfect quality grants a 35% chance to spare Spirit Dew.
 msg_battery_juice_applied,Cryo-Core Electrolyte gave "{0}" +{1} kJ emergency charge ({2}/{3} kJ)!
@@ -1155,7 +1155,7 @@ enc_relic_ice_weather_blackbox_desc,"Use: Pure collectible relic with no passive
 enc_relic_earth_leyline_censer_title,Ancient Leyline Censer  [Fine]
 enc_relic_earth_leyline_censer_desc,"Use: Pure collectible relic with no passive bonus.\nInfo: Bronze censer etched with spirit-gathering runes."
 enc_relic_earth_aging_sand_title,Ancient Aging Crystal Sand  [Fine]
-enc_relic_earth_aging_sand_desc,"Use: Genuine has 2/3/4 uses; drag onto a non-consumable relic to add +2/+3/+4 aging nights (cap 10).\nInfo: Alchemical sand infused with time-accelerating motes."
+enc_relic_earth_aging_sand_desc,"Use: Genuine has 2/3/4 uses; drag onto a non-consumable relic to add +2/+3/+4 aging nights (default cap 10; aging machine upgrades raise it to 15/20).\nInfo: Alchemical sand infused with time-accelerating motes."
 enc_relic_earth_spirit_dew_title,Ancient Spirit-Gathering Dew  [Fine]
 enc_relic_earth_spirit_dew_desc,"Use: Genuine has 2/3/4 uses; dedicated catalyst for the Ancient Leyline Reforger.\nInfo: Clear dew condensed from leyline mana."
 enc_relic_earth_infusion_conduit_title,Reforger Pedestal Core  [Rare]
@@ -1400,6 +1400,10 @@ broker_window_bust_high,"First cut—ouch, a Bust and a hollow seam... For an ol
 broker_take_buyback_label,Take Cash ({0})
 broker_take_buyback_speech,"Quit while I'm ahead. Give me the {0} credits."
 broker_buyback_done,"Smart call! Cash settled. Next session is {0}—see you next week!"
+broker_continue_prompt,"{0} rough stone(s) left. Want to keep cutting?"
+broker_buyback_continue,"Smart call! Cash settled. I'll leave the remaining stones out for you."
+broker_done_label,Done for Today
+broker_done_speech,"That's enough cutting for today."
 broker_second_cut_label,Decline & Full Cut
 broker_second_cut_speech,"No deal! Cut it wide open!"
 broker_leave_next,"That's a wrap. Next session flips to {0}—ring me in 7 days!"
@@ -1587,7 +1591,7 @@ enc_relic_nirvana_thunder_core_title,Nirvana Thunder Core  [Composite Core]
 enc_relic_nirvana_thunder_core_desc,"Craft: Tesla Tube + Phoenix Flame. Quality-free 3-point energy core for the Hetero Recharger; recovers +1 energy/night at 50 power/night."
 guide_relic_p8_t1,Cross-Era Assembly & Hetero Recharger
 guide_relic_p8_t2,"Self-cutting Grade 2-4 blocks (consignments excluded) can drop cross-era parts (3%/8%/18% with hidden pity & pairing priority; unique per save, re-droppable if sold):\n· Froststar Half-Coupler Pod + Dynasty Pedestal -> Hetero Recharger\n· Overloaded Tesla Tube + Faint Phoenix Flame -> Nirvana Thunder Core (starts full)"
-guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Transgenic Fruit, Neural Overclock Powder, Growth Syringe, and Ancient Gene Reviver are destroyed when spent; they and the self-regenerating Ancient Advanced Water Filter are excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
+guide_relic_p8_t3,"Hetero Recharger & Depleted Shells:\n· Rechargeable consumables leave dimmed 0-charge shells (12% value) when spent. Commissions & research require full-charge genuine relics. Transgenic Fruit, Neural Overclock Powder, Growth Syringe & Gene Reviver vanish when spent; they and the self-healing Advanced Water Filter skip shells/recharging.\n· Nirvana Thunder Core (no quality, 3-energy pool) pulses to refill a non-full genuine relic (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below 3/3, leaving it powered overnight recovers +1 energy (50 power/night, no modules; full 3/3 draws 0; unpowering/removing pauses)."
 msg_retired_battery_refund,"Retired Battery Packer, Electrolyte, and Blueprint refunded ({0} item(s), {1} credits). Check the note on your table."
 note_retired_battery_author_name,Note from the Mod Author
 note_retired_battery_author_body,"Hello shopkeeper,\n\nThis update removes the Ancient Battery Packer, Ancient Cryo-Core Electrolyte, and Ancient Battery Prototype Blueprint.\nTo keep your existing save clean, {1} retired item(s) have been collected automatically{2}, and {0} credits have been refunded as compensation. Any batteries or modules stored inside the machine were safely returned to your table or storage.\n\nFeel free to discard this note once you've read it. Have fun!"
@@ -1685,6 +1689,51 @@ dlg_mentor_relic_2,"I tucked a spare energy cell into the cutter already. Those 
 dlg_mentor_relic_3,"Still, don't spend all day cracking rocks—you'll need to know how regular buying and selling work too. Take these two notes."
 dlg_mentor_relic_4,"Don't dump your best finds for cheap. Put 'em in the display case and pull in buyers who know their worth. Good luck, kid."
 dlg_mentor_relic_player,"Thanks, Mentor. I'll take good care of the shop."
-workshop_monday_rare_banner,"* Monday Special Stock: Authentic consumable relics & high-grade sealed blocks, with a tiny chance of a heirloom relic (+25% prices)"
+workshop_monday_rare_banner,"* Monday Special Stock: Authentic consumable relics & high-grade sealed blocks, with a tiny chance of an heirloom relic (+25% prices)"
 pager_btn_unlock_all_enc,Debug: Unlock Full Encyclopedia
 msg_pager_unlock_all_enc,Unlocked all encyclopedia entries ({0} total).
+machine_cutter_luck_line,Luck Bonus: {0}
+cfg_aging_unlimited_label,Unlimited Aging Nights
+cfg_aging_unlimited_tip,"Removes the Lv.0/1/2 (10/15/20 nights) cap on the Aging Machine so relics can age indefinitely."
+item_relic_astro_powder_name,Astral Crystal Slurry
+liquid_relic_astro_mush,Astral Crystal Slurry
+liquid_relic_astro_extract,Astral Extract
+liquid_relic_stardust_liq,Ancient Stardust Solution
+liquid_relic_ancient_salve_liq,Calming Salve Solution
+item_relic_astro_powder_desc,"Liquid slurry blended from an Ancient Astral Mana Crystal (20 mL per portion)."
+item_relic_astro_powder_flavor,"Once extracted in alcohol and evaporated dry, it forms the base for both Ancient Stardust and Ancient Calming Salve."
+item_relic_ancient_salve_name,Ancient Calming Salve
+item_relic_ancient_stardust_name,Ancient Stardust
+item_relic_ancient_stardust_desc,"Contraband crystalline stardust refined from Ancient Astral Mana Crystals via alcohol extraction and reduction."
+item_relic_ancient_stardust_flavor,"Glows faintly with cyan starlight—a prized commodity in upper-level back alleys."
+item_relic_ancient_salve_desc,"A legal soothing ointment refined from Astral Extract."
+item_relic_ancient_salve_flavor,"Smells faintly of cool herbs and mineral salt—popular with clinics and residents alike."
+item_relic_chem_failed_sludge_name,Failed Scorched Sludge
+item_relic_chem_failed_sludge_desc,"Murky residue left over from a botched Astral Extract mixture."
+item_relic_chem_failed_sludge_flavor,"Worth next to nothing, though tweaking the reagents might yield something real."
+chem_astro_trial_fail_none,"No reaction at all—the formula is completely off."
+chem_astro_trial_fail_dream_hint,"The paste flickered with a faint eerie glow before fading—still missing a key reagent."
+chem_astro_trial_fail_salve_hint,"A gentle herbal scent drifted up, but the ratio or reagent is slightly off."
+collector_astro_reveal_1_a,"...Ahem. By the way, while clearing out an old trunk at my family estate, I found a yellowed alchemy notebook."
+collector_astro_reveal_1_b,"It describes a lost family formula: blend a genuine Ancient Astral Mana Crystal straight into a liquid bottle, extract it with alcohol, then evaporate it dry."
+collector_astro_reveal_1_c,"The later pages are smudged and I haven't deciphered them yet! Take this first copy—don't say I'm stingy."
+collector_astro_reveal_2_a,"Our old butler held the notebook up to the lamp and made out a few more lines—I copied those down for you too."
+collector_astro_reveal_2_b,"As for the co-reagents and temperatures... hmph, bring me the last genuine relic and I'll copy out the rest for you!"
+collector_astro_reveal_3_a,"...Fine, you win. Completing all three commissions like that is impressive. Here—the final page of my family's old formula."
+collector_astro_reveal_3_b,"Remember: Stardust Solution reacts from Extract + Reducing Agent + Lipobond Agent at 45-65C; Calming Salve reacts from Extract + Base + Sulfur at 26-60C. Overheating past 70C degrades them!"
+collector_astro_reveal_3_c,"Oh, and those two vials on the counter are samples we made at the estate. Take them—just don't cause trouble!"
+collector_astro_retro_grant,"Oh, I recently found an old family alchemy formula while clearing out our estate. Since you've helped me so much before, here's the full copy."
+astro_recipe_note_1_title,Torn Family Formula (1/3)
+astro_recipe_note_1_body,"S1: Blend a genuine Ancient Astral Mana Crystal into a bottle -> 200 mL slurry (includes blending impurities)\nS2: Add Alcohol (10 mL per portion) and heat on a Hot Plate at 40-75C to gradually extract Astral Extract\nS3: Follow-up reagents and temperatures: ??? + ???\nNote: Above 85C the slurry and extract burn away!"
+astro_recipe_note_2_title,Family Formula (2/3)
+astro_recipe_note_2_body,"Base: Astral Extract (extracted with alcohol at 40-75C)\n· Stardust Solution line: Extract + Reducing Agent + ??? (controlled heat)\n· Calming Salve line: Extract + Base + ???\nNote: Finished solutions degrade above 70C."
+item_relic_astro_herb_seed_name,Astral Crystal Cap Spore
+item_relic_astro_herb_seed_desc,"Rare ancient fungal spores used to cultivate Astral Crystal Caps in hydroponics. Returns 1 spore on harvest. Genetically locked (cannot be edited); restocks at the Relic Workshop once unlocked."
+msg_astro_seed_gene_locked,"This ancient spore's genome is locked and cannot be edited or extracted."
+item_relic_astro_herb_seed_flavor,"Faintly shimmers with violet-cyan starlight; its harvest blends straight into Astral Crystal Slurry."
+item_relic_astro_herb_name,Astral Crystal Cap
+item_relic_astro_herb_desc,"Blend directly in a Blender for 50 mL of Astral Crystal Slurry (plus minor mineral impurities)."
+item_relic_astro_herb_flavor,"Its cap condenses the same luminous essence found inside Ancient Astral Mana Crystals."
+collector_astro_seed_gift,"Oh, and I also pulled a strange packet of spores out of a relic recently... I can't be bothered with it, so take it."
+astro_recipe_note_3_title,Complete Family Astral Formula
+astro_recipe_note_3_body,"S1: Blend a genuine Ancient Astral Mana Crystal into a bottle -> 200 mL slurry (upgrade blender to cut impurities)\nS2: Add Alcohol (10 mL per portion) and heat at 40-75C -> gradually extracts Astral Extract\nS3: Gradual in-bottle reactions:\n· Ancient Stardust Solution: Extract + Reducing Agent + Lipobond Agent (45-65C)\n· Calming Salve Solution: Extract + Base + Sulfur (26-60C)\nS4: Filter/purify debris -> Evaporate water/alcohol/lipobond -> Press in Chem Finisher (20 mL per item, vanilla purity rating)\nNote: Product liquids degrade > 70C; slurry/extract burn away >= 85C!"

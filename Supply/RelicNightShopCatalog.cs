@@ -197,6 +197,18 @@ namespace RelicArchive.Supply
             });
             Register(new NightShopEntry
             {
+                Id = "astro_herb_seed",
+                ItemId = RelicItemIds.AstroHerbSeed,
+                Category = NightShopCategory.Tools,
+                FixedPrice = 1500,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 50,
+                Weight = 12,
+                IsUnlocked = RelicQuestState.HasGiftedAstroSeed,
+            });
+            Register(new NightShopEntry
+            {
                 Id = "machine_charger",
                 ItemId = RelicItemIds.ChargerMachine,
                 Category = NightShopCategory.Tools,
@@ -230,7 +242,7 @@ namespace RelicArchive.Supply
                 Weight = 10,
                 IsUnlocked = () => WildeMinerService.IsStarterUnlocked()
                     && PlayerStore.Instance != null
-                    && !PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.RelicGuide),
+                    && !PlayerOwnsUniqueItem(RelicItemIds.RelicGuide),
             });
             Register(new NightShopEntry
             {
@@ -483,12 +495,80 @@ namespace RelicArchive.Supply
             var result = new List<NightShopOffer>();
             for (int i = 0; i < todayOffers.Count; i++)
             {
-                if (todayOffers[i].Category == category)
+                if (todayOffers[i].Category == category && !ShouldHideOfferNow(todayOffers[i]))
                 {
                     result.Add(todayOffers[i]);
                 }
             }
             return result;
+        }
+
+        /// <summary>
+        /// 实时判断某件唯一性工具/手册（如《旧时代遗物指南》）在当前是否应当隐藏，
+        /// 防止当日货单缓存生成后玩家才获得该物品导致重复出售。
+        /// </summary>
+        public static bool ShouldHideOfferNow(NightShopOffer offer)
+        {
+            if (offer == null)
+            {
+                return true;
+            }
+            if (string.Equals(offer.EntryId, "tool_relic_guide", StringComparison.Ordinal)
+                || string.Equals(offer.ItemId, RelicItemIds.RelicGuide, StringComparison.Ordinal))
+            {
+                return PlayerOwnsUniqueItem(RelicItemIds.RelicGuide);
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 完整检查玩家是否已拥有指定物品：覆盖店内所有容器、文件夹、雇员背包以及外部隐藏储物点。
+        /// </summary>
+        public static bool PlayerOwnsUniqueItem(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId) || PlayerStore.Instance == null)
+            {
+                return false;
+            }
+            if (PlayerStore.Instance.IsPlayerOwnThisItem(itemId))
+            {
+                return true;
+            }
+            try
+            {
+                if (EmporiumEntry.Instance?.dossier?.contentWindow != null)
+                {
+                    foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(EmporiumEntry.Instance.dossier.contentWindow))
+                    {
+                        if (item != null && item.identifier == itemId && GeneralHelper.IsItemOwned(item))
+                        {
+                            return true;
+                        }
+                    }
+                }
+                if (EmporiumEntry.Instance?.hirelingInv != null)
+                {
+                    foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(EmporiumEntry.Instance.hirelingInv))
+                    {
+                        if (item != null && item.identifier == itemId && GeneralHelper.IsItemOwned(item))
+                        {
+                            return true;
+                        }
+                    }
+                }
+                foreach (GameItem parked in HiddenStashHelper.GetParkedItems())
+                {
+                    if (parked != null && parked.identifier == itemId && GeneralHelper.IsItemOwned(parked))
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicNightShopCatalog PlayerOwnsUniqueItem failed: " + ex);
+            }
+            return false;
         }
 
         public static GameItem SpawnOfferItem(NightShopOffer offer)

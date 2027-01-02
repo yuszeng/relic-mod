@@ -77,7 +77,7 @@ namespace RelicArchive.Story
             StoreClientFactionSetup.InitLowerLevelCitizen(client);
             client.clientIntent = StoreClient.ClientIntent.SELL;
             client.isOfferWholesale = false;
-            client.isBargainAvailable = false;
+            client.isBargainAvailable = true;
             client.isRegularSellDisable = false;
             client.acceptRetailMarkup = false;
             client.tradeReputationMultiplier = 0.0;

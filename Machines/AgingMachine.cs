@@ -10,7 +10,7 @@ namespace RelicArchive.Machines
     /// <summary>
     /// 做旧机扩容与提速升级：
     /// 拖动任意真品「地脉系凡品遗物」（古钱币/矿工油灯/补给券/历史文献）到做旧机上累积升级点数（4 / 8 点，共 2 级）：
-    /// Lv.0(6×4, 3%/晚 保底+5) -> Lv.1(8×5, 4%/晚 保底+6) -> Lv.2(10×6, 5%/晚 保底+8)。
+    /// Lv.0(6×4, 3%/晚 保底+5, 上限10晚) -> Lv.1(8×5, 4%/晚 保底+6, 上限15晚) -> Lv.2(10×6, 5%/晚 保底+8, 上限20晚)。
     /// </summary>
     internal static class AgingUpgrade
     {
@@ -21,6 +21,11 @@ namespace RelicArchive.Machines
         private static bool patchesInstalled;
 
         public static event Action<GameItem> Upgraded;
+
+        internal static void ClearSubscribers()
+        {
+            Upgraded = null;
+        }
 
         public static void InstallPatches(Harmony harmony)
         {
@@ -97,6 +102,23 @@ namespace RelicArchive.Machines
                 case 1: return 6L;
                 case 2: return 8L;
                 default: return 5L;
+            }
+        }
+
+        /// <summary>
+        /// 按等级返回做旧晚数上限（Lv.0=10 / Lv.1=15 / Lv.2=20）；若开启无上限配置则返回 0。
+        /// </summary>
+        public static int GetMaxAgingNights(GameItem machine)
+        {
+            if (RelicBalance.AgingUnlimitedNights)
+            {
+                return 0;
+            }
+            switch (GetLevel(machine))
+            {
+                case 1: return 15;
+                case 2: return 20;
+                default: return 10;
             }
         }
 
@@ -198,7 +220,7 @@ namespace RelicArchive.Machines
 
     /// <summary>
     /// 做旧机（Phase 4）：
-    /// - 每晚固定为仓内未达上限的非消耗品遗物增加 1 晚做旧（上限 10 晚）。
+    /// - 每晚固定为仓内未达上限的非消耗品遗物增加 1 晚做旧（Lv.0/1/2 上限 10/15/20 晚，可在配置中设为无上限）。
     /// - 可拖入真品地脉系凡品遗物升级扩容与提速。
     /// 面板顺序（发布后不可变更）：电源(0) / 做旧仓(1) / 状态(2) / 便签(3)。
     /// </summary>
@@ -326,9 +348,10 @@ namespace RelicArchive.Machines
 
                 int ratePct = AgingUpgrade.GetRatePercent(machine);
                 long minPerNight = AgingUpgrade.GetMinPerNight(machine);
+                int maxNights = AgingUpgrade.GetMaxAgingNights(machine);
                 foreach (GameItem relic in relics)
                 {
-                    RelicStateHelper.AddAgingNight(relic, 1, ratePct, minPerNight);
+                    RelicStateHelper.AddAgingNight(relic, 1, ratePct, minPerNight, maxNights);
                 }
 
                 ModContext.Log?.Log($"AgingMachine aged {relics.Count} relic(s) by 1 night (+{ratePct}%/ea, min +{minPerNight}).");
@@ -353,10 +376,12 @@ namespace RelicArchive.Machines
             (int gridW, int gridH) = AgingUpgrade.GetGridSize(machine);
             int ratePct = AgingUpgrade.GetRatePercent(machine);
             long minPerNight = AgingUpgrade.GetMinPerNight(machine);
+            int maxNights = AgingUpgrade.GetMaxAgingNights(machine);
+            string capDisplay = maxNights <= 0 ? "∞" : maxNights.ToString();
 
             List<GameItem> relics = GetAgeableRelicsInChamber();
             string header = LocUtil.Format("machine_aging_header_v2", null,
-                level, AgingUpgrade.MaxLevel, gridW, gridH, ratePct, minPerNight, RelicStateHelper.MaxAgingNights);
+                level, AgingUpgrade.MaxLevel, gridW, gridH, ratePct, minPerNight, capDisplay);
             string upgradeLine = level >= AgingUpgrade.MaxLevel
                 ? LocUtil.Get("machine_aging_upgrade_max")
                 : LocUtil.Format("machine_aging_upgrade_progress", null, points, req);
@@ -388,9 +413,10 @@ namespace RelicArchive.Machines
             {
                 return result;
             }
+            int maxNights = AgingUpgrade.GetMaxAgingNights(machine);
             foreach (GameItem item in items)
             {
-                if (RelicStateHelper.CanAgeFurther(item))
+                if (RelicStateHelper.CanAgeFurther(item, maxNights))
                 {
                     result.Add(item);
                 }

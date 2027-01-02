@@ -25,6 +25,7 @@ namespace RelicArchive.Items
             "physical_contaminant",
             "organic_waste",
             "chlorine",
+            "microbe",
         };
 
         public static void InstallPatches(Harmony harmony)
@@ -205,6 +206,13 @@ namespace RelicArchive.Items
                 && RelicStateHelper.IsAuthentic(target);
         }
 
+        private const int AgingSandMaxNights = 20;
+
+        private static int GetAgingSandMaxNights()
+        {
+            return RelicBalance.AgingUnlimitedNights ? 0 : AgingSandMaxNights;
+        }
+
         private static bool CanUseAgingSandOn(GameItem sand, GameItem target)
         {
             return IsAgingSand(sand)
@@ -213,7 +221,7 @@ namespace RelicArchive.Items
                 && GetRemainingCharges(sand) > 0
                 && target != null
                 && GeneralHelper.IsItemOwned(target)
-                && RelicStateHelper.CanAgeFurther(target);
+                && RelicStateHelper.CanAgeFurther(target, GetAgingSandMaxNights());
         }
 
         private static bool CanUseCompassOn(GameItem compass, GameItem target)
@@ -535,7 +543,7 @@ namespace RelicArchive.Items
                 RelicQuality sandQuality = RelicStateHelper.GetQuality(__instance);
                 int addNights = sandQuality == RelicQuality.Damaged ? 2 : (sandQuality == RelicQuality.Perfect ? 4 : 3);
                 int before = RelicStateHelper.GetAgingNights(targetItem);
-                RelicStateHelper.AddAgingNight(targetItem, addNights);
+                RelicStateHelper.AddAgingNight(targetItem, addNights, maxNights: GetAgingSandMaxNights());
                 int actualAdded = RelicStateHelper.GetAgingNights(targetItem) - before;
                 ConsumeCharge(__instance);
                 AudioManager.Instance?.Play3("repair");

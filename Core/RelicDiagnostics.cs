@@ -4,7 +4,9 @@ using System.Text;
 using RelicArchive.Items;
 using RelicArchive.Story;
 using RelicArchive.Supply;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace RelicArchive.Core
 {
@@ -17,6 +19,7 @@ namespace RelicArchive.Core
     {
         private const int MaxLogEntries = 20;
         private const string GuideBookSuffix = ":guide_relic";
+        private const string EncyclopediaSuffix = ":relic_encyclopedia";
         private const string CopyActionId = "copy_diagnostics";
 
         private static readonly List<string> RecentErrors = new List<string>();
@@ -101,10 +104,104 @@ namespace RelicArchive.Core
             {
                 return;
             }
-            if (string.Equals(fullId, "guide_relic", StringComparison.OrdinalIgnoreCase)
-                || fullId.EndsWith(GuideBookSuffix, StringComparison.OrdinalIgnoreCase))
+            bool isGuide = string.Equals(fullId, "guide_relic", StringComparison.OrdinalIgnoreCase)
+                || fullId.EndsWith(GuideBookSuffix, StringComparison.OrdinalIgnoreCase);
+            bool isEncyclopedia = string.Equals(fullId, "relic_encyclopedia", StringComparison.OrdinalIgnoreCase)
+                || fullId.EndsWith(EncyclopediaSuffix, StringComparison.OrdinalIgnoreCase);
+
+            if (isGuide)
             {
                 ui.OnAction(CopyActionId, CopyToClipboard);
+            }
+
+            if (isGuide || isEncyclopedia)
+            {
+                FitBookTextsForNonChineseLocale(ui);
+                ui.OnPageShown((paper, _) => FitBookTextsForNonChineseLocale(paper));
+            }
+        }
+
+        private static bool IsChineseLocale()
+        {
+            try
+            {
+                string code = LocHelper.GetCurrentLocaleCode();
+                if (!string.IsNullOrEmpty(code))
+                {
+                    return code.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 仅在非中文语言（如英文）下，对指南与图鉴中超出固定文本框高度的文本启用 TMP AutoSizing，
+        /// 避免长英文段落溢出并覆盖下方标题或页脚；中文排版保持原样不动。
+        /// </summary>
+        private static void FitBookTextsForNonChineseLocale(PaperUI ui)
+        {
+            if (ui == null || ui.Content == null || IsChineseLocale())
+            {
+                return;
+            }
+            try
+            {
+                TextMeshProUGUI[] texts = ui.Content.GetComponentsInChildren<TextMeshProUGUI>(includeInactive: false);
+                if (texts == null || texts.Length == 0)
+                {
+                    return;
+                }
+                for (int i = 0; i < texts.Length; i++)
+                {
+                    TextMeshProUGUI tmp = texts[i];
+                    if (tmp == null || tmp.enableAutoSizing || string.IsNullOrEmpty(tmp.text))
+                    {
+                        continue;
+                    }
+                    if (tmp.transform.parent != null && tmp.transform.parent.name == "chrome")
+                    {
+                        continue;
+                    }
+                    if (tmp.GetComponentInParent<Button>() != null || tmp.GetComponent<ContentSizeFitter>() != null)
+                    {
+                        continue;
+                    }
+
+                    RectTransform rt = tmp.rectTransform;
+                    float boxW = rt.rect.width;
+                    float boxH = rt.rect.height;
+                    if (boxW <= 1f || boxH <= 1f || tmp.fontSize <= 1f)
+                    {
+                        continue;
+                    }
+
+                    tmp.ForceMeshUpdate(ignoreActiveState: false, forceTextReparsing: true);
+                    Vector2 preferred = tmp.GetPreferredValues(tmp.text, boxW, 0f);
+                    bool overflowsHeight = preferred.y > boxH + 0.5f;
+                    bool overflowsSingleLine = !tmp.enableWordWrapping && preferred.x > boxW + 0.5f;
+                    if (!overflowsHeight && !overflowsSingleLine)
+                    {
+                        continue;
+                    }
+
+                    float baseSize = tmp.fontSize;
+                    if (tmp.enableWordWrapping && baseSize <= 10.5f && tmp.lineSpacing > -4f)
+                    {
+                        tmp.lineSpacing = -4f;
+                    }
+                    tmp.fontSizeMax = baseSize;
+                    tmp.fontSizeMin = Mathf.Max(4.5f, baseSize * 0.55f);
+                    tmp.enableAutoSizing = true;
+                    tmp.ForceMeshUpdate(ignoreActiveState: false, forceTextReparsing: false);
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("FitBookTextsForNonChineseLocale failed: " + ex);
             }
         }
 

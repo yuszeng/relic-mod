@@ -109,6 +109,7 @@ namespace RelicArchive.Supply
             public RelicQuality Quality;
             public int AgingNights;
             public bool FullCharges;
+            public int CompactedCount;
         }
 
         private sealed class StoneSlot
@@ -120,6 +121,7 @@ namespace RelicArchive.Supply
             public string ClueKey;
             public int BuybackPrice;
             public int BuybackJitterPct;
+            public bool Purchased;
             public List<RewardSpec> Rewards = new List<RewardSpec>();
         }
 
@@ -569,6 +571,7 @@ namespace RelicArchive.Supply
                     client.cooldownDuration = RelicBalance.StoneBrokerCooldownDays;
                     client.locID = BrokerLocId;
                     client.displayName = displayName;
+                    SyncLegacyCooldown(client);
                     if (client.phoneState == StorePhoneClient.PhoneState.NotResponding)
                     {
                         client.phoneState = StorePhoneClient.PhoneState.Introduction;
@@ -581,6 +584,35 @@ namespace RelicArchive.Supply
             }
         }
 
+        private static void SyncLegacyCooldown(StorePhoneClient client)
+        {
+            if (client == null || client.phoneState != StorePhoneClient.PhoneState.Cooldown)
+            {
+                return;
+            }
+
+            int cd = RelicBalance.StoneBrokerCooldownDays;
+            int lastCallDay = RelicSaveData.GetInt(LastCallDayKey, -9999);
+            int maxAllowed = cd;
+            if (lastCallDay > -999)
+            {
+                int elapsed = GetCurrentDay() - lastCallDay;
+                if (elapsed >= 0)
+                {
+                    maxAllowed = Math.Max(0, cd - elapsed);
+                }
+            }
+
+            if (client.currentCooldown > maxAllowed)
+            {
+                client.currentCooldown = maxAllowed;
+            }
+            if (client.currentCooldown <= 0)
+            {
+                client.phoneState = StorePhoneClient.PhoneState.Regular;
+            }
+        }
+
         private static int GetCurrentDay()
         {
             return StoreStation.Instance != null ? StoreStation.Instance.dayCounter : 0;
@@ -590,21 +622,21 @@ namespace RelicArchive.Supply
         {
             int cd = RelicBalance.StoneBrokerCooldownDays;
             int lastCallDay = RelicSaveData.GetInt(LastCallDayKey, -9999);
-            int byDay = 0;
             if (lastCallDay > -999)
             {
                 int elapsed = GetCurrentDay() - lastCallDay;
-                if (elapsed >= 0 && elapsed < cd)
+                if (elapsed >= 0)
                 {
-                    byDay = cd - elapsed;
+                    return elapsed < cd ? cd - elapsed : 0;
                 }
             }
 
-            int byClient = (client != null && client.phoneState == StorePhoneClient.PhoneState.Cooldown)
-                ? Math.Max(0, client.currentCooldown)
-                : 0;
+            if (client != null && client.phoneState == StorePhoneClient.PhoneState.Cooldown)
+            {
+                return Math.Clamp(client.currentCooldown, 0, cd);
+            }
 
-            return Math.Max(byDay, byClient);
+            return 0;
         }
 
         private static void ResetCooldown(StorePhoneClient client)
@@ -788,7 +820,10 @@ namespace RelicArchive.Supply
         {
             string speaker = LocUtil.Get("npc_relic_stone_broker_name");
             RelicCategory faction = GetFactionForVisit(visitNumber);
-            SessionData session = GenerateSession(seed, isVip, faction, visitNumber);
+            int rawLuck = RelicBalance.GetRawLuck();
+            double effLuck = RelicBalance.ComputeEffectiveLuck(rawLuck);
+            SessionData session = GenerateSession(seed, isVip, faction, visitNumber, effLuck);
+            ModContext.Log?.Log($"Stone Broker session generated (visit={visitNumber}, vip={isVip}, seed={seed}, rawLuck={rawLuck}, effLuck={effLuck:F1}).");
 
             StoreClient client = new StoreClient();
             client.identifier = BrokerVisitorId;
@@ -866,6 +901,10 @@ namespace RelicArchive.Supply
                 for (int i = 0; i < 3; i++)
                 {
                     StoneSlot stone = session.Stones[i];
+                    if (stone == null || stone.Purchased)
+                    {
+                        continue;
+                    }
                     string tierName = GetTierDisplayName(i);
 
                     // 优先按 4×4（64×64 原图比例）摆上前柜台；若柜台较满则退回 2×2 确保三块都摆得下
@@ -887,6 +926,51 @@ namespace RelicArchive.Supply
             {
                 ModContext.Log?.Error("RelicStoneBrokerService PlaceCounterStones failed: " + ex);
             }
+        }
+
+        private static void PlaceSelectedStoneInMiddle(SessionData session, StoneSlot stone)
+        {
+            ClearCounterStones();
+            if (session == null || stone == null || PlayerStore.Instance == null || EmporiumEntry.Instance?.frontInvinvElement == null)
+            {
+                return;
+            }
+
+            try
+            {
+                string tierName = GetTierDisplayName(stone.TierIndex);
+                GameItem item = BuildCounterStoneItem(session, stone, tierName, 4);
+                if (TryPlaceOnFrontCounterMiddle(item))
+                {
+                    ActiveCounterStones.Add(item);
+                    return;
+                }
+
+                item = BuildCounterStoneItem(session, stone, tierName, 2);
+                if (TryPlaceOnFrontCounterMiddle(item))
+                {
+                    ActiveCounterStones.Add(item);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicStoneBrokerService PlaceSelectedStoneInMiddle failed: " + ex);
+            }
+        }
+
+        private static bool TryPlaceOnFrontCounterMiddle(GameItem item)
+        {
+            if (item == null || EmporiumEntry.Instance?.frontInvinvElement == null)
+            {
+                return false;
+            }
+            GeneralHelper.SetItemOwned(item, false);
+            if (GraphUtils.TryAcceptAllMid(EmporiumEntry.Instance.frontInvinvElement, item) == 0)
+            {
+                return true;
+            }
+            GraphUtils.DestroyIfUnplaced(item, "front counter full");
+            return false;
         }
 
         private static void ClearCounterStones()
@@ -993,10 +1077,45 @@ namespace RelicArchive.Supply
             CustomUIManager.Instance?.CloseWindow(ShowcaseWindowId);
         }
 
+        private static int CountRemainingStones(SessionData session)
+        {
+            if (session?.Stones == null)
+            {
+                return 0;
+            }
+            int remaining = 0;
+            for (int i = 0; i < session.Stones.Length; i++)
+            {
+                if (session.Stones[i] != null && !session.Stones[i].Purchased)
+                {
+                    remaining++;
+                }
+            }
+            return remaining;
+        }
+
+        private static bool HasAnyPurchasedStone(SessionData session)
+        {
+            if (session?.Stones == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < session.Stones.Length; i++)
+            {
+                if (session.Stones[i] != null && session.Stones[i].Purchased)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static Dialogue BuildSelectionNode(string speaker, SessionData session, bool includeStoneLines = true)
         {
             Dialogue start = new Dialogue();
             Dialogue menu;
+            int remaining = CountRemainingStones(session);
+            bool anyPurchased = HasAnyPurchasedStone(session);
 
             if (includeStoneLines)
             {
@@ -1024,15 +1143,22 @@ namespace RelicArchive.Supply
             }
             else
             {
-                string prompt = session.IsVip
-                    ? LocUtil.Get("broker_tiers_vip")
-                    : LocUtil.Get("broker_tiers_normal");
+                start.SetStartAction(() => PlaceCounterStones(session));
+                string prompt = anyPurchased
+                    ? LocUtil.Format("broker_continue_prompt", null, remaining)
+                    : (session.IsVip
+                        ? LocUtil.Get("broker_tiers_vip")
+                        : LocUtil.Get("broker_tiers_normal"));
                 menu = start.SetText(speaker, prompt);
             }
 
             for (int i = 0; i < 3; i++)
             {
                 StoneSlot stone = session.Stones[i];
+                if (stone == null || stone.Purchased)
+                {
+                    continue;
+                }
                 string tierName = GetTierDisplayName(i);
                 string choiceLabel = LocUtil.Format("broker_pick_label", null, tierName, stone.Price);
                 string playerSpeech = LocUtil.Format("broker_pick_speech", null, tierName, stone.Price);
@@ -1045,18 +1171,25 @@ namespace RelicArchive.Supply
                     reply => OnStoneChosen(speaker, session, stone, tierName, reply));
             }
 
+            string exitLabel = anyPurchased
+                ? LocUtil.Get("broker_done_label")
+                : LocUtil.Get("broker_cancel_label");
+            string exitSpeech = anyPurchased
+                ? LocUtil.Get("broker_done_speech")
+                : LocUtil.Get("broker_cancel_speech");
+
             RelicDialogueHelper.AddBranch(
                 menu,
                 "postit",
-                LocUtil.Get("broker_cancel_label"),
-                LocUtil.Get("broker_cancel_speech"),
+                exitLabel,
+                exitSpeech,
                 reply =>
                 {
                     ClearCounterStones();
                     CloseStoneShowcaseWindow();
                     int cheapestPrice = session.Stones[0].Price;
-                    // 防刷漏洞：仅当现金连最便宜的小料都买不起时才退回冷却与轮换次数
-                    bool refundCooldown = !RelicDialogueHelper.HasCash(cheapestPrice);
+                    // 防刷漏洞：仅当本局未买过且现金连最便宜的小料都买不起时才退回冷却与轮换次数
+                    bool refundCooldown = !anyPurchased && !RelicDialogueHelper.HasCash(cheapestPrice);
                     Dialogue bye;
                     if (refundCooldown)
                     {
@@ -1069,8 +1202,9 @@ namespace RelicArchive.Supply
                     else
                     {
                         string nextFaction = GetFactionName(GetFactionForVisit(session.VisitNumber + 1));
+                        string leaveKey = anyPurchased ? "broker_leave_next" : "broker_cancel_bye_nocd";
                         bye = reply.NextDialogue()
-                            .SetText(speaker, LocUtil.Format("broker_cancel_bye_nocd", null, nextFaction));
+                            .SetText(speaker, LocUtil.Format(leaveKey, null, nextFaction));
                     }
                     RelicDialogueHelper.EndWithLeave(bye);
                 });
@@ -1080,6 +1214,10 @@ namespace RelicArchive.Supply
 
         private static void OnStoneChosen(string speaker, SessionData session, StoneSlot stone, string tierName, Dialogue reply)
         {
+            if (stone == null || stone.Purchased)
+            {
+                return;
+            }
             if (!RelicDialogueHelper.HasCash(stone.Price))
             {
                 Dialogue noCash = reply.NextDialogue()
@@ -1100,11 +1238,21 @@ namespace RelicArchive.Supply
                 LocUtil.Format("broker_take_buyback_speech", null, stone.BuybackPrice),
                 acceptReply =>
                 {
-                    CloseStoneShowcaseWindow();
+                    ClearCounterStones();
                     RelicDialogueHelper.GrantCash(stone.BuybackPrice);
-                    Dialogue endNode = acceptReply.NextDialogue()
-                        .SetText(speaker, LocUtil.Format("broker_buyback_done", null, nextFaction));
-                    RelicDialogueHelper.EndWithLeave(endNode);
+                    if (CountRemainingStones(session) > 0)
+                    {
+                        Dialogue contNode = acceptReply.NextDialogue()
+                            .SetText(speaker, LocUtil.Get("broker_buyback_continue"));
+                        contNode.SetNextDialogue(BuildSelectionNode(speaker, session, includeStoneLines: false));
+                    }
+                    else
+                    {
+                        CloseStoneShowcaseWindow();
+                        Dialogue endNode = acceptReply.NextDialogue()
+                            .SetText(speaker, LocUtil.Format("broker_buyback_done", null, nextFaction));
+                        RelicDialogueHelper.EndWithLeave(endNode);
+                    }
                 });
 
             RelicDialogueHelper.AddBranch(
@@ -1114,19 +1262,29 @@ namespace RelicArchive.Supply
                 LocUtil.Get("broker_second_cut_speech"),
                 cutReply =>
                 {
-                    CloseStoneShowcaseWindow();
+                    ClearCounterStones();
                     DeliveredSummary delivered = DeliverRewards(stone, session.Faction);
                     string resultLine = FormatSecondCutLine(stone, delivered);
-                    Dialogue endNode = RelicDialogueHelper.ChainLines(
-                        cutReply.NextDialogue(),
-                        speaker,
-                        resultLine,
-                        LocUtil.Format("broker_leave_next", null, nextFaction));
-                    RelicDialogueHelper.EndWithLeave(endNode);
+                    if (CountRemainingStones(session) > 0)
+                    {
+                        Dialogue contNode = cutReply.NextDialogue().SetText(speaker, resultLine);
+                        contNode.SetNextDialogue(BuildSelectionNode(speaker, session, includeStoneLines: false));
+                    }
+                    else
+                    {
+                        CloseStoneShowcaseWindow();
+                        Dialogue endNode = RelicDialogueHelper.ChainLines(
+                            cutReply.NextDialogue(),
+                            speaker,
+                            resultLine,
+                            LocUtil.Format("broker_leave_next", null, nextFaction));
+                        RelicDialogueHelper.EndWithLeave(endNode);
+                    }
                 });
 
-            // 全部节点构造成功后再收起柜台展示毛料并扣钱，避免中途异常导致白扣钱
-            ClearCounterStones();
+            // 全部节点构造成功后再标记已购、将选中毛料移至前柜台中央并扣钱，避免中途异常导致白扣钱
+            stone.Purchased = true;
+            PlaceSelectedStoneInMiddle(session, stone);
             RelicDialogueHelper.SpendCash(stone.Price);
             ModContext.Log?.Log($"Stone Broker first cut (visit={session.VisitNumber}, vip={session.IsVip}, tier={stone.TierIndex}, price={stone.Price}, window={stone.Window}, outcome={stone.Outcome}, buyback={stone.BuybackPrice}, jitter={stone.BuybackJitterPct}%).");
         }
@@ -1248,6 +1406,28 @@ namespace RelicArchive.Supply
                 {
                     continue;
                 }
+
+                if (spec.CompactedCount > 0 &&
+                    (spec.RelicId == RelicItemIds.CompactedElecComp || spec.RelicId == RelicItemIds.CompactedMetalPart))
+                {
+                    GameItem modPack = DirectoryMaster.Item(spec.RelicId);
+                    if (modPack == null)
+                    {
+                        continue;
+                    }
+                    RelicCompactorHelper.SetPackCount(modPack, spec.CompactedCount);
+                    GiveRewardOnBackCounter(modPack, spec.RelicId);
+                    summary.Count++;
+                    long pScore = Math.Max(1L, (long)spec.CompactedCount * 100L);
+                    if (pScore > bestScore)
+                    {
+                        bestScore = pScore;
+                        string fallbackName = modPack.GetDisplayName();
+                        summary.HighlightName = LocUtil.Get($"item_{spec.RelicId}_name", string.IsNullOrEmpty(fallbackName) ? spec.RelicId : fallbackName);
+                    }
+                    continue;
+                }
+
                 if (!RelicCatalog.TryGetRelic(spec.RelicId, out RelicDefinition def))
                 {
                     continue;
@@ -1271,7 +1451,7 @@ namespace RelicArchive.Supply
                 {
                     RelicCollectionTracker.MarkUnlocked(def.Id);
                 }
-                RelicDialogueHelper.GiveItemOnTableOrEmporium(item, def.Id);
+                GiveRewardOnBackCounter(item, def.Id);
 
                 summary.Count++;
                 if (def.BrokerExclusive)
@@ -1301,7 +1481,25 @@ namespace RelicArchive.Supply
             return summary;
         }
 
-        private static SessionData GenerateSession(int seed, bool isVip, RelicCategory faction, int visitNumber)
+        private static void GiveRewardOnBackCounter(GameItem item, string fallbackItemId)
+        {
+            if (item == null || PlayerStore.Instance == null)
+            {
+                return;
+            }
+
+            GeneralHelper.SetItemOwned(item, true);
+            bool isOutside = MapUIManager.Instance != null && MapUIManager.Instance.isOutside;
+            if (!isOutside && EmporiumEntry.Instance?.backInvinvElement != null)
+            {
+                GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.backInvinvElement, item);
+                return;
+            }
+
+            RelicDialogueHelper.GiveItemOnTableOrEmporium(item, fallbackItemId);
+        }
+
+        private static SessionData GenerateSession(int seed, bool isVip, RelicCategory faction, int visitNumber, double effectiveLuck)
         {
             System.Random rng = new System.Random(seed);
             int[] prices = isVip ? RelicBalance.StoneBrokerVipPrices : RelicBalance.StoneBrokerNormalPrices;
@@ -1311,7 +1509,7 @@ namespace RelicArchive.Supply
             for (int i = 0; i < 3; i++)
             {
                 int price = prices[i];
-                WindowState window = RollWindowState(rng);
+                WindowState window = RollWindowState(rng, effectiveLuck);
                 double buybackMult = window == WindowState.Surge
                     ? RelicBalance.StoneBrokerBuybackSurgeMult
                     : (window == WindowState.Flat
@@ -1321,8 +1519,8 @@ namespace RelicArchive.Supply
                 double effectiveMult = buybackMult * (1.0 + jitterPct / 100.0);
                 int buybackPrice = Math.Max(1, (int)Math.Round(price * effectiveMult, MidpointRounding.AwayFromZero));
 
-                SecondCutOutcome outcome = RollSecondCutOutcome(rng, window);
-                string clueKey = PickClue(rng, faction, window);
+                SecondCutOutcome outcome = RollSecondCutOutcome(rng, window, effectiveLuck);
+                string clueKey = PickClue(rng, faction, window, effectiveLuck);
 
                 StoneSlot slot = new StoneSlot
                 {
@@ -1333,7 +1531,7 @@ namespace RelicArchive.Supply
                     ClueKey = clueKey,
                     BuybackPrice = buybackPrice,
                     BuybackJitterPct = jitterPct,
-                    Rewards = BuildRewards(rng, isVip, i, faction, window, outcome)
+                    Rewards = BuildRewards(rng, isVip, i, faction, window, outcome, effectiveLuck)
                 };
                 stones[i] = slot;
             }
@@ -1392,59 +1590,92 @@ namespace RelicArchive.Supply
             }
         }
 
-        private static WindowState RollWindowState(System.Random rng)
+        private static WindowState RollWindowState(System.Random rng, double effectiveLuck)
         {
+            int bust = Math.Max(5, Math.Min(85,
+                RelicBalance.StoneBrokerWindowBustChance
+                + RelicBalance.ScaleByEffectiveLuck(RelicBalance.BrokerLuckWindowBustDeltaAt50, effectiveLuck)));
+            int surge = Math.Max(5, Math.Min(85,
+                RelicBalance.StoneBrokerWindowSurgeChance
+                + RelicBalance.ScaleByEffectiveLuck(RelicBalance.BrokerLuckWindowSurgeDeltaAt50, effectiveLuck)));
+            if (bust + surge > 95)
+            {
+                int excess = bust + surge - 95;
+                surge = Math.Max(5, surge - excess);
+            }
+            int flat = 100 - bust - surge;
+
             int roll = rng.Next(100);
-            if (roll < RelicBalance.StoneBrokerWindowBustChance)
+            if (roll < bust)
             {
                 return WindowState.Bust;
             }
-            if (roll < RelicBalance.StoneBrokerWindowBustChance + RelicBalance.StoneBrokerWindowFlatChance)
+            if (roll < bust + flat)
             {
                 return WindowState.Flat;
             }
             return WindowState.Surge;
         }
 
-        private static SecondCutOutcome RollSecondCutOutcome(System.Random rng, WindowState window)
+        private static SecondCutOutcome RollSecondCutOutcome(System.Random rng, WindowState window, double effectiveLuck)
         {
             int roll = rng.Next(100);
             switch (window)
             {
                 case WindowState.Surge:
-                    if (roll < RelicBalance.StoneBrokerSurgeJackpotChance)
+                {
+                    int solid = RelicBalance.StoneBrokerSurgeSolidChance;
+                    int jackpot = Math.Max(5, Math.Min(100 - solid - 5,
+                        RelicBalance.StoneBrokerSurgeJackpotChance
+                        + RelicBalance.ScaleByEffectiveLuck(RelicBalance.BrokerLuckSurgeJackpotDeltaAt50, effectiveLuck)));
+                    if (roll < jackpot)
                     {
                         return SecondCutOutcome.Jackpot;
                     }
-                    if (roll < RelicBalance.StoneBrokerSurgeJackpotChance + RelicBalance.StoneBrokerSurgeSolidChance)
+                    if (roll < jackpot + solid)
                     {
                         return SecondCutOutcome.Solid;
                     }
                     return SecondCutOutcome.Bust;
+                }
 
                 case WindowState.Flat:
-                    if (roll < RelicBalance.StoneBrokerFlatUpgradeChance)
+                {
+                    int solid = RelicBalance.StoneBrokerFlatSolidChance;
+                    int upgrade = Math.Max(5, Math.Min(100 - solid - 5,
+                        RelicBalance.StoneBrokerFlatUpgradeChance
+                        + RelicBalance.ScaleByEffectiveLuck(RelicBalance.BrokerLuckFlatUpgradeDeltaAt50, effectiveLuck)));
+                    if (roll < upgrade)
                     {
                         return SecondCutOutcome.Upgrade;
                     }
-                    if (roll < RelicBalance.StoneBrokerFlatUpgradeChance + RelicBalance.StoneBrokerFlatSolidChance)
+                    if (roll < upgrade + solid)
                     {
                         return SecondCutOutcome.Solid;
                     }
                     return SecondCutOutcome.Bust;
+                }
 
                 default:
-                    return roll < RelicBalance.StoneBrokerBustMiracleChance
+                {
+                    int miracle = Math.Max(2, Math.Min(50,
+                        RelicBalance.StoneBrokerBustMiracleChance
+                        + RelicBalance.ScaleByEffectiveLuck(RelicBalance.BrokerLuckBustMiracleDeltaAt50, effectiveLuck)));
+                    return roll < miracle
                         ? SecondCutOutcome.Miracle
                         : SecondCutOutcome.TotalBust;
+                }
             }
         }
 
-        private static string PickClue(System.Random rng, RelicCategory faction, WindowState trueWindow)
+        private static string PickClue(System.Random rng, RelicCategory faction, WindowState trueWindow, double effectiveLuck)
         {
-            // 60% 准确倾向 + 40% 烟雾弹：全凭看皮壳、听暗语博弈
+            // 基础 60% 准确倾向 + 40% 烟雾弹，随幸运值小幅修正（上限 80%）
+            int accuracy = Math.Max(40, Math.Min(80,
+                RelicBalance.StoneBrokerClueAccuracyPercent
+                + RelicBalance.ScaleByEffectiveLuck(RelicBalance.BrokerLuckClueAccuracyDeltaAt50, effectiveLuck)));
             WindowState clueWindow = trueWindow;
-            if (rng.Next(100) >= RelicBalance.StoneBrokerClueAccuracyPercent)
+            if (rng.Next(100) >= accuracy)
             {
                 int shift = rng.Next(2) == 0 ? 1 : 2;
                 clueWindow = (WindowState)(((int)trueWindow + shift) % 3);
@@ -1517,7 +1748,8 @@ namespace RelicArchive.Supply
             int tierIndex,
             RelicCategory faction,
             WindowState window,
-            SecondCutOutcome outcome)
+            SecondCutOutcome outcome,
+            double effectiveLuck)
         {
             List<RewardSpec> list = new List<RewardSpec>();
             string factionConsumableId = faction == RelicCategory.TechIce
@@ -1527,7 +1759,9 @@ namespace RelicArchive.Supply
             // ---- 切垮 / 彻底血亏（贵石同样无保底，一刀穷到底） ----
             if (outcome == SecondCutOutcome.Bust || outcome == SecondCutOutcome.TotalBust)
             {
-                int emptyChance = isVip ? RelicBalance.StoneBrokerVipBustEmptyChance : RelicBalance.StoneBrokerNormalBustEmptyChance;
+                int baseEmpty = isVip ? RelicBalance.StoneBrokerVipBustEmptyChance : RelicBalance.StoneBrokerNormalBustEmptyChance;
+                int emptyChance = Math.Max(20, Math.Min(90,
+                    baseEmpty + RelicBalance.ScaleByEffectiveLuck(RelicBalance.BrokerLuckBustEmptyDeltaAt50, effectiveLuck)));
                 if (rng.Next(100) < emptyChance)
                 {
                     return list;
@@ -1591,6 +1825,7 @@ namespace RelicArchive.Supply
                         list.Add(MakeAuxFunctionalSpec(rng, faction, RelicQuality.Normal));
                     }
                 }
+                TryAddBonusCompactedPack(list, rng, isVip, outcome);
                 return list;
             }
 
@@ -1657,6 +1892,7 @@ namespace RelicArchive.Supply
                         list.Add(new RewardSpec { RelicId = factionConsumableId, Quality = RelicQuality.Perfect, AgingNights = 0, FullCharges = true });
                     }
                 }
+                TryAddBonusCompactedPack(list, rng, isVip, outcome);
                 return list;
             }
 
@@ -1750,7 +1986,49 @@ namespace RelicArchive.Supply
                 }
             }
 
+            TryAddBonusCompactedPack(list, rng, isVip, outcome);
             return list;
+        }
+
+        private static RewardSpec MakeAncientCompactedSpec(System.Random rng, int count)
+        {
+            string id = rng.Next(2) == 0
+                ? RelicItemIds.CompactedElecComp
+                : RelicItemIds.CompactedMetalPart;
+            return new RewardSpec
+            {
+                RelicId = id,
+                CompactedCount = Math.Max(1, Math.Min(RelicCompactorHelper.MaxPackCount, count))
+            };
+        }
+
+        private static void TryAddBonusCompactedPack(List<RewardSpec> list, System.Random rng, bool isVip, SecondCutOutcome outcome)
+        {
+            if (list == null || rng == null)
+            {
+                return;
+            }
+            int chance = isVip ? 45 : 30;
+            if (rng.Next(100) >= chance)
+            {
+                return;
+            }
+
+            int count;
+            if (outcome == SecondCutOutcome.Jackpot)
+            {
+                count = isVip ? rng.Next(6, 11) : rng.Next(4, 7);
+            }
+            else if (isVip)
+            {
+                count = rng.Next(4, 8);
+            }
+            else
+            {
+                count = rng.Next(2, 5);
+            }
+
+            list.Add(MakeAncientCompactedSpec(rng, count));
         }
 
         private static RewardSpec MakeBrokerExclusiveSpec(RelicCategory faction, int agingNights)

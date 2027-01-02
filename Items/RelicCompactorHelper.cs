@@ -180,6 +180,15 @@ namespace RelicArchive.Items
             return Mathf.Clamp(pack.ReadTagInt(RelicItemIds.TagCompactedRelicCount), 1, MaxPackCount);
         }
 
+        public static void SetPackCount(GameItem pack, int count)
+        {
+            if (!IsCompactedPack(pack))
+            {
+                return;
+            }
+            SetCount(pack, count);
+        }
+
         private static void SetCount(GameItem pack, int count)
         {
             pack.ModifyTag(RelicItemIds.TagCompactedRelicCount, t => t.Enable().SetInt(Mathf.Clamp(count, 1, MaxPackCount)), skipValidate: true);

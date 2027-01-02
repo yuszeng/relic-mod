@@ -28,6 +28,12 @@ namespace RelicArchive.Story
         {
             directory.Add(RelicItemIds.HydroreedFilterChip, HydroreedChipItem.Create);
             directory.Add(RelicItemIds.AncientDreamDust, AncientDreamDustItem.Create);
+            directory.Add(RelicItemIds.AstroPowder, RelicAlchemySystem.CreateAstroPowder);
+            directory.Add(RelicItemIds.AstroHerbSeed, RelicAstroHerbHelper.CreateSeed);
+            directory.Add(RelicItemIds.AstroHerb, RelicAstroHerbHelper.CreateHerb);
+            directory.Add(RelicItemIds.AncientStardust, RelicAlchemySystem.CreateAncientStardust);
+            directory.Add(RelicItemIds.AncientSalve, RelicAlchemySystem.CreateAncientSalve);
+            directory.Add(RelicItemIds.FailedSludge, RelicAlchemySystem.CreateFailedSludge);
             directory.Add(RelicItemIds.AncientSoulDice, SpecialRelicItems.CreateSoulDice);
             directory.Add(RelicItemIds.AncientFoldingBox, FoldingBoxItem.CreateAncientFoldingBox);
             directory.Add(RelicItemIds.SimpleFoldingBox, FoldingBoxItem.CreateSimpleFoldingBox);
@@ -38,9 +44,12 @@ namespace RelicArchive.Story
         public void OnEnable()
         {
             harmony = new Harmony("com.relicarchive.story");
+            RelicDialogueHelper.InstallPatches(harmony);
             MoistureLimitPatch.InstallPatches(harmony);
             SwapDiceStory.InstallPatches(harmony);
             FoldingBoxItem.InstallPatches(harmony);
+            RelicAlchemySystem.InstallPatches(harmony);
+            RelicAstroHerbHelper.InstallPatches(harmony);
             RegisterAllClients();
             ModHook.OnGenerateCustomerVeryEarly += OnGenerateEarlyVisitors;
             ModHook.OnGenerateCustomerNormal += OnGenerateScheduledVisitors;
@@ -70,6 +79,9 @@ namespace RelicArchive.Story
         {
             RegisterAllClients();
             RelicPortraitRegistry.EnsureRegistered();
+            RelicAlchemySystem.RegisterCustomLiquids();
+            RelicAlchemySystem.RegisterRecipes();
+            RelicAstroHerbHelper.RegisterPlantDefinition();
         }
 
         private static void RegisterAllClients()

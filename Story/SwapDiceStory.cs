@@ -350,7 +350,7 @@ namespace RelicArchive.Story
             client.clientIntent = StoreClient.ClientIntent.BUY;
             client.dismissable = true;
             client.isOfferWholesale = false;
-            client.isBargainAvailable = false;
+            client.isBargainAvailable = true;
             client.acceptRetailMarkup = acceptMarkup;
             client.tradeReputationMultiplier = 0.0;
             if (budget > 0)
@@ -927,7 +927,7 @@ namespace RelicArchive.Story
 
         private static void MayTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (__result || GetStage() != 5 || !IsDiceReturned() || !IsSwapDice(__instance) || targetItem == null)
+            if (__result || !IsSwapDice(__instance) || targetItem == null || GetStage() != 5 || !IsDiceReturned())
             {
                 return;
             }
@@ -941,7 +941,11 @@ namespace RelicArchive.Story
 
         private static void CanTargetPostfix(GameItem __instance, GameItem targetItem, ref bool __result)
         {
-            if (GetStage() == 5 && IsDiceReturned() && IsSwapDice(__instance) && targetItem != null && RelicStateHelper.IsRelic(targetItem))
+            if (!IsSwapDice(__instance) || targetItem == null || GetStage() != 5 || !IsDiceReturned())
+            {
+                return;
+            }
+            if (RelicStateHelper.IsRelic(targetItem))
             {
                 __result = CanSwapAuthenticity(__instance, targetItem);
             }

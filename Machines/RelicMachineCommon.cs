@@ -331,6 +331,10 @@ namespace RelicArchive.Machines
                 ModHook.OnGameLoadedLate -= RegisteredLoadCallbacks[i];
             }
             RegisteredLoadCallbacks.Clear();
+            AgingUpgrade.ClearSubscribers();
+            CutterUpgrade.ClearSubscribers();
+            AlloyUpgradeTrack.ClearAllSubscribers();
+            Items.RelicProgrammableChipHelper.ClearRecipeSubscribers();
         }
     }
 }

@@ -110,6 +110,16 @@ namespace RelicArchive.Items
         public const string AncientNutrifruitSeed = "relic_ancient_nutrifruit_seed";
         public const string AncientNutrifruit = "relic_ancient_nutrifruit";
 
+        // ---- 星象魔晶化工线 ----
+        public const string AstroPowder = "relic_astro_powder";
+        public const string AstroHerbSeed = "relic_astro_herb_seed";
+        public const string AstroHerb = "relic_astro_herb";
+        public const string AncientStardust = "relic_ancient_stardust";
+        public const string AncientSalve = "relic_ancient_salve";
+        public const string FailedSludge = "relic_chem_failed_sludge";
+        public const string TagAstroPowderUl = "RELIC_ASTRO_POWDER_UL";
+        public const string TagAstroExtractUl = "RELIC_ASTRO_EXTRACT_UL";
+
         // ---- 24 种冰块科技遗物（5 凡 / 8 精 / 8 珍 / 3 传） ----
         public const string IceElecComp = "relic_ice_elec_comp";
         public const string IceEnergyCell = "relic_ice_energy_cell";

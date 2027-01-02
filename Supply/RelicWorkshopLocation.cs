@@ -298,7 +298,7 @@ namespace RelicArchive.Supply
             for (int i = 0; i < offers.Count; i++)
             {
                 NightShopOffer offer = offers[i];
-                if (offer == null || offer.IsSoldOut)
+                if (offer == null || offer.IsSoldOut || RelicNightShopCatalog.ShouldHideOfferNow(offer))
                 {
                     continue;
                 }

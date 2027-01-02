@@ -63,6 +63,14 @@ namespace RelicArchive.Machines
 
         public event Action<GameItem> Upgraded;
 
+        internal static void ClearAllSubscribers()
+        {
+            for (int i = 0; i < Tracks.Count; i++)
+            {
+                Tracks[i].Upgraded = null;
+            }
+        }
+
         public AlloyUpgradeTrack(string machineId, string tagLevel, string tagPoints, int[] levelRequirements)
         {
             this.machineId = machineId;

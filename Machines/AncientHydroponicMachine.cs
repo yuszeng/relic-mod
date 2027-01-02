@@ -143,6 +143,10 @@ namespace RelicArchive.Machines
             {
                 sprite = modPlantSprite;
             }
+            else if (plantId == RelicItemIds.AstroHerbSeed && ModContext.TryGetModSprite("relic_astro_herb_p", out Sprite astroPlantSprite))
+            {
+                sprite = astroPlantSprite;
+            }
             if (sprite == null)
             {
                 sprite = RenderHandler.TryLoadFromAtlas(VanillaAtlas, harvestItemId + "_p");

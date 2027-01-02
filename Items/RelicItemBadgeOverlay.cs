@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Domain;
@@ -30,11 +32,61 @@ namespace RelicArchive.Items
             QuestCollector = 4,
         }
 
-        private static readonly FieldInfo FakePinOverlayVisibleField =
-            AccessTools.Field(typeof(GameItemElement), "fakePinOverlayVisible");
+        private sealed class BadgeCacheEntry
+        {
+            public TreeNodeRender MainNode;
+            public TreeNodeRender FakeNode;
+            public BadgeKind Kind;
+            public int LastGridSize;
+            public bool MainVisible;
+            public bool FakeVisible;
+            public bool IsVisible;
+        }
 
-        private static readonly FieldInfo MarkHiddenWithBackgroundField =
-            AccessTools.Field(typeof(GameItemElement), "markHiddenWithBackground");
+        private readonly struct QuestBadgeContext
+        {
+            public readonly string ResearcherTargetId;
+            public readonly string CollectorTargetId;
+            public readonly bool NeedInfuserMaterials;
+
+            public QuestBadgeContext(string researcherTargetId, string collectorTargetId, bool needInfuserMaterials)
+            {
+                ResearcherTargetId = researcherTargetId;
+                CollectorTargetId = collectorTargetId;
+                NeedInfuserMaterials = needInfuserMaterials;
+            }
+        }
+
+        private static readonly ConditionalWeakTable<GameItemElement, BadgeCacheEntry> BadgeCache =
+            new ConditionalWeakTable<GameItemElement, BadgeCacheEntry>();
+
+        private static readonly ConditionalWeakTable<GameItemElement, object> TrackedMap =
+            new ConditionalWeakTable<GameItemElement, object>();
+
+        private static readonly List<WeakReference<GameItemElement>> TrackedElements =
+            new List<WeakReference<GameItemElement>>();
+
+        private static readonly object TrackedSentinel = new object();
+        private static int nextPruneThreshold = 128;
+        private static bool isRefreshing;
+
+        private static readonly AccessTools.FieldRef<GameItemElement, bool> FakePinOverlayVisibleRef =
+            SafeFieldRef<bool>("fakePinOverlayVisible");
+
+        private static readonly AccessTools.FieldRef<GameItemElement, bool> MarkHiddenWithBackgroundRef =
+            SafeFieldRef<bool>("markHiddenWithBackground");
+
+        private static AccessTools.FieldRef<GameItemElement, T> SafeFieldRef<T>(string fieldName)
+        {
+            try
+            {
+                return AccessTools.FieldRefAccess<GameItemElement, T>(fieldName);
+            }
+            catch
+            {
+                return null;
+            }
+        }
 
         private static Sprite consignSprite;
         private static Sprite consignDamagedSprite;
@@ -66,32 +118,8 @@ namespace RelicArchive.Items
                     return;
                 }
 
-                BadgeKind kind = __instance.isDebugMenu ? BadgeKind.None : ResolveBadgeKind(__instance);
-                bool fakeVisible = FakePinOverlayVisibleField != null
-                    && (bool)FakePinOverlayVisibleField.GetValue(__instance);
-                bool hiddenWithBg = MarkHiddenWithBackgroundField != null
-                    && (bool)MarkHiddenWithBackgroundField.GetValue(__instance);
-
-                if (kind == BadgeKind.None)
-                {
-                    HideBadge(__instance.middle);
-                    HideBadge(__instance.fakeMiddle);
-                    return;
-                }
-
-                Sprite sprite = GetSprite(kind);
-                if (sprite == null || __instance.modifiedShape == null || UISettings.current == null)
-                {
-                    return;
-                }
-
-                int gridSize = UISettings.current.gridSize;
-                int px = Mathf.Max(1, gridSize / 16);
-                int badgeSize = 7 * px;
-                Vector2 cornerPos = ComputeBottomRightCellPosition(__instance.modifiedShape, gridSize, badgeSize);
-
-                PlaceBadge(__instance.middle, sprite, badgeSize, cornerPos, !hiddenWithBg);
-                PlaceBadge(__instance.fakeMiddle, sprite, badgeSize, cornerPos, fakeVisible);
+                TrackElement(__instance);
+                ApplyBadge(__instance, hasContext: false, default);
             }
             catch (Exception ex)
             {
@@ -99,26 +127,184 @@ namespace RelicArchive.Items
             }
         }
 
-        private static void HideBadge(TreeNodeRender parent)
+        private static void TrackElement(GameItemElement element)
         {
-            if (parent == null || parent.gameObject == null)
+            if (element == null || element.isDebugMenu)
             {
                 return;
             }
 
-            Transform existing = parent.gameObject.transform.Find(BadgeNodeName);
-            if (existing != null)
+            if (TrackedMap.TryGetValue(element, out _))
             {
-                Image img = existing.GetComponent<Image>();
-                if (img != null)
+                return;
+            }
+
+            if (!IsTrackableCandidate(element))
+            {
+                return;
+            }
+
+            if (TrackedElements.Count >= nextPruneThreshold)
+            {
+                PruneDeadTrackedElements();
+                nextPruneThreshold = Math.Max(128, TrackedElements.Count * 2);
+            }
+
+            TrackedMap.Add(element, TrackedSentinel);
+            TrackedElements.Add(new WeakReference<GameItemElement>(element));
+        }
+
+        private static void PruneDeadTrackedElements()
+        {
+            for (int i = TrackedElements.Count - 1; i >= 0; i--)
+            {
+                if (!TrackedElements[i].TryGetTarget(out GameItemElement element)
+                    || element == null
+                    || element.middle == null
+                    || element.middle.gameObject == null)
                 {
-                    img.enabled = false;
+                    TrackedElements.RemoveAt(i);
                 }
             }
         }
 
-        private static void PlaceBadge(
+        private static QuestBadgeContext CaptureQuestBadgeContext()
+        {
+            string rTarget = null;
+            int rStage = RelicQuestState.GetResearcherStage();
+            if (rStage < 3 && RelicQuestState.GetResearcherAssignedStage() == rStage)
+            {
+                rTarget = RelicQuestState.GetOrRollResearcherTarget();
+            }
+
+            string cTarget = null;
+            int cStage = RelicQuestState.GetCollectorStage();
+            if (cStage < 3 && RelicQuestState.GetCollectorAssignedStage() == cStage)
+            {
+                cTarget = RelicQuestState.GetOrRollCollectorTarget();
+            }
+
+            bool needInfuser = cStage >= 3 && !RelicQuestState.IsLeylineInfuserUnlocked();
+            return new QuestBadgeContext(rTarget, cTarget, needInfuser);
+        }
+
+        private static bool IsTrackableCandidate(GameItem item)
+        {
+            if (item == null || string.IsNullOrEmpty(item.identifier))
+            {
+                return false;
+            }
+
+            return RelicStateHelper.IsRelic(item)
+                || item.IsTag("TAG_CONSIGN_TARGET_ID")
+                || item.IsTag("TAG_CONSIGN_RELIC")
+                || item.identifier == RelicItemIds.EarthInfusionConduit
+                || item.identifier == RelicItemIds.EarthSpiritDew;
+        }
+
+        /// <summary>
+        /// 在委托接取、推进阶段、更换目标或解锁机器后，立即刷新场上所有已存在遗物物品的角标。
+        /// </summary>
+        public static void RefreshAllBadges()
+        {
+            if (isRefreshing)
+            {
+                return;
+            }
+
+            isRefreshing = true;
+            try
+            {
+                // 批量刷新时只读取一次存档任务状态，避免对每个物品重复查询
+                QuestBadgeContext ctx = CaptureQuestBadgeContext();
+                for (int i = TrackedElements.Count - 1; i >= 0; i--)
+                {
+                    if (!TrackedElements[i].TryGetTarget(out GameItemElement element)
+                        || element == null
+                        || element.middle == null
+                        || element.middle.gameObject == null)
+                    {
+                        TrackedElements.RemoveAt(i);
+                        continue;
+                    }
+
+                    ApplyBadge(element, hasContext: true, ctx);
+                }
+            }
+            catch (Exception ex)
+            {
+                ModContext.Log?.Error("RelicItemBadgeOverlay RefreshAllBadges failed: " + ex);
+            }
+            finally
+            {
+                isRefreshing = false;
+            }
+        }
+
+        private static void ApplyBadge(GameItemElement __instance, bool hasContext, QuestBadgeContext ctx)
+        {
+            BadgeKind kind = __instance.isDebugMenu ? BadgeKind.None : ResolveBadgeKind(__instance, hasContext, ctx);
+            if (kind == BadgeKind.None)
+            {
+                if (BadgeCache.TryGetValue(__instance, out BadgeCacheEntry existingEntry) && existingEntry.IsVisible)
+                {
+                    SetBadgeEnabled(existingEntry.MainNode, false);
+                    SetBadgeEnabled(existingEntry.FakeNode, false);
+                    existingEntry.Kind = BadgeKind.None;
+                    existingEntry.MainVisible = false;
+                    existingEntry.FakeVisible = false;
+                    existingEntry.IsVisible = false;
+                }
+                return;
+            }
+
+            Sprite sprite = GetSprite(kind);
+            if (sprite == null || __instance.modifiedShape == null || UISettings.current == null)
+            {
+                return;
+            }
+
+            bool fakeVisible = FakePinOverlayVisibleRef != null && FakePinOverlayVisibleRef(__instance);
+            bool hiddenWithBg = MarkHiddenWithBackgroundRef != null && MarkHiddenWithBackgroundRef(__instance);
+            bool mainVisible = !hiddenWithBg;
+
+            int gridSize = UISettings.current.gridSize;
+            BadgeCacheEntry entry = BadgeCache.GetOrCreateValue(__instance);
+            // 状态与网格尺寸均未变化时跳过 RectTransform/Canvas 写入，避免无谓 UI 重建
+            if (entry.Kind == kind
+                && entry.LastGridSize == gridSize
+                && entry.MainVisible == mainVisible
+                && entry.FakeVisible == fakeVisible
+                && entry.MainNode != null
+                && entry.MainNode.gameObject != null)
+            {
+                return;
+            }
+
+            int px = Mathf.Max(1, gridSize / 16);
+            int badgeSize = 7 * px;
+            Vector2 cornerPos = ComputeBottomRightCellPosition(__instance.modifiedShape, gridSize, badgeSize);
+
+            entry.MainNode = PlaceBadge(__instance.middle, entry.MainNode, sprite, badgeSize, cornerPos, mainVisible);
+            entry.FakeNode = PlaceBadge(__instance.fakeMiddle, entry.FakeNode, sprite, badgeSize, cornerPos, fakeVisible);
+            entry.Kind = kind;
+            entry.LastGridSize = gridSize;
+            entry.MainVisible = mainVisible;
+            entry.FakeVisible = fakeVisible;
+            entry.IsVisible = mainVisible || fakeVisible;
+        }
+
+        private static void SetBadgeEnabled(TreeNodeRender badgeNode, bool enabled)
+        {
+            if (badgeNode != null && badgeNode.image != null)
+            {
+                badgeNode.image.enabled = enabled;
+            }
+        }
+
+        private static TreeNodeRender PlaceBadge(
             TreeNodeRender parent,
+            TreeNodeRender cachedNode,
             Sprite sprite,
             int badgeSize,
             Vector2 cornerPos,
@@ -126,33 +312,36 @@ namespace RelicArchive.Items
         {
             if (parent == null || parent.gameObject == null)
             {
-                return;
+                return cachedNode;
             }
 
-            Transform existing = parent.gameObject.transform.Find(BadgeNodeName);
-            TreeNodeRender badgeNode;
-            if (existing != null)
+            TreeNodeRender badgeNode = cachedNode;
+            if (badgeNode == null || badgeNode.gameObject == null)
             {
-                badgeNode = existing.GetComponent<TreeNodeRender>();
-            }
-            else
-            {
-                badgeNode = TreeNodeRender.Instantiate().SetParent(parent);
-                badgeNode.gameObject.name = BadgeNodeName;
-                badgeNode.rectTransform.anchorMin = new Vector2(0f, 1f);
-                badgeNode.rectTransform.anchorMax = new Vector2(0f, 1f);
-                badgeNode.rectTransform.pivot = new Vector2(0f, 1f);
-                badgeNode.rectTransform.localRotation = Quaternion.identity;
-                badgeNode.rectTransform.localScale = Vector3.one;
-                badgeNode.image.raycastTarget = false;
-                badgeNode.image.type = Image.Type.Simple;
-                badgeNode.image.preserveAspect = false;
-                badgeNode.image.useSpriteMesh = false;
+                Transform existing = parent.gameObject.transform.Find(BadgeNodeName);
+                if (existing != null)
+                {
+                    badgeNode = existing.GetComponent<TreeNodeRender>();
+                }
+                else
+                {
+                    badgeNode = TreeNodeRender.Instantiate().SetParent(parent);
+                    badgeNode.gameObject.name = BadgeNodeName;
+                    badgeNode.rectTransform.anchorMin = new Vector2(0f, 1f);
+                    badgeNode.rectTransform.anchorMax = new Vector2(0f, 1f);
+                    badgeNode.rectTransform.pivot = new Vector2(0f, 1f);
+                    badgeNode.rectTransform.localRotation = Quaternion.identity;
+                    badgeNode.rectTransform.localScale = Vector3.one;
+                    badgeNode.image.raycastTarget = false;
+                    badgeNode.image.type = Image.Type.Simple;
+                    badgeNode.image.preserveAspect = false;
+                    badgeNode.image.useSpriteMesh = false;
+                }
             }
 
             if (badgeNode == null)
             {
-                return;
+                return null;
             }
 
             badgeNode.image.sprite = sprite;
@@ -163,10 +352,14 @@ namespace RelicArchive.Items
             badgeNode.rectTransform.localScale = Vector3.one;
             badgeNode.rectTransform.sizeDelta = new Vector2(badgeSize, badgeSize);
             badgeNode.rectTransform.anchoredPosition = cornerPos;
-            badgeNode.rectTransform.SetAsLastSibling();
+            if (badgeNode.rectTransform.GetSiblingIndex() != parent.gameObject.transform.childCount - 1)
+            {
+                badgeNode.rectTransform.SetAsLastSibling();
+            }
+            return badgeNode;
         }
 
-        private static BadgeKind ResolveBadgeKind(GameItem item)
+        private static BadgeKind ResolveBadgeKind(GameItem item, bool hasContext, QuestBadgeContext ctx)
         {
             if (item == null || string.IsNullOrEmpty(item.identifier))
             {
@@ -185,16 +378,40 @@ namespace RelicArchive.Items
                     : BadgeKind.Consign;
             }
 
-            if (RelicStateHelper.IsRelic(item))
+            if (RelicStateHelper.IsRelic(item)
+                || item.identifier == RelicItemIds.EarthInfusionConduit
+                || item.identifier == RelicItemIds.EarthSpiritDew)
             {
-                return ResolveQuestBadgeKind(item.identifier);
+                return ResolveQuestBadgeKind(item.identifier, hasContext, ctx);
             }
 
             return BadgeKind.None;
         }
 
-        private static BadgeKind ResolveQuestBadgeKind(string itemId)
+        private static BadgeKind ResolveQuestBadgeKind(string itemId, bool hasContext, QuestBadgeContext ctx)
         {
+            if (hasContext)
+            {
+                if (!string.IsNullOrEmpty(ctx.ResearcherTargetId) && itemId == ctx.ResearcherTargetId)
+                {
+                    return BadgeKind.QuestResearcher;
+                }
+
+                if (!string.IsNullOrEmpty(ctx.CollectorTargetId) && itemId == ctx.CollectorTargetId)
+                {
+                    return BadgeKind.QuestCollector;
+                }
+
+                if (ctx.NeedInfuserMaterials
+                    && (itemId == RelicItemIds.EarthInfusionConduit
+                        || itemId == RelicItemIds.EarthSpiritDew))
+                {
+                    return BadgeKind.QuestCollector;
+                }
+
+                return BadgeKind.None;
+            }
+
             int rStage = RelicQuestState.GetResearcherStage();
             if (rStage < 3
                 && RelicQuestState.GetResearcherAssignedStage() == rStage

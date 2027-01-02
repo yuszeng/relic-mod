@@ -183,7 +183,46 @@ namespace RelicArchive.Machines
         {
             return LeylineInfuserMachine.IsValidCore(coreSlot?.childItem)
                 && LeylineInfuserMachine.IsValidDew(dewSlot?.childItem)
-                && FindThreeSameTierInputs(out _).Count >= 3;
+                && HasThreeSameTierInputs();
+        }
+
+        private bool HasThreeSameTierInputs()
+        {
+            List<GameItem> items = inputGrid?.childItems;
+            if (items == null || items.Count < 3)
+            {
+                return false;
+            }
+
+            int low = 0;
+            int mid = 0;
+            int high = 0;
+            int top = 0;
+            for (int i = 0; i < items.Count; i++)
+            {
+                GameItem item = items[i];
+                if (!LeylineInfuserMachine.IsValidInputRelic(item)
+                    || !RelicCatalog.TryGetRelic(item.identifier, out RelicDefinition def))
+                {
+                    continue;
+                }
+                switch (def.Tier)
+                {
+                    case RelicTier.Low:
+                        if (++low >= 3) return true;
+                        break;
+                    case RelicTier.Mid:
+                        if (++mid >= 3) return true;
+                        break;
+                    case RelicTier.High:
+                        if (++high >= 3) return true;
+                        break;
+                    case RelicTier.Top:
+                        if (++top >= 3) return true;
+                        break;
+                }
+            }
+            return false;
         }
 
         private List<GameItem> FindThreeSameTierInputs(out RelicTier matchedTier)
@@ -392,7 +431,7 @@ namespace RelicArchive.Machines
 
                 RelicTier outputTier = GetOutputTierForInput(matchedTier);
                 bool preferUncollectedTop = matchedTier == RelicTier.Top;
-                int initialAgingNights = matchedTier == RelicTier.Top ? RelicStateHelper.MaxAgingNights : 0;
+                int initialAgingNights = matchedTier == RelicTier.Top ? RelicStateHelper.DefaultAgingNights : 0;
 
                 bool perfectCore = RelicStateHelper.GetQuality(core) == RelicQuality.Perfect;
                 RelicDefinition picked = PickOutputDefinition(outputTier, lockedCategory, excludedIds, preferUncollectedTop);

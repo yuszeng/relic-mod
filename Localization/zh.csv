@@ -159,7 +159,7 @@ item_relic_earth_pocket_watch_desc,黄铜雕花翻盖怀表，不靠电力、仅
 item_relic_earth_pocket_watch_flavor,表盖内侧刻着一行小字：“地火已逼近第三矿层，愿时计停在平安之时。”
 item_relic_earth_astro_crystal_name,古代星象魔晶
 item_relic_earth_astro_crystal_desc,宫廷占星师用来推演地脉盛衰与魔法潮汐的多面水晶球。
-item_relic_earth_astro_crystal_flavor,晶核深处有几道焦黑的裂纹，裂纹延伸的方向正好指向王朝都城。
+item_relic_earth_astro_crystal_flavor,晶核深处有几道焦黑的裂纹，裂纹延伸的方向正好指向王朝都城。据传质地脆酥，在搅拌机里能直接打成 200 mL 晶浆。
 item_relic_earth_mine_pact_name,古代矿脉契约石板
 item_relic_earth_mine_pact_desc,刻有王室火漆印与矿主血脉担保的玄武岩契约板。
 item_relic_earth_mine_pact_flavor,末期地脉枯竭，贵族们甚至用家族血脉作保，也要强行买下最后几条深井的开采权。
@@ -673,7 +673,7 @@ item_relic_earth_leyline_gunpowder_name,古代地脉火药
 item_relic_earth_leyline_gunpowder_desc,掺有地脉晶尘的古老推进药粉。真品可放入压弹机火药槽压制 4 次子弹，产出高价「地脉装药」弹药。
 item_relic_earth_leyline_gunpowder_flavor,抓起一把就能感受到指尖传来的微弱魔矿震颤，点着时的火光呈幽蓝紫色。
 item_relic_ice_cryo_catalyst_name,古代低温催化剂
-item_relic_ice_cryo_catalyst_desc,超低温相分离催化棒。真品可用 3 次，拖至装液体的容器瓶，清除 80%~100% 重金属、氯、有机废物与污染物杂质，保留有效成分。
+item_relic_ice_cryo_catalyst_desc,超低温相分离催化棒。真品可用 3 次，拖至装液体的容器瓶，清除 80%~100% 重金属、氯、微生物、有机废物与污染物杂质，保留有效成分。
 item_relic_ice_cryo_catalyst_flavor,表面凝结着永不融化的冰霜，仿佛能把一切污秽冻结并剥离出液体之外。
 item_relic_ice_growth_syringe_name,古代基因催长针
 item_relic_ice_growth_syringe_desc,激进的旧时代基因诱导剂（单次）。真品拖至活体老鼠注射，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」。
@@ -688,14 +688,14 @@ item_feature_leyline_charged_ammo,地脉装药
 item_feature_mutant_meat_prion,朊病毒/畸变病原体
 item_feature_dealer_discount,贩子进货折扣
 tt_relic_leyline_gunpowder,仅真品可用（残缺45/普通60/完美75次）：\n放入压弹机火药槽可压制子弹，\n产出附带「地脉装药」词条的高价弹药。
-tt_relic_cryo_catalyst,仅真品可用（随品质提升次数与除杂率）：\n拖至装液体的容器瓶，清除重金属/氯/有机废物/污染物杂质（残缺60%-80%/普通80%-95%/完美100%），\n严密保留药物有效成分与溶剂。
+tt_relic_cryo_catalyst,仅真品可用（随品质提升次数与除杂率）：\n拖至装液体的容器瓶，清除重金属/氯/微生物/有机废物/污染物杂质（残缺60%-80%/普通80%-95%/完美100%），\n严密保留药物有效成分与溶剂。
 tt_relic_growth_syringe,单次消耗品（仅真品可用）：\n拖至活体老鼠注射，即时显性良性「巨硕」或恶性「畸变」（巨硕概率：残缺35%/普通50%/完美75%）。
 tt_mutant_good_mature,[巨硕·成熟] 屠宰可产出 ×2 优质大肉
 tt_mutant_good_growing,[巨硕·育肥中 {0}/{1}] 每日食量 1.5 倍
 tt_mutant_bad_mature,[畸变·成熟] 屠宰可产出 ×3 变异肉（活体违禁品）
 tt_mutant_bad_growing,[畸变·育肥中 {0}/{1}] 食量 3 倍 / 断粮将吞噬同类（活体违禁品）
-msg_cryo_catalyst_clean,瓶内不含重金属、氯、有机废物或污染物杂质，无需提纯（未消耗次数）。
-msg_cryo_catalyst_purified,古代低温催化剂析出了瓶中的重金属、有机废物与污染物杂质，有效成分完整保留！
+msg_cryo_catalyst_clean,瓶内不含重金属、氯、微生物、有机废物或污染物杂质，无需提纯（未消耗次数）。
+msg_cryo_catalyst_purified,古代低温催化剂析出了瓶中的重金属、微生物、有机废物与污染物杂质，有效成分完整保留！
 msg_syringe_mutant_good,注射成功！实验鼠发生良性基因变异「巨硕」（已绝育），需连续喂饱 3 晚方可达至成熟。
 msg_syringe_mutant_bad,警告！实验鼠发生恶性基因「畸变」：已彻底绝育并被列为活体违禁品，需喂饱 4 晚成熟！
 msg_mutant_rat_cannibalized,笼内饲料不足，畸变实验鼠直接吞噬了同笼的 1 只活体老鼠以维持存活！
@@ -1008,7 +1008,7 @@ guide_relic_p2_t3,进货渠道（一）
 guide_relic_p2_t4,1. 拾荒客：日常有概率随身带回封存块，适合前期低成本起步（极少出产顶级封存块）。\n\n2. 遗物挖掘师（封块灯牌）：王尔德处解锁「遗物起步套组」即获切开机、封块霓虹灯牌与本指南；灯牌放橱窗后每日吸引其售块（数量与阶数随天数成长）。放入「遗物收购灯牌」则吸引常规遗物贩子，建议搭配光谱鉴定仪验真。\n\n3. 雇佣勘探队（8842，2天后送达）：\n· 普通小队：雇180｜4-5块｜1-4阶 15%/30%/33%/22%\n· 重装运载：雇320｜7-9块｜1-4阶 10%/30%/38%/22%\n· 深渊特遣：雇480｜6-8块｜1-4阶 0%/5%/30%/65%\n后两档于王尔德处分别独立解锁，互不前置。
 guide_relic_p2b_t1,封存块获取渠道（续）
 guide_relic_p2b_t2,4. 黑市原石掮客（9808，冷却7天，次日白天上门）：王尔德处两阶段解锁（600/2000），单双轮换寒星原冰与地脉原石。三选一毛料后凭皮壳线索落锤，「一刀开窗报价、二刀全开定输赢」。\n\n※ 拥有切开机后将解锁夜间地点「遗物工坊」（周一至周四晚开放），专售芯片、专业工具/灯牌、材料遗物、封存块与耗材补给。
-guide_relic_p2_t5,提示：切开封存块也有概率遇到空块，空块不触发切开损坏。
+guide_relic_p2_t5,提示：切开封存块有概率遇到空块（空块不触发切开损坏）；玩家的幸运值会影响开石与黑市赌石概率。
 guide_relic_p3_t1,切开与品质体系
 guide_relic_p3_t2,遗物切开机：放入封存块并通电，按从上到下、从左到右顺序自动切开。\n· 普通块工作量 12，极寒晶核/鎏金浮雕 24；基础速度 12/天，可插模组提速。\n· 损坏率 (Lv.0→Lv.3)：15% / 8% / 3% / 0%（代切委托满级保留 5% 意外率）。\n· 质量模组：+25%/+50%/+100% 分别激活 1-3 档，在损坏判定前依次进行残→普/普→完判定（20%/15%、40%/25%、65%/45%，允许连跳），不提升稀有度，不影响传世遗物与委托代切。\n· 升级需 3/6/9 点：前两级可用线缆/电子元件(+1)或真品古代电子组件(+3)；Lv.2→3 仅认真品古代电子组件或其整理盒(+3)。Lv.3 使空块率减半。
 guide_relic_p3_t3,切空与各阶掉落概率
@@ -1019,7 +1019,7 @@ guide_relic_p4_t1,修复、做旧与仿制
 guide_relic_p4_t2,遗物修复机（左）与实用化改造
 guide_relic_p4_t3,· 修复机可将残缺/普通真品打磨至完美（珍稀升完美额外需金属锭×2，支持放入原版压缩材料）。\n· 真品古代电子组件/金属零件可压缩（上限 20，点击拆出 1 件），5 组件 + 5 零件即可手修破损电池。
 guide_relic_p4_t4,遗物做旧机（中）
-guide_relic_p4_t5,· 通电后每晚为仓内非消耗品遗物增加 +3% 基础价值（上限 10 晚，不改变品质与真伪），可拖入真品「地脉系凡品遗物」升级扩容与提速（最高 Lv.2，10×6 仓容，+5%/晚）；也可使用「古代陈化晶砂」立刻增加 2/3/4 晚做旧。
+guide_relic_p4_t5,· 通电后每晚为仓内非消耗品遗物增加 +3% 基础价值（Lv.0/1/2 上限 10/15/20 晚，配置中可设无上限，不改变品质与真伪），可拖入真品「地脉系凡品遗物」升级扩容与提速（最高 Lv.2，10×6 仓容，+5%/晚）；也可使用「古代陈化晶砂」立刻增加 2/3/4 晚做旧。
 guide_relic_p4_t6,遗物制作机与芯片（右）
 guide_relic_p4_t7,· 插入「遗物 3D 打印芯片」并投入 3D 打印耗材、金属锭、电子元件或废金属（支持原版压缩材料），即可批量制造对应「仿制」遗物。\n· 提示：仿制遗物无法压缩或修复，售给未带鉴定仪的买家后有小概率招致事后追责（详见下页）。
 guide_relic_p5_t1,遗物买家与动态预算
@@ -1070,7 +1070,7 @@ enc_relic_ice_quantum_data_core_desc,功能：真品持有时，切开冰块与�
 enc_relic_ice_growth_syringe_title,古代基因催长针　[精良]
 enc_relic_ice_growth_syringe_desc,功能：真品对活体老鼠注射（单次），注射后均绝育，即时显性 50% 良性「巨硕」或 50% 恶性「畸变」（活体违禁/暴食同类/产变异肉）。\n介绍：封存在零下低温安瓿中的旧时代激进基因诱导剂。
 enc_relic_ice_cryo_catalyst_title,古代低温催化剂　[珍稀]
-enc_relic_ice_cryo_catalyst_desc,功能：真品可用 3 次，拖至装有液体的容器瓶，清除 80%~100% 重金属、氯、有机废物与污染物杂质，且保留全部有效成分与溶剂。\n介绍：利用超低温相分离结晶的原理精确剥离有毒杂质的古代催化棒。
+enc_relic_ice_cryo_catalyst_desc,功能：真品可用 3 次，拖至装有液体的容器瓶，清除 80%~100% 重金属、氯、微生物、有机废物与污染物杂质，且保留全部有效成分与溶剂。\n介绍：利用超低温相分离结晶的原理精确剥离有毒杂质的古代催化棒。
 enc_p6_header,地脉遗迹遗物（一）
 enc_relic_earth_coin_title,古代文明货币　[凡品]
 enc_relic_earth_coin_desc,功能：常规历史藏品，可修复、做旧增值或出售。\n介绍：掺有微弱魔矿粉末的旧王朝流通硬币，成色越纯越能驱散微尘。
@@ -1145,7 +1145,7 @@ item_relic_earth_infusion_conduit_desc,旧时代炼金工坊用于汇聚地脉�
 item_relic_earth_infusion_conduit_flavor,伊芙琳的家族藏谱里正记载着这种重铸台核心的炼成用途。
 tt_relic_battery_juice,仅真品可用（残缺1/普通2/完美3次）：\n拖至未满电的「古代能量电池」应急补电 +120 kJ，\n或放入「古代电池封装机」修复破损电池。
 tt_relic_battery_blueprint,珍稀研究遗物：\n记录着旧时代高密度电池封装工艺的加密蓝图，具有较高收藏价值。
-tt_relic_aging_sand,仅真品可用（残缺2/普通3/完美4次）：\n拖至未满 10 晚的非消耗品遗物上，\n立刻增加 +2/+3/+4 晚做旧（按晶砂品质，封顶 10 晚）。
+tt_relic_aging_sand,仅真品可用（残缺2/普通3/完美4次）：\n拖至未满 20 晚的非消耗品遗物上，\n立刻增加 +2/+3/+4 晚做旧（按晶砂品质，封顶 20 晚，配置可设无上限）。
 tt_relic_spirit_dew,仅真品可用（残缺2/普通3/完美4次）：\n「古代地脉重铸仪」专用炼成触媒（每次重铸消耗 1 次）。
 tt_relic_infusion_conduit,关键炼成遗物（仅真品可用）：\n伊芙琳正在寻找的「古代地脉重铸仪」常驻核心组件，\n完美品质有 35% 概率不消耗聚灵晶露。
 msg_battery_juice_applied,古代冷核注能液为「{0}」应急补电 +{1} kJ（当前 {2}/{3} kJ）！
@@ -1161,7 +1161,7 @@ enc_relic_ice_weather_blackbox_desc,功能：纯收藏遗物，无特殊加成�
 enc_relic_earth_leyline_censer_title,古代地脉香炉　[精良]
 enc_relic_earth_leyline_censer_desc,功能：纯收藏遗物，无特殊加成。\n介绍：铭刻着聚灵古纹的青铜香炉。
 enc_relic_earth_aging_sand_title,古代陈化晶砂　[精良]
-enc_relic_earth_aging_sand_desc,功能：真品可用 2/3/4 次，拖至非消耗品遗物立刻增加 +2/+3/+4 晚做旧（封顶 10 晚）。\n介绍：蕴含时间加速微粒的古老炼金晶砂。
+enc_relic_earth_aging_sand_desc,功能：真品可用 2/3/4 次，拖至非消耗品遗物立刻增加 +2/+3/+4 晚做旧（默认封顶 10 晚，做旧机升级可放宽至 15/20 晚）。\n介绍：蕴含时间加速微粒的古老炼金晶砂。
 enc_relic_earth_spirit_dew_title,古代聚灵晶露　[精良]
 enc_relic_earth_spirit_dew_desc,功能：真品可用 2/3/4 次，「古代地脉重铸仪」专用炼成触媒。\n介绍：由地脉灵气凝结而成的澄澈晶露。
 enc_relic_earth_infusion_conduit_title,重铸台核心　[珍稀]
@@ -1406,6 +1406,10 @@ broker_window_bust_high,"第一刀开窗——嘶，垮相，切口发空……�
 broker_take_buyback_label,收手拿现金 ({0})
 broker_take_buyback_speech,"见好就收，{0} 信用点给我，这局不切了。"
 broker_buyback_done,"爽快！现金点收。下一局轮到「{0}」，一周后再会！"
+broker_continue_prompt,"还剩 {0} 块毛料，老板还要继续开吗？"
+broker_buyback_continue,"爽快！现金点收。剩下的毛料我给你留着呢。"
+broker_done_label,今天就开这些
+broker_done_speech,"今天就先开这些吧，收好。"
 broker_second_cut_label,"拒绝回购，第二刀全开"
 broker_second_cut_speech,"不卖！给我彻底切开！"
 broker_leave_next,"这局就到这儿。下次开盘轮到「{0}」，7 天后再约！"
@@ -1694,3 +1698,48 @@ dlg_mentor_relic_player,谢了，师傅。我会照顾好这家店的。
 workshop_monday_rare_banner,★ 今日周一特供：刷出消耗性真品遗物与高阶封存块，极低概率出现传世遗物（价格 +25%）
 pager_btn_unlock_all_enc,调试：一键满图鉴
 msg_pager_unlock_all_enc,已解锁全部图鉴条目（{0} 项）
+machine_cutter_luck_line,幸运加成: {0}
+cfg_aging_unlimited_label,做旧机无晚数上限
+cfg_aging_unlimited_tip,开启后移除做旧机 Lv.0/1/2 的 10/15/20 晚上限，遗物可无限期做旧。
+item_relic_astro_powder_name,星象晶浆
+liquid_relic_astro_mush,星象晶浆
+liquid_relic_astro_extract,星象活性精粹
+liquid_relic_stardust_liq,古代星尘液
+liquid_relic_ancient_salve_liq,宁神药膏液
+item_relic_astro_powder_desc,古代星象魔晶打成的晶浆基底（每份 20 mL）。
+item_relic_astro_powder_flavor,在酒精中萃取并蒸发烘干后，可作为古代星尘与古代宁神药膏的共同基底。
+item_relic_ancient_salve_name,古代宁神药膏
+item_relic_ancient_stardust_name,古代星尘
+item_relic_ancient_stardust_desc,由古代星象魔晶经酒精萃取与还原反应精炼而成的违禁星尘结晶。
+item_relic_ancient_stardust_flavor,瓶中泛着幽微的星青辉光，是上城区地下暗市里颇受欢迎的高阶货。
+item_relic_ancient_salve_desc,以星象活性精粹调和的旧时代舒缓药膏，合法医疗品。
+item_relic_ancient_salve_flavor,散发着沉静的草木与矿盐清香，街坊诊所和疗养院都很欢迎。
+item_relic_chem_failed_sludge_name,失效焦糊
+item_relic_chem_failed_sludge_desc,星象精粹与现代试剂配比失误后的浑浊废渣。
+item_relic_chem_failed_sludge_flavor,勉强还值几个废品钱，或许调整试剂组合会有新发现。
+chem_astro_trial_fail_none,毫无反应，配方完全不对路。
+chem_astro_trial_fail_dream_hint,混合物泛起微弱异光后熄灭，似乎还缺关键药剂。
+chem_astro_trial_fail_salve_hint,散发出一股温和的草药气息，可惜比例或药剂还差一点。
+collector_astro_reveal_1_a,……咳，对了，前阵子本小姐整理家里老宅的旧箱子，意外翻出一本发黄的家族炼金手札。
+collector_astro_reveal_1_b,上面记着一门失传的古方——把真品「古代星象魔晶」放进搅拌机，垫上液体瓶直接打成晶浆，再兑进酒精萃取，最后用蒸发机烘干。
+collector_astro_reveal_1_c,后头几页字迹糊了，本小姐还没空帮你对呢！先把这第一页抄件拿去，别说我小气。
+collector_astro_reveal_2_a,那本老手札我又请家里的老管家对着灯认出了几行，这次也给你抄了下来。
+collector_astro_reveal_2_b,至于各自还要配什么辅料、以及控温火候……哼，等你把最后一件真品交上来，本小姐再把压箱底的那页给你抄全！
+collector_astro_reveal_3_a,……真拿你没办法，三件委托全都办得这么漂亮。喏，这本家族古方的最后一页也给你认全了。
+collector_astro_reveal_3_b,记住：「古代星尘液」要精粹 + 还原剂 + 脂合剂（控温 45-65°C 逐渐反应）；「宁神药膏液」要精粹 + 碱液 + 硫磺（26-60°C 逐渐反应）。火候超过 70°C 就会衰减消失！
+collector_astro_reveal_3_c,顺便，桌上这两瓶是家里试出来的样品——拿去看看成色吧，可别拿出去惹事！
+collector_astro_retro_grant,对了，本小姐最近在老宅整理旧箱子时翻出了一本家族古老配方，想想你之前帮了我那么多忙，这整份抄件就补给你吧。
+astro_recipe_note_1_title,残缺家族古方（1/3）
+astro_recipe_note_1_body,步骤1：真品「古代星象魔晶」放入搅拌机（液体槽垫空瓶），打成 200 mL 晶浆（会有搅拌杂质）\n步骤2：瓶内倒入酒精（每份 10 mL），放上加热板加热至 40-75°C，逐渐萃取为「星象活性精粹」\n步骤3：后续分流试剂与温度：??? + ???\n备注：温度超过 85°C 晶浆和精粹会烧毁消失！
+astro_recipe_note_2_title,家族古方（2/3）
+astro_recipe_note_2_body,基底：「星象活性精粹」（需酒精加热 40-75°C 逐步萃取）\n· 古代星尘液线：精粹 + 还原剂 + ???（控制温度反应）\n· 宁神药膏液线：精粹 + 碱液 + ???\n备注：超过 70°C 成品液会衰减消失。
+item_relic_astro_herb_seed_name,星晶菇孢子
+item_relic_astro_herb_seed_desc,可用于水培培育「星晶菇」的稀有古代菌孢，收获时固定返还 1 份孢子。基因已锁定，无法用 DNA 编辑机编辑；解锁后可在遗物工坊复购。
+msg_astro_seed_gene_locked,该古代孢子的基因结构已锁定，无法编辑或提取。
+item_relic_astro_herb_seed_flavor,种皮泛着微弱的紫青星光，听说种出来的菌菇能直接打成星象晶浆。
+item_relic_astro_herb_name,星晶菇
+item_relic_astro_herb_desc,可放进搅拌机直接打出 50 mL「星象晶浆」（带少量矿尘杂质）。
+item_relic_astro_herb_flavor,菌伞里凝结着与古代星象魔晶同源的微光星髓。
+collector_astro_seed_gift,对了，本小姐前阵子开遗物还开出了一包稀奇的孢子……懒得伺候这些东西，就赏给你吧。
+astro_recipe_note_3_title,完整家族星象古方
+astro_recipe_note_3_body,步骤1：真品「古代星象魔晶」进搅拌机（垫液体瓶）打成 200 mL 晶浆（升级搅拌机可降杂质）\n步骤2：兑入酒精（每份 10 mL）并上加热板 40-75°C 逐步萃取为「星象活性精粹」\n步骤3：瓶内分流渐进反应：\n· 古代星尘液（违禁 Lv.2）：精粹 + 还原剂 + 脂合剂（45-65°C 逐渐反应）\n· 宁神药膏液（合法医疗）：精粹 + 碱液 + 硫磺（26-60°C 逐渐反应）\n步骤4：净化/过滤杂质 → 蒸发机烘干水/酒精/脂合剂 → 化学成品台压制（每 20 mL 出 1 份，自动评纯度）\n备注：成品液 > 70°C 开始衰减消失，晶浆/精粹 ≥ 85°C 会烧毁！

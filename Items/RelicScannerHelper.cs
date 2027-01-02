@@ -862,7 +862,9 @@ namespace RelicArchive.Items
             }
 
             Dialogue dialogue = BuildConfrontDialogue(target, feature, applyEffectsInStartAction: false);
-            if (dialogue != null && DialogUIManager.Instance != null)
+            if (dialogue != null
+                && DialogUIManager.Instance != null
+                && !Story.RelicDialogueHelper.IsStoryDialogueProtected())
             {
                 DialogUIManager.Instance.StartDialogue(dialogue);
             }

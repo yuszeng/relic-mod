@@ -211,12 +211,35 @@ namespace RelicArchive.Items
             return false;
         }
 
+        private static void ZeroOutReproductionStats(GameItem rat)
+        {
+            if (rat == null)
+            {
+                return;
+            }
+
+            rat.ModifyTag("ANIMAL_FERTILITY_TAG_ALLELE_A", state => state.Enable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_FERTILITY_TAG_ALLELE_B", state => state.Enable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_FERTILITY_TAG", state => state.Enable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_FERTILITY_TAG_BONUS", state => state.Disable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_FERTILITY_TAG_BONUS_PERCENT", state => state.Disable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_CURRENT_FERTILITY_TAG", state => state.Enable().SetFloat(0f), skipValidate: true);
+
+            rat.ModifyTag("ANIMAL_LITTER_SIZE_TAG_ALLELE_A", state => state.Enable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_LITTER_SIZE_TAG_ALLELE_B", state => state.Enable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_LITTER_SIZE_TAG", state => state.Enable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_LITTER_SIZE_TAG_BONUS", state => state.Disable().SetFloat(0f), skipValidate: true);
+            rat.ModifyTag("ANIMAL_LITTER_SIZE_TAG_BONUS_PERCENT", state => state.Disable().SetFloat(0f), skipValidate: true);
+        }
+
         public static void SyncLoadedMutantRat(GameItem item)
         {
             if (!IsMutantRat(item))
             {
                 return;
             }
+
+            ZeroOutReproductionStats(item);
 
             if (Math.Max(0, item.ReadTagInt(RelicItemIds.TagMutantGrowth)) >= 1)
             {
@@ -275,6 +298,7 @@ namespace RelicArchive.Items
             rat.ModifyTag(RelicItemIds.TagMutantGrowth, t => t.Enable().SetInt(0), skipValidate: true);
             rat.ModifyTag("ANIMAL_HUNGER_TAG", state => state.SetFloat(0f));
             rat.EnableTag("ANIMAL_NEUTERED_TAG", skipValidate: true);
+            ZeroOutReproductionStats(rat);
 
             if (isGood)
             {

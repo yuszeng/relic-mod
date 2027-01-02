@@ -211,10 +211,10 @@
   }
   .mod-row {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: 24px 64px minmax(0, 1fr) auto;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 8px 12px;
     border-radius: 10px;
     background: var(--panel-2);
     border: 1px solid transparent;
@@ -224,6 +224,74 @@
   .mod-row.enabled { border-left: 3px solid var(--green); }
   .mod-row.changed { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.06); }
   .mod-row input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--green); }
+  .mod-thumb {
+    width: 64px;
+    height: 44px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mod-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+  }
+  .mod-thumb:hover img { transform: scale(1.06); }
+  .mod-thumb.placeholder {
+    background: linear-gradient(135deg, #1b2230, #131823);
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    user-select: none;
+  }
+  .img-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 10, 14, 0.82);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 120;
+  }
+  .img-modal.show { display: flex; }
+  .img-modal-card {
+    max-width: min(92vw, 760px);
+    max-height: 88vh;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  }
+  .img-modal-card img {
+    max-width: 100%;
+    max-height: calc(88vh - 64px);
+    border-radius: 8px;
+    object-fit: contain;
+    background: var(--bg);
+  }
+  .img-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
   .mod-title { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .mod-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; color: var(--muted); }
   .mod-desc { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -441,6 +509,7 @@
       <h2>Mod 列表</h2>
       <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
         <span class="badge ok" id="selectedBadge">已勾选 0</span>
+        <button class="small" id="fetchCoversBtn" title="从 Steam 创意工坊拉取缺失的 Mod 封面图并本地缓存">拉取工坊封面</button>
         <button class="small" id="selectFilteredBtn">全选当前筛选</button>
         <button class="small" id="clearFilteredBtn">取消当前筛选</button>
       </div>
@@ -550,6 +619,16 @@
 </div>
 
 <div id="toast" class="banner toast" style="display:none;"></div>
+
+<div id="imgModal" class="img-modal" aria-hidden="true">
+  <div class="img-modal-card">
+    <div class="img-modal-head">
+      <span id="imgModalTitle">预览图</span>
+      <button id="imgModalClose" type="button" style="padding:4px 10px;font-size:12px;">关闭</button>
+    </div>
+    <img id="imgModalImg" src="" alt="" />
+  </div>
+</div>
 
 <script>
   let state = null;
@@ -818,9 +897,18 @@
             ? `<span class="badge local">本地${m.hasLocalOverride ? '覆盖' : ''}</span>`
             : `<span class="badge ws">工坊 ${escapeHtml(m.workshopId)}</span>`);
       const keepBadge = keepSet.has(m.id) ? '<span class="badge keep">精简保留</span>' : '';
+      const initials = (m.name || m.id || '?').trim().slice(0, 2).toUpperCase();
+      const localImgUrl = m.hasImage ? `/api/mod-image?id=${encodeURIComponent(m.id)}&src=${encodeURIComponent(m.source || '')}` : '';
+      const remoteCoverUrl = (!m.hasImage && m.coverUrl) ? m.coverUrl : '';
+      const imgUrl = localImgUrl || remoteCoverUrl;
+      const thumbTitle = localImgUrl ? '本地预览图（点击放大）' : 'Steam 创意工坊封面（点击放大）';
+      const thumbHtml = imgUrl
+        ? `<div class="mod-thumb" data-zoom-src="${escapeHtml(imgUrl)}" data-zoom-title="${escapeHtml(m.name)}" title="${thumbTitle}"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(m.name)}" loading="lazy" ${remoteCoverUrl ? 'referrerpolicy="no-referrer"' : ''} /></div>`
+        : `<div class="mod-thumb placeholder" title="无预览图">${escapeHtml(initials)}</div>`;
       return `
         <label class="mod-row ${checked ? 'enabled' : ''} ${changed ? 'changed' : ''}">
           <input type="checkbox" data-mod-id="${escapeHtml(m.id)}" ${checked ? 'checked' : ''} />
+          ${thumbHtml}
           <div style="min-width:0;">
             <div class="mod-title">
               <span>${escapeHtml(m.name)}</span>
@@ -836,6 +924,28 @@
         </label>
       `;
     }).join('');
+
+    list.querySelectorAll('.mod-thumb[data-zoom-src] img').forEach(img => {
+      img.onerror = () => {
+        const box = img.parentElement;
+        if (!box) return;
+        const name = (box.dataset.zoomTitle || '?').trim();
+        box.removeAttribute('data-zoom-src');
+        box.classList.add('placeholder');
+        box.title = '预览图加载失败';
+        box.textContent = name.slice(0, 2).toUpperCase();
+      };
+      img.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const box = img.parentElement;
+        if (!box || !box.dataset.zoomSrc) return;
+        $('imgModalTitle').textContent = box.dataset.zoomTitle || '预览图';
+        $('imgModalImg').src = box.dataset.zoomSrc;
+        $('imgModal').classList.add('show');
+        $('imgModal').setAttribute('aria-hidden', 'false');
+      };
+    });
 
     list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
       cb.onchange = () => {
@@ -876,11 +986,36 @@
     renderDiffBar();
   }
 
+  let autoFetchedCovers = false;
+
+  async function fetchWorkshopCovers(force = false, silent = false) {
+    const btn = $('fetchCoversBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '拉取中...'; }
+    try {
+      const data = await api('/api/workshop/fetch-covers', { force });
+      if (state) {
+        state.mods = data.mods || state.mods;
+        renderModList();
+      }
+      if (!silent || (data.coverFetch && data.coverFetch.fetched > 0)) {
+        showToast(data.message || '封面拉取完成');
+      }
+    } catch (err) {
+      if (!silent) showToast(err.message, true);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '拉取工坊封面'; }
+    }
+  }
+
   async function refresh() {
     try {
       state = await api('/api/state');
       draftSet = new Set(state.currentMods || []);
       render();
+      if (!autoFetchedCovers && (state.mods || []).some(m => m.workshopId && !m.hasImage && !m.coverUrl)) {
+        autoFetchedCovers = true;
+        fetchWorkshopCovers(false, true);
+      }
     } catch (err) {
       showToast(err.message, true);
     }
@@ -1278,6 +1413,16 @@
       })
       .catch(err => showToast(err.message, true));
   };
+
+  const closeImgModal = () => {
+    $('imgModal').classList.remove('show');
+    $('imgModal').setAttribute('aria-hidden', 'true');
+    $('imgModalImg').src = '';
+  };
+  $('fetchCoversBtn').onclick = () => fetchWorkshopCovers(false, false);
+  $('imgModalClose').onclick = closeImgModal;
+  $('imgModal').onclick = e => { if (e.target === $('imgModal')) closeImgModal(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeImgModal(); });
 
   refresh();
 </script>
