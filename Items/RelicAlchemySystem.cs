@@ -20,7 +20,7 @@ namespace RelicArchive.Items
     /// 4) 瓶内渐进分流合成：
     ///    - 古代星尘液（45-65°C，对标原版 HandleNomoreReaction）：精粹 + 还原剂 + 脂键剂 → 逐步转化为「古代星尘液」+ 15% debris。
     ///    - 宁神药膏液（26-60°C）：精粹 + 碱液(2) + 硫磺(1) → 逐步转化为「宁神药膏液」+ 10% debris。
-    /// 5) 高温降解：超过 85°C 成品液开始衰减消失，超过 100°C 晶浆与精粹也开始烧毁降解！
+    /// 5) 高温降解：超过 70°C 成品液开始衰减消失，超过 85°C 晶浆与精粹也开始烧毁降解！
     /// 6) 过滤/净化 + 蒸发机烘干（IsWet == false）→ 化学成品台（MachineChemFinisher）只检查目标活性液 ≥ 20 mL，直接按原版公式评纯度出货。
     /// </summary>
     internal static class RelicAlchemySystem
@@ -615,7 +615,7 @@ namespace RelicArchive.Items
 
         /// <summary>
         /// 仿原版高温降解（HandleFantaHeat / HandleDreamCapExtractDegradation）：
-        /// 超过 85°C 成品液逐步衰减消失；超过 100°C 晶浆与精粹也逐步衰减烧毁。
+        /// 超过 70°C 成品液逐步衰减消失；超过 85°C 晶浆与精粹也逐步衰减烧毁。
         /// </summary>
         private static bool HandleOverheatDegradation(GameItem container, double temp)
         {
@@ -710,7 +710,6 @@ namespace RelicArchive.Items
                 return false;
             }
 
-            int totalVolume = Math.Max(activeUl, WaterHelper.GetTotalVolume(container));
             GameItem output = ItemSpawner.Spawn(recipe.identifier);
             if (output == null)
             {
