@@ -218,7 +218,7 @@ namespace RelicArchive.Supply
         {
             int nextVisit = RelicSaveData.GetInt(VisitCountKey, 0) + 1;
             nextIsIce = GetFactionForVisit(nextVisit) == RelicCategory.TechIce;
-            if (!HasUnlock() || RelicSaveData.GetBool(PendingKey, false))
+            if (!HasUnlock() || IsBrokerVisitActuallyPending())
             {
                 return false;
             }
@@ -292,6 +292,7 @@ namespace RelicArchive.Supply
             if (HasUnlock())
             {
                 EnsurePhoneClientRegistered();
+                IsBrokerVisitActuallyPending();
             }
         }
 
