@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RelicArchive.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace RelicArchive.Machines
 {
@@ -27,6 +28,7 @@ namespace RelicArchive.Machines
             public string LastBaseKey;
             public int FrameIndex;
             public bool PlayingFrames;
+            public bool HasBeenInitialized;
         }
 
         private static readonly List<MachineEntry> TrackedMachines = new List<MachineEntry>();
@@ -43,17 +45,28 @@ namespace RelicArchive.Machines
             {
                 return;
             }
-            for (int i = 0; i < TrackedMachines.Count; i++)
+            for (int i = TrackedMachines.Count - 1; i >= 0; i--)
             {
-                if (TrackedMachines[i].MachineRef.TryGetTarget(out GameItem existing) && ReferenceEquals(existing, machine))
+                MachineEntry entry = TrackedMachines[i];
+                if (!entry.MachineRef.TryGetTarget(out GameItem existing) || existing == null)
+                {
+                    TrackedMachines.RemoveAt(i);
+                    continue;
+                }
+                if (entry.HasBeenInitialized && !IsValidMachineElement(existing, out _))
+                {
+                    TrackedMachines.RemoveAt(i);
+                    continue;
+                }
+                if (ReferenceEquals(existing, machine))
                 {
                     if (hasItemChecker != null)
                     {
-                        TrackedMachines[i].HasItemChecker = hasItemChecker;
+                        entry.HasItemChecker = hasItemChecker;
                     }
                     if (keyResolver != null)
                     {
-                        TrackedMachines[i].KeyResolver = keyResolver;
+                        entry.KeyResolver = keyResolver;
                     }
                     return;
                 }
@@ -64,6 +77,12 @@ namespace RelicArchive.Machines
                 HasItemChecker = hasItemChecker,
                 KeyResolver = keyResolver,
             });
+        }
+
+        public static void ClearTrackedMachines()
+        {
+            TrackedMachines.Clear();
+            RelicMachineCommon.ClearLoadCallbacks();
         }
 
         public static void SetActiveChecker(GameItem machine, Func<bool> hasItemChecker)
@@ -89,6 +108,85 @@ namespace RelicArchive.Machines
             GameObject go = new GameObject("RelicMachineAnimator");
             DontDestroyOnLoad(go);
             instance = go.AddComponent<RelicMachineAnimator>();
+        }
+
+        private void OnEnable()
+        {
+            SceneManager.sceneUnloaded += OnSceneUnloaded;
+            SceneManager.activeSceneChanged += OnActiveSceneChanged;
+        }
+
+        private void OnDisable()
+        {
+            SceneManager.sceneUnloaded -= OnSceneUnloaded;
+            SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+        }
+
+        private void OnDestroy()
+        {
+            SceneManager.sceneUnloaded -= OnSceneUnloaded;
+            SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+            ClearTrackedMachines();
+            if (instance == this)
+            {
+                instance = null;
+            }
+        }
+
+        private static void OnSceneUnloaded(Scene scene)
+        {
+            if (string.Equals(scene.name, "InventoryScene", StringComparison.Ordinal))
+            {
+                ClearTrackedMachines();
+                return;
+            }
+            PruneInvalidEntries();
+        }
+
+        private static void OnActiveSceneChanged(Scene previousScene, Scene newScene)
+        {
+            if (!string.Equals(newScene.name, "InventoryScene", StringComparison.Ordinal))
+            {
+                ClearTrackedMachines();
+                return;
+            }
+            PruneInvalidEntries();
+        }
+
+        private static void PruneInvalidEntries()
+        {
+            for (int i = TrackedMachines.Count - 1; i >= 0; i--)
+            {
+                MachineEntry entry = TrackedMachines[i];
+                if (!entry.MachineRef.TryGetTarget(out GameItem machine) || machine == null)
+                {
+                    TrackedMachines.RemoveAt(i);
+                    continue;
+                }
+                if (entry.HasBeenInitialized && !IsValidMachineElement(machine, out _))
+                {
+                    TrackedMachines.RemoveAt(i);
+                }
+            }
+        }
+
+        private static bool IsValidMachineElement(GameItem machine, out GameItemElement element)
+        {
+            element = machine as GameItemElement;
+            if (element == null || element.IsDestroyed())
+            {
+                return false;
+            }
+            if (element.handler == null ||
+                element.handler.gameObject == null ||
+                element.background == null ||
+                element.background.image == null ||
+                element.fakeBackground == null ||
+                element.fakeBackground.image == null)
+            {
+                return false;
+            }
+            return true;
         }
 
         private void Update()
@@ -132,6 +230,15 @@ namespace RelicArchive.Machines
                     TrackedMachines.RemoveAt(i);
                     continue;
                 }
+                if (!IsValidMachineElement(machine, out GameItemElement element))
+                {
+                    if (entry.HasBeenInitialized)
+                    {
+                        TrackedMachines.RemoveAt(i);
+                    }
+                    continue;
+                }
+                entry.HasBeenInitialized = true;
 
                 string baseKey;
                 if (entry.KeyResolver != null)
@@ -142,6 +249,12 @@ namespace RelicArchive.Machines
                 {
                     bool active = IsWorking(machine) || (entry.HasItemChecker != null && entry.HasItemChecker());
                     baseKey = active ? $"{machine.identifier}_1" : machine.identifier;
+                }
+
+                if (!IsValidMachineElement(machine, out element))
+                {
+                    TrackedMachines.RemoveAt(i);
+                    continue;
                 }
 
                 bool stateChanged = !string.Equals(entry.LastBaseKey, baseKey, StringComparison.Ordinal);
@@ -160,7 +273,7 @@ namespace RelicArchive.Machines
                     }
                     entry.LastBaseKey = baseKey;
                     entry.PlayingFrames = true;
-                    ((GameItemElement)machine).ApplyAnimationFrame(frames[entry.FrameIndex]);
+                    element.ApplyAnimationFrame(frames[entry.FrameIndex]);
                 }
                 else
                 {
@@ -170,7 +283,7 @@ namespace RelicArchive.Machines
                         entry.PlayingFrames = false;
                         if (loadedMod.Sprites.TryGetValue(baseKey, out Sprite staticSprite) && staticSprite != null)
                         {
-                            ((GameItemElement)machine).ApplyAnimationFrame(staticSprite);
+                            element.ApplyAnimationFrame(staticSprite);
                         }
                     }
                 }

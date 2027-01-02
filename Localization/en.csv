@@ -635,6 +635,9 @@ researcher_encyclopedia_gift,Oh, and since this is our first time working togeth
 tt_sealed_consign_info,Consigned Cut: {0} (Expected: {1})
 tt_relic_consign_mark,[Consigned Relic] Reserved for pickup (Expected: {0})
 tt_relic_consign_damaged_mark,[Consigned Relic - Damaged] Expected: {0} (Do not discard; return for 50% penalty)
+tt_relic_quest_target_researcher,[Commission Target] Elena is looking for this relic (authentic required)
+tt_relic_quest_target_collector,[Commission Target] Evelyn is looking for this relic (authentic required)
+tt_relic_quest_target_infuser,[Commission Target] Evelyn needs this relic to unlock the Leyline Infuser (authentic required)
 item_consign_slip_title,Cutting Consignment Slip
 item_consign_slip_body,Target Relic: {0}\nExpected Quality: {1}\nPickup Day: Day {2} (in 2 days)\nService Fee: {3} credits\n\n* If damaged, keep and return the damaged relic (50% penalty); discarded or lost incurs 150% penalty.
 npc_relic_consign_name,Window-Cut Prospector
@@ -993,12 +996,14 @@ cfg_section_machine,Machine Parameters
 cfg_section_trade,Trade & Commissions
 guide_relic_p1_t1,Old-World Relic Guide
 guide_relic_p1_t2,An Archaeological Workshop Manual from Ice & Earth to Heirloom Treasures
-guide_relic_p1_t3,"This manual records the complete workflow of old-world relics: excavation, cutting, restoration, aging, and fabrication.\n\nPage 2  Sealed Block Sources\nPage 3  Cutting & Quality System\nPage 4  Restoration, Aging & Fabrication\nPage 5  Relic Buyers & Budgets\nPage 6  Special Ancient Devices & Utility Relics\nPage 7  Cross-Era Assembly & Recharging\n\n* View full relic collection progress in the ""Relic Encyclopedia"" (gifted on the Researcher's first visit)."
+guide_relic_p1_t3,"This manual records the complete workflow of old-world relics: excavation, cutting, restoration, aging, and fabrication.\n\nPages 2-3  Sealed Block Sources\nPage 4  Cutting & Quality System\nPage 5  Restoration, Aging & Fabrication\nPage 6  Relic Buyers & Budgets\nPage 7  Special Ancient Devices & Utility Relics\nPage 8  Cross-Era Assembly & Recharging\n\n* View full relic collection progress in the ""Relic Encyclopedia"" (included with Relic Cutter start; otherwise gifted on the Researcher's first visit)."
 guide_relic_p2_t1,Sealed Block Sources
 guide_relic_p2_t2,"Old-world relics are sealed inside ""Ice Blocks (Froststar Ruins · Tech)"" and ""Earth Blocks (Leyline Ruins · Dynasty),"" each in four grades: Shallow, Dense, Deep, and Cryo Core / Gilded Relief. Higher grades yield Rare and Heirloom relics more easily."
-guide_relic_p2_t3,Four Supply Channels
-guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 4-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 7-9 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 6-8 blocks | G1-4: 0/5/30/65%\nLast two unlock independently via Wilde.\n\n4. Stone Broker (9808, 7-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open)."
-guide_relic_p2_t5,"Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage.\n\n* Owning the Relic Cutter unlocks the night location ""Relic Workshop"" (open Mon-Thu nights), stocking chips, specialty tools/signs, material relics, sealed blocks, and supplies."
+guide_relic_p2_t3,Supply Channels (I)
+guide_relic_p2_t4,"1. Scavengers: Occasionally bring sealed blocks on daily visits—great for low-cost starts (rarely top-grade).\n\n2. Relic Excavator (Block Sign): Unlock the ""Relic Starter Pack"" via Wilde for the Cutter, Sealed Block Neon Sign & this guide. Display the sign to attract block sellers; the ""Relic Buy Sign"" attracts relic dealers (use a Relic Spectrum Appraiser to verify).\n\n3. Expedition Crew (8842, 2-day delivery):\n· Standard: 180 | 4-5 blocks | G1-4: 15/30/33/22%\n· Heavy Haul: 320 | 7-9 blocks | G1-4: 10/30/38/22%\n· Abyss Force: 480 | 6-8 blocks | G1-4: 0/5/30/65%\nLast two unlock independently via Wilde."
+guide_relic_p2b_t1,Sealed Block Sources (Cont.)
+guide_relic_p2b_t2,"4. Stone Broker (9808, 7-day CD, next-day daytime): Two-stage Wilde unlock (600/2000), alternating Froststar Ice & Leyline Earth. Read the stone crust clues, pick 1 of 3 stones, and gamble across two cuts (buyback vs full open).\n\n* Owning the Relic Cutter unlocks the night location ""Relic Workshop"" (open Mon-Thu nights), stocking chips, specialty tools/signs, material relics, sealed blocks, and supplies."
+guide_relic_p2_t5,"Tip: Cutting sealed blocks may yield empty blocks; empty blocks never trigger cutting damage."
 guide_relic_p3_t1,Cutting & Quality System
 guide_relic_p3_t2,"Relic Cutter: Insert sealed blocks and power on to cut top-to-bottom, left-to-right.\n· Normal block workload: 12; Cryo Core / Gilded Relief: 24. Base speed: 12/day (boostable with modules).\n· Damage Rate (Lv.0→Lv.3): 15% / 8% / 3% / 0% (Commissioned cuts keep a 5% mishap rate at max level).\n· Quality Modules: +25%/+50%/+100% activate Tiers 1-3, rolling D→N then N→P before cutting damage (20%/15%, 40%/25%, 65%/45%; chain-jump allowed). Does not affect rarity tier, Heirloom relics, or consigned cuts.\n· Upgrades need 3/6/9 pts: Lv.0→2 accepts Cables/Electronics (+1) or authentic Ancient Elec. Components (+3); Lv.2→3 only accepts authentic Ancient Elec. Components or their Organizer Box (+3). Lv.3 halves empty block rate."
 guide_relic_p3_t3,Empty Rates & Tier Drop Odds
@@ -1021,7 +1026,7 @@ guide_relic_p6_t1,Special Ancient Devices & Utility Relics
 guide_relic_p6_t2,Four Special Ancient Devices
 guide_relic_p6_t3,"· Ancient Charging Furnace: High-grade Ice drop; grid-free, insert a Perfect High-Energy Core or Eternal Flame to charge batteries nightly. Feed genuine Alloy Ingots to upgrade.\n· Ancient Leyline Furnace: High-grade Earth drop; grid-free, insert a Perfect Eternal Flame or High-Energy Core to smelt ore and scrap nightly.\n· Ancient Leyline Reforger: Unlocked via Evelyn's follow-up; grid-free, keep a genuine Reforger Pedestal Core installed and spend Spirit Dew to reforge 3 same-tier full-charge genuine relics into 1 higher-tier relic (median quality; 3 Legendary yields a different Legendary with 10 aging nights; Perfect core has a 35% chance to spare dew).\n· Froststar Ancient Hydroponic: High-grade Ice drop; 1.5x speed and performance/quality ratios, compatible with all vanilla seeds and modules."
 guide_relic_p6_t4,Common Utility Relics
-guide_relic_p6_t5,"· Leyline Compass: Grants Leyline Resonance to a sealed block (no empty roll, boosted Rare/Legendary odds).\n· Mirage Salve: Boosts appraised value on relics for sale.\n· Cryo Catalyst: Purifies impurities from liquids.\n· Gene Growth Needle: Mutates live rats.\n· Ancient Gene Reviver: Drag onto a genuine Seed Capsule to awaken 1 Ancient Revived Nutrifruit Seed (no Infertile, yields Huge Nutrifruit, single-use).\n· Ancient Advanced Water Filter: Fits vanilla filter slots; 1.5x vanilla regenerating filter (600 durability, +75/night regen).\n· Leyline Gunpowder: High-value ammo press ingredient."
+guide_relic_p6_t5,"· Leyline Compass: Grants Leyline Resonance to a sealed block (no empty roll, boosted Rare/Legendary odds).\n· Mirage Salve: Boosts appraised value on relics for sale.\n· Cryo Catalyst: Purifies impurities from liquids.\n· Gene Growth Needle: Mutates live rats.\n· Ancient Gene Reviver: Drag onto a genuine Seed Capsule to awaken a replantable Ancient Revived Nutrifruit Seed (no Infertile, yields Small-Huge by health, single-use).\n· Ancient Advanced Water Filter: Fits vanilla filter slots; 1.5x vanilla regenerating filter (600 durability, +75/night regen).\n· Leyline Gunpowder: High-value ammo press ingredient."
 enc_cover_title,Relic Encyclopedia
 enc_cover_subtitle,Froststar Ruins x Leyline Ruins · Complete Relic Archive
 enc_p2_header,Froststar Ruins Relics (I)
@@ -1098,9 +1103,9 @@ enc_relic_earth_leyline_gunpowder_title,Ancient Leyline Gunpowder  [Fine]
 enc_relic_earth_leyline_gunpowder_desc,"Use: Authentic can be loaded into an Ammo Press for 45/60/75 presses (Damaged/Normal/Perfect, 1 durability each), crafting high-value ""Leyline Charged"" ammo.\nInfo: Ancient alchemical propellant laced with leyline dust—far more explosive than modern smokeless powder."
 enc_p10_header,Special Ancient Devices
 enc_relic_charger_machine_title,Ancient Charger  [Special Device]
-enc_relic_charger_machine_desc,Use: Rare drop from high-grade Ice blocks; grid-free. Insert a Perfect High-Energy Core (or Eternal Fire) to charge all batteries in the bay nightly (base +10/night); drag authentic Ancient Alloy Ingots to upgrade.\nInfo: Mysterious power device blending leyline runes with cryo-core conduits.
+enc_relic_charger_machine_desc,"Use: Rare drop from high-grade Ice blocks (15% / Mon 75% workshop restock after unlocking); grid-free. Insert a Perfect High-Energy Core (or Eternal Fire) to charge all batteries in the bay nightly (base +10/night); drag authentic Ancient Alloy Ingots to upgrade.\nInfo: Mysterious power device blending leyline runes with cryo-core conduits."
 enc_relic_furnace_machine_title,Ancient Leyline Furnace  [Special Device]
-enc_relic_furnace_machine_desc,"Use: Rare drop from high-grade Earth blocks; grid-free. Insert a Perfect Eternal Fire (or High-Energy Core) to smelt 3 ores/scrap nightly (+1 bonus output, vanilla purity rules).\nInfo: Ancient blast furnace fueled by leyline embers, lined with heat-resistant runes."
+enc_relic_furnace_machine_desc,"Use: Rare drop from high-grade Earth blocks (15% / Mon 75% workshop restock after unlocking); grid-free. Insert a Perfect Eternal Fire (or High-Energy Core) to smelt 3 ores/scrap nightly (+1 bonus output, vanilla purity rules).\nInfo: Ancient blast furnace fueled by leyline embers, lined with heat-resistant runes."
 sam_gossip_1,"Boss, reporting in as usual! The Fabricator and full chip set are on your counter.\nBy the way, word is that big-shot Researcher who visits you once pulled so many all-nighters writing reports at the Institute that she spilled coffee all over the archives and nearly quit on the spot, haha!"
 sam_gossip_2,"Hey boss, fresh stock on delivery! The Fabricator and full chip lineup are right here.\nHere's a fun secret: that Researcher acts all serious behind her glasses, but she used to be terrified of the dark—whenever the power went out, she'd hug her instruments and freeze."
 sam_gossip_3,"Just making my rounds~ Brought the Fabricator and all the chips for you.\nSay, has my old colleague been in a better mood lately? She used to scowl all day, and now she drops by your little shop all the time."
@@ -1270,7 +1275,7 @@ machine_battery_packer_ready,Ready: Packaging starts tonight ({0} cell(s) queued
 machine_battery_packer_nojuice,No Electrolyte: Insert genuine Ancient Cryo-Core Electrolyte
 machine_battery_packer_nopower_idle,No Power: Connect battery or grid
 machine_battery_packer_idle,Idle: Insert Damaged Ancient Energy Cells
-machine_leyline_infuser_header,Grid-Free 3-to-1 Same-Tier Reforge (3 same-tier genuine relics & 1 dew)
+machine_leyline_infuser_header,Grid-Free 3-to-1 Tier-Up Reforge (3 same-tier genuine relics & 1 dew)
 machine_leyline_infuser_nocore,Idle: Insert genuine Reforger Pedestal Core
 machine_leyline_infuser_nodew,Idle: Insert genuine Ancient Spirit-Gathering Dew
 machine_leyline_infuser_notarget,Idle: Insert 3 genuine relics of the same tier
@@ -1300,7 +1305,7 @@ collector_infuser_later,"Tch, hurry up then. Let me inspect your other Leyline a
 enc_relic_battery_packer_machine_title,Ancient Battery Packer  [Special Device]
 enc_relic_battery_packer_machine_desc,"Use: Unlocked via Elena's follow-up quest; powered, repairs Damaged Energy Cells (genuine or counterfeit) using 1 Cryo-Core Electrolyte use into normal Ancient Energy Cells every 3 nights (2 nights with Omnipotent Module).\nInfo: Automated packaging terminal from a Froststar workshop."
 enc_relic_leyline_infuser_machine_title,Ancient Leyline Reforger  [Special Device]
-enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 same-tier reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 same-tier full-charge genuine relics to forge 1 higher-tier genuine relic (median quality of the 3 inputs; 3 Legendary yields a different Legendary with 10 aging nights). A Perfect core has a 35% chance to spare dew.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."
+enc_relic_leyline_infuser_machine_desc,"Use: Unlocked via Evelyn's follow-up quest; grid-free 3-to-1 tier-up reforging. Keep a genuine Reforger Pedestal Core installed and consume Spirit Dew and 3 same-tier full-charge genuine relics to forge 1 higher-tier genuine relic (median quality of the 3 inputs; 3 Legendary yields a different Legendary with 10 aging nights). A Perfect core has a 35% chance to spare dew.\nInfo: Ancient alchemical reforger that channels leyline energy through a pedestal core."
 guide_relic_btn_copy_diag,Copy Diagnostics
 guide_relic_p7_t1,Diagnostics & Feedback
 guide_relic_p7_t2,"If you encounter display glitches, broken machines, or progression issues, click the button below to copy diagnostic info (mod version, enabled mods, key progress, and recent related error logs) to your clipboard.\n\nPaste it in your Workshop comment or bug report to help us locate and fix the issue quickly."
@@ -1582,7 +1587,7 @@ enc_relic_nirvana_thunder_core_title,Nirvana Thunder Core  [Composite Core]
 enc_relic_nirvana_thunder_core_desc,"Craft: Tesla Tube + Phoenix Flame. Quality-free 3-point energy core for the Hetero Recharger; recovers +1 energy/night at 50 power/night."
 guide_relic_p8_t1,Cross-Era Assembly & Hetero Recharger
 guide_relic_p8_t2,"Self-cutting Grade 2-4 blocks (consignments excluded) can drop cross-era parts (3%/8%/18% with hidden pity & pairing priority; unique per save, re-droppable if sold):\n· Froststar Half-Coupler Pod + Dynasty Pedestal -> Hetero Recharger\n· Overloaded Tesla Tube + Faint Phoenix Flame -> Nirvana Thunder Core (starts full)"
-guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Transgenic Fruit, Neural Overclock Powder, Growth Syringe, Ancient Gene Reviver, and Ancient Advanced Water Filter are destroyed when spent and excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
+guide_relic_p8_t3,"Hetero Recharger & Depleted Shell Rules:\n· Rechargeable consumable relics remain as dimmed 0-charge shells (12% value) when spent. Commissions & research lines only accept full-charge authentic relics. Transgenic Fruit, Neural Overclock Powder, Growth Syringe, and Ancient Gene Reviver are destroyed when spent; they and the self-regenerating Ancient Advanced Water Filter are excluded from shells/recharging.\n· Nirvana Thunder Core has no quality and a 3-point energy pool. Pulse always restores a non-full authentic relic to full (no counterfeits):\n  - Fine (Gunpowder/Aging Sand): 2 energy\n  - Rare & Spirit Dew: 3 energy\n· Below full (0-2/3), leaving the core in a powered machine recovers +1 energy/night (50 power/night, no module bay; full 3/3 draws 0 power; unpowering or removing pauses progress)."
 msg_retired_battery_refund,"Retired Battery Packer, Electrolyte, and Blueprint refunded ({0} item(s), {1} credits). Check the note on your table."
 note_retired_battery_author_name,Note from the Mod Author
 note_retired_battery_author_body,"Hello shopkeeper,\n\nThis update removes the Ancient Battery Packer, Ancient Cryo-Core Electrolyte, and Ancient Battery Prototype Blueprint.\nTo keep your existing save clean, {1} retired item(s) have been collected automatically{2}, and {0} credits have been refunded as compensation. Any batteries or modules stored inside the machine were safely returned to your table or storage.\n\nFeel free to discard this note once you've read it. Have fun!"
@@ -1630,7 +1635,8 @@ workshop_cat_sealed,Sealed Blocks
 workshop_cat_consumables,Supplies
 workshop_cat_rare,Monday Rare
 workshop_event_special_stock_title,Monday Rare Stock
-workshop_event_special_stock_desc,"Maki dug out rare relics and high-grade sealed blocks from the back—available Monday nights only."
+workshop_event_closed_title,Closed
+workshop_event_closed_desc,"The Relic Workshop seems to be closed Friday through Sunday."
 item_relic_ice_seed_reviver_name,Ancient Gene Reviver
 item_relic_ice_seed_reviver_desc,"A freeze-dried gene revival ampoule issued to Froststar domed farms. Drag an authentic one onto an owned genuine Ancient Greenhouse Seed Capsule to awaken 1 Ancient Revived Nutrifruit Seed (single-use, destroyed on use)."
 item_relic_ice_seed_reviver_flavor,"Faint ice-cyan dust swirls inside the vial, as if dormant life is waiting for a gentle wake-up call."
@@ -1651,7 +1657,7 @@ enc_relic_ice_bio_filter_title,Ancient Advanced Water Filter  [Rare]
 enc_relic_ice_bio_filter_desc,"Role: Fits vanilla filter slots; 1.5x vanilla advanced filter (450/600/900 durability by quality, restores 75 durability at the start of each day; fakes fail).\nNote: A fine water filter recovered from Froststar ruins. Capable of efficiently cleaning itself."
 msg_ice_bio_filter_exhausted,"The Ancient Advanced Water Filter has been exhausted and disintegrated."
 enc_relic_hydroponic_machine_title,Froststar Ancient Hydroponic  [Special Device]
-enc_relic_hydroponic_machine_desc,"Role: Chance drop from high-grade Froststar ice blocks (25% workshop restock after unlocking); compatible with all vanilla seeds, modules, and water mechanics. Base speed (12), power draw (12), and performance/quality ratios (3/3) are all 1.5x vanilla.\nNote: High-efficiency hydroponic bay recovered from Froststar ruins."
+enc_relic_hydroponic_machine_desc,"Role: Chance drop from high-grade Froststar ice blocks (15% / Mon 75% workshop restock after unlocking); compatible with all vanilla seeds, modules, and water mechanics. Base speed (12), power draw (12), and performance/quality ratios (3/3) are all 1.5x vanilla.\nNote: High-efficiency hydroponic bay recovered from Froststar ruins."
 item_relic_ancient_nutrifruit_name,Ancient Revived Nutrifruit
 item_relic_ancient_nutrifruit_s_name,Small Ancient Revived Nutrifruit
 item_relic_ancient_nutrifruit_l_name,Large Ancient Revived Nutrifruit
@@ -1679,4 +1685,6 @@ dlg_mentor_relic_2,"I tucked a spare energy cell into the cutter already. Those 
 dlg_mentor_relic_3,"Still, don't spend all day cracking rocks—you'll need to know how regular buying and selling work too. Take these two notes."
 dlg_mentor_relic_4,"Don't dump your best finds for cheap. Put 'em in the display case and pull in buyers who know their worth. Good luck, kid."
 dlg_mentor_relic_player,"Thanks, Mentor. I'll take good care of the shop."
-workshop_monday_rare_banner,"* Monday Special Stock: Higher chance of rare relics & high-grade sealed blocks (+25% prices)"
+workshop_monday_rare_banner,"* Monday Special Stock: Authentic consumable relics & high-grade sealed blocks, with a tiny chance of a heirloom relic (+25% prices)"
+pager_btn_unlock_all_enc,Debug: Unlock Full Encyclopedia
+msg_pager_unlock_all_enc,Unlocked all encyclopedia entries ({0} total).

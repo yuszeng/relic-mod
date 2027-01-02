@@ -99,6 +99,7 @@ namespace RelicArchive.Items
                 RelicHusbandryHelper.InstallPatches(harmony);
                 RelicEncyclopediaService.InstallPatches(harmony);
                 HeteroRelicSystem.InstallPatches(harmony);
+                RelicItemBadgeOverlay.InstallPatches(harmony);
                 var mechMethod = AccessTools.Method(typeof(LocHelper), nameof(LocHelper.GetLocalizedMechanic), new[] { typeof(string), typeof(object[]) });
                 if (mechMethod != null)
                 {
@@ -108,6 +109,11 @@ namespace RelicArchive.Items
                 if (sweptVisibleMethod != null)
                 {
                     harmony.Patch(sweptVisibleMethod, postfix: new HarmonyMethod(typeof(RelicItemModule), nameof(IsSweptPartVisiblePostfix)));
+                }
+                var validateSelectMethod = AccessTools.Method(typeof(GameItemElement), nameof(GameItemElement.ValidateSelect), new[] { typeof(bool) });
+                if (validateSelectMethod != null)
+                {
+                    harmony.Patch(validateSelectMethod, postfix: new HarmonyMethod(typeof(RelicItemModule), nameof(SyncSolidRectHitTestPostfix)));
                 }
             }
             catch (Exception ex)
@@ -458,6 +464,55 @@ namespace RelicArchive.Items
             }
         }
 
+        private static void SyncSolidRectHitTestPostfix(GameItemElement __instance)
+        {
+            if (__instance == null
+                || __instance.background == null
+                || __instance.background.image == null
+                || !__instance.useSpriteFromMod
+                || __instance.spriteAtlasPath != ModContext.ModId)
+            {
+                return;
+            }
+
+            // 原版对物品贴图启用了 alphaHitTestMinimumThreshold = 1e-5，透明像素无法响应点击/悬停/拖拽；
+            // 对本模组中「完整矩形且贴图尺寸与网格一致」的物品关闭透明像素穿透，确保格子内边角也可直接选中。
+            float targetThreshold = IsSolidRectMatchingSprite(__instance) ? 0f : 1E-05f;
+            if (__instance.background.image.alphaHitTestMinimumThreshold != targetThreshold)
+            {
+                __instance.background.image.alphaHitTestMinimumThreshold = targetThreshold;
+            }
+        }
+
+        private static bool IsSolidRectMatchingSprite(GameItemElement element)
+        {
+            // 使用未旋转的 base shape 与未旋转的 sprite.rect 比较，兼容 90°/180°/270° 旋转。
+            GridShape shape = element.shape;
+            UnityEngine.Sprite sprite = element.background.image.sprite;
+            if (shape == null || sprite == null || shape.width <= 0 || shape.height <= 0)
+            {
+                return false;
+            }
+            int gridSize = UISettings.current != null ? UISettings.current.gridSize : 16;
+            UnityEngine.Rect rect = sprite.rect;
+            if (UnityEngine.Mathf.Abs(rect.width - shape.width * gridSize) > 0.5f
+                || UnityEngine.Mathf.Abs(rect.height - shape.height * gridSize) > 0.5f)
+            {
+                return false;
+            }
+            for (int y = 0; y < shape.height; y++)
+            {
+                for (int x = 0; x < shape.width; x++)
+                {
+                    if (shape.GetLocal(x, y) == 0)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
         private static bool LocalizedMechanicPrefix(string key, ref string __result)
         {
             if (key == "type_relic")
@@ -472,6 +527,7 @@ namespace RelicArchive.Items
         {
             RelicStateHelper.RegisterLabelerConditions();
             RelicAncientSeedHelper.RegisterPlantDefinition();
+            RelicEncyclopediaService.RefreshEntryData();
         }
 
         private static GameItem CreateSealedBlock(SealedBlockDefinition def)
@@ -766,6 +822,38 @@ namespace RelicArchive.Items
                             ignoreEmpty: true,
                             RenderHandler.ColorPalette.Yellow);
                     }
+                }
+
+                int researcherStage = Story.RelicQuestState.GetResearcherStage();
+                if (researcherStage < 3
+                    && Story.RelicQuestState.GetResearcherAssignedStage() == researcherStage
+                    && item.identifier == Story.RelicQuestState.GetOrRollResearcherTarget())
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_relic_quest_target_researcher"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.Yellow);
+                }
+
+                int collectorStage = Story.RelicQuestState.GetCollectorStage();
+                if (collectorStage < 3
+                    && Story.RelicQuestState.GetCollectorAssignedStage() == collectorStage
+                    && item.identifier == Story.RelicQuestState.GetOrRollCollectorTarget())
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_relic_quest_target_collector"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.Yellow);
+                }
+                else if (collectorStage >= 3
+                    && !Story.RelicQuestState.IsLeylineInfuserUnlocked()
+                    && (item.identifier == RelicItemIds.EarthInfusionConduit
+                        || item.identifier == RelicItemIds.EarthSpiritDew))
+                {
+                    builder.AddLine(
+                        LocUtil.Get("tt_relic_quest_target_infuser"),
+                        ignoreEmpty: true,
+                        RenderHandler.ColorPalette.Yellow);
                 }
 
                 if (showRealQualityInTooltip)

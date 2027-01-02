@@ -3,6 +3,7 @@ using HarmonyLib;
 using RelicArchive.Core;
 using RelicArchive.Domain;
 using RelicArchive.Items;
+using RelicArchive.Story;
 using RelicArchive.Supply;
 
 namespace RelicArchive.Core
@@ -201,6 +202,9 @@ namespace RelicArchive.Core
             }
             TrySpawnToInv(inv, RelicItemIds.RelicSign);
             TrySpawnToInv(inv, RelicItemIds.RelicGuide);
+            TrySpawnToInv(inv, RelicItemIds.RelicEncyclopedia);
+            RelicQuestState.MarkResearcherGiftedEncyclopedia();
+            RelicEncyclopediaService.RefreshEntryData();
 
             // 按难度发放一阶段封存块（寒星 / 地脉各半）
             int totalBlocks = GetStartingBlockCountForDifficulty();

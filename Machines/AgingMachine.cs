@@ -271,7 +271,7 @@ namespace RelicArchive.Machines
                     syncCapacity();
                 }
             };
-            ModHook.OnGameLoadedLate += syncCapacity;
+            RelicMachineCommon.BindOnGameLoadedLate(machine, syncCapacity);
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();

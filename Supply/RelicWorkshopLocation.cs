@@ -19,6 +19,12 @@ namespace RelicArchive.Supply
         public const string MerchantClientId = "relic_workshop_maki_merchant";
 
         private const float VanillaStageWorldWidth = 9.6f; // drjackson 960px / 100 PPU
+        private const float TabletX = -2.6f;
+        private const float TabletY = 1.35f;
+        private const float TabletWidth = 0.9f;
+        private const float TabletHeight = 1f;
+
+        private GameObject workshopTablet;
 
         private static readonly List<KeyValuePair<NightShopOffer, GameItem>> spawnedOffers =
             new List<KeyValuePair<NightShopOffer, GameItem>>();
@@ -139,6 +145,7 @@ namespace RelicArchive.Supply
             }
 
             PlayerStore.Instance.playerLocation = PlayerStore.PlayerLocation.INVENTOR;
+            EnsureWorkshopTablet(true);
             EmporiumEntry.Instance.frontInvWindow.Show();
             EmporiumEntry.Instance.backInvWindow.Show();
             instance.TransferBackInvToCounter();
@@ -170,6 +177,42 @@ namespace RelicArchive.Supply
                 StoreUIManager.Instance.storeCreditDisplay.creditDisplayText.gameObject.SetActive(true);
             }
             instance.SetCreditDisplayPositionToDrJackson();
+        }
+
+        private void EnsureWorkshopTablet(bool active)
+        {
+            if (!active)
+            {
+                if (workshopTablet != null)
+                {
+                    workshopTablet.SetActive(false);
+                }
+                return;
+            }
+
+            GameObject stageRoot = GameObject.Find("AfterhourStage");
+            if (workshopTablet == null)
+            {
+                workshopTablet = new GameObject("RelicWorkshopTablet");
+                if (stageRoot != null)
+                {
+                    workshopTablet.transform.SetParent(stageRoot.transform, worldPositionStays: false);
+                }
+                workshopTablet.transform.localPosition = new Vector3(TabletX, TabletY, 0f);
+                workshopTablet.AddComponent<BoxCollider2D>().size = new Vector2(TabletWidth, TabletHeight);
+                Interactable interactable = workshopTablet.AddComponent<Interactable>();
+                interactable.isControlable = false;
+                interactable.doNotOutline = true;
+                workshopTablet.AddComponent<StoreTablet>();
+                workshopTablet.AddComponent<TooltipContainer>();
+            }
+            else if (stageRoot != null && workshopTablet.transform.parent != stageRoot.transform)
+            {
+                workshopTablet.transform.SetParent(stageRoot.transform, worldPositionStays: false);
+                workshopTablet.transform.localPosition = new Vector3(TabletX, TabletY, 0f);
+            }
+
+            workshopTablet.SetActive(true);
         }
 
         private static void ActivateWorkshopMerchant()
@@ -280,6 +323,7 @@ namespace RelicArchive.Supply
 
         public override void Leave()
         {
+            EnsureWorkshopTablet(false);
             RelicWorkshopShopUI.Close();
 
             // 统计本次离开前哪些工坊商品已被买下（变为 owned），写入每日限购持久化
@@ -356,6 +400,7 @@ namespace RelicArchive.Supply
         }
 
         public const string SpecialStockEventId = "relic_workshop_special_stock";
+        public const string ClosedEventId = "relic_workshop_closed";
 
         public static void Register()
         {
@@ -367,13 +412,40 @@ namespace RelicArchive.Supply
                 source = ModContext.ModId,
                 locationId = LocationId,
                 title = () => LocUtil.Get("workshop_event_special_stock_title", "周一稀有特供"),
-                description = () => LocUtil.Get("workshop_event_special_stock_desc", "玛琪翻出了压箱底的珍稀遗物与高阶封存块，仅限周一夜间上架。"),
                 durationDays = 1,
             }.Every(AfterhourWeekday.Monday)
              .AddEffect(() => LocHelper.GetLocalizedMechanic("mech_afterhour_effect_rare_stock"), null, 0f, AfterhourEffectPolarity.Good)
              .AddEffect(() => LocHelper.GetLocalizedMechanic("mech_afterhour_effect_prices_higher", 25f), "workshop_sell_price", 25f, AfterhourEffectPolarity.Bad));
 
+            AfterhourEvents.Register(new AfterhourEventDefinition
+            {
+                id = ClosedEventId,
+                source = ModContext.ModId,
+                locationId = LocationId,
+                title = () => LocUtil.Get("workshop_event_closed_title", "未营业"),
+                description = () => LocUtil.Get("workshop_event_closed_desc", "遗物工坊似乎周五至周日不营业。"),
+                durationDays = 3,
+                closesLocation = true,
+                toneOverride = AfterhourEventTone.Bad,
+            }.Every(AfterhourWeekday.Friday));
+
             EnsureMondayEventActive();
+        }
+
+        private static int GetRemainingClosedDays()
+        {
+            AfterhourWeekday weekday = (AfterhourWeekday)(StoreStation.GetDayCounter() % 7);
+            switch (weekday)
+            {
+                case AfterhourWeekday.Friday:
+                    return 3;
+                case AfterhourWeekday.Saturday:
+                    return 2;
+                case AfterhourWeekday.Sunday:
+                    return 1;
+                default:
+                    return 0;
+            }
         }
 
         public static void EnsureMondayEventActive()
@@ -388,6 +460,11 @@ namespace RelicArchive.Supply
                     && !AfterhourEvents.IsActive(SpecialStockEventId))
                 {
                     AfterhourEvents.Start(SpecialStockEventId);
+                }
+                int remainingClosedDays = GetRemainingClosedDays();
+                if (remainingClosedDays > 0 && AfterhourEvents.GetDaysLeft(ClosedEventId) < remainingClosedDays)
+                {
+                    AfterhourEvents.Start(ClosedEventId, remainingClosedDays);
                 }
             }
             catch (Exception ex)

@@ -85,7 +85,7 @@ namespace RelicArchive.Machines
                     engine.RefreshStatus();
                 }
             };
-            ModHook.OnGameLoadedLate += engine.RefreshStatus;
+            RelicMachineCommon.BindOnGameLoadedLate(machine, engine.RefreshStatus);
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
 

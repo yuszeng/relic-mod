@@ -480,11 +480,25 @@ function Get-ReleaseState() {
         try { $vdfLastWrite = (Get-Item $workshopVdfPath).LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss') } catch {}
     }
 
+    $packageSizeBytes = 0L
+    $packageFileCount = 0
+    $packageTargetDir = if (Test-Path $localModDir) { $localModDir } elseif (Test-Path $workshopRelicDir) { $workshopRelicDir } else { '' }
+    if ($packageTargetDir) {
+        try {
+            $pkgFiles = @(Get-ChildItem -Path $packageTargetDir -Recurse -File -ErrorAction SilentlyContinue)
+            $packageFileCount = $pkgFiles.Count
+            $sum = ($pkgFiles | Measure-Object -Property Length -Sum).Sum
+            if ($null -ne $sum) { $packageSizeBytes = [int64]$sum }
+        } catch {}
+    }
+
     return [ordered]@{
         ok = $true
         gameRunning = [bool](Get-Process -Name 'Probably Stolen' -ErrorAction SilentlyContinue)
         hasLocalRelic = (Test-Path $localModDir)
         hasWorkshopRelic = (Test-Path $workshopRelicDir)
+        packageSizeBytes = $packageSizeBytes
+        packageFileCount = $packageFileCount
         steamcmdExists = (Test-Path $steamcmdPath)
         detectedSteamUser = $detectedSteamUser
         manifest = $manifest

@@ -61,7 +61,7 @@ namespace RelicArchive.Story
 
             CustomUIBuilder builder = CustomUIManager.Instance
                 .CreateWindow(WindowId, LocUtil.Get("pager_ui_title"), "overlay")
-                .SetSize(340f, 920f)
+                .SetSize(340f, 960f)
                 .SetDraggable(true);
 
             SamRouteStatus samStatus = SamRouteState.GetStatus();
@@ -129,6 +129,25 @@ namespace RelicArchive.Story
             AddEventButton(builder, LocUtil.Get("pager_btn_event_froststar"), RelicMarketEvents.EventFroststarBoomId);
             AddEventButton(builder, LocUtil.Get("pager_btn_event_leyline"), RelicMarketEvents.EventLeylineExhibitId);
             AddEventButton(builder, LocUtil.Get("pager_btn_event_scandal"), RelicMarketEvents.EventCounterfeitScandalId);
+
+            builder.AddSeparator();
+            builder.AddButton(LocUtil.Get("pager_btn_unlock_all_enc", "调试：一键满图鉴"), () =>
+            {
+                try
+                {
+                    int count = RelicEncyclopediaService.UnlockAllForDebug();
+                    AudioManager.Instance?.Play3("module_insert");
+                    StoreUIManager.Instance?.Notify(LocUtil.Format("msg_pager_unlock_all_enc", "已解锁全部图鉴条目（{0} 项）", count));
+                }
+                catch (Exception ex)
+                {
+                    ModContext.Log?.Error("StoryPager UnlockAllForDebug failed: " + ex);
+                }
+                finally
+                {
+                    CustomUIManager.Instance?.CloseWindow(WindowId);
+                }
+            });
 
             builder.BeginRow();
             builder.AddFlexibleSpace();

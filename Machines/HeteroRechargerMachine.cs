@@ -77,7 +77,7 @@ namespace RelicArchive.Machines
                     m?.EnableTag("TURBO_BOOST_ELIGIBLE_TAG", skipValidate: true);
                     sanitizeAndRefresh();
                 }));
-            ModHook.OnGameLoadedLate += sanitizeAndRefresh;
+            RelicMachineCommon.BindOnGameLoadedLate(machine, sanitizeAndRefresh);
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (_, __, ___) => engine.RunCycle();
 

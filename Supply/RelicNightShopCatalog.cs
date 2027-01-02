@@ -29,7 +29,10 @@ namespace RelicArchive.Supply
         public NightShopCategory Category;
         public int? FixedPrice;
         public int DailyStock = 1; // -1 表示无限库存，>0 表示每日限购
-        public int SpawnChance = 100; // 0-100 刷新概率
+        public int? MondayDailyStock; // 周一特供时的每日库存（为空则沿用 DailyStock）
+        public int SpawnChance = 100; // 0-100 平日刷新概率
+        public int? OwnedSpawnChance; // 已拥有该物品时的平日刷新概率（参考原版博士 25%）
+        public int? MondaySpawnChance; // 周一特供时的刷新概率（为空则沿用 SpawnChance）
         public int Weight = 10; // 池内权重
         public Func<bool> IsUnlocked;
         public bool ForceAuthenticRelic;
@@ -99,7 +102,7 @@ namespace RelicArchive.Supply
         private const string StockDayKey = "workshop_stock_day";
         private const string StockDataKey = "workshop_stock_data";
         private const string StockVersionKey = "workshop_stock_version";
-        private const int CurrentStockVersion = 7;
+        private const int CurrentStockVersion = 10;
         private const int MinSealedBlocksPerDay = 1;
         private const int MaxSealedBlocksPerDay = 3;
         private const int MondayRareRelicCount = 2;
@@ -136,6 +139,8 @@ namespace RelicArchive.Supply
                 FixedPrice = null,
                 DailyStock = 1,
                 SpawnChance = 100,
+                OwnedSpawnChance = 25,
+                MondaySpawnChance = 100,
                 Weight = 10,
                 IsUnlocked = WildeMinerService.IsStarterUnlocked,
             });
@@ -146,7 +151,9 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Tools,
                 FixedPrice = null,
                 DailyStock = 1,
-                SpawnChance = 100,
+                SpawnChance = 66,
+                OwnedSpawnChance = 25,
+                MondaySpawnChance = 100,
                 Weight = 10,
                 IsUnlocked = RelicQuestState.IsRestorationUnlocked,
             });
@@ -157,7 +164,9 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Tools,
                 FixedPrice = null,
                 DailyStock = 1,
-                SpawnChance = 100,
+                SpawnChance = 66,
+                OwnedSpawnChance = 25,
+                MondaySpawnChance = 100,
                 Weight = 10,
                 IsUnlocked = RelicQuestState.IsRestorationUnlocked,
             });
@@ -168,7 +177,9 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Tools,
                 FixedPrice = null,
                 DailyStock = 1,
-                SpawnChance = 100,
+                SpawnChance = 66,
+                OwnedSpawnChance = 25,
+                MondaySpawnChance = 100,
                 Weight = 10,
                 IsUnlocked = RelicQuestState.IsFabricatorUnlocked,
             });
@@ -179,20 +190,34 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Tools,
                 FixedPrice = null,
                 DailyStock = 1,
-                SpawnChance = 25,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
                 Weight = 10,
                 IsUnlocked = () => RelicSaveData.GetBool(Machines.AncientHydroponicMachine.DroppedSaveKey, false),
             });
             Register(new NightShopEntry
             {
-                Id = "machine_leyline_infuser",
-                ItemId = RelicItemIds.LeylineInfuserMachine,
+                Id = "machine_charger",
+                ItemId = RelicItemIds.ChargerMachine,
                 Category = NightShopCategory.Tools,
                 FixedPrice = null,
                 DailyStock = 1,
-                SpawnChance = 100,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
                 Weight = 10,
-                IsUnlocked = RelicQuestState.IsLeylineInfuserUnlocked,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.ChargerMachine),
+            });
+            Register(new NightShopEntry
+            {
+                Id = "machine_furnace",
+                ItemId = RelicItemIds.FurnaceMachine,
+                Category = NightShopCategory.Tools,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
+                Weight = 10,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.FurnaceMachine),
             });
             Register(new NightShopEntry
             {
@@ -247,7 +272,8 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Chips,
                 FixedPrice = null,
                 DailyStock = 1,
-                SpawnChance = 75,
+                SpawnChance = 25,
+                MondaySpawnChance = 100,
                 Weight = 10,
                 IsUnlocked = () => RelicQuestState.IsFabricatorUnlocked()
                     || (PlayerStore.Instance != null && PlayerStore.Instance.IsPlayerOwnThisItem(RelicItemIds.FabricatorMachine)),
@@ -264,7 +290,7 @@ namespace RelicArchive.Supply
                 IsUnlocked = RelicQuestState.IsHydroreedChipUnlocked,
             });
 
-            // ---- 3. 古代核心材料（每晚各上架 1 个，品质按概率随机） ----
+            // ---- 3. 古代核心材料（平日各 1 个，周一各 2 个，品质按概率随机） ----
             Register(new NightShopEntry
             {
                 Id = "mat_ice_elec_comp",
@@ -272,6 +298,7 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Materials,
                 FixedPrice = null,
                 DailyStock = 1,
+                MondayDailyStock = 2,
                 SpawnChance = 100,
                 Weight = 10,
                 ForceAuthenticRelic = false,
@@ -283,6 +310,7 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Materials,
                 FixedPrice = null,
                 DailyStock = 1,
+                MondayDailyStock = 2,
                 SpawnChance = 100,
                 Weight = 10,
                 ForceAuthenticRelic = false,
@@ -294,9 +322,109 @@ namespace RelicArchive.Supply
                 Category = NightShopCategory.Materials,
                 FixedPrice = null,
                 DailyStock = 1,
+                MondayDailyStock = 2,
                 SpawnChance = 100,
                 Weight = 10,
                 ForceAuthenticRelic = false,
+            });
+            // ---- 3b. 能源类遗物（解锁后：平日低概率 15%，周一高概率 75%，真品） ----
+            Register(new NightShopEntry
+            {
+                Id = "mat_ice_high_energy_core",
+                ItemId = RelicItemIds.IceHighEnergyCore,
+                Category = NightShopCategory.Materials,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
+                Weight = 10,
+                ForceAuthenticRelic = true,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.IceHighEnergyCore),
+            });
+            Register(new NightShopEntry
+            {
+                Id = "mat_earth_eternal_fire",
+                ItemId = RelicItemIds.EarthEternalFire,
+                Category = NightShopCategory.Materials,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
+                Weight = 10,
+                ForceAuthenticRelic = true,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.EarthEternalFire),
+            });
+            // ---- 3c. 双文明拼接部件（合成成品解锁后才允许贩卖：平日低概率 15%，周一高概率 75%） ----
+            Register(new NightShopEntry
+            {
+                Id = "hetero_coupler_half",
+                ItemId = RelicItemIds.IceCouplerHalf,
+                Category = NightShopCategory.Tools,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
+                Weight = 10,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.HeteroRechargerMachine),
+            });
+            Register(new NightShopEntry
+            {
+                Id = "hetero_dynasty_pedestal",
+                ItemId = RelicItemIds.EarthDynastyPedestal,
+                Category = NightShopCategory.Tools,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
+                Weight = 10,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.HeteroRechargerMachine),
+            });
+            Register(new NightShopEntry
+            {
+                Id = "hetero_tesla_tube",
+                ItemId = RelicItemIds.IceOverloadTeslaTube,
+                Category = NightShopCategory.Tools,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
+                Weight = 10,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.NirvanaThunderCore),
+            });
+            Register(new NightShopEntry
+            {
+                Id = "hetero_phoenix_flame",
+                ItemId = RelicItemIds.EarthWeakPhoenixFlame,
+                Category = NightShopCategory.Tools,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 15,
+                MondaySpawnChance = 75,
+                Weight = 10,
+                IsUnlocked = () => IsUnlockedOrOwned(RelicItemIds.NirvanaThunderCore),
+            });
+            // ---- 4. 冶炼耗材（助熔剂平日常备，高级助熔剂仅周一特供） ----
+            Register(new NightShopEntry
+            {
+                Id = "consumable_flux_agent",
+                ItemId = "flux_agent",
+                Category = NightShopCategory.Consumables,
+                FixedPrice = null,
+                DailyStock = 1,
+                MondayDailyStock = 2,
+                SpawnChance = 100,
+                Weight = 10,
+            });
+            Register(new NightShopEntry
+            {
+                Id = "consumable_advanced_flux_agent",
+                ItemId = "advanced_flux_agent",
+                Category = NightShopCategory.Consumables,
+                FixedPrice = null,
+                DailyStock = 1,
+                SpawnChance = 0,
+                MondaySpawnChance = 100,
+                Weight = 10,
             });
         }
 
@@ -423,16 +551,22 @@ namespace RelicArchive.Supply
                 {
                     continue;
                 }
-                if (entry.SpawnChance < 100 && UnityEngine.Random.Range(0, 100) >= entry.SpawnChance)
+                int effectiveChance = ResolveSpawnChance(entry, isMonday);
+                if (effectiveChance < 100 && UnityEngine.Random.Range(0, 100) >= effectiveChance)
                 {
                     continue;
                 }
+                int stock = (isMonday && entry.MondayDailyStock.HasValue)
+                    ? entry.MondayDailyStock.Value
+                    : entry.DailyStock;
                 int price = ResolveEntryPrice(entry);
                 RelicQuality rolledQuality = RelicQuality.Normal;
                 bool hasRolledQuality = false;
                 if (entry.Category == NightShopCategory.Materials)
                 {
-                    rolledQuality = RollMaterialQuality();
+                    rolledQuality = entry.ForceAuthenticRelic
+                        ? RollAuthenticEnergyQuality()
+                        : RollMaterialQuality();
                     hasRolledQuality = true;
                     if (RelicCatalog.TryGetRelic(entry.ItemId, out RelicDefinition matDef))
                     {
@@ -446,8 +580,8 @@ namespace RelicArchive.Supply
                     ItemId = entry.ItemId,
                     Category = entry.Category,
                     Price = price,
-                    RemainingStock = entry.DailyStock,
-                    MaxStock = entry.DailyStock,
+                    RemainingStock = stock,
+                    MaxStock = stock,
                     ForceAuthenticRelic = entry.ForceAuthenticRelic,
                     RolledQuality = rolledQuality,
                     HasRolledQuality = hasRolledQuality,
@@ -508,8 +642,8 @@ namespace RelicArchive.Supply
                 SealedGrade = bonusGrade,
             });
 
-            // 2. 珍稀/极低概率传世真品遗物（排除暗标专属孤品，价格受当前工坊事件影响）
-            var highPool = new List<RelicDefinition>();
+            // 2. 消耗性真品遗物 / 极低概率传世真品遗物（不上架普通/收藏类遗物，排除暗标专属孤品）
+            var consumablePool = new List<RelicDefinition>();
             var topPool = new List<RelicDefinition>();
             for (int i = 0; i < RelicCatalog.Relics.Count; i++)
             {
@@ -518,9 +652,9 @@ namespace RelicArchive.Supply
                 {
                     continue;
                 }
-                if (def.Tier == RelicTier.High)
+                if (def.Role == RelicRole.Consumable)
                 {
-                    highPool.Add(def);
+                    consumablePool.Add(def);
                 }
                 else if (def.Tier == RelicTier.Top)
                 {
@@ -528,7 +662,7 @@ namespace RelicArchive.Supply
                 }
             }
 
-            Shuffle(highPool);
+            Shuffle(consumablePool);
             Shuffle(topPool);
 
             var pickedIds = new HashSet<string>(StringComparer.Ordinal);
@@ -541,11 +675,11 @@ namespace RelicArchive.Supply
                 }
                 else
                 {
-                    for (int h = 0; h < highPool.Count; h++)
+                    for (int h = 0; h < consumablePool.Count; h++)
                     {
-                        if (!pickedIds.Contains(highPool[h].Id))
+                        if (!pickedIds.Contains(consumablePool[h].Id))
                         {
-                            picked = highPool[h];
+                            picked = consumablePool[h];
                             break;
                         }
                     }
@@ -567,6 +701,41 @@ namespace RelicArchive.Supply
                     ForceAuthenticRelic = true,
                 });
             }
+        }
+
+        private static int ResolveSpawnChance(NightShopEntry entry, bool isMonday)
+        {
+            if (isMonday && entry.MondaySpawnChance.HasValue)
+            {
+                return entry.MondaySpawnChance.Value;
+            }
+            if (entry.OwnedSpawnChance.HasValue
+                && PlayerStore.Instance != null
+                && PlayerStore.Instance.IsPlayerOwnThisItem(entry.ItemId))
+            {
+                return entry.OwnedSpawnChance.Value;
+            }
+            return entry.SpawnChance;
+        }
+
+        private static bool IsUnlockedOrOwned(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId))
+            {
+                return false;
+            }
+            if (RelicCollectionTracker.IsUnlocked(itemId))
+            {
+                return true;
+            }
+            return PlayerStore.Instance != null && PlayerStore.Instance.IsPlayerOwnThisItem(itemId);
+        }
+
+        private static RelicQuality RollAuthenticEnergyQuality()
+        {
+            return UnityEngine.Random.Range(0, 100) < 40
+                ? RelicQuality.Perfect
+                : RelicQuality.Normal;
         }
 
         private static RelicQuality RollMaterialQuality()

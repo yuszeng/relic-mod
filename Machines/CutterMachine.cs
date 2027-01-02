@@ -63,7 +63,7 @@ namespace RelicArchive.Machines
             materialGrid.mayInventoryRemoveItemFunc = (item, _) => !engine.IsLockedWorkingBlock(item);
             moduleGrid.mayInventoryRemoveItemFunc = (_, __) => !engine.IsWorking();
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, moduleGrid, materialGrid, outputGrid);
-            ModHook.OnGameLoadedLate += engine.RefreshStatus;
+            RelicMachineCommon.BindOnGameLoadedLate(machine, engine.RefreshStatus);
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();
@@ -400,6 +400,11 @@ namespace RelicArchive.Machines
             }
             else if (blockDef.Id == RelicItemIds.IceBlock3)
             {
+                if (!RelicSaveData.GetBool("relic_charger_machine_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 15)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.ChargerMachine, "relic_charger_machine_dropped", blockDef.Id);
+                }
                 if (ModHelper.IsNetworkUpgradeUnlocked(NetworkUpgrade.RETIRED_FARMER) &&
                     !RelicSaveData.GetBool(AncientHydroponicMachine.DroppedSaveKey, false) &&
                     UnityEngine.Random.Range(0, 100) < 15)
@@ -409,6 +414,11 @@ namespace RelicArchive.Machines
             }
             else if (blockDef.Id == RelicItemIds.IceBlock4)
             {
+                if (!RelicSaveData.GetBool("relic_charger_machine_dropped", false) &&
+                    UnityEngine.Random.Range(0, 100) < 35)
+                {
+                    return GrantUniqueSpecialRelic(RelicItemIds.ChargerMachine, "relic_charger_machine_dropped", blockDef.Id);
+                }
                 if (ModHelper.IsNetworkUpgradeUnlocked(NetworkUpgrade.RETIRED_FARMER) &&
                     !RelicSaveData.GetBool(AncientHydroponicMachine.DroppedSaveKey, false) &&
                     UnityEngine.Random.Range(0, 100) < 35)
@@ -440,7 +450,7 @@ namespace RelicArchive.Machines
 
         public void RefreshStatus()
         {
-            if (statusText == null || machine == null)
+            if (statusText == null || !RelicMachineCommon.IsMachineAlive(machine))
             {
                 return;
             }

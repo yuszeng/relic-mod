@@ -17,6 +17,7 @@ namespace RelicArchive.Supply
             NightShopCategory.Tools,
             NightShopCategory.Chips,
             NightShopCategory.Materials,
+            NightShopCategory.Consumables,
             NightShopCategory.SealedBlocks,
             NightShopCategory.Rare,
         };
@@ -45,7 +46,7 @@ namespace RelicArchive.Supply
             if (RelicNightShopCatalog.IsMondaySpecialDay(StoreStation.GetDayCounter()))
             {
                 builder.AddLabel(
-                    LocUtil.Get("workshop_monday_rare_banner", "★ 今日周一稀有特供：更容易刷出珍稀/更高稀有度遗物与高阶封存块（价格 +25%）"),
+                    LocUtil.Get("workshop_monday_rare_banner", "★ 今日周一特供：刷出消耗性真品遗物与高阶封存块，极低概率出现传世遗物（价格 +25%）"),
                     "workshop_monday_banner");
             }
             builder.AddSeparator(verticalPadding: 4);

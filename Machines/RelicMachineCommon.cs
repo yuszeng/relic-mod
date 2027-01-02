@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RelicArchive.Core;
 
 namespace RelicArchive.Machines
@@ -285,6 +286,51 @@ namespace RelicArchive.Machines
         private static bool IsGuideNoteItem(GameItem item)
         {
             return item != null && (item.identifier == "postit" || item.IsTag("MACHINE_MANUAL_TAG"));
+        }
+
+        private static readonly List<Action> RegisteredLoadCallbacks = new List<Action>();
+
+        public static bool IsMachineAlive(GameItem machine)
+        {
+            if (machine == null)
+            {
+                return false;
+            }
+            if (machine is GameItemElement element)
+            {
+                return !element.IsDestroyed();
+            }
+            return true;
+        }
+
+        public static void BindOnGameLoadedLate(GameItem machine, Action handler)
+        {
+            if (machine == null || handler == null)
+            {
+                return;
+            }
+            Action wrapper = null;
+            wrapper = () =>
+            {
+                if (!IsMachineAlive(machine))
+                {
+                    ModHook.OnGameLoadedLate -= wrapper;
+                    RegisteredLoadCallbacks.Remove(wrapper);
+                    return;
+                }
+                handler();
+            };
+            RegisteredLoadCallbacks.Add(wrapper);
+            ModHook.OnGameLoadedLate += wrapper;
+        }
+
+        public static void ClearLoadCallbacks()
+        {
+            for (int i = 0; i < RegisteredLoadCallbacks.Count; i++)
+            {
+                ModHook.OnGameLoadedLate -= RegisteredLoadCallbacks[i];
+            }
+            RegisteredLoadCallbacks.Clear();
         }
     }
 }

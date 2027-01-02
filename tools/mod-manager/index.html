@@ -1018,9 +1018,17 @@
         color: releaseState.hasLocalRelic ? '#67e8f9' : '#fca5a5'
       },
       {
-        label: '模组版本 / 工坊 ID',
-        val: `v${m.version || '-'} / ${vdf.publishedfileid || '-'}`,
-        color: '#e6e9ef'
+        label: '包体大小',
+        val: (() => {
+          const bytes = Number(releaseState.packageSizeBytes || 0);
+          const count = Number(releaseState.packageFileCount || 0);
+          if (bytes <= 0) return '未检测到包体';
+          const text = bytes >= 1024 * 1024
+            ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+            : `${(bytes / 1024).toFixed(1)} KB`;
+          return count > 0 ? `${text}（${count} 个文件）` : text;
+        })(),
+        color: Number(releaseState.packageSizeBytes || 0) > 10 * 1024 * 1024 ? '#fcd34d' : '#86efac'
       },
       {
         label: 'steamcmd.exe',

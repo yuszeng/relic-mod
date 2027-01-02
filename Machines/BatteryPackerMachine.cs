@@ -102,7 +102,7 @@ namespace RelicArchive.Machines
             machine.onLoaded = (Action<GameItem>)Delegate.Combine(
                 machine.onLoaded,
                 (Action<GameItem>)(_ => sanitizeAndRefresh()));
-            ModHook.OnGameLoadedLate += sanitizeAndRefresh;
+            RelicMachineCommon.BindOnGameLoadedLate(machine, sanitizeAndRefresh);
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
 

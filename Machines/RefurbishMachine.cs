@@ -97,7 +97,7 @@ namespace RelicArchive.Machines
             restoreButton.SetCallback(engine.TryQueueRestore);
             cancelButton.SetCallback(engine.TryCancelRestore);
             RelicMachineCommon.BindStatusRefresh(engine.RefreshStatus, batterySlot, relicSlot, materialGrid, outputSlot);
-            ModHook.OnGameLoadedLate += engine.RefreshStatus;
+            RelicMachineCommon.BindOnGameLoadedLate(machine, engine.RefreshStatus);
             window.AddInventoryStateChangeAction(engine.RefreshStatus);
             machine.onCycleEndSlotItemFunc = (item, parentInventory, slot) => engine.RunCycle();
             engine.RefreshStatus();

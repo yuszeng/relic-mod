@@ -26,6 +26,34 @@ namespace RelicArchive.Domain
             }
         }
 
+        public static int MarkUnlockedBatch(IEnumerable<string> relicIds)
+        {
+            if (relicIds == null)
+            {
+                return 0;
+            }
+            int count = 0;
+            bool changed = false;
+            foreach (string relicId in relicIds)
+            {
+                if (string.IsNullOrEmpty(relicId))
+                {
+                    continue;
+                }
+                if (!RelicSaveData.GetBool(KeyPrefix + relicId, false))
+                {
+                    RelicSaveData.SetBool(KeyPrefix + relicId, true);
+                    changed = true;
+                }
+                count++;
+            }
+            if (changed)
+            {
+                RelicEncyclopediaService.RefreshEntryData();
+            }
+            return count;
+        }
+
         public static bool IsUnlocked(string relicId)
         {
             return !string.IsNullOrEmpty(relicId) && RelicSaveData.GetBool(KeyPrefix + relicId, false);

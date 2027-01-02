@@ -33,6 +33,7 @@ namespace RelicArchive.Machines
         public void OnDisable()
         {
             networkRegistered = false;
+            RelicMachineAnimator.ClearTrackedMachines();
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }

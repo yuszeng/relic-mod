@@ -85,6 +85,29 @@ namespace RelicArchive.Items
             RelicItemIds.NirvanaThunderCore,
         };
 
+        public static int UnlockAllForDebug()
+        {
+            var ids = new List<string>(RelicCatalog.Relics.Count + SpecialEntryIds.Length);
+            for (int i = 0; i < RelicCatalog.Relics.Count; i++)
+            {
+                RelicDefinition def = RelicCatalog.Relics[i];
+                if (def != null && !string.IsNullOrEmpty(def.Id))
+                {
+                    ids.Add(def.Id);
+                }
+            }
+            for (int i = 0; i < SpecialEntryIds.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(SpecialEntryIds[i]))
+                {
+                    ids.Add(SpecialEntryIds[i]);
+                }
+            }
+            int count = RelicCollectionTracker.MarkUnlockedBatch(ids);
+            RefreshEntryData();
+            return count;
+        }
+
         private static int CountSpecialUnlocked()
         {
             int count = 0;
